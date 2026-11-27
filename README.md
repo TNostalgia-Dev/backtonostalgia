@@ -16,6 +16,7 @@ La especificación completa está en [`openspec/changes/mvp-back-to-nostalgia/`]
 - Node.js 24 o superior
 - pnpm 12, a través de Corepack: `corepack pnpm <comando>`. Si tienes permisos de administrador, `corepack enable pnpm` te deja usar `pnpm` directamente.
 - Docker Desktop, para SonarQube y para Supabase en local
+- Un fichero `.env.local` con la URL y la clave pública de Supabase: copia `.env.example` y rellénalo con los valores de `pnpm exec supabase status` (con `pnpm db:start` arrancado). En local, los emails (enlaces para vincular o entrar) llegan a Mailpit: http://127.0.0.1:54324
 
 ## Comandos
 

@@ -1,0 +1,239 @@
+import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router';
+import { Button } from '../components/Button';
+import { CrtFrame } from '../components/CrtFrame';
+import { Page } from '../components/Page';
+import { TextInput } from '../components/TextInput';
+import { AuthFailure } from '../auth/authApi';
+import { useAuth } from '../auth/authContext';
+import { clearAppData } from '../lib/localData';
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type FormStatus =
+  | { kind: 'idle' }
+  | { kind: 'sending' }
+  | { kind: 'sent'; message: string }
+  | { kind: 'error'; message: string };
+
+function errorMessage(reason: unknown): string {
+  return reason instanceof AuthFailure
+    ? reason.message
+    : 'No se ha podido completar. Inténtalo de nuevo.';
+}
+
+interface EmailFormProps {
+  label: string;
+  submitLabel: string;
+  onSubmit: (email: string) => Promise<string>;
+}
+
+/** Formulario de un email que muestra el resultado del envío. */
+function EmailForm({ label, submitLabel, onSubmit }: EmailFormProps) {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<FormStatus>({ kind: 'idle' });
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmed = email.trim();
+    if (!EMAIL_PATTERN.test(trimmed)) {
+      setStatus({ kind: 'error', message: 'Escribe un email válido.' });
+      return;
+    }
+    setStatus({ kind: 'sending' });
+    try {
+      setStatus({ kind: 'sent', message: await onSubmit(trimmed) });
+    } catch (reason) {
+      setStatus({ kind: 'error', message: errorMessage(reason) });
+    }
+  }
+
+  return (
+    <form className="flex flex-col gap-3" onSubmit={(event) => void handleSubmit(event)} noValidate>
+      <TextInput
+        label={label}
+        type="email"
+        autoComplete="email"
+        value={email}
+        onChange={(event) => {
+          setEmail(event.target.value);
+        }}
+        invalid={status.kind === 'error'}
+        hint={status.kind === 'error' ? status.message : undefined}
+      />
+      <Button type="submit" className="self-start" disabled={status.kind === 'sending'}>
+        {status.kind === 'sending' ? 'Enviando…' : submitLabel}
+      </Button>
+      {status.kind === 'sent' && (
+        <p role="status" className="text-accent-2">
+          {status.message}
+        </p>
+      )}
+    </form>
+  );
+}
+
+function DeleteData() {
+  const { api, setPlayer } = useAuth();
+  const navigate = useNavigate();
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleDelete() {
+    setDeleting(true);
+    setError(null);
+    try {
+      const fresh = await api.deleteAccount();
+      clearAppData();
+      setPlayer(fresh);
+      void navigate('/');
+    } catch (reason) {
+      setError(errorMessage(reason));
+      setDeleting(false);
+    }
+  }
+
+  if (!confirming) {
+    return (
+      <Button
+        variant="secondary"
+        className="self-start"
+        onClick={() => {
+          setConfirming(true);
+        }}
+      >
+        Borrar mis datos
+      </Button>
+    );
+  }
+
+  return (
+    <div
+      role="alertdialog"
+      aria-labelledby="delete-title"
+      aria-describedby="delete-text"
+      className="border-danger flex flex-col gap-3 border-2 p-4"
+    >
+      <p id="delete-title" className="font-display text-xs uppercase">
+        ¿Borrar todos tus datos?
+      </p>
+      <p id="delete-text">
+        Se borrarán tu identidad, tu email, tus partidas y tus estadísticas. No se puede deshacer.
+      </p>
+      {error !== null && (
+        <p role="alert" className="text-danger">
+          {error}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-3">
+        <Button variant="danger" disabled={deleting} onClick={() => void handleDelete()}>
+          {deleting ? 'Borrando…' : 'Sí, borrar mis datos'}
+        </Button>
+        <Button
+          variant="secondary"
+          disabled={deleting}
+          onClick={() => {
+            setConfirming(false);
+          }}
+        >
+          Cancelar
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export function AccountPage() {
+  const { status, player, error, api, setPlayer, retry } = useAuth();
+
+  if (status === 'loading') {
+    return (
+      <Page title="Tu cuenta">
+        <p role="status">Cargando…</p>
+      </Page>
+    );
+  }
+
+  if (status === 'error' || player === null) {
+    return (
+      <Page title="Tu cuenta">
+        <p role="alert" className="text-danger">
+          {error ?? 'No se ha podido cargar tu cuenta.'}
+        </p>
+        <Button className="self-start" onClick={retry}>
+          Reintentar
+        </Button>
+      </Page>
+    );
+  }
+
+  return (
+    <Page title="Tu cuenta">
+      <CrtFrame className="flex flex-col gap-4">
+        <h2 className="font-display text-sm uppercase">Tu identidad</h2>
+        {player.email === null ? (
+          <p>Juegas sin cuenta: tu progreso se guarda solo en este navegador.</p>
+        ) : (
+          <p>
+            Tu cuenta está vinculada a <strong className="text-accent-2">{player.email}</strong>.
+            Puedes entrar con ese email desde cualquier dispositivo.
+          </p>
+        )}
+        {player.pendingEmail !== null && (
+          <p className="text-muted">
+            Falta confirmar <strong>{player.pendingEmail}</strong>: abre el enlace que te hemos
+            enviado.
+          </p>
+        )}
+      </CrtFrame>
+
+      {player.email === null && (
+        <>
+          <CrtFrame className="flex flex-col gap-4">
+            <h2 className="font-display text-sm uppercase">Vincular un email</h2>
+            <p>
+              Guarda tu racha y tus estadísticas y juega desde otros dispositivos. Sin contraseñas:
+              te enviamos un enlace.
+            </p>
+            <EmailForm
+              label="Tu email"
+              submitLabel="Vincular email"
+              onSubmit={async (email) => {
+                setPlayer(await api.linkEmail(email));
+                return `Te hemos enviado un enlace a ${email}. Ábrelo para terminar de vincularlo.`;
+              }}
+            />
+          </CrtFrame>
+
+          <CrtFrame className="flex flex-col gap-4">
+            <h2 className="font-display text-sm uppercase">¿Ya tienes cuenta?</h2>
+            <p>
+              Si vinculaste tu email en otro dispositivo, entra con él para recuperar tu progreso.
+            </p>
+            <p className="border-accent border-l-4 pl-3">
+              Atención: si entras con tu email, el progreso que tengas en este dispositivo sin
+              cuenta no se conservará.
+            </p>
+            <EmailForm
+              label="Email de tu cuenta"
+              submitLabel="Entrar con tu email"
+              onSubmit={async (email) => {
+                await api.signInWithEmail(email);
+                return `Te hemos enviado un enlace a ${email}. Ábrelo en este dispositivo para entrar.`;
+              }}
+            />
+          </CrtFrame>
+        </>
+      )}
+
+      <CrtFrame className="flex flex-col gap-4">
+        <h2 className="font-display text-sm uppercase">Borrar mis datos</h2>
+        <p>
+          Elimina tu identidad y todo tu progreso. El juego volverá a empezar como la primera vez.
+        </p>
+        <DeleteData />
+      </CrtFrame>
+    </Page>
+  );
+}

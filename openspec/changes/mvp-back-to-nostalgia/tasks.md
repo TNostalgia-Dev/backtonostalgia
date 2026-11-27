@@ -45,9 +45,9 @@
 
 ## 6. Cuenta del jugador
 
-- [ ] 6.1 Inicio de sesión anónimo automático y persistencia de la sesión, con test que comprueba que una segunda carga reutiliza la misma identidad
-- [ ] 6.2 Pantalla "Tu cuenta": vincular email, iniciar sesión en otro dispositivo (con aviso de pérdida del progreso anónimo) y plantillas de email en español; verificar el flujo con el buzón local de Supabase (Inbucket)
-- [ ] 6.3 "Borrar mis datos" con confirmación, y test que comprueba la vuelta al estado de primera visita
+- [x] 6.1 Inicio de sesión anónimo automático y persistencia de la sesión, con test que comprueba que una segunda carga reutiliza la misma identidad
+- [x] 6.2 Pantalla "Tu cuenta": vincular email, iniciar sesión en otro dispositivo (con aviso de pérdida del progreso anónimo) y plantillas de email en español; verificar el flujo con el buzón local de Supabase (Inbucket)
+- [x] 6.3 "Borrar mis datos" con confirmación, y test que comprueba la vuelta al estado de primera visita
 
 ## 7. Pantalla de juego
 

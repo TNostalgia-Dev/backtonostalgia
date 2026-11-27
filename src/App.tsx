@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router';
 import { Layout } from './layout/Layout';
 import { HomePage } from './pages/HomePage';
+import { AccountPage } from './pages/AccountPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
@@ -14,7 +15,7 @@ export function App() {
         <Route path="jugar" element={<PlaceholderPage title="Jugar" />} />
         <Route path="resultados" element={<PlaceholderPage title="Resultados" />} />
         <Route path="estadisticas" element={<PlaceholderPage title="Estadísticas" />} />
-        <Route path="cuenta" element={<PlaceholderPage title="Tu cuenta" />} />
+        <Route path="cuenta" element={<AccountPage />} />
         <Route path="privacidad" element={<PlaceholderPage title="Privacidad" />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
