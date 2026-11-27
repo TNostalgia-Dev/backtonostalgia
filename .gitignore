@@ -30,3 +30,6 @@ coverage
 .env.*
 !.env.example
 
+# Índice local de CodeGraph
+.codegraph
+
