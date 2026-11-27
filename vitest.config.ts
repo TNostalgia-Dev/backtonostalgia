@@ -13,7 +13,14 @@ export default mergeConfig(
         reporter: ['text', 'lcov', 'html'],
         reportsDirectory: './coverage',
         include: ['src/**/*.{ts,tsx}'],
-        exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/main.tsx', 'src/**/*.d.ts'],
+        exclude: [
+          'src/**/*.test.{ts,tsx}',
+          'src/test/**',
+          'src/main.tsx',
+          'src/**/*.d.ts',
+          // Generado con pnpm db:types
+          'src/api/database.types.ts',
+        ],
         thresholds: {
           lines: 80,
           functions: 80,

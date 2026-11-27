@@ -29,6 +29,10 @@ La especificación completa está en [`openspec/changes/mvp-back-to-nostalgia/`]
 | `pnpm format` / `format:check` | Formatea o comprueba con Prettier                     |
 | `pnpm test`                    | Tests unitarios y de componentes                      |
 | `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/` |
+| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)    |
+| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones   |
+| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/`                      |
+| `pnpm db:types`                | Regenera `src/api/database.types.ts`                  |
 | `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000     |
 | `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate       |
 
@@ -50,6 +54,17 @@ El quality gate exige:
 Los resultados se ven en http://localhost:9000.
 
 > En Windows, `bash` puede apuntar a WSL. Ejecuta el escaneo desde Git Bash, o desde WSL con la integración de Docker Desktop activada.
+
+## Entornos de Supabase
+
+Organización `backtonostalgia`, región `eu-central-1` (Frankfurt), plan gratuito. Inicio de sesión anónimo activado en los dos.
+
+| Entorno | Proyecto               | Ref                    |
+| ------- | ---------------------- | ---------------------- |
+| dev     | `backtonostalgia-dev`  | `smoujflatfseziqygvex` |
+| prod    | `backtonostalgia-prod` | `rpgbezszwcavivasyhui` |
+
+Las contraseñas de las bases de datos están en `supabase/.env.local`, que no se commitea. Pídeselas a quien creó los proyectos o cámbialas en el panel.
 
 ## CI (GitHub Actions)
 
