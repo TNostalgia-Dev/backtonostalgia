@@ -5,3 +5,7 @@ pnpm-lock.yaml
 .scannerwork
 .claude
 openspec
+# Gestionado por el Supabase CLI
+supabase/config.jsonc
+supabase/.temp
+supabase/.branches

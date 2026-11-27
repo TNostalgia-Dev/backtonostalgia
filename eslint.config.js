@@ -7,7 +7,16 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage', 'node_modules', '.scannerwork', 'openspec', '.claude']),
+  globalIgnores([
+    'dist',
+    'coverage',
+    'node_modules',
+    '.scannerwork',
+    'openspec',
+    '.claude',
+    // Generado con pnpm db:types
+    'src/api/database.types.ts',
+  ]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

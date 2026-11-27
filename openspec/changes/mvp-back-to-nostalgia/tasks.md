@@ -12,11 +12,11 @@
 
 ## 2. Supabase: entornos y esquema
 
-- [ ] 2.1 Crear los proyectos de Supabase dev y prod en `eu-central-1`, activar el inicio de sesión anónimo y verificar la región en el panel
-- [ ] 2.2 Inicializar el Supabase CLI (`supabase init`) y verificar que `supabase start` levanta la base de datos local
-- [ ] 2.3 Migración del esquema (`days`, `questions`, `answers`, `plays`, `question_attempts`, `submissions`, enum `tier`, `tier_points`, `bn_normalize`), con tests pgTAP de las restricciones (una Reliquia por pregunta, respuestas únicas tras normalizar)
-- [ ] 2.4 Políticas RLS sin acceso directo a `answers` y verificar con pgTAP que `anon`/`authenticated` no pueden leer `answers` ni preguntas futuras
-- [ ] 2.5 Generar los tipos de TypeScript (`supabase gen types`) en `src/api/database.types.ts` y verificar que `pnpm typecheck` pasa
+- [x] 2.1 Crear los proyectos de Supabase dev y prod en `eu-central-1`, activar el inicio de sesión anónimo y verificar la región en el panel
+- [x] 2.2 Inicializar el Supabase CLI (`supabase init`) y verificar que `supabase start` levanta la base de datos local
+- [x] 2.3 Migración del esquema (`days`, `questions`, `answers`, `plays`, `question_attempts`, `submissions`, enum `tier`, `tier_points`, `bn_normalize`), con tests pgTAP de las restricciones (una Reliquia por pregunta, respuestas únicas tras normalizar)
+- [x] 2.4 Políticas RLS sin acceso directo a `answers` y verificar con pgTAP que `anon`/`authenticated` no pueden leer `answers` ni preguntas futuras
+- [x] 2.5 Generar los tipos de TypeScript (`supabase gen types`) en `src/api/database.types.ts` y verificar que `pnpm typecheck` pasa
 
 ## 3. Lógica de juego en la base de datos
 

@@ -1,0 +1,325 @@
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+export type Database = {
+  public: {
+    Tables: {
+      answers: {
+        Row: {
+          id: number;
+          label: string;
+          normalized: string | null;
+          question_id: number;
+          tier: Database['public']['Enums']['tier'];
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: never;
+          label: string;
+          normalized?: never;
+          question_id: number;
+          tier: Database['public']['Enums']['tier'];
+        };
+        Update: {
+          id?: never;
+          label?: string;
+          normalized?: never;
+          question_id?: number;
+          tier?: Database['public']['Enums']['tier'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'answers_question_id_fkey';
+            columns: ['question_id'];
+            isOneToOne: false;
+            referencedRelation: 'questions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      days: {
+        Row: {
+          challenge_date: string;
+          number: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          challenge_date: string;
+          number: number;
+        };
+        Update: {
+          challenge_date?: string;
+          number?: number;
+        };
+        Relationships: [];
+      };
+      plays: {
+        Row: {
+          challenge_date: string;
+          completed_at: string | null;
+          id: number;
+          started_at: string;
+          total_points: number | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          challenge_date: string;
+          completed_at?: string | null;
+          id?: never;
+          started_at?: string;
+          total_points?: number | null;
+          user_id: string;
+        };
+        Update: {
+          challenge_date?: string;
+          completed_at?: string | null;
+          id?: never;
+          started_at?: string;
+          total_points?: number | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'plays_challenge_date_fkey';
+            columns: ['challenge_date'];
+            isOneToOne: false;
+            referencedRelation: 'days';
+            referencedColumns: ['challenge_date'];
+          },
+        ];
+      };
+      question_attempts: {
+        Row: {
+          closed_at: string | null;
+          ends_at: string;
+          id: number;
+          play_id: number;
+          points: number | null;
+          question_id: number;
+          reading_ends_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          closed_at?: string | null;
+          ends_at: string;
+          id?: never;
+          play_id: number;
+          points?: number | null;
+          question_id: number;
+          reading_ends_at: string;
+        };
+        Update: {
+          closed_at?: string | null;
+          ends_at?: string;
+          id?: never;
+          play_id?: number;
+          points?: number | null;
+          question_id?: number;
+          reading_ends_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'question_attempts_play_id_fkey';
+            columns: ['play_id'];
+            isOneToOne: false;
+            referencedRelation: 'plays';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'question_attempts_question_id_fkey';
+            columns: ['question_id'];
+            isOneToOne: false;
+            referencedRelation: 'questions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      questions: {
+        Row: {
+          challenge_date: string;
+          id: number;
+          position: number;
+          prompt: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          challenge_date: string;
+          id?: never;
+          position: number;
+          prompt: string;
+        };
+        Update: {
+          challenge_date?: string;
+          id?: never;
+          position?: number;
+          prompt?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'questions_challenge_date_fkey';
+            columns: ['challenge_date'];
+            isOneToOne: false;
+            referencedRelation: 'days';
+            referencedColumns: ['challenge_date'];
+          },
+        ];
+      };
+      submissions: {
+        Row: {
+          answer_id: number;
+          attempt_id: number;
+          created_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answer_id: number;
+          attempt_id: number;
+          created_at?: string;
+        };
+        Update: {
+          answer_id?: number;
+          attempt_id?: number;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'submissions_answer_id_fkey';
+            columns: ['answer_id'];
+            isOneToOne: false;
+            referencedRelation: 'answers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'submissions_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'question_attempts';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      bn_normalize: { Args: { input: string }; Returns: string };
+      tier_points: { Args: { t: Database['public']['Enums']['tier'] }; Returns: number };
+    };
+    Enums: {
+      tier: 'siempre' | 'ayer' | 'retro' | 'vintage' | 'reliquia';
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>;
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>];
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    keyof DefaultSchema['Enums'] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
+    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    keyof DefaultSchema['CompositeTypes'] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
+    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  public: {
+    Enums: {
+      tier: ['siempre', 'ayer', 'retro', 'vintage', 'reliquia'],
+    },
+  },
+} as const;
