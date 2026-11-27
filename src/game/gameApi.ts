@@ -1,5 +1,13 @@
 import type { GameClient } from '../api/supabase';
-import type { DayResults, FinishResult, GameApi, StartResult, SubmitResult, Today } from './types';
+import type {
+  DayResults,
+  FinishResult,
+  GameApi,
+  MyStats,
+  StartResult,
+  SubmitResult,
+  Today,
+} from './types';
 
 export class GameFailure extends Error {
   override name = 'GameFailure';
@@ -49,5 +57,6 @@ export function createGameApi(client: GameClient): GameApi {
       call<DayResults | null>(
         client.rpc('get_day_results', date === undefined ? {} : { p_date: date }),
       ),
+    getMyStats: () => call<MyStats>(client.rpc('get_my_stats')),
   };
 }

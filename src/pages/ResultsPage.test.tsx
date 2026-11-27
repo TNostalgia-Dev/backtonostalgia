@@ -102,6 +102,39 @@ describe('ResultsPage', () => {
     expect(items[1]).toHaveTextContent('Sin respuestas · La Reliquia era Bermellón');
   });
 
+  it('muestra junto a cada respuesta el % de jugadores que la dieron', async () => {
+    renderResults(results());
+    const breakdown = await screen.findByRole('list', { name: 'Desglose por pregunta' });
+    expect(within(breakdown).getByText('Kiwi', { exact: false }).closest('li')).toHaveTextContent(
+      '40 %',
+    );
+    expect(
+      within(breakdown).getByText('Azufaifa', { exact: false }).closest('li'),
+    ).toHaveTextContent('3 %');
+  });
+
+  it('marca los porcentajes como provisionales mientras el día sigue abierto', async () => {
+    renderResults(results({ provisional: true }));
+    expect(await screen.findByText(/Son provisionales: el día sigue abierto/)).toBeInTheDocument();
+  });
+
+  it('con el día cerrado, los porcentajes no son provisionales', async () => {
+    renderResults(results({ provisional: false }));
+    await screen.findByRole('list', { name: 'Desglose por pregunta' });
+    expect(screen.queryByText(/Son provisionales/)).not.toBeInTheDocument();
+  });
+
+  it('Compartir genera el texto sin spoilers con el enlace del juego', async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    vi.stubGlobal('navigator', { ...navigator, share: undefined, clipboard: { writeText } });
+    renderResults(results());
+    await userEvent.click(await screen.findByRole('button', { name: 'Compartir' }));
+    expect(writeText).toHaveBeenCalledWith(
+      `Back to Nostalgia #12 ⏪ 1981 (−45 años)\n🟨🟩\n➖\n🟪\n${window.location.origin}`,
+    );
+    vi.unstubAllGlobals();
+  });
+
   it('con 0 puntos se queda en el presente', async () => {
     renderResults(results({ total_points: 0 }));
     expect(await screen.findByLabelText('Has viajado a 2026')).toBeInTheDocument();

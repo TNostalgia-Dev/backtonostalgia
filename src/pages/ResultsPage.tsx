@@ -8,11 +8,13 @@ import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { curiositiesFor } from '../content/years';
 import { eraForYear, eraName } from '../domain/eras';
+import { shareText } from '../domain/shareText';
 import { TIER_INFO } from '../domain/tiers';
 import { MIN_YEAR, travelInTime } from '../domain/yearTravel';
 import { formatDuration, serverOffset, useServerNow } from '../game/clock';
 import { GameFailure } from '../game/gameApi';
 import { useGameApi } from '../game/gameContext';
+import { ShareButton } from '../game/ShareButton';
 import type { DayResults } from '../game/types';
 
 type Loaded =
@@ -69,6 +71,14 @@ function Results({
   const era = eraForYear(travel.year);
   useEraTheme(era);
   const curiosities = curiositiesFor(travel.year);
+  const publicUrl = import.meta.env.VITE_PUBLIC_URL;
+  const share = shareText({
+    number: results.number,
+    challengeYear,
+    totalPoints: points,
+    questions: results.questions.map((question) => question.answers.map((answer) => answer.tier)),
+    url: publicUrl === undefined || publicUrl === '' ? window.location.origin : publicUrl,
+  });
 
   return (
     <Page
@@ -93,6 +103,7 @@ function Results({
             ¡Has llegado al límite del viaje! Por ahora no se puede ir más atrás de {MIN_YEAR}.
           </p>
         )}
+        <ShareButton text={share} />
       </CrtFrame>
 
       {curiosities.length > 0 && (
@@ -120,6 +131,10 @@ function Results({
         <h2 className="font-display text-sm uppercase">
           Tu partida: {points} {points === 1 ? 'punto' : 'puntos'}
         </h2>
+        <p className="text-muted">
+          El % indica cuántos jugadores que cerraron la pregunta dieron la misma respuesta.
+          {results.provisional && ' Son provisionales: el día sigue abierto.'}
+        </p>
         <ol className="flex flex-col gap-4" aria-label="Desglose por pregunta">
           {results.questions.map((question) => (
             <li key={question.position} className="flex flex-col gap-1">
@@ -138,6 +153,12 @@ function Results({
                       <span aria-hidden="true">{TIER_INFO[answer.tier].emoji}</span> {answer.label}{' '}
                       <span className="text-muted">
                         {TIER_INFO[answer.tier].label} · +{answer.points}
+                      </span>{' '}
+                      <span
+                        className="text-accent-2"
+                        title="Jugadores que cerraron esta pregunta y dieron esta respuesta"
+                      >
+                        · {answer.percent} %
                       </span>
                     </li>
                   ))}
