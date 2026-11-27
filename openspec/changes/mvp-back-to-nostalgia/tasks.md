@@ -65,9 +65,9 @@
 
 ## 9. Progreso y compartir
 
-- [ ] 9.1 Pantalla de estadísticas con rachas y recuento por rareza, con tests de componentes
-- [ ] 9.2 Porcentajes por respuesta (marcados como provisionales) en el resumen, con tests de componentes
-- [ ] 9.3 `shareText` (emojis por rareza, fila vacía, sin spoilers) con tests unitarios, y botón Compartir con Web Share API o portapapeles como alternativa
+- [x] 9.1 Pantalla de estadísticas con rachas y recuento por rareza, con tests de componentes
+- [x] 9.2 Porcentajes por respuesta (marcados como provisionales) en el resumen, con tests de componentes
+- [x] 9.3 `shareText` (emojis por rareza, fila vacía, sin spoilers) con tests unitarios, y botón Compartir con Web Share API o portapapeles como alternativa
 
 ## 10. Audio
 

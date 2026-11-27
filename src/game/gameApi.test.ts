@@ -45,6 +45,12 @@ describe('createGameApi', () => {
     ]);
   });
 
+  it('pide las estadísticas del jugador', async () => {
+    const { client, rpc } = fakeClient({ data: { days_played: 3 }, error: null });
+    await expect(createGameApi(client).getMyStats()).resolves.toEqual({ days_played: 3 });
+    expect(rpc).toHaveBeenCalledWith('get_my_stats');
+  });
+
   it('devuelve los datos de la RPC', async () => {
     const { client } = fakeClient({ data: { status: 'invalid' }, error: null });
     await expect(createGameApi(client).submitAnswer(7, 'x')).resolves.toEqual({

@@ -90,6 +90,19 @@ export interface DayResults {
   questions: ResultQuestion[];
 }
 
+/** get_my_stats: estadísticas de las partidas terminadas. */
+export interface MyStats {
+  days_played: number;
+  average_points: number | null;
+  best_points: number | null;
+  best_date: string | null;
+  /** Año más lejano sin aplicar el año mínimo (lo aplica el cliente). */
+  furthest_year: number | null;
+  current_streak: number;
+  best_streak: number;
+  found_by_tier: Record<Tier, number>;
+}
+
 export interface GameApi {
   getToday(): Promise<Today>;
   startQuestion(position: number): Promise<StartResult>;
@@ -99,4 +112,5 @@ export interface GameApi {
   finishQuestion(attemptId: number): Promise<FinishResult>;
   /** Sin fecha, el día de juego actual. */
   getDayResults(date?: string): Promise<DayResults | null>;
+  getMyStats(): Promise<MyStats>;
 }

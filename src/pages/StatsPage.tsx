@@ -1,0 +1,141 @@
+// Estadísticas del jugador (spec player-progress): días jugados, media, mejor
+// puntuación con su año de destino, año más antiguo, rachas y respuestas
+// encontradas de cada rareza.
+import { useEffect, useState, type ReactNode } from 'react';
+import { useAuth } from '../auth/authContext';
+import { Button, ButtonLink } from '../components/Button';
+import { CrtFrame } from '../components/CrtFrame';
+import { Page } from '../components/Page';
+import { TIER_INFO, TIERS } from '../domain/tiers';
+import { MIN_YEAR, travelInTime } from '../domain/yearTravel';
+import { GameFailure } from '../game/gameApi';
+import { useGameApi } from '../game/gameContext';
+import type { MyStats } from '../game/types';
+
+type Loaded =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'ready'; stats: MyStats };
+
+function Stat({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="border-line bg-surface flex flex-col gap-1 border-2 p-3">
+      <dt className="text-muted">{label}</dt>
+      <dd className="font-display text-accent text-lg">{children}</dd>
+    </div>
+  );
+}
+
+function plural(n: number, one: string, many: string): string {
+  return `${String(n)} ${n === 1 ? one : many}`;
+}
+
+function StatsView({ stats }: { stats: MyStats }) {
+  const bestYear =
+    stats.best_points === null || stats.best_date === null
+      ? null
+      : travelInTime(Number(stats.best_date.slice(0, 4)), stats.best_points).year;
+  const oldestYear = stats.furthest_year === null ? null : Math.max(MIN_YEAR, stats.furthest_year);
+
+  return (
+    <>
+      <CrtFrame>
+        <dl className="grid grid-cols-2 gap-3">
+          <Stat label="Días jugados">{stats.days_played}</Stat>
+          <Stat label="Puntuación media">
+            {stats.average_points === null ? '—' : stats.average_points.toLocaleString('es-ES')}
+          </Stat>
+          <Stat label="Racha actual">{plural(stats.current_streak, 'día', 'días')}</Stat>
+          <Stat label="Mejor racha">{plural(stats.best_streak, 'día', 'días')}</Stat>
+          <Stat label="Mejor puntuación">
+            {stats.best_points === null
+              ? '—'
+              : `${String(stats.best_points)} → ${String(bestYear)}`}
+          </Stat>
+          <Stat label="Año más antiguo">{oldestYear ?? '—'}</Stat>
+        </dl>
+      </CrtFrame>
+
+      <CrtFrame className="flex flex-col gap-3">
+        <h2 className="font-display text-sm uppercase">Respuestas encontradas</h2>
+        <ul aria-label="Respuestas por rareza" className="flex flex-col gap-1">
+          {[...TIERS].reverse().map((tier) => (
+            <li
+              key={tier}
+              className="border-line flex justify-between gap-4 border-b border-dashed text-xl"
+            >
+              <span>
+                <span aria-hidden="true">{TIER_INFO[tier].emoji}</span> {TIER_INFO[tier].label}
+              </span>
+              <strong>{stats.found_by_tier[tier]}</strong>
+            </li>
+          ))}
+        </ul>
+      </CrtFrame>
+    </>
+  );
+}
+
+export function StatsPage() {
+  const auth = useAuth();
+  const api = useGameApi();
+  const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    if (auth.status !== 'ready') return;
+    let active = true;
+    api.getMyStats().then(
+      (stats) => {
+        if (active) setLoaded({ status: 'ready', stats });
+      },
+      (reason: unknown) => {
+        if (active) {
+          setLoaded({
+            status: 'error',
+            message:
+              reason instanceof GameFailure
+                ? reason.message
+                : 'No se han podido cargar tus estadísticas.',
+          });
+        }
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [api, auth.status, attempt]);
+
+  return (
+    <Page title="Estadísticas">
+      {loaded.status === 'loading' && <p role="status">Cargando…</p>}
+      {loaded.status === 'error' && (
+        <>
+          <p role="alert" className="text-danger">
+            {loaded.message}
+          </p>
+          <Button
+            className="self-start"
+            onClick={() => {
+              setLoaded({ status: 'loading' });
+              setAttempt((n) => n + 1);
+            }}
+          >
+            Reintentar
+          </Button>
+        </>
+      )}
+      {loaded.status === 'ready' && loaded.stats.days_played === 0 && (
+        <>
+          <p>Todavía no has terminado ningún reto. ¡Juega el de hoy para empezar tu racha!</p>
+          <ButtonLink to="/jugar" className="self-start">
+            Jugar
+          </ButtonLink>
+        </>
+      )}
+      {loaded.status === 'ready' && loaded.stats.days_played > 0 && (
+        <StatsView stats={loaded.stats} />
+      )}
+    </Page>
+  );
+}

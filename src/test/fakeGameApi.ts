@@ -240,6 +240,19 @@ export function fakeGameApi(options: { available?: boolean; number?: number } = 
       };
       return Promise.resolve(results);
     }),
+
+    getMyStats: vi.fn<GameApi['getMyStats']>(() =>
+      Promise.resolve({
+        days_played: completedAt === null ? 0 : 1,
+        average_points: completedAt === null ? null : total(),
+        best_points: completedAt === null ? null : total(),
+        best_date: completedAt === null ? null : '2030-03-12',
+        furthest_year: completedAt === null ? null : 2030 - total(),
+        current_streak: completedAt === null ? 0 : 1,
+        best_streak: completedAt === null ? 0 : 1,
+        found_by_tier: { siempre: 0, ayer: 0, retro: 0, vintage: 0, reliquia: 0 },
+      }),
+    ),
   } satisfies GameApi;
 
   return api;
