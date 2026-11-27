@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router';
+import { AudioControls } from '../audio/AudioControls';
 import { Logo } from '../components/Logo';
 
 const FOOTER_LINKS = [
@@ -10,7 +11,7 @@ const FOOTER_LINKS = [
 export function Layout() {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-8 px-4 py-6 sm:px-6">
-      <header>
+      <header className="flex items-center justify-between gap-4">
         <Link
           to="/"
           className="text-ink hover:text-accent inline-block"
@@ -18,6 +19,7 @@ export function Layout() {
         >
           <Logo />
         </Link>
+        <AudioControls />
       </header>
 
       <main className="flex-1">
