@@ -20,14 +20,14 @@
 
 ## 3. Lógica de juego en la base de datos
 
-- [ ] 3.1 `current_challenge_date()` con tests pgTAP para antes y después de las 09:00 y para los cambios de horario de verano
-- [ ] 3.2 `get_today()` (estado del día y de la partida, cierre perezoso de intentos caducados), con tests pgTAP
-- [ ] 3.3 `start_question()` (lectura de 3 s, respuesta de 60 s, margen de 15 min tras el cambio de día, una partida por día), con tests pgTAP
-- [ ] 3.4 `submit_answer()` (ventana de tiempo con 2 s de tolerancia, validación normalizada, repetidos, sin devolver la rareza), con tests pgTAP para cada caso de rechazo
-- [ ] 3.5 `suggest_answer()` con `fuzzystrmatch` (umbrales según la longitud, compleción de prefijo, excluir las ya dadas, una sola sugerencia, límite de frecuencia), con tests pgTAP
-- [ ] 3.6 `finish_question()` (revelado: niveles, puntos y Reliquia) y cálculo de `total_points` al cerrar la tercera pregunta, con tests pgTAP
-- [ ] 3.7 `get_day_results()` (desglose y porcentajes por respuesta) y `get_my_stats()` (rachas y estadísticas), con tests pgTAP
-- [ ] 3.8 `delete_my_account()` con test pgTAP que comprueba el borrado en cascada
+- [x] 3.1 `current_challenge_date()` con tests pgTAP para antes y después de las 09:00 y para los cambios de horario de verano
+- [x] 3.2 `get_today()` (estado del día y de la partida, cierre perezoso de intentos caducados), con tests pgTAP
+- [x] 3.3 `start_question()` (lectura de 3 s, respuesta de 60 s, margen de 15 min tras el cambio de día, una partida por día), con tests pgTAP
+- [x] 3.4 `submit_answer()` (ventana de tiempo con 2 s de tolerancia, validación normalizada, repetidos, sin devolver la rareza), con tests pgTAP para cada caso de rechazo
+- [x] 3.5 `suggest_answer()` con `fuzzystrmatch` (umbrales según la longitud, compleción de prefijo, excluir las ya dadas, una sola sugerencia, límite de frecuencia), con tests pgTAP
+- [x] 3.6 `finish_question()` (revelado: niveles, puntos y Reliquia) y cálculo de `total_points` al cerrar la tercera pregunta, con tests pgTAP
+- [x] 3.7 `get_day_results()` (desglose y porcentajes por respuesta) y `get_my_stats()` (rachas y estadísticas), con tests pgTAP
+- [x] 3.8 `delete_my_account()` con test pgTAP que comprueba el borrado en cascada
 
 ## 4. Contenido
 

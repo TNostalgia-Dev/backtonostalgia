@@ -3,7 +3,7 @@
 -- Ejecutar con: pnpm db:test
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(18);
 
 -- RLS activado en todas las tablas del juego --------------------------------
 select is(
@@ -75,6 +75,10 @@ select throws_ok(
   '42501', null,
   'authenticated no puede crear partidas directamente'
 );
+select throws_ok($$select private.bn_now()$$, '42501', null,
+                 'authenticated no puede usar las funciones internas');
+select throws_ok($$select private.attempt_reveal(1)$$, '42501', null,
+                 'authenticated no puede pedir un revelado directamente');
 
 select * from finish();
 rollback;
