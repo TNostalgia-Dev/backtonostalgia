@@ -33,3 +33,5 @@ coverage
 # Índice local de CodeGraph
 .codegraph
 
+# Capturas y registros de playwright-cli
+.playwright-cli

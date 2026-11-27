@@ -31,9 +31,12 @@
     "content:push": "node scripts/content/push.ts"
   },
   "dependencies": {
+    "@fontsource/press-start-2p": "^5.3.0",
+    "@fontsource/vt323": "^5.3.0",
     "@supabase/supabase-js": "^2.119.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
