@@ -97,6 +97,7 @@ export type Database = {
           points: number | null;
           question_id: number;
           reading_ends_at: string;
+          suggestions: number;
         };
         ComputedFields: never;
         Insert: {
@@ -107,6 +108,7 @@ export type Database = {
           points?: number | null;
           question_id: number;
           reading_ends_at: string;
+          suggestions?: number;
         };
         Update: {
           closed_at?: string | null;
@@ -116,6 +118,7 @@ export type Database = {
           points?: number | null;
           question_id?: number;
           reading_ends_at?: string;
+          suggestions?: number;
         };
         Relationships: [
           {
@@ -204,6 +207,17 @@ export type Database = {
     };
     Functions: {
       bn_normalize: { Args: { input: string }; Returns: string };
+      challenge_date_at: { Args: { ts: string }; Returns: string };
+      challenge_day_start: { Args: { d: string }; Returns: string };
+      current_challenge_date: { Args: Record<PropertyKey, never>; Returns: string };
+      delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
+      finish_question: { Args: { p_attempt_id: number }; Returns: Json };
+      get_day_results: { Args: { p_date?: string }; Returns: Json };
+      get_my_stats: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_today: { Args: Record<PropertyKey, never>; Returns: Json };
+      start_question: { Args: { p_position: number }; Returns: Json };
+      submit_answer: { Args: { p_attempt_id: number; p_text: string }; Returns: Json };
+      suggest_answer: { Args: { p_attempt_id: number; p_text: string }; Returns: string };
       tier_points: { Args: { t: Database['public']['Enums']['tier'] }; Returns: number };
     };
     Enums: {

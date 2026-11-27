@@ -1,0 +1,90 @@
+-- Datos y utilidades comunes de los tests del juego. Se incluye con
+--   \ir helpers/game.psql
+-- dentro de la transacción de cada test (todo se deshace con el rollback).
+--
+-- Días (hora de Madrid; el día de juego empieza a las 09:00):
+--   2030-03-11 (#1), 2030-03-12 (#2), 2030-03-13 (#3), 2030-03-14 (#4)
+-- Cada día tiene 3 preguntas con las mismas respuestas:
+--   Móvil, Llave (siempre, 1) · Cartera, Teléfono (ayer, 2) ·
+--   Carta, Mechero (retro, 3) · Pañuelo (vintage, 5) · Dedal (reliquia, 10)
+-- Jugadores: ana, beto y carla.
+
+insert into auth.users (id, email) values
+  ('a0000000-0000-0000-0000-00000000000a', 'ana@example.com'),
+  ('b0000000-0000-0000-0000-00000000000b', 'beto@example.com'),
+  ('c0000000-0000-0000-0000-00000000000c', 'carla@example.com');
+
+insert into public.days (challenge_date, number) values
+  ('2030-03-11', 1), ('2030-03-12', 2), ('2030-03-13', 3), ('2030-03-14', 4);
+
+insert into public.questions (challenge_date, position, prompt)
+select d.challenge_date, p.position, format('Día %s · P%s', extract(day from d.challenge_date), p.position)
+  from public.days d
+ cross join generate_series(1, 3) as p(position);
+
+insert into public.answers (question_id, label, tier)
+select q.id, a.label, a.tier::public.tier
+  from public.questions q
+ cross join (values
+   ('Móvil', 'siempre'), ('Llave', 'siempre'),
+   ('Cartera', 'ayer'), ('Teléfono', 'ayer'),
+   ('Carta', 'retro'), ('Mechero', 'retro'),
+   ('Pañuelo', 'vintage'),
+   ('Dedal', 'reliquia')
+ ) as a(label, tier);
+
+-- Fija la hora del servidor (private.bn_now).
+create function pg_temp.at(ts timestamptz) returns void
+language sql as $$ select set_config('bn.now', ts::text, true) $$;
+
+create function pg_temp.uid(p_name text) returns uuid
+language sql immutable as $$
+  select case p_name
+    when 'ana' then 'a0000000-0000-0000-0000-00000000000a'::uuid
+    when 'beto' then 'b0000000-0000-0000-0000-00000000000b'::uuid
+    when 'carla' then 'c0000000-0000-0000-0000-00000000000c'::uuid
+  end
+$$;
+
+-- Actúa como un jugador con sesión (rol authenticated).
+create function pg_temp.login(p_name text) returns void
+language sql as $$
+  select set_config('role', 'postgres', true),
+         set_config('request.jwt.claims',
+                    json_build_object('sub', pg_temp.uid(p_name), 'role', 'authenticated')::text, true),
+         set_config('role', 'authenticated', true)
+$$;
+
+-- Actúa sin sesión (rol anon).
+create function pg_temp.logout() returns void
+language sql as $$
+  select set_config('role', 'postgres', true),
+         set_config('request.jwt.claims', '', true),
+         set_config('role', 'anon', true)
+$$;
+
+-- Vuelve a postgres para consultar las tablas directamente.
+create function pg_temp.as_admin() returns void
+language sql as $$ select set_config('role', 'postgres', true) $$;
+
+-- Juega una pregunta completa para el jugador con sesión: la inicia a la hora
+-- p_start, envía las respuestas a los 5 s y la termina a los 10 s. Devuelve el
+-- id del intento.
+create function pg_temp.play_question(p_position integer, p_start timestamptz, p_answers text[])
+returns bigint
+language plpgsql as $$
+declare
+  v_attempt_id bigint;
+  v_answer text;
+begin
+  perform pg_temp.at(p_start);
+  v_attempt_id := (public.start_question(p_position) ->> 'attempt_id')::bigint;
+  perform pg_temp.at(p_start + interval '5 seconds');
+  foreach v_answer in array p_answers loop
+    perform public.submit_answer(v_attempt_id, v_answer);
+  end loop;
+  perform pg_temp.at(p_start + interval '10 seconds');
+  perform public.finish_question(v_attempt_id);
+  return v_attempt_id;
+end;
+$$;

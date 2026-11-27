@@ -1,0 +1,59 @@
+-- 3.5 suggest_answer: umbrales según la longitud, compleción de prefijo,
+-- excluir las ya dadas, una sola sugerencia y límite de frecuencia.
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(21);
+\ir helpers/game.psql
+
+select pg_temp.login('ana');
+select pg_temp.at('2030-03-12 10:00 Europe/Madrid');
+select (public.start_question(1) ->> 'attempt_id')::bigint as a1 \gset
+
+select pg_temp.logout();
+select throws_ok(format('select public.suggest_answer(%s, %L)', :a1, 'carteta'), '42501', null,
+                 'anon no puede pedir sugerencias');
+
+select pg_temp.login('ana');
+select pg_temp.at('2030-03-12 10:00:01 Europe/Madrid');
+select is(public.suggest_answer(:a1, 'carteta'), null, 'sin sugerencias durante la lectura');
+
+select pg_temp.at('2030-03-12 10:00:05 Europe/Madrid');
+
+-- Erratas (spec answer-input)
+select is(public.suggest_answer(:a1, 'carteta'), 'Cartera', 'sugiere "Cartera" para "carteta"');
+select is(public.suggest_answer(:a1, 'xyz'), null, 'sin sugerencia para un texto muy diferente');
+select is(public.suggest_answer(:a1, 'ca'), null, 'sin sugerencia con menos de 3 caracteres');
+select is(public.suggest_answer(:a1, 'mobil'), 'Móvil', 'con 5 caracteres admite distancia 1');
+select is(public.suggest_answer(:a1, 'mvl'), null, 'con 3 caracteres no admite distancia 2');
+select is(public.suggest_answer(:a1, 'mocil'), 'Móvil', 'ignora tildes al comparar');
+select is(public.suggest_answer(:a1, 'telefomo'), 'Teléfono', 'con 6 o más caracteres admite distancia 1');
+select is(public.suggest_answer(:a1, 'telefnoo'), 'Teléfono', 'con 6 o más caracteres admite distancia 2');
+select is(public.suggest_answer(:a1, 'llaves'), 'Llave', 'sugiere "Llave" para el plural no listado');
+
+-- Compleción de prefijo
+select is(public.suggest_answer(:a1, 'mech'), 'Mechero', 'completa un prefijo al que le faltan 3 caracteres');
+select is(public.suggest_answer(:a1, 'pañu'), 'Pañuelo', 'completa un prefijo con ñ');
+select is(public.suggest_answer(:a1, 'pañ'), null, 'no completa prefijos de menos de 4 caracteres');
+
+-- Desempate y exclusiones
+select is(public.suggest_answer(:a1, 'carte'), 'Carta', 'gana la de menor distancia');
+select is(public.suggest_answer(:a1, 'movil'), null, 'sin sugerencia si el texto ya es una respuesta');
+select is(public.suggest_answer(:a1, 'cartero'), 'Cartera', 'antes de darla, sugiere "Cartera" para "cartero"');
+select public.submit_answer(:a1, 'Cartera');
+select is(public.suggest_answer(:a1, 'cartero'), null, 'después de darla, ya no la sugiere');
+
+-- Otro jugador no puede sondear el intento de ana
+select pg_temp.login('beto');
+select is(public.suggest_answer(:a1, 'carteta'), null, 'no sugiere en el intento de otro jugador');
+
+-- Límite de frecuencia: 150 consultas por intento
+select pg_temp.login('ana');
+select count(public.suggest_answer(:a1, 'xyz')) from generate_series(1, 150);
+select is(public.suggest_answer(:a1, 'carteta'), null, 'pasado el límite deja de sugerir');
+
+-- Pregunta cerrada
+select pg_temp.at('2030-03-12 10:02 Europe/Madrid');
+select is(public.suggest_answer(:a1, 'carteta'), null, 'sin sugerencias con la pregunta cerrada');
+
+select * from finish();
+rollback;
