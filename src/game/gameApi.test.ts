@@ -34,6 +34,17 @@ describe('createGameApi', () => {
     ]);
   });
 
+  it('pide los resultados del día actual o de una fecha', async () => {
+    const { client, rpc } = fakeClient({ data: null, error: null });
+    const api = createGameApi(client);
+    await expect(api.getDayResults()).resolves.toBeNull();
+    await api.getDayResults('2030-03-12');
+    expect(rpc.mock.calls).toEqual([
+      ['get_day_results', {}],
+      ['get_day_results', { p_date: '2030-03-12' }],
+    ]);
+  });
+
   it('devuelve los datos de la RPC', async () => {
     const { client } = fakeClient({ data: { status: 'invalid' }, error: null });
     await expect(createGameApi(client).submitAnswer(7, 'x')).resolves.toEqual({

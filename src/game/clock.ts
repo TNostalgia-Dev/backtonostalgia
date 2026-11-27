@@ -18,6 +18,18 @@ export function formatSeconds(seconds: number): string {
   return `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+/** "5 h 03 min 09 s", "4 min 05 s". */
+export function formatDuration(ms: number): string {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return hours > 0
+    ? `${String(hours)} h ${pad(minutes)} min ${pad(seconds)} s`
+    : `${String(minutes)} min ${pad(seconds)} s`;
+}
+
 /** Hora del servidor, actualizada cada intervalMs. */
 export function useServerNow(offset: number, intervalMs = 200): number {
   // Se guarda la hora del dispositivo; el desfase se suma al leerla.

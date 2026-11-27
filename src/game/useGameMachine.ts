@@ -25,10 +25,11 @@ function message(reason: unknown): string {
 export function useGameMachine(
   api: GameApi,
   enabled = true,
-): { view: GameView; offset: number; actions: GameActions } {
+): { view: GameView; offset: number; challengeDate: string | null; actions: GameActions } {
   const [view, dispatch] = useReducer(gameReducer, initialView);
   const [offset, setOffset] = useState(0);
   const [loadCount, setLoadCount] = useState(0);
+  const [challengeDate, setChallengeDate] = useState<string | null>(null);
   // Las acciones leen el estado más reciente sin volver a crearse.
   const viewRef = useRef(view);
   useLayoutEffect(() => {
@@ -42,6 +43,7 @@ export function useGameMachine(
       (today) => {
         if (!active) return;
         setOffset(serverOffset(today.server_now));
+        setChallengeDate(today.challenge_date);
         dispatch({ type: 'loaded', today });
       },
       (reason: unknown) => {
@@ -117,5 +119,10 @@ export function useGameMachine(
     setLoadCount((n) => n + 1);
   }, []);
 
-  return { view, offset, actions: { start, submit, suggest, finish, travel, retry } };
+  return {
+    view,
+    offset,
+    challengeDate,
+    actions: { start, submit, suggest, finish, travel, retry },
+  };
 }

@@ -66,6 +66,30 @@ export interface FinishResult {
   play: { completed_at: string | null; total_points: number | null };
 }
 
+export interface ResultAnswer extends RevealedAnswer {
+  /** % de jugadores que cerraron la pregunta y dieron esta respuesta. */
+  percent: number;
+}
+
+export interface ResultQuestion {
+  position: number;
+  prompt: string;
+  points: number;
+  reliquia: string;
+  answers: ResultAnswer[];
+}
+
+/** get_day_results: resumen de un día jugado (null si no lo jugó). */
+export interface DayResults {
+  challenge_date: string;
+  number: number | null;
+  /** Los porcentajes cambian mientras el día siga abierto. */
+  provisional: boolean;
+  completed_at: string | null;
+  total_points: number | null;
+  questions: ResultQuestion[];
+}
+
 export interface GameApi {
   getToday(): Promise<Today>;
   startQuestion(position: number): Promise<StartResult>;
@@ -73,4 +97,6 @@ export interface GameApi {
   /** Como mucho una sugerencia; se cancela con signal. */
   suggestAnswer(attemptId: number, text: string, signal: AbortSignal): Promise<string | null>;
   finishQuestion(attemptId: number): Promise<FinishResult>;
+  /** Sin fecha, el día de juego actual. */
+  getDayResults(date?: string): Promise<DayResults | null>;
 }
