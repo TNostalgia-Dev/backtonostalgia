@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Animales de la selva",
+      "answers": [
+        {
+          "label": "León",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tigre",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mono",
+          "tier": "siempre"
+        },
+        {
+          "label": "Elefante",
+          "tier": "siempre"
+        },
+        {
+          "label": "Jirafa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Serpiente",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cocodrilo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gorila",
+          "tier": "siempre"
+        },
+        {
+          "label": "Loro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Leopardo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jaguar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tucán",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hipopótamo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rinoceronte",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pantera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chimpancé",
+          "tier": "retro"
+        },
+        {
+          "label": "Orangután",
+          "tier": "retro"
+        },
+        {
+          "label": "Boa",
+          "tier": "retro"
+        },
+        {
+          "label": "Anaconda",
+          "tier": "retro"
+        },
+        {
+          "label": "Tapir",
+          "tier": "retro"
+        },
+        {
+          "label": "Perezoso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Okapi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Capibara",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ocelote",
+          "tier": "vintage"
+        },
+        {
+          "label": "Guacamayo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pangolín",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que usabas antes de tener móvil",
+      "answers": [
+        {
+          "label": "Cabina telefónica",
+          "tier": "siempre"
+        },
+        {
+          "label": "Agenda",
+          "tier": "siempre"
+        },
+        {
+          "label": "Despertador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Reloj",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mapa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cámara de fotos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Walkman",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calculadora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Teléfono fijo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Discman",
+          "tier": "ayer"
+        },
+        {
+          "label": "Busca",
+          "tier": "ayer"
+        },
+        {
+          "label": "Callejero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Linterna",
+          "tier": "ayer"
+        },
+        {
+          "label": "Radio",
+          "tier": "ayer"
+        },
+        {
+          "label": "Diario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Carrete de fotos",
+          "tier": "retro"
+        },
+        {
+          "label": "Guía telefónica",
+          "tier": "retro"
+        },
+        {
+          "label": "Fichas de teléfono",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarjeta telefónica",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartas",
+          "tier": "retro"
+        },
+        {
+          "label": "Telegrama",
+          "tier": "vintage"
+        },
+        {
+          "label": "Polaroid",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dictáfono",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fax",
+          "tier": "vintage"
+        },
+        {
+          "label": "Contestador automático",
+          "tier": "vintage"
+        },
+        {
+          "label": "Teletexto",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se encuentran en un parque",
+      "answers": [
+        {
+          "label": "Árboles",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bancos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Columpios",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tobogán",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fuente",
+          "tier": "siempre"
+        },
+        {
+          "label": "Césped",
+          "tier": "siempre"
+        },
+        {
+          "label": "Flores",
+          "tier": "siempre"
+        },
+        {
+          "label": "Papeleras",
+          "tier": "siempre"
+        },
+        {
+          "label": "Perros",
+          "tier": "siempre"
+        },
+        {
+          "label": "Farolas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Palomas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estanque",
+          "tier": "ayer"
+        },
+        {
+          "label": "Balancín",
+          "tier": "ayer"
+        },
+        {
+          "label": "Arenero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Kiosco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Patos",
+          "tier": "retro"
+        },
+        {
+          "label": "Senderos",
+          "tier": "retro"
+        },
+        {
+          "label": "Estatua",
+          "tier": "retro"
+        },
+        {
+          "label": "Carril bici",
+          "tier": "retro"
+        },
+        {
+          "label": "Pista de petanca",
+          "tier": "retro"
+        },
+        {
+          "label": "Glorieta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Templete",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pajarera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Reloj de sol",
+          "tier": "vintage"
+        },
+        {
+          "label": "Laberinto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Castañero",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

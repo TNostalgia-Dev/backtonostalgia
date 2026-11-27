@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que hay en una biblioteca",
+      "answers": [
+        {
+          "label": "Libros",
+          "tier": "siempre"
+        },
+        {
+          "label": "Estanterías",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mesas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sillas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bibliotecario",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ordenadores",
+          "tier": "siempre"
+        },
+        {
+          "label": "Silencio",
+          "tier": "siempre"
+        },
+        {
+          "label": "Carné",
+          "tier": "siempre"
+        },
+        {
+          "label": "Revistas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Periódicos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Diccionarios",
+          "tier": "ayer"
+        },
+        {
+          "label": "Enciclopedias",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fichero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lámparas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Escáner",
+          "tier": "ayer"
+        },
+        {
+          "label": "Atlas",
+          "tier": "retro"
+        },
+        {
+          "label": "Sala de estudio",
+          "tier": "retro"
+        },
+        {
+          "label": "Fotocopiadora",
+          "tier": "retro"
+        },
+        {
+          "label": "Sello de devolución",
+          "tier": "retro"
+        },
+        {
+          "label": "Cómics",
+          "tier": "retro"
+        },
+        {
+          "label": "Microfilm",
+          "tier": "vintage"
+        },
+        {
+          "label": "Manuscritos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Incunables",
+          "tier": "vintage"
+        },
+        {
+          "label": "Atril",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escalera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ex libris",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que llevaban los coches en los 80 y 90",
+      "answers": [
+        {
+          "label": "Casete",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mechero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cenicero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ambientador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Perrito que mueve la cabeza",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cinturón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Elevalunas de manivela",
+          "tier": "siempre"
+        },
+        {
+          "label": "Radio",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mapas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Asientos de bolitas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pegatina del toro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rosario colgado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Antena",
+          "tier": "ayer"
+        },
+        {
+          "label": "Llavero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Nevera portátil",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gato",
+          "tier": "retro"
+        },
+        {
+          "label": "Rueda de repuesto",
+          "tier": "retro"
+        },
+        {
+          "label": "Baca",
+          "tier": "retro"
+        },
+        {
+          "label": "Faros antiniebla",
+          "tier": "retro"
+        },
+        {
+          "label": "Cintas de Camela",
+          "tier": "retro"
+        },
+        {
+          "label": "Estárter",
+          "tier": "vintage"
+        },
+        {
+          "label": "Matrícula provincial",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tapacubos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Volante forrado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cortinillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muñeca de ganchillo para el papel higiénico",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se comen con cuchara",
+      "answers": [
+        {
+          "label": "Sopa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Yogur",
+          "tier": "siempre"
+        },
+        {
+          "label": "Helado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lentejas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Arroz con leche",
+          "tier": "siempre"
+        },
+        {
+          "label": "Natillas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cereales",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cocido",
+          "tier": "siempre"
+        },
+        {
+          "label": "Garbanzos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Flan",
+          "tier": "ayer"
+        },
+        {
+          "label": "Puré",
+          "tier": "ayer"
+        },
+        {
+          "label": "Crema",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gazpacho",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fabada",
+          "tier": "ayer"
+        },
+        {
+          "label": "Potaje",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gachas",
+          "tier": "retro"
+        },
+        {
+          "label": "Cuajada",
+          "tier": "retro"
+        },
+        {
+          "label": "Mousse",
+          "tier": "retro"
+        },
+        {
+          "label": "Papilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Salmorejo",
+          "tier": "retro"
+        },
+        {
+          "label": "Caviar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Requesón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sopa de ajo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Callos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Porridge",
+          "tier": "vintage"
+        },
+        {
+          "label": "Huevo pasado por agua",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

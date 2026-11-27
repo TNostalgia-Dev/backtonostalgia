@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que se encuentran en un circo",
+      "answers": [
+        {
+          "label": "Payasos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Malabaristas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Trapecistas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Elefantes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Leones",
+          "tier": "siempre"
+        },
+        {
+          "label": "Carpa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Domador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Acróbatas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Magos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Equilibristas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Palomitas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Caballos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Monociclo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Red",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hombre bala",
+          "tier": "retro"
+        },
+        {
+          "label": "Contorsionista",
+          "tier": "retro"
+        },
+        {
+          "label": "Faquir",
+          "tier": "retro"
+        },
+        {
+          "label": "Zancos",
+          "tier": "retro"
+        },
+        {
+          "label": "Tigres",
+          "tier": "retro"
+        },
+        {
+          "label": "Mujer barbuda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lanzador de cuchillos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tragafuegos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ventrílocuo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Maestro de ceremonias",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pulgas amaestradas",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas de los cumpleaños de cuando eras pequeño",
+      "answers": [
+        {
+          "label": "Tarta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Velas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Regalos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Globos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Piñata",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gusanitos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cumpleaños feliz",
+          "tier": "siempre"
+        },
+        {
+          "label": "Amigos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gorros",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bocadillos de Nocilla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sándwiches",
+          "tier": "ayer"
+        },
+        {
+          "label": "Refrescos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Matasuegras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Confeti",
+          "tier": "ayer"
+        },
+        {
+          "label": "Payaso",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tirones de orejas",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolsas de chuches",
+          "tier": "retro"
+        },
+        {
+          "label": "Juego de las sillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Fotos con flash",
+          "tier": "retro"
+        },
+        {
+          "label": "Patatas fritas",
+          "tier": "retro"
+        },
+        {
+          "label": "Cámara de vídeo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ganchitos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tarjetas de invitación",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ponche de frutas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Merienda en casa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carrera de sacos",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Animales y cosas con cuernos o antenas",
+      "answers": [
+        {
+          "label": "Toro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Vaca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ciervo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cabra",
+          "tier": "siempre"
+        },
+        {
+          "label": "Caracol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rinoceronte",
+          "tier": "siempre"
+        },
+        {
+          "label": "Hormiga",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mariposa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Unicornio",
+          "tier": "siempre"
+        },
+        {
+          "label": "Alce",
+          "tier": "ayer"
+        },
+        {
+          "label": "Carnero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Saltamontes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cucaracha",
+          "tier": "ayer"
+        },
+        {
+          "label": "Televisión",
+          "tier": "ayer"
+        },
+        {
+          "label": "Coche teledirigido",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bisonte",
+          "tier": "retro"
+        },
+        {
+          "label": "Búfalo",
+          "tier": "retro"
+        },
+        {
+          "label": "Antílope",
+          "tier": "retro"
+        },
+        {
+          "label": "Gacela",
+          "tier": "retro"
+        },
+        {
+          "label": "Diablo",
+          "tier": "retro"
+        },
+        {
+          "label": "Jirafa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rebeco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Íbice",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ñu",
+          "tier": "vintage"
+        },
+        {
+          "label": "Langosta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Narval",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

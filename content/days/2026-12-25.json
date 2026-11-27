@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que tienen números",
+      "answers": [
+        {
+          "label": "Reloj",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calendario",
+          "tier": "siempre"
+        },
+        {
+          "label": "Teléfono",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calculadora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Dado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Termómetro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Billete",
+          "tier": "siempre"
+        },
+        {
+          "label": "Matrícula",
+          "tier": "siempre"
+        },
+        {
+          "label": "Regla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ascensor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Portal",
+          "tier": "ayer"
+        },
+        {
+          "label": "Camiseta de fútbol",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lotería",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mando a distancia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Balanza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sudoku",
+          "tier": "retro"
+        },
+        {
+          "label": "Dorsal",
+          "tier": "retro"
+        },
+        {
+          "label": "Bingo",
+          "tier": "retro"
+        },
+        {
+          "label": "Ruleta",
+          "tier": "retro"
+        },
+        {
+          "label": "Velocímetro",
+          "tier": "retro"
+        },
+        {
+          "label": "Ábaco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Taxímetro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Barómetro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cuentakilómetros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Código de barras",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cupón de la ONCE",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se compraban en el quiosco",
+      "answers": [
+        {
+          "label": "Periódicos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Revistas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cromos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chucherías",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pipas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tebeos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tabaco",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chicles",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sobres sorpresa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Coleccionables",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tazos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Superpop",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bravo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lotería",
+          "tier": "ayer"
+        },
+        {
+          "label": "Recargas de móvil",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mortadelo y Filemón",
+          "tier": "retro"
+        },
+        {
+          "label": "Pronto",
+          "tier": "retro"
+        },
+        {
+          "label": "Hobby Consolas",
+          "tier": "retro"
+        },
+        {
+          "label": "Micromanía",
+          "tier": "retro"
+        },
+        {
+          "label": "Fascículos",
+          "tier": "retro"
+        },
+        {
+          "label": "TBO",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pulgarcito",
+          "tier": "vintage"
+        },
+        {
+          "label": "El Jueves",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diez Minutos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lecturas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Novelas del Oeste",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que dan miedo",
+      "answers": [
+        {
+          "label": "Arañas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fantasmas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Oscuridad",
+          "tier": "siempre"
+        },
+        {
+          "label": "Serpientes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Payasos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tormentas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Altura",
+          "tier": "siempre"
+        },
+        {
+          "label": "Monstruos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ratas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Brujas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Zombis",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vampiros",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dentista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Agujas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cucarachas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Exámenes",
+          "tier": "retro"
+        },
+        {
+          "label": "Muñecas antiguas",
+          "tier": "retro"
+        },
+        {
+          "label": "Avión",
+          "tier": "retro"
+        },
+        {
+          "label": "Hospitales",
+          "tier": "retro"
+        },
+        {
+          "label": "Hombre del saco",
+          "tier": "retro"
+        },
+        {
+          "label": "Sacamantecas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Coco",
+          "tier": "vintage"
+        },
+        {
+          "label": "La Llorona",
+          "tier": "vintage"
+        },
+        {
+          "label": "Duende",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lobo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Santa Compaña",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

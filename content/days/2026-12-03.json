@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Países de Europa",
+      "answers": [
+        {
+          "label": "España",
+          "tier": "siempre"
+        },
+        {
+          "label": "Francia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Italia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Alemania",
+          "tier": "siempre"
+        },
+        {
+          "label": "Portugal",
+          "tier": "siempre"
+        },
+        {
+          "label": "Reino Unido",
+          "tier": "siempre"
+        },
+        {
+          "label": "Grecia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Suiza",
+          "tier": "siempre"
+        },
+        {
+          "label": "Holanda",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bélgica",
+          "tier": "ayer"
+        },
+        {
+          "label": "Austria",
+          "tier": "ayer"
+        },
+        {
+          "label": "Suecia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Noruega",
+          "tier": "ayer"
+        },
+        {
+          "label": "Irlanda",
+          "tier": "ayer"
+        },
+        {
+          "label": "Polonia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dinamarca",
+          "tier": "retro"
+        },
+        {
+          "label": "Finlandia",
+          "tier": "retro"
+        },
+        {
+          "label": "Croacia",
+          "tier": "retro"
+        },
+        {
+          "label": "Rumanía",
+          "tier": "retro"
+        },
+        {
+          "label": "Hungría",
+          "tier": "retro"
+        },
+        {
+          "label": "Eslovenia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estonia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Letonia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lituania",
+          "tier": "vintage"
+        },
+        {
+          "label": "Moldavia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Liechtenstein",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que hacías en el recreo",
+      "answers": [
+        {
+          "label": "Jugar al fútbol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Comer el bocadillo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Saltar a la comba",
+          "tier": "siempre"
+        },
+        {
+          "label": "Escondite",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pilla pilla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Charlar",
+          "tier": "siempre"
+        },
+        {
+          "label": "Correr",
+          "tier": "siempre"
+        },
+        {
+          "label": "Canicas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cambiar cromos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Goma elástica",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rayuela",
+          "tier": "ayer"
+        },
+        {
+          "label": "Balón prisionero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Columpios",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tazos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Peonza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Polis y cacos",
+          "tier": "retro"
+        },
+        {
+          "label": "Churro media manga",
+          "tier": "retro"
+        },
+        {
+          "label": "Escondite inglés",
+          "tier": "retro"
+        },
+        {
+          "label": "Chapas",
+          "tier": "retro"
+        },
+        {
+          "label": "Yoyó",
+          "tier": "retro"
+        },
+        {
+          "label": "Tabas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pídola",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cartas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gallinita ciega",
+          "tier": "vintage"
+        },
+        {
+          "label": "Teléfono escacharrado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Las cuatro esquinas",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que tienen ruedas",
+      "answers": [
+        {
+          "label": "Coche",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bicicleta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Moto",
+          "tier": "siempre"
+        },
+        {
+          "label": "Autobús",
+          "tier": "siempre"
+        },
+        {
+          "label": "Camión",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tren",
+          "tier": "siempre"
+        },
+        {
+          "label": "Patinete",
+          "tier": "siempre"
+        },
+        {
+          "label": "Monopatín",
+          "tier": "siempre"
+        },
+        {
+          "label": "Carrito de la compra",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tractor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Silla de ruedas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Maleta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Carretilla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Patines",
+          "tier": "ayer"
+        },
+        {
+          "label": "Taxi",
+          "tier": "ayer"
+        },
+        {
+          "label": "Avión",
+          "tier": "retro"
+        },
+        {
+          "label": "Carro",
+          "tier": "retro"
+        },
+        {
+          "label": "Tranvía",
+          "tier": "retro"
+        },
+        {
+          "label": "Cochecito de bebé",
+          "tier": "retro"
+        },
+        {
+          "label": "Furgoneta",
+          "tier": "retro"
+        },
+        {
+          "label": "Silla de oficina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Triciclo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diligencia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Patinete eléctrico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Grúa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rueca",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Deportes que se juegan con pelota o balón",
+      "answers": [
+        {
+          "label": "Fútbol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Baloncesto",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tenis",
+          "tier": "siempre"
+        },
+        {
+          "label": "Voleibol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Balonmano",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pádel",
+          "tier": "siempre"
+        },
+        {
+          "label": "Golf",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rugby",
+          "tier": "siempre"
+        },
+        {
+          "label": "Béisbol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Waterpolo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ping pong",
+          "tier": "ayer"
+        },
+        {
+          "label": "Squash",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fútbol sala",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fútbol americano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Críquet",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hockey",
+          "tier": "retro"
+        },
+        {
+          "label": "Frontón",
+          "tier": "retro"
+        },
+        {
+          "label": "Petanca",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolos",
+          "tier": "retro"
+        },
+        {
+          "label": "Billar",
+          "tier": "retro"
+        },
+        {
+          "label": "Polo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pelota vasca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lacrosse",
+          "tier": "vintage"
+        },
+        {
+          "label": "Korfball",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cesta punta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hurling",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que llevabas en la mochila del colegio",
+      "answers": [
+        {
+          "label": "Libros",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cuadernos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Estuche",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bocadillo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lápices",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bolígrafos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Goma",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sacapuntas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Agenda",
+          "tier": "siempre"
+        },
+        {
+          "label": "Regla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calculadora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Típex",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rotuladores",
+          "tier": "ayer"
+        },
+        {
+          "label": "Compás",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tijeras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pegamento",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartabón",
+          "tier": "retro"
+        },
+        {
+          "label": "Diccionario",
+          "tier": "retro"
+        },
+        {
+          "label": "Plastilina",
+          "tier": "retro"
+        },
+        {
+          "label": "Ceras",
+          "tier": "retro"
+        },
+        {
+          "label": "Transportador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Papel de calco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Forro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Flauta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tizas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plumier",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Colores",
+      "answers": [
+        {
+          "label": "Rojo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Azul",
+          "tier": "siempre"
+        },
+        {
+          "label": "Verde",
+          "tier": "siempre"
+        },
+        {
+          "label": "Amarillo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Negro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Blanco",
+          "tier": "siempre"
+        },
+        {
+          "label": "Naranja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rosa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Morado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gris",
+          "tier": "ayer"
+        },
+        {
+          "label": "Marrón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Violeta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Celeste",
+          "tier": "ayer"
+        },
+        {
+          "label": "Beige",
+          "tier": "ayer"
+        },
+        {
+          "label": "Turquesa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Granate",
+          "tier": "retro"
+        },
+        {
+          "label": "Dorado",
+          "tier": "retro"
+        },
+        {
+          "label": "Plateado",
+          "tier": "retro"
+        },
+        {
+          "label": "Fucsia",
+          "tier": "retro"
+        },
+        {
+          "label": "Lila",
+          "tier": "retro"
+        },
+        {
+          "label": "Ocre",
+          "tier": "vintage"
+        },
+        {
+          "label": "Magenta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cian",
+          "tier": "vintage"
+        },
+        {
+          "label": "Añil",
+          "tier": "vintage"
+        },
+        {
+          "label": "Burdeos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bermellón",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

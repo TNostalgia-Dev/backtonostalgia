@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que se guardan en un cajón",
+      "answers": [
+        {
+          "label": "Calcetines",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ropa interior",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cubiertos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Papeles",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bolígrafos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pilas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Llaves",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tijeras",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cargadores",
+          "tier": "siempre"
+        },
+        {
+          "label": "Facturas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cinta adhesiva",
+          "tier": "ayer"
+        },
+        {
+          "label": "Velas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Linterna",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gomas del pelo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Instrucciones",
+          "tier": "ayer"
+        },
+        {
+          "label": "Destornillador",
+          "tier": "retro"
+        },
+        {
+          "label": "Cerillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Recetas",
+          "tier": "retro"
+        },
+        {
+          "label": "Fotos",
+          "tier": "retro"
+        },
+        {
+          "label": "Pasaportes",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartas de amor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Monedas extranjeras",
+          "tier": "vintage"
+        },
+        {
+          "label": "Llaves que no abren nada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Garantías",
+          "tier": "vintage"
+        },
+        {
+          "label": "Botones sueltos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pesetas",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas de los recreativos",
+      "answers": [
+        {
+          "label": "Pac-Man",
+          "tier": "siempre"
+        },
+        {
+          "label": "Street Fighter",
+          "tier": "siempre"
+        },
+        {
+          "label": "Futbolín",
+          "tier": "siempre"
+        },
+        {
+          "label": "Billar",
+          "tier": "siempre"
+        },
+        {
+          "label": "Máquinas tragaperras",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tetris",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fichas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pinball",
+          "tier": "siempre"
+        },
+        {
+          "label": "Air hockey",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mortal Kombat",
+          "tier": "ayer"
+        },
+        {
+          "label": "Space Invaders",
+          "tier": "ayer"
+        },
+        {
+          "label": "Metal Slug",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tekken",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cambio de monedas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Donkey Kong",
+          "tier": "ayer"
+        },
+        {
+          "label": "Arkanoid",
+          "tier": "retro"
+        },
+        {
+          "label": "Double Dragon",
+          "tier": "retro"
+        },
+        {
+          "label": "Galaga",
+          "tier": "retro"
+        },
+        {
+          "label": "Out Run",
+          "tier": "retro"
+        },
+        {
+          "label": "Final Fight",
+          "tier": "retro"
+        },
+        {
+          "label": "Asteroids",
+          "tier": "vintage"
+        },
+        {
+          "label": "Frogger",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bubble Bobble",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ghosts'n Goblins",
+          "tier": "vintage"
+        },
+        {
+          "label": "Golden Axe",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dragon's Lair",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se pueden plantar",
+      "answers": [
+        {
+          "label": "Árbol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Flores",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tomates",
+          "tier": "siempre"
+        },
+        {
+          "label": "Semillas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Patatas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lechugas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rosas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cactus",
+          "tier": "siempre"
+        },
+        {
+          "label": "Césped",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bulbos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fresas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Albahaca",
+          "tier": "ayer"
+        },
+        {
+          "label": "Girasol",
+          "tier": "ayer"
+        },
+        {
+          "label": "Limonero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Olivo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bambú",
+          "tier": "retro"
+        },
+        {
+          "label": "Romero",
+          "tier": "retro"
+        },
+        {
+          "label": "Bonsái",
+          "tier": "retro"
+        },
+        {
+          "label": "Hiedra",
+          "tier": "retro"
+        },
+        {
+          "label": "Menta",
+          "tier": "retro"
+        },
+        {
+          "label": "Esqueje",
+          "tier": "vintage"
+        },
+        {
+          "label": "Azafrán",
+          "tier": "vintage"
+        },
+        {
+          "label": "Viña",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alcornoque",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plantón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cara",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

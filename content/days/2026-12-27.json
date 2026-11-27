@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que se hacen en Navidad",
+      "answers": [
+        {
+          "label": "Poner el árbol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Montar el belén",
+          "tier": "siempre"
+        },
+        {
+          "label": "Comer turrón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cantar villancicos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Hacer regalos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cena de Nochebuena",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lotería de Navidad",
+          "tier": "siempre"
+        },
+        {
+          "label": "Reunirse en familia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Escribir a los Reyes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Comer las uvas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ver la cabalgata",
+          "tier": "ayer"
+        },
+        {
+          "label": "Roscón de Reyes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Polvorones",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mantecados",
+          "tier": "ayer"
+        },
+        {
+          "label": "Amigo invisible",
+          "tier": "ayer"
+        },
+        {
+          "label": "Felicitaciones",
+          "tier": "retro"
+        },
+        {
+          "label": "Discurso del rey",
+          "tier": "retro"
+        },
+        {
+          "label": "Pista de hielo",
+          "tier": "retro"
+        },
+        {
+          "label": "Mercadillo navideño",
+          "tier": "retro"
+        },
+        {
+          "label": "Zambomba",
+          "tier": "retro"
+        },
+        {
+          "label": "Aguinaldo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pastorcillos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caga tió",
+          "tier": "vintage"
+        },
+        {
+          "label": "Olentzero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Misa del gallo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cesta de Navidad",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que tenía un Nokia",
+      "answers": [
+        {
+          "label": "Snake",
+          "tier": "siempre"
+        },
+        {
+          "label": "Carcasas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Politonos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Batería eterna",
+          "tier": "siempre"
+        },
+        {
+          "label": "Linterna",
+          "tier": "siempre"
+        },
+        {
+          "label": "Irrompible",
+          "tier": "siempre"
+        },
+        {
+          "label": "Teclas",
+          "tier": "siempre"
+        },
+        {
+          "label": "SMS",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pantalla verde",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calculadora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Compositor de melodías",
+          "tier": "ayer"
+        },
+        {
+          "label": "Alarma",
+          "tier": "ayer"
+        },
+        {
+          "label": "Agenda",
+          "tier": "ayer"
+        },
+        {
+          "label": "Space Impact",
+          "tier": "ayer"
+        },
+        {
+          "label": "T9",
+          "tier": "ayer"
+        },
+        {
+          "label": "Logo del operador",
+          "tier": "retro"
+        },
+        {
+          "label": "Infrarrojos",
+          "tier": "retro"
+        },
+        {
+          "label": "Modo silencio",
+          "tier": "retro"
+        },
+        {
+          "label": "Bloqueo de teclado",
+          "tier": "retro"
+        },
+        {
+          "label": "Llamada perdida",
+          "tier": "retro"
+        },
+        {
+          "label": "WAP",
+          "tier": "vintage"
+        },
+        {
+          "label": "Radio FM",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cámara VGA",
+          "tier": "vintage"
+        },
+        {
+          "label": "Salvapantallas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cordón para colgar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bounce",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que brillan",
+      "answers": [
+        {
+          "label": "Sol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Estrellas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Oro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Diamante",
+          "tier": "siempre"
+        },
+        {
+          "label": "Purpurina",
+          "tier": "siempre"
+        },
+        {
+          "label": "Luna",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bombilla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Espejo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Luciérnaga",
+          "tier": "siempre"
+        },
+        {
+          "label": "Plata",
+          "tier": "ayer"
+        },
+        {
+          "label": "Linterna",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pantalla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Faro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Joyas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ojos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bola de discoteca",
+          "tier": "retro"
+        },
+        {
+          "label": "Lentejuelas",
+          "tier": "retro"
+        },
+        {
+          "label": "Charol",
+          "tier": "retro"
+        },
+        {
+          "label": "Rayo",
+          "tier": "retro"
+        },
+        {
+          "label": "Relámpago",
+          "tier": "retro"
+        },
+        {
+          "label": "Nácar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ópalo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lucero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Barniz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pan de oro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Calva",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

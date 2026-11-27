@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que hay en un supermercado",
+      "answers": [
+        {
+          "label": "Carros",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cestas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cajeras",
+          "tier": "siempre"
+        },
+        {
+          "label": "Frutas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Leche",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pan",
+          "tier": "siempre"
+        },
+        {
+          "label": "Carne",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pescado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ofertas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Congeladores",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estanterías",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cola",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tickets",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bolsas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Báscula",
+          "tier": "ayer"
+        },
+        {
+          "label": "Charcutería",
+          "tier": "retro"
+        },
+        {
+          "label": "Cinta transportadora",
+          "tier": "retro"
+        },
+        {
+          "label": "Pasillos",
+          "tier": "retro"
+        },
+        {
+          "label": "Muestras gratis",
+          "tier": "retro"
+        },
+        {
+          "label": "Megafonía",
+          "tier": "retro"
+        },
+        {
+          "label": "Etiquetadora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Separador de compra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Datáfono",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cámaras de seguridad",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vigilante",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ficha del carro",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Personajes de la tele infantil española",
+      "answers": [
+        {
+          "label": "Espinete",
+          "tier": "siempre"
+        },
+        {
+          "label": "Don Pimpón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Coco",
+          "tier": "siempre"
+        },
+        {
+          "label": "Epi",
+          "tier": "siempre"
+        },
+        {
+          "label": "Blas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Triki",
+          "tier": "siempre"
+        },
+        {
+          "label": "Elmo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gustavo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Caponata",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chema",
+          "tier": "ayer"
+        },
+        {
+          "label": "Los Lunnis",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lucrecia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lupita",
+          "tier": "ayer"
+        },
+        {
+          "label": "Los payasos de la tele",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fofito",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gaby",
+          "tier": "retro"
+        },
+        {
+          "label": "Fofó",
+          "tier": "retro"
+        },
+        {
+          "label": "Miliki",
+          "tier": "retro"
+        },
+        {
+          "label": "Torrebruno",
+          "tier": "retro"
+        },
+        {
+          "label": "Doña Rogelia",
+          "tier": "retro"
+        },
+        {
+          "label": "Leticia Sabater",
+          "tier": "vintage"
+        },
+        {
+          "label": "Locomotoro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Capitán Tan",
+          "tier": "vintage"
+        },
+        {
+          "label": "Valentina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mari Carmen y sus muñecos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los Electroduendes",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se pueden pintar",
+      "answers": [
+        {
+          "label": "Pared",
+          "tier": "siempre"
+        },
+        {
+          "label": "Uñas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cuadro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Casa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Labios",
+          "tier": "siempre"
+        },
+        {
+          "label": "Puerta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Valla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Coche",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lienzo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cara",
+          "tier": "ayer"
+        },
+        {
+          "label": "Huevo de Pascua",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mural",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mueble",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ojos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pelo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Camiseta",
+          "tier": "retro"
+        },
+        {
+          "label": "Fachada",
+          "tier": "retro"
+        },
+        {
+          "label": "Barco",
+          "tier": "retro"
+        },
+        {
+          "label": "Zapatillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Taza",
+          "tier": "retro"
+        },
+        {
+          "label": "Abanico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Botijo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cerámica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Azulejo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Figura de plomo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Retablo",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

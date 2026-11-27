@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que se pueden comprar en una farmacia",
+      "answers": [
+        {
+          "label": "Medicinas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tiritas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Paracetamol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ibuprofeno",
+          "tier": "siempre"
+        },
+        {
+          "label": "Crema solar",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pañales",
+          "tier": "siempre"
+        },
+        {
+          "label": "Termómetro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mascarillas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Preservativos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Jarabe",
+          "tier": "ayer"
+        },
+        {
+          "label": "Alcohol",
+          "tier": "ayer"
+        },
+        {
+          "label": "Agua oxigenada",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vendas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gasas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Test de embarazo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Leche infantil",
+          "tier": "retro"
+        },
+        {
+          "label": "Biberón",
+          "tier": "retro"
+        },
+        {
+          "label": "Chupete",
+          "tier": "retro"
+        },
+        {
+          "label": "Pastillas para la garganta",
+          "tier": "retro"
+        },
+        {
+          "label": "Algodón",
+          "tier": "retro"
+        },
+        {
+          "label": "Mercromina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Linimento",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bálsamo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Callicida",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sales de baño",
+          "tier": "vintage"
+        },
+        {
+          "label": "Aceite de ricino",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Películas de los 80",
+      "answers": [
+        {
+          "label": "E.T.",
+          "tier": "siempre"
+        },
+        {
+          "label": "Regreso al futuro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Indiana Jones",
+          "tier": "siempre"
+        },
+        {
+          "label": "Los Goonies",
+          "tier": "siempre"
+        },
+        {
+          "label": "Top Gun",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cazafantasmas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Karate Kid",
+          "tier": "siempre"
+        },
+        {
+          "label": "Dirty Dancing",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rocky",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gremlins",
+          "tier": "ayer"
+        },
+        {
+          "label": "Terminator",
+          "tier": "ayer"
+        },
+        {
+          "label": "Robocop",
+          "tier": "ayer"
+        },
+        {
+          "label": "Batman",
+          "tier": "ayer"
+        },
+        {
+          "label": "Willow",
+          "tier": "ayer"
+        },
+        {
+          "label": "La historia interminable",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bitelchús",
+          "tier": "retro"
+        },
+        {
+          "label": "Cocodrilo Dundee",
+          "tier": "retro"
+        },
+        {
+          "label": "Arma letal",
+          "tier": "retro"
+        },
+        {
+          "label": "Footloose",
+          "tier": "retro"
+        },
+        {
+          "label": "El club de los cinco",
+          "tier": "retro"
+        },
+        {
+          "label": "Laberinto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cortocircuito",
+          "tier": "vintage"
+        },
+        {
+          "label": "Big",
+          "tier": "vintage"
+        },
+        {
+          "label": "Splash",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tron",
+          "tier": "vintage"
+        },
+        {
+          "label": "El cristal oscuro",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se encuentran en el cielo",
+      "answers": [
+        {
+          "label": "Sol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Luna",
+          "tier": "siempre"
+        },
+        {
+          "label": "Estrellas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nubes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Aviones",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pájaros",
+          "tier": "siempre"
+        },
+        {
+          "label": "Arcoíris",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rayos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lluvia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cometa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Planetas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Helicóptero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Globo aerostático",
+          "tier": "ayer"
+        },
+        {
+          "label": "Satélite",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estrella fugaz",
+          "tier": "ayer"
+        },
+        {
+          "label": "Constelaciones",
+          "tier": "retro"
+        },
+        {
+          "label": "Avioneta",
+          "tier": "retro"
+        },
+        {
+          "label": "Dron",
+          "tier": "retro"
+        },
+        {
+          "label": "Aurora boreal",
+          "tier": "retro"
+        },
+        {
+          "label": "Eclipse",
+          "tier": "retro"
+        },
+        {
+          "label": "Vía Láctea",
+          "tier": "vintage"
+        },
+        {
+          "label": "Zepelín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Meteorito",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nebulosa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ovni",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sputnik",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

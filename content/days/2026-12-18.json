@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Electrodomésticos",
+      "answers": [
+        {
+          "label": "Lavadora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nevera",
+          "tier": "siempre"
+        },
+        {
+          "label": "Microondas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Horno",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lavavajillas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Secadora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Aspiradora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Plancha",
+          "tier": "siempre"
+        },
+        {
+          "label": "Televisión",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tostadora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Batidora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cafetera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Secador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ventilador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Aire acondicionado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Freidora",
+          "tier": "retro"
+        },
+        {
+          "label": "Robot de cocina",
+          "tier": "retro"
+        },
+        {
+          "label": "Vitrocerámica",
+          "tier": "retro"
+        },
+        {
+          "label": "Congelador",
+          "tier": "retro"
+        },
+        {
+          "label": "Exprimidor",
+          "tier": "retro"
+        },
+        {
+          "label": "Sandwichera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Heladera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Panificadora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Deshumidificador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Picadora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Yogurtera",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que pedías en la carta a los Reyes Magos",
+      "answers": [
+        {
+          "label": "Bicicleta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Videoconsola",
+          "tier": "siempre"
+        },
+        {
+          "label": "Muñeca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Balón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Patines",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lego",
+          "tier": "siempre"
+        },
+        {
+          "label": "Coche teledirigido",
+          "tier": "siempre"
+        },
+        {
+          "label": "Barbie",
+          "tier": "siempre"
+        },
+        {
+          "label": "Juegos de mesa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Scalextric",
+          "tier": "ayer"
+        },
+        {
+          "label": "Game Boy",
+          "tier": "ayer"
+        },
+        {
+          "label": "Playmobil",
+          "tier": "ayer"
+        },
+        {
+          "label": "Disfraz",
+          "tier": "ayer"
+        },
+        {
+          "label": "Nenuco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pelota",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chándal",
+          "tier": "retro"
+        },
+        {
+          "label": "Tamagotchi",
+          "tier": "retro"
+        },
+        {
+          "label": "Casita de muñecas",
+          "tier": "retro"
+        },
+        {
+          "label": "Walkie talkie",
+          "tier": "retro"
+        },
+        {
+          "label": "Microscopio",
+          "tier": "retro"
+        },
+        {
+          "label": "Cocinita",
+          "tier": "vintage"
+        },
+        {
+          "label": "Telescopio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pista de coches",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caballito balancín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Futbolín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carbón",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas amarillas",
+      "answers": [
+        {
+          "label": "Sol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Plátano",
+          "tier": "siempre"
+        },
+        {
+          "label": "Limón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pollito",
+          "tier": "siempre"
+        },
+        {
+          "label": "Taxi",
+          "tier": "siempre"
+        },
+        {
+          "label": "Girasol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Queso",
+          "tier": "siempre"
+        },
+        {
+          "label": "Oro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Maíz",
+          "tier": "siempre"
+        },
+        {
+          "label": "Yema",
+          "tier": "ayer"
+        },
+        {
+          "label": "Canario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pato de goma",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mostaza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bombilla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Abeja",
+          "tier": "ayer"
+        },
+        {
+          "label": "Submarino amarillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Bob Esponja",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Simpson",
+          "tier": "retro"
+        },
+        {
+          "label": "Pikachu",
+          "tier": "retro"
+        },
+        {
+          "label": "Minions",
+          "tier": "retro"
+        },
+        {
+          "label": "Azafrán",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cúrcuma",
+          "tier": "vintage"
+        },
+        {
+          "label": "Narciso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Trigo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Paja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Maillot amarillo",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

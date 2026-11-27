@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Animales marinos",
+      "answers": [
+        {
+          "label": "Tiburón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ballena",
+          "tier": "siempre"
+        },
+        {
+          "label": "Delfín",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pulpo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Medusa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Estrella de mar",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cangrejo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Foca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tortuga",
+          "tier": "siempre"
+        },
+        {
+          "label": "Orca",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calamar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Langosta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Caballito de mar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pez espada",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mantarraya",
+          "tier": "ayer"
+        },
+        {
+          "label": "Morena",
+          "tier": "retro"
+        },
+        {
+          "label": "Erizo de mar",
+          "tier": "retro"
+        },
+        {
+          "label": "Mejillón",
+          "tier": "retro"
+        },
+        {
+          "label": "Gamba",
+          "tier": "retro"
+        },
+        {
+          "label": "Sardina",
+          "tier": "retro"
+        },
+        {
+          "label": "Narval",
+          "tier": "vintage"
+        },
+        {
+          "label": "Manatí",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pez payaso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pez globo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Anémona",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pez luna",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas relacionadas con las cintas de casete",
+      "answers": [
+        {
+          "label": "Walkman",
+          "tier": "siempre"
+        },
+        {
+          "label": "Boli",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rebobinar",
+          "tier": "siempre"
+        },
+        {
+          "label": "Radiocasete",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cinta virgen",
+          "tier": "siempre"
+        },
+        {
+          "label": "Recopilatorio",
+          "tier": "siempre"
+        },
+        {
+          "label": "Grabar de la radio",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cara A",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cara B",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pletina",
+          "tier": "ayer"
+        },
+        {
+          "label": "Doble pletina",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cinta enganchada",
+          "tier": "ayer"
+        },
+        {
+          "label": "Carátula",
+          "tier": "ayer"
+        },
+        {
+          "label": "Auriculares",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pilas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cinta de cromo",
+          "tier": "retro"
+        },
+        {
+          "label": "Dolby",
+          "tier": "retro"
+        },
+        {
+          "label": "Autorreverse",
+          "tier": "retro"
+        },
+        {
+          "label": "Caja de plástico",
+          "tier": "retro"
+        },
+        {
+          "label": "Casete del coche",
+          "tier": "retro"
+        },
+        {
+          "label": "Dictáfono",
+          "tier": "vintage"
+        },
+        {
+          "label": "Contestador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lápiz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cabezal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Single en casete",
+          "tier": "vintage"
+        },
+        {
+          "label": "Desmagnetizador",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que tienen botones",
+      "answers": [
+        {
+          "label": "Camisa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mando a distancia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ascensor",
+          "tier": "siempre"
+        },
+        {
+          "label": "Teclado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Abrigo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calculadora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Móvil",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pantalón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Microondas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chaqueta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lavadora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ratón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Consola",
+          "tier": "ayer"
+        },
+        {
+          "label": "Timbre",
+          "tier": "ayer"
+        },
+        {
+          "label": "Semáforo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Muñeco de nieve",
+          "tier": "retro"
+        },
+        {
+          "label": "Cojín",
+          "tier": "retro"
+        },
+        {
+          "label": "Rebeca",
+          "tier": "retro"
+        },
+        {
+          "label": "Tragaperras",
+          "tier": "retro"
+        },
+        {
+          "label": "Gabardina",
+          "tier": "retro"
+        },
+        {
+          "label": "Acordeón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Uniforme militar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Peto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Polo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chaleco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rosal",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

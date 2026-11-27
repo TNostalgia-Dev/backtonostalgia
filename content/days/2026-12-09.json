@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que hay en un aula",
+      "answers": [
+        {
+          "label": "Pizarra",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mesas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sillas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Profesor",
+          "tier": "siempre"
+        },
+        {
+          "label": "Alumnos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tiza",
+          "tier": "siempre"
+        },
+        {
+          "label": "Libros",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mochilas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Reloj",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ordenador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Proyector",
+          "tier": "ayer"
+        },
+        {
+          "label": "Borrador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Papelera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mapa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estantería",
+          "tier": "ayer"
+        },
+        {
+          "label": "Corcho",
+          "tier": "retro"
+        },
+        {
+          "label": "Calendario",
+          "tier": "retro"
+        },
+        {
+          "label": "Percha",
+          "tier": "retro"
+        },
+        {
+          "label": "Crucifijo",
+          "tier": "retro"
+        },
+        {
+          "label": "Globo terráqueo",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarima",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esqueleto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tintero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ábaco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Puntero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Retrato del rey",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Programas de la tele de los 80 y 90",
+      "answers": [
+        {
+          "label": "Un dos tres",
+          "tier": "siempre"
+        },
+        {
+          "label": "El precio justo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Barrio Sésamo",
+          "tier": "siempre"
+        },
+        {
+          "label": "La bola de cristal",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sorpresa sorpresa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Crónicas marcianas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Grand Prix",
+          "tier": "siempre"
+        },
+        {
+          "label": "Saber y ganar",
+          "tier": "siempre"
+        },
+        {
+          "label": "Caiga quien caiga",
+          "tier": "siempre"
+        },
+        {
+          "label": "Qué apostamos",
+          "tier": "ayer"
+        },
+        {
+          "label": "El Semáforo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lluvia de estrellas",
+          "tier": "ayer"
+        },
+        {
+          "label": "La ruleta de la fortuna",
+          "tier": "ayer"
+        },
+        {
+          "label": "Telecupón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Inocente inocente",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hola Raffaella",
+          "tier": "retro"
+        },
+        {
+          "label": "Cajón desastre",
+          "tier": "retro"
+        },
+        {
+          "label": "Sabadabada",
+          "tier": "retro"
+        },
+        {
+          "label": "Club Megatrix",
+          "tier": "retro"
+        },
+        {
+          "label": "Tal cual",
+          "tier": "retro"
+        },
+        {
+          "label": "Si lo sé no vengo",
+          "tier": "vintage"
+        },
+        {
+          "label": "VIP Noche",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pero esto qué es",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pasa la vida",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hablando se entiende la basca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Aplauso",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas frías",
+      "answers": [
+        {
+          "label": "Hielo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Helado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nieve",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nevera",
+          "tier": "siempre"
+        },
+        {
+          "label": "Congelador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Granizado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Polo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Invierno",
+          "tier": "siempre"
+        },
+        {
+          "label": "Agua fría",
+          "tier": "siempre"
+        },
+        {
+          "label": "Iglú",
+          "tier": "ayer"
+        },
+        {
+          "label": "Granizo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Escarcha",
+          "tier": "ayer"
+        },
+        {
+          "label": "Glaciar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pingüino",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cubito",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gazpacho",
+          "tier": "retro"
+        },
+        {
+          "label": "Horchata",
+          "tier": "retro"
+        },
+        {
+          "label": "Polo Norte",
+          "tier": "retro"
+        },
+        {
+          "label": "Antártida",
+          "tier": "retro"
+        },
+        {
+          "label": "Témpano",
+          "tier": "retro"
+        },
+        {
+          "label": "Cierzo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nevero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carámbano",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tundra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Morgue",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plutón",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

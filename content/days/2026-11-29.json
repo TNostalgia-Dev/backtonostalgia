@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que hay en una cocina",
+      "answers": [
+        {
+          "label": "Nevera",
+          "tier": "siempre"
+        },
+        {
+          "label": "Horno",
+          "tier": "siempre"
+        },
+        {
+          "label": "Microondas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fregadero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sartén",
+          "tier": "siempre"
+        },
+        {
+          "label": "Olla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cuchillo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tenedor",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cuchara",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tostadora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cafetera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lavavajillas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Batidora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tabla de cortar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Escurridor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rallador",
+          "tier": "retro"
+        },
+        {
+          "label": "Colador",
+          "tier": "retro"
+        },
+        {
+          "label": "Delantal",
+          "tier": "retro"
+        },
+        {
+          "label": "Especiero",
+          "tier": "retro"
+        },
+        {
+          "label": "Exprimidor",
+          "tier": "retro"
+        },
+        {
+          "label": "Mortero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Embudo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rodillo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Paellera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Olla exprés",
+          "tier": "vintage"
+        },
+        {
+          "label": "Botijo",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Series de televisión de los 90",
+      "answers": [
+        {
+          "label": "Friends",
+          "tier": "siempre"
+        },
+        {
+          "label": "Los Simpson",
+          "tier": "siempre"
+        },
+        {
+          "label": "Médico de familia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Farmacia de guardia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Compañeros",
+          "tier": "siempre"
+        },
+        {
+          "label": "Al salir de clase",
+          "tier": "siempre"
+        },
+        {
+          "label": "Expediente X",
+          "tier": "siempre"
+        },
+        {
+          "label": "El príncipe de Bel-Air",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sensación de vivir",
+          "tier": "siempre"
+        },
+        {
+          "label": "Los vigilantes de la playa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Seinfeld",
+          "tier": "ayer"
+        },
+        {
+          "label": "Periodistas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hostal Royal Manzanares",
+          "tier": "ayer"
+        },
+        {
+          "label": "Siete vidas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Urgencias",
+          "tier": "ayer"
+        },
+        {
+          "label": "Quién da la vez",
+          "tier": "retro"
+        },
+        {
+          "label": "Menudo es mi padre",
+          "tier": "retro"
+        },
+        {
+          "label": "Canguros",
+          "tier": "retro"
+        },
+        {
+          "label": "Colegio mayor",
+          "tier": "retro"
+        },
+        {
+          "label": "Hermanos de leche",
+          "tier": "retro"
+        },
+        {
+          "label": "Lleno por favor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pepa y Pepe",
+          "tier": "vintage"
+        },
+        {
+          "label": "Todos los hombres sois iguales",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ay señor señor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Este es mi barrio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los ladrones van a la oficina",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Animales que puedes ver en una granja",
+      "answers": [
+        {
+          "label": "Vaca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cerdo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gallina",
+          "tier": "siempre"
+        },
+        {
+          "label": "Oveja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Caballo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cabra",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pato",
+          "tier": "siempre"
+        },
+        {
+          "label": "Burro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Conejo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gallo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pollito",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ternero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Perro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gato",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pavo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Oca",
+          "tier": "retro"
+        },
+        {
+          "label": "Mula",
+          "tier": "retro"
+        },
+        {
+          "label": "Cordero",
+          "tier": "retro"
+        },
+        {
+          "label": "Ratón",
+          "tier": "retro"
+        },
+        {
+          "label": "Toro",
+          "tier": "retro"
+        },
+        {
+          "label": "Codorniz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Faisán",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alpaca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Llama",
+          "tier": "vintage"
+        },
+        {
+          "label": "Avestruz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pintada",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

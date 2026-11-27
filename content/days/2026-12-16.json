@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Bebidas calientes",
+      "answers": [
+        {
+          "label": "Café",
+          "tier": "siempre"
+        },
+        {
+          "label": "Té",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chocolate",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cola Cao",
+          "tier": "siempre"
+        },
+        {
+          "label": "Leche",
+          "tier": "siempre"
+        },
+        {
+          "label": "Infusión",
+          "tier": "siempre"
+        },
+        {
+          "label": "Manzanilla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Caldo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Capuchino",
+          "tier": "siempre"
+        },
+        {
+          "label": "Poleo menta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tila",
+          "tier": "ayer"
+        },
+        {
+          "label": "Café con leche",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cortado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Carajillo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rooibos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Café bombón",
+          "tier": "retro"
+        },
+        {
+          "label": "Sopa",
+          "tier": "retro"
+        },
+        {
+          "label": "Vino caliente",
+          "tier": "retro"
+        },
+        {
+          "label": "Leche con miel",
+          "tier": "retro"
+        },
+        {
+          "label": "Chai",
+          "tier": "retro"
+        },
+        {
+          "label": "Mate",
+          "tier": "vintage"
+        },
+        {
+          "label": "Achicoria",
+          "tier": "vintage"
+        },
+        {
+          "label": "Malta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ponche",
+          "tier": "vintage"
+        },
+        {
+          "label": "Grog",
+          "tier": "vintage"
+        },
+        {
+          "label": "Queimada",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Marcas de ropa y zapatillas que llevabas en el instituto",
+      "answers": [
+        {
+          "label": "Nike",
+          "tier": "siempre"
+        },
+        {
+          "label": "Adidas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Levi's",
+          "tier": "siempre"
+        },
+        {
+          "label": "Reebok",
+          "tier": "siempre"
+        },
+        {
+          "label": "Puma",
+          "tier": "siempre"
+        },
+        {
+          "label": "Kappa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Converse",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fila",
+          "tier": "siempre"
+        },
+        {
+          "label": "Diesel",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pull&Bear",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bershka",
+          "tier": "ayer"
+        },
+        {
+          "label": "Zara",
+          "tier": "ayer"
+        },
+        {
+          "label": "Quiksilver",
+          "tier": "ayer"
+        },
+        {
+          "label": "Billabong",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vans",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lacoste",
+          "tier": "retro"
+        },
+        {
+          "label": "Chevignon",
+          "tier": "retro"
+        },
+        {
+          "label": "Benetton",
+          "tier": "retro"
+        },
+        {
+          "label": "Tommy Hilfiger",
+          "tier": "retro"
+        },
+        {
+          "label": "Lois",
+          "tier": "retro"
+        },
+        {
+          "label": "El Charro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pepe Jeans",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mustang",
+          "tier": "vintage"
+        },
+        {
+          "label": "Paredes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Victoria",
+          "tier": "vintage"
+        },
+        {
+          "label": "J'hayber",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se pueden romper",
+      "answers": [
+        {
+          "label": "Vaso",
+          "tier": "siempre"
+        },
+        {
+          "label": "Plato",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cristal",
+          "tier": "siempre"
+        },
+        {
+          "label": "Espejo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Corazón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Hueso",
+          "tier": "siempre"
+        },
+        {
+          "label": "Promesa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Móvil",
+          "tier": "siempre"
+        },
+        {
+          "label": "Récord",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pantalla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jarrón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Huevo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ventana",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gafas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Silencio",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hielo",
+          "tier": "retro"
+        },
+        {
+          "label": "Cadena",
+          "tier": "retro"
+        },
+        {
+          "label": "Contrato",
+          "tier": "retro"
+        },
+        {
+          "label": "Relación",
+          "tier": "retro"
+        },
+        {
+          "label": "Hucha",
+          "tier": "retro"
+        },
+        {
+          "label": "Barrera del sonido",
+          "tier": "vintage"
+        },
+        {
+          "label": "Maleficio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hechizo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tregua",
+          "tier": "vintage"
+        },
+        {
+          "label": "Molde",
+          "tier": "vintage"
+        },
+        {
+          "label": "Piñata",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

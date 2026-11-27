@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Instrumentos musicales",
+      "answers": [
+        {
+          "label": "Guitarra",
+          "tier": "siempre"
+        },
+        {
+          "label": "Piano",
+          "tier": "siempre"
+        },
+        {
+          "label": "Batería",
+          "tier": "siempre"
+        },
+        {
+          "label": "Violín",
+          "tier": "siempre"
+        },
+        {
+          "label": "Flauta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Trompeta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Saxofón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bajo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tambor",
+          "tier": "siempre"
+        },
+        {
+          "label": "Arpa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Clarinete",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ukelele",
+          "tier": "ayer"
+        },
+        {
+          "label": "Teclado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Acordeón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Violonchelo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gaita",
+          "tier": "retro"
+        },
+        {
+          "label": "Pandereta",
+          "tier": "retro"
+        },
+        {
+          "label": "Castañuelas",
+          "tier": "retro"
+        },
+        {
+          "label": "Xilófono",
+          "tier": "retro"
+        },
+        {
+          "label": "Armónica",
+          "tier": "retro"
+        },
+        {
+          "label": "Oboe",
+          "tier": "vintage"
+        },
+        {
+          "label": "Contrabajo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Trombón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tuba",
+          "tier": "vintage"
+        },
+        {
+          "label": "Banjo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Zanfona",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Dibujos animados que veías de pequeño",
+      "answers": [
+        {
+          "label": "Doraemon",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bola de Dragón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Los Picapiedra",
+          "tier": "siempre"
+        },
+        {
+          "label": "Oliver y Benji",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pokémon",
+          "tier": "siempre"
+        },
+        {
+          "label": "Heidi",
+          "tier": "siempre"
+        },
+        {
+          "label": "Los Pitufos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Shin Chan",
+          "tier": "siempre"
+        },
+        {
+          "label": "Las Supernenas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Marco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mazinger Z",
+          "tier": "ayer"
+        },
+        {
+          "label": "Los Caballeros del Zodiaco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sailor Moon",
+          "tier": "ayer"
+        },
+        {
+          "label": "Digimon",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chicho Terremoto",
+          "tier": "ayer"
+        },
+        {
+          "label": "David el Gnomo",
+          "tier": "retro"
+        },
+        {
+          "label": "La abeja Maya",
+          "tier": "retro"
+        },
+        {
+          "label": "Vickie el vikingo",
+          "tier": "retro"
+        },
+        {
+          "label": "D'Artacán y los tres mosqueperros",
+          "tier": "retro"
+        },
+        {
+          "label": "Willy Fog",
+          "tier": "retro"
+        },
+        {
+          "label": "Érase una vez el hombre",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los Fruittis",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ruy el pequeño Cid",
+          "tier": "vintage"
+        },
+        {
+          "label": "Banner y Flappy",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los Snorkels",
+          "tier": "vintage"
+        },
+        {
+          "label": "Don Gato",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se pueden congelar",
+      "answers": [
+        {
+          "label": "Helado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Agua",
+          "tier": "siempre"
+        },
+        {
+          "label": "Hielo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Carne",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pescado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pan",
+          "tier": "siempre"
+        },
+        {
+          "label": "Guisantes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pizza",
+          "tier": "siempre"
+        },
+        {
+          "label": "Croquetas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Verduras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pollo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fruta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sopa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lasaña",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gambas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Polos",
+          "tier": "retro"
+        },
+        {
+          "label": "Mantequilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Caldo",
+          "tier": "retro"
+        },
+        {
+          "label": "Masa de hojaldre",
+          "tier": "retro"
+        },
+        {
+          "label": "Patatas fritas",
+          "tier": "retro"
+        },
+        {
+          "label": "Leche materna",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hierbas aromáticas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Queso rallado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Huevos batidos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cubitos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vino",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que hay en un cuarto de baño",
+      "answers": [
+        {
+          "label": "Váter",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lavabo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ducha",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bañera",
+          "tier": "siempre"
+        },
+        {
+          "label": "Espejo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Toalla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cepillo de dientes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pasta de dientes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Jabón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Papel higiénico",
+          "tier": "ayer"
+        },
+        {
+          "label": "Champú",
+          "tier": "ayer"
+        },
+        {
+          "label": "Secador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Peine",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bidé",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cortina de ducha",
+          "tier": "ayer"
+        },
+        {
+          "label": "Alfombrilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Báscula",
+          "tier": "retro"
+        },
+        {
+          "label": "Esponja",
+          "tier": "retro"
+        },
+        {
+          "label": "Escobilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Gel",
+          "tier": "retro"
+        },
+        {
+          "label": "Albornoz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Botiquín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Colonia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cuchilla de afeitar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Toallero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Orinal",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Grupos y cantantes españoles de los 80",
+      "answers": [
+        {
+          "label": "Mecano",
+          "tier": "siempre"
+        },
+        {
+          "label": "Hombres G",
+          "tier": "siempre"
+        },
+        {
+          "label": "Alaska",
+          "tier": "siempre"
+        },
+        {
+          "label": "Duncan Dhu",
+          "tier": "siempre"
+        },
+        {
+          "label": "Radio Futura",
+          "tier": "siempre"
+        },
+        {
+          "label": "Héroes del Silencio",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nacha Pop",
+          "tier": "siempre"
+        },
+        {
+          "label": "Loquillo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Miguel Bosé",
+          "tier": "siempre"
+        },
+        {
+          "label": "Los Secretos",
+          "tier": "ayer"
+        },
+        {
+          "label": "El Último de la Fila",
+          "tier": "ayer"
+        },
+        {
+          "label": "La Unión",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tequila",
+          "tier": "ayer"
+        },
+        {
+          "label": "Golpes Bajos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Los Ronaldos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gabinete Caligari",
+          "tier": "retro"
+        },
+        {
+          "label": "Siniestro Total",
+          "tier": "retro"
+        },
+        {
+          "label": "Barón Rojo",
+          "tier": "retro"
+        },
+        {
+          "label": "Obús",
+          "tier": "retro"
+        },
+        {
+          "label": "Danza Invisible",
+          "tier": "retro"
+        },
+        {
+          "label": "Olé Olé",
+          "tier": "vintage"
+        },
+        {
+          "label": "Objetivo Birmania",
+          "tier": "vintage"
+        },
+        {
+          "label": "La Frontera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los Elegantes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Glutamato Ye-Yé",
+          "tier": "vintage"
+        },
+        {
+          "label": "Aviador Dro",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Verduras y hortalizas",
+      "answers": [
+        {
+          "label": "Tomate",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lechuga",
+          "tier": "siempre"
+        },
+        {
+          "label": "Zanahoria",
+          "tier": "siempre"
+        },
+        {
+          "label": "Patata",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cebolla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pimiento",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pepino",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calabacín",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ajo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Berenjena",
+          "tier": "ayer"
+        },
+        {
+          "label": "Brócoli",
+          "tier": "ayer"
+        },
+        {
+          "label": "Espinacas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Coliflor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calabaza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Judías verdes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Puerro",
+          "tier": "retro"
+        },
+        {
+          "label": "Apio",
+          "tier": "retro"
+        },
+        {
+          "label": "Alcachofa",
+          "tier": "retro"
+        },
+        {
+          "label": "Espárrago",
+          "tier": "retro"
+        },
+        {
+          "label": "Remolacha",
+          "tier": "retro"
+        },
+        {
+          "label": "Acelga",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nabo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rábano",
+          "tier": "vintage"
+        },
+        {
+          "label": "Endibia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Col de Bruselas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chirivía",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

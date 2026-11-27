@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Marcas de coches",
+      "answers": [
+        {
+          "label": "Seat",
+          "tier": "siempre"
+        },
+        {
+          "label": "Renault",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ford",
+          "tier": "siempre"
+        },
+        {
+          "label": "Volkswagen",
+          "tier": "siempre"
+        },
+        {
+          "label": "Toyota",
+          "tier": "siempre"
+        },
+        {
+          "label": "Peugeot",
+          "tier": "siempre"
+        },
+        {
+          "label": "BMW",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mercedes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Audi",
+          "tier": "siempre"
+        },
+        {
+          "label": "Citroën",
+          "tier": "ayer"
+        },
+        {
+          "label": "Opel",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fiat",
+          "tier": "ayer"
+        },
+        {
+          "label": "Kia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hyundai",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tesla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ferrari",
+          "tier": "retro"
+        },
+        {
+          "label": "Nissan",
+          "tier": "retro"
+        },
+        {
+          "label": "Honda",
+          "tier": "retro"
+        },
+        {
+          "label": "Volvo",
+          "tier": "retro"
+        },
+        {
+          "label": "Mazda",
+          "tier": "retro"
+        },
+        {
+          "label": "Lancia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Saab",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alfa Romeo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Porsche",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jaguar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pegaso",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se hacían en Nochevieja",
+      "answers": [
+        {
+          "label": "Comer las uvas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ver las campanadas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Brindar con cava",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cenar en familia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Salir de fiesta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ropa interior roja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cotillón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Besos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Felicitar el año",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ver a Ramontxu",
+          "tier": "ayer"
+        },
+        {
+          "label": "Matasuegras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gorros de fiesta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Confeti",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fuegos artificiales",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mensajes de felicitación",
+          "tier": "ayer"
+        },
+        {
+          "label": "Especial de Martes y Trece",
+          "tier": "retro"
+        },
+        {
+          "label": "Anillo en la copa de cava",
+          "tier": "retro"
+        },
+        {
+          "label": "Mazapanes",
+          "tier": "retro"
+        },
+        {
+          "label": "Turrón",
+          "tier": "retro"
+        },
+        {
+          "label": "Cantar",
+          "tier": "retro"
+        },
+        {
+          "label": "Llamar a la familia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Especial de Cruz y Raya",
+          "tier": "vintage"
+        },
+        {
+          "label": "Polvorones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Serpentinas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Champán",
+          "tier": "vintage"
+        },
+        {
+          "label": "Entrar con el pie derecho",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que tienen agujeros",
+      "answers": [
+        {
+          "label": "Queso",
+          "tier": "siempre"
+        },
+        {
+          "label": "Colador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Donut",
+          "tier": "siempre"
+        },
+        {
+          "label": "Botón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calcetín",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cinturón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Esponja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Red",
+          "tier": "siempre"
+        },
+        {
+          "label": "Flauta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Regadera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Salero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rallador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Zapatillas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Agujas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Galleta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bolos",
+          "tier": "retro"
+        },
+        {
+          "label": "Teléfono de rueda",
+          "tier": "retro"
+        },
+        {
+          "label": "Cedazo",
+          "tier": "retro"
+        },
+        {
+          "label": "Panal",
+          "tier": "retro"
+        },
+        {
+          "label": "Disco",
+          "tier": "retro"
+        },
+        {
+          "label": "Capa de ozono",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escurridor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dedal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ocarina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pasamontañas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Campo de golf",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

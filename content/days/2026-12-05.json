@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que se pueden abrir y cerrar",
+      "answers": [
+        {
+          "label": "Puerta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ventana",
+          "tier": "siempre"
+        },
+        {
+          "label": "Libro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Caja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Boca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ojos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Grifo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cajón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Paraguas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Botella",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bote",
+          "tier": "ayer"
+        },
+        {
+          "label": "Maleta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Armario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Nevera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cremallera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Persiana",
+          "tier": "retro"
+        },
+        {
+          "label": "Sobre",
+          "tier": "retro"
+        },
+        {
+          "label": "Mochila",
+          "tier": "retro"
+        },
+        {
+          "label": "Portátil",
+          "tier": "retro"
+        },
+        {
+          "label": "Abanico",
+          "tier": "retro"
+        },
+        {
+          "label": "Telón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Compuerta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Paréntesis",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bragueta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esclusa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Navaja",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Golosinas de quiosco",
+      "answers": [
+        {
+          "label": "Chupa Chups",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gusanitos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chicles",
+          "tier": "siempre"
+        },
+        {
+          "label": "Regaliz",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pipas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nubes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gominolas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Kinder Sorpresa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Palotes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Peta Zetas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chimos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pica pica",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fresquitos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Huevos fritos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ositos de goma",
+          "tier": "ayer"
+        },
+        {
+          "label": "Boomer",
+          "tier": "retro"
+        },
+        {
+          "label": "Cheiw",
+          "tier": "retro"
+        },
+        {
+          "label": "Sugus",
+          "tier": "retro"
+        },
+        {
+          "label": "Kojak",
+          "tier": "retro"
+        },
+        {
+          "label": "Moras",
+          "tier": "retro"
+        },
+        {
+          "label": "Cigarrillos de chocolate",
+          "tier": "vintage"
+        },
+        {
+          "label": "Juanolas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caramelos de violeta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bazooka",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tiburones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Regaliz de palo",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se encuentran en un hospital",
+      "answers": [
+        {
+          "label": "Médicos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Enfermeras",
+          "tier": "siempre"
+        },
+        {
+          "label": "Camas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Camillas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ambulancia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pacientes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Quirófano",
+          "tier": "siempre"
+        },
+        {
+          "label": "Jeringuillas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Medicinas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Urgencias",
+          "tier": "ayer"
+        },
+        {
+          "label": "Silla de ruedas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estetoscopio",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vendas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Termómetro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sala de espera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Radiografía",
+          "tier": "retro"
+        },
+        {
+          "label": "Mascarilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Suero",
+          "tier": "retro"
+        },
+        {
+          "label": "Gotero",
+          "tier": "retro"
+        },
+        {
+          "label": "Bisturí",
+          "tier": "retro"
+        },
+        {
+          "label": "Muletas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Desfibrilador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escayola",
+          "tier": "vintage"
+        },
+        {
+          "label": "Incubadora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Capilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pulmón de acero",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

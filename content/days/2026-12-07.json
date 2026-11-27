@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que se ponen en un bocadillo",
+      "answers": [
+        {
+          "label": "Jamón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Queso",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tortilla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chorizo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lomo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Atún",
+          "tier": "siempre"
+        },
+        {
+          "label": "Salchichón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mortadela",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pavo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lechuga",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tomate",
+          "tier": "ayer"
+        },
+        {
+          "label": "Huevo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bacon",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pollo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calamares",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sobrasada",
+          "tier": "retro"
+        },
+        {
+          "label": "Morcilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Pimientos",
+          "tier": "retro"
+        },
+        {
+          "label": "Anchoas",
+          "tier": "retro"
+        },
+        {
+          "label": "Mayonesa",
+          "tier": "retro"
+        },
+        {
+          "label": "Paté",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nocilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chistorra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fuet",
+          "tier": "vintage"
+        },
+        {
+          "label": "Panceta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chocolate",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Consolas de videojuegos",
+      "answers": [
+        {
+          "label": "PlayStation",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nintendo Switch",
+          "tier": "siempre"
+        },
+        {
+          "label": "Xbox",
+          "tier": "siempre"
+        },
+        {
+          "label": "Game Boy",
+          "tier": "siempre"
+        },
+        {
+          "label": "Wii",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nintendo 64",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nintendo DS",
+          "tier": "siempre"
+        },
+        {
+          "label": "Super Nintendo",
+          "tier": "siempre"
+        },
+        {
+          "label": "PSP",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mega Drive",
+          "tier": "ayer"
+        },
+        {
+          "label": "GameCube",
+          "tier": "ayer"
+        },
+        {
+          "label": "Master System",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dreamcast",
+          "tier": "ayer"
+        },
+        {
+          "label": "NES",
+          "tier": "ayer"
+        },
+        {
+          "label": "Game Boy Advance",
+          "tier": "ayer"
+        },
+        {
+          "label": "Atari 2600",
+          "tier": "retro"
+        },
+        {
+          "label": "Game Gear",
+          "tier": "retro"
+        },
+        {
+          "label": "Neo Geo",
+          "tier": "retro"
+        },
+        {
+          "label": "Sega Saturn",
+          "tier": "retro"
+        },
+        {
+          "label": "Virtual Boy",
+          "tier": "retro"
+        },
+        {
+          "label": "Colecovision",
+          "tier": "vintage"
+        },
+        {
+          "label": "Intellivision",
+          "tier": "vintage"
+        },
+        {
+          "label": "3DO",
+          "tier": "vintage"
+        },
+        {
+          "label": "Atari Jaguar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Magnavox Odyssey",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vectrex",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas redondas",
+      "answers": [
+        {
+          "label": "Pelota",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rueda",
+          "tier": "siempre"
+        },
+        {
+          "label": "Moneda",
+          "tier": "siempre"
+        },
+        {
+          "label": "Reloj",
+          "tier": "siempre"
+        },
+        {
+          "label": "Plato",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pizza",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Luna",
+          "tier": "siempre"
+        },
+        {
+          "label": "Botón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Anillo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Galleta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Donut",
+          "tier": "ayer"
+        },
+        {
+          "label": "Disco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Volante",
+          "tier": "ayer"
+        },
+        {
+          "label": "Naranja",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tapón",
+          "tier": "retro"
+        },
+        {
+          "label": "Ojo de buey",
+          "tier": "retro"
+        },
+        {
+          "label": "Rosquilla",
+          "tier": "retro"
+        },
+        {
+          "label": "CD",
+          "tier": "retro"
+        },
+        {
+          "label": "Diana",
+          "tier": "retro"
+        },
+        {
+          "label": "Canica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Perla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lenteja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hula hoop",
+          "tier": "vintage"
+        },
+        {
+          "label": "Brújula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rotonda",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}
