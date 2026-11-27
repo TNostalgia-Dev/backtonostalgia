@@ -7,7 +7,7 @@
 - [x] 1.3 Configurar ESLint (flat config, typescript-eslint, react-hooks) y Prettier, con los scripts `lint`, `typecheck`, `format` y `format:check`, y verificar que los cuatro pasan en limpio
 - [x] 1.4 Configurar Vitest + Testing Library + jsdom con cobertura `lcov` y un test de humo, y verificar que `pnpm test:coverage` genera `coverage/lcov.info`
 - [x] 1.5 Crear un workflow por comprobación en `.github/workflows/` (`format`, `lint`, `test`, `build`, `sonarqube`), y verificar que la sintaxis del YAML es válida y que los comandos de cada job pasan en local
-- [ ] 1.6 Crear `docker-compose.sonar.yml`, `sonar-project.properties` y `scripts/sonar-setup.sh` (quality gate), y verificar que un análisis local termina con el quality gate en verde
+- [x] 1.6 Crear `docker-compose.sonar.yml`, `sonar-project.properties` y `scripts/sonar-setup.sh` (quality gate), y verificar que un análisis local termina con el quality gate en verde
 - [x] 1.7 Escribir `README.md` con los requisitos, los comandos y el flujo de OpenSpec, y verificar que los comandos documentados funcionan tal cual
 
 ## 2. Supabase: entornos y esquema

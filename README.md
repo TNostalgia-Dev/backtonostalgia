@@ -38,7 +38,9 @@ La especificación completa está en [`openspec/changes/mvp-back-to-nostalgia/`]
 2. `pnpm test:coverage`
 3. Desde Git Bash, ejecuta `SONAR_ADMIN_PASSWORD='tu-contraseña' pnpm sonar:scan`.
 
-La primera ejecución cambia la contraseña por defecto de `admin` (admin/admin) por la que indiques, y crea el quality gate **Back to Nostalgia**:
+La primera ejecución cambia la contraseña por defecto de `admin` (admin/admin) por la que indiques, y crea el quality gate **Back to Nostalgia**. SonarQube exige que la contraseña tenga al menos 12 caracteres, con mayúscula, minúscula, número y símbolo.
+
+El quality gate exige:
 
 - cobertura ≥ 80 %
 - duplicación ≤ 3 %

@@ -39,10 +39,17 @@ contains "$status" '"status":"UP"' || {
 
 if contains "$(curl -fsS -u admin:admin "${HOST}/api/authentication/validate")" '"valid":true'; then
   log "Cambiando la contraseña por defecto de admin"
-  curl -fsS -u admin:admin -X POST "${HOST}/api/users/change_password" \
+  # Sin -f, para poder mostrar el motivo si SonarQube rechaza la contraseña
+  # (mínimo 12 caracteres con mayúscula, minúscula, número y símbolo).
+  response="$(curl -sS -w '\n%{http_code}' -u admin:admin -X POST "${HOST}/api/users/change_password" \
     --data-urlencode "login=admin" \
     --data-urlencode "previousPassword=admin" \
-    --data-urlencode "password=${SONAR_ADMIN_PASSWORD}" >/dev/null
+    --data-urlencode "password=${SONAR_ADMIN_PASSWORD}")"
+  code="${response##*$'\n'}"
+  [[ "$code" == 2* ]] || {
+    log "SonarQube rechazó la nueva contraseña (HTTP ${code}): ${response%$'\n'*}"
+    exit 1
+  }
 fi
 
 contains "$(api GET /api/authentication/validate)" '"valid":true' || {
