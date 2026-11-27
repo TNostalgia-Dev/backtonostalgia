@@ -3,6 +3,7 @@
 // final. Con prefers-reduced-motion no hay animación.
 import { useEffect, useRef, useState } from 'react';
 import { travelInTime } from '../domain/yearTravel';
+import { useAudio } from '../audio/audioContext';
 import { Button } from '../components/Button';
 import { ARRIVAL_PAUSE_MS, easeOutCubic, prefersReducedMotion, travelDuration } from './travel';
 
@@ -15,6 +16,7 @@ interface TravelAnimationProps {
 export function TravelAnimation({ fromYear, points, onDone }: TravelAnimationProps) {
   const target = travelInTime(fromYear, points).year;
   const [year, setYear] = useState(fromYear);
+  const { playEffect } = useAudio();
   const onDoneRef = useRef(onDone);
   useEffect(() => {
     onDoneRef.current = onDone;
@@ -25,6 +27,7 @@ export function TravelAnimation({ fromYear, points, onDone }: TravelAnimationPro
       onDoneRef.current();
       return;
     }
+    playEffect('travel');
     const duration = travelDuration(fromYear - target);
     let frame = 0;
     let pause = 0;
@@ -47,7 +50,7 @@ export function TravelAnimation({ fromYear, points, onDone }: TravelAnimationPro
       window.cancelAnimationFrame(frame);
       window.clearTimeout(pause);
     };
-  }, [fromYear, target]);
+  }, [fromYear, target, playEffect]);
 
   return (
     <div className="flex flex-col items-center gap-6 py-10 text-center">

@@ -25,9 +25,17 @@ interface AnswerInputProps {
   accepted: readonly string[];
   onSubmit: (text: string) => Promise<SubmitResult>;
   onSuggest: (text: string, signal: AbortSignal) => Promise<string | null>;
+  /** Para los efectos de sonido. */
+  onFeedback?: (kind: Feedback['kind']) => void;
 }
 
-export function AnswerInput({ disabled, accepted, onSubmit, onSuggest }: AnswerInputProps) {
+export function AnswerInput({
+  disabled,
+  accepted,
+  onSubmit,
+  onSuggest,
+  onFeedback,
+}: AnswerInputProps) {
   const [text, setText] = useState('');
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   // Sugerencia junto al texto (normalizado) para el que se pidió: solo se
@@ -89,15 +97,19 @@ export function AnswerInput({ disabled, accepted, onSubmit, onSuggest }: AnswerI
     setText((current) => (current === typed ? '' : current));
     if (acceptedKeys.has(normalize(answer))) {
       setFeedback({ kind: 'duplicate' });
+      onFeedback?.('duplicate');
       return;
     }
     const result = await onSubmit(answer);
     if (result.status === 'accepted') {
       setFeedback({ kind: 'accepted', label: result.label });
+      onFeedback?.('accepted');
     } else if (result.status === 'duplicate') {
       setFeedback({ kind: 'duplicate' });
+      onFeedback?.('duplicate');
     } else if (result.status === 'invalid') {
       setFeedback({ kind: 'invalid' });
+      onFeedback?.('invalid');
       setText((current) => (current === '' ? typed : current));
     }
   }

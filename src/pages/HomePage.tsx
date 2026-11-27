@@ -1,9 +1,11 @@
+import { useMusic } from '../audio/audioContext';
 import { ButtonLink } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { TIER_INFO, TIERS } from '../domain/tiers';
 
 export function HomePage() {
+  useMusic();
   return (
     <Page title="El reto de hoy" documentTitle="Inicio">
       <CrtFrame className="flex flex-col gap-5">

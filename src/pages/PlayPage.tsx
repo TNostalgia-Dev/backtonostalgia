@@ -1,5 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
+import { useAudio } from '../audio/audioContext';
+import { revealEffect } from '../audio/effects';
 import { useAuth } from '../auth/authContext';
 import { Button, ButtonLink } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
@@ -10,6 +12,8 @@ import { Countdown } from '../game/Countdown';
 import { useGameApi } from '../game/gameContext';
 import { QUESTIONS_PER_DAY, type ActiveQuestion } from '../game/machine';
 import { QuestionReveal } from '../game/QuestionReveal';
+import type { Reveal } from '../game/types';
+import { tierPoints, type Tier } from '../domain/tiers';
 import { TravelAnimation } from '../game/TravelAnimation';
 import { useGameMachine, type GameActions } from '../game/useGameMachine';
 
@@ -24,11 +28,18 @@ function QuestionScreen({ question, offset, actions }: QuestionScreenProps) {
   const reading = now < question.readingEndsAt;
   const timeUp = now >= question.endsAt;
   const { finish } = actions;
+  const { playEffect } = useAudio();
+  const seconds = secondsLeft(reading ? question.readingEndsAt : question.endsAt, now);
 
   // Fin del tiempo: se cierra la pregunta (el servidor ya no acepta respuestas).
   useEffect(() => {
     if (timeUp) void finish();
   }, [timeUp, finish]);
+
+  // Un tic por segundo en los últimos 10 s.
+  useEffect(() => {
+    if (!reading && seconds > 0 && seconds <= 10) playEffect('tick');
+  }, [reading, seconds, playEffect]);
 
   return (
     <CrtFrame className="flex flex-col gap-5">
@@ -37,7 +48,7 @@ function QuestionScreen({ question, offset, actions }: QuestionScreenProps) {
           Pregunta {question.position} de {QUESTIONS_PER_DAY}
         </p>
         <Countdown
-          seconds={secondsLeft(reading ? question.readingEndsAt : question.endsAt, now)}
+          seconds={seconds}
           label={reading ? 'Lectura' : 'Tiempo para responder'}
           warnAt={reading ? -1 : 10}
         />
@@ -48,6 +59,9 @@ function QuestionScreen({ question, offset, actions }: QuestionScreenProps) {
         accepted={question.accepted}
         onSubmit={actions.submit}
         onSuggest={actions.suggest}
+        onFeedback={(kind) => {
+          playEffect(kind === 'accepted' ? 'accepted' : 'rejected');
+        }}
       />
       <Button
         variant="secondary"
@@ -61,11 +75,38 @@ function QuestionScreen({ question, offset, actions }: QuestionScreenProps) {
   );
 }
 
+/** Mejor rareza encontrada en una pregunta, o null si no acertó nada. */
+function bestTier(reveal: Reveal): Tier | null {
+  return reveal.answers.reduce<Tier | null>(
+    (best, answer) =>
+      best === null || tierPoints(answer.tier) > tierPoints(best) ? answer.tier : best,
+    null,
+  );
+}
+
+/** Sonido de cierre y, después, el de la mejor rareza (distinto para la Reliquia). */
+function useRevealSound(reveal: Reveal | null, position: number | null) {
+  const { playEffect } = useAudio();
+  // Pregunta cuyo revelado ya sonó: suena una vez por pregunta, no en cada render.
+  const played = useRef<number | null>(null);
+  useEffect(() => {
+    if (reveal === null || position === played.current) return;
+    played.current = position;
+    playEffect('close');
+    const best = bestTier(reveal);
+    if (best !== null) playEffect(revealEffect(best), 0.35);
+  }, [reveal, position, playEffect]);
+}
+
 export function PlayPage() {
   const auth = useAuth();
   const api = useGameApi();
   const { view, offset, challengeDate, actions } = useGameMachine(api, auth.status === 'ready');
   const navigate = useNavigate();
+  useRevealSound(
+    view.phase === 'reveal' ? view.revealed.reveal : null,
+    view.phase === 'reveal' ? view.revealed.position : null,
+  );
 
   if (auth.status === 'error') {
     return (
