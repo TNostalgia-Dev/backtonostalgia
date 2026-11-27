@@ -10,6 +10,7 @@ import { Countdown } from '../game/Countdown';
 import { useGameApi } from '../game/gameContext';
 import { QUESTIONS_PER_DAY, type ActiveQuestion } from '../game/machine';
 import { QuestionReveal } from '../game/QuestionReveal';
+import { TravelAnimation } from '../game/TravelAnimation';
 import { useGameMachine, type GameActions } from '../game/useGameMachine';
 
 interface QuestionScreenProps {
@@ -63,14 +64,8 @@ function QuestionScreen({ question, offset, actions }: QuestionScreenProps) {
 export function PlayPage() {
   const auth = useAuth();
   const api = useGameApi();
-  const { view, offset, actions } = useGameMachine(api, auth.status === 'ready');
+  const { view, offset, challengeDate, actions } = useGameMachine(api, auth.status === 'ready');
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (view.phase === 'travel') {
-      void navigate('/resultados');
-    }
-  }, [view.phase, navigate]);
 
   if (auth.status === 'error') {
     return (
@@ -88,10 +83,20 @@ export function PlayPage() {
   switch (view.phase) {
     case 'loading':
     case 'starting':
-    case 'travel':
       return (
         <Page title="Jugar">
           <p role="status">Cargando…</p>
+        </Page>
+      );
+
+    case 'travel':
+      return (
+        <Page title="Viaje en el tiempo" documentTitle="Jugar">
+          <TravelAnimation
+            fromYear={Number((challengeDate ?? new Date().toISOString()).slice(0, 4))}
+            points={view.totalPoints}
+            onDone={() => void navigate('/resultados')}
+          />
         </Page>
       );
 

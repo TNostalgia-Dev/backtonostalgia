@@ -1,0 +1,175 @@
+import { act, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { formatDuration } from '../game/clock';
+import { GameFailure } from '../game/gameApi';
+import type { DayResults } from '../game/types';
+import { fakeAuthApi } from '../test/fakeAuthApi';
+import { fakeGameApi } from '../test/fakeGameApi';
+import { renderApp } from '../test/renderApp';
+
+function results(overrides: Partial<DayResults> = {}): DayResults {
+  return {
+    challenge_date: '2026-03-12',
+    number: 12,
+    provisional: false,
+    completed_at: '2026-03-12T09:05:00Z',
+    total_points: 45,
+    questions: [
+      {
+        position: 1,
+        prompt: 'Frutas',
+        points: 12,
+        reliquia: 'Azufaifa',
+        answers: [
+          { label: 'Kiwi', tier: 'ayer', points: 2, percent: 40 },
+          { label: 'Azufaifa', tier: 'reliquia', points: 10, percent: 3 },
+        ],
+      },
+      { position: 2, prompt: 'Colores', points: 0, reliquia: 'Bermellón', answers: [] },
+      {
+        position: 3,
+        prompt: 'Profesiones',
+        points: 33,
+        reliquia: 'Afilador',
+        answers: [{ label: 'Juez', tier: 'vintage', points: 5, percent: 10 }],
+      },
+    ],
+    ...overrides,
+  };
+}
+
+function renderResults(dayResults: DayResults | null) {
+  const game = fakeGameApi();
+  game.getDayResults.mockResolvedValue(dayResults);
+  renderApp('/resultados', fakeAuthApi(), game);
+  return game;
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  // 2030-03-12 09:00 UTC; el siguiente reto (fakeGameApi) es a las 08:00 UTC del día 13.
+  vi.setSystemTime(new Date('2030-03-12T09:00:00Z'));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  delete document.documentElement.dataset.era;
+});
+
+describe('ResultsPage', () => {
+  it('muestra el año de destino y los años retrocedidos', async () => {
+    renderResults(results());
+    expect(await screen.findByLabelText('Has viajado a 1981')).toHaveTextContent('1981');
+    expect(screen.getByText('Has retrocedido 45 años.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Reto #12' })).toBeInTheDocument();
+  });
+
+  it('usa el tema de la época del año de destino', async () => {
+    renderResults(results());
+    await screen.findByLabelText('Has viajado a 1981');
+    expect(document.documentElement.dataset.era).toBe('1980s');
+    expect(screen.getByText('Años 80')).toBeInTheDocument();
+  });
+
+  it('quita el tema al salir de la pantalla', async () => {
+    renderResults(results());
+    await screen.findByLabelText('Has viajado a 1981');
+    await userEvent.click(screen.getByRole('link', { name: 'Privacidad' }));
+    expect(document.documentElement.dataset.era).toBeUndefined();
+  });
+
+  it('muestra curiosidades del año de destino con su fuente', async () => {
+    renderResults(results({ total_points: 34 }));
+    const section = (await screen.findByRole('heading', { name: 'Qué pasaba en 1992' }))
+      .parentElement!;
+    expect(section).toHaveTextContent('Barcelona');
+    expect(within(section).getAllByRole('link', { name: 'Fuente' })[0]).toHaveAttribute(
+      'href',
+      'https://es.wikipedia.org/wiki/1992',
+    );
+  });
+
+  it('muestra el desglose por pregunta con la rareza de cada respuesta', async () => {
+    renderResults(results());
+    const breakdown = await screen.findByRole('list', { name: 'Desglose por pregunta' });
+    expect(screen.getByRole('heading', { name: 'Tu partida: 45 puntos' })).toBeInTheDocument();
+    const items = within(breakdown)
+      .getAllByRole('listitem')
+      .filter((li) => li.parentElement === breakdown);
+    expect(items[0]).toHaveTextContent('1. Frutas+12');
+    expect(items[0]).toHaveTextContent('Azufaifa Reliquia · +10');
+    expect(items[1]).toHaveTextContent('Sin respuestas · La Reliquia era Bermellón');
+  });
+
+  it('con 0 puntos se queda en el presente', async () => {
+    renderResults(results({ total_points: 0 }));
+    expect(await screen.findByLabelText('Has viajado a 2026')).toBeInTheDocument();
+    expect(screen.getByText('Te has quedado en el presente.')).toBeInTheDocument();
+  });
+
+  it('avisa al llegar al límite de 1850 y muestra los años reales', async () => {
+    renderResults(results({ total_points: 200 }));
+    expect(await screen.findByLabelText('Has viajado a 1850')).toBeInTheDocument();
+    expect(screen.getByText('Has retrocedido 200 años.')).toBeInTheDocument();
+    expect(screen.getByText(/Has llegado al límite del viaje/)).toHaveTextContent('1850');
+    expect(document.documentElement.dataset.era).toBe('1850-1899');
+  });
+
+  it('muestra la cuenta atrás hasta el siguiente reto', async () => {
+    renderResults(results());
+    expect(await screen.findByRole('timer')).toHaveTextContent('23 h 00 min 00 s');
+  });
+
+  it('cuando llega la hora, ofrece jugar el reto nuevo', async () => {
+    renderResults(results());
+    await screen.findByRole('timer');
+    await act(() => vi.advanceTimersByTimeAsync(23 * 3600 * 1000 + 1000));
+    expect(screen.getByText('¡Ya hay un reto nuevo!')).toBeInTheDocument();
+  });
+
+  it('sin partida, invita a jugar', async () => {
+    renderResults(null);
+    expect(await screen.findByText('Todavía no has jugado el reto de hoy.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Jugar' })).toHaveAttribute('href', '/jugar');
+  });
+
+  it('con la partida a medias, invita a terminarla', async () => {
+    renderResults(results({ completed_at: null, total_points: null }));
+    expect(
+      await screen.findByText('Termina las tres preguntas para viajar en el tiempo.'),
+    ).toBeInTheDocument();
+  });
+
+  it('si falla, permite reintentar', async () => {
+    const game = fakeGameApi();
+    game.getDayResults.mockRejectedValueOnce(
+      new GameFailure('Tu sesión ha caducado. Recarga la página.'),
+    );
+    game.getDayResults.mockResolvedValue(results());
+    renderApp('/resultados', fakeAuthApi(), game);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Tu sesión ha caducado');
+    await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+    expect(await screen.findByLabelText('Has viajado a 1981')).toBeInTheDocument();
+  });
+
+  it('un error inesperado muestra un mensaje genérico', async () => {
+    const game = fakeGameApi();
+    game.getToday.mockRejectedValueOnce(new Error('red'));
+    renderApp('/resultados', fakeAuthApi(), game);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No se han podido cargar tus resultados.',
+    );
+  });
+});
+
+describe('formatDuration', () => {
+  it.each([
+    [5 * 3600_000 + 3 * 60_000 + 9000, '5 h 03 min 09 s'],
+    [4 * 60_000 + 5000, '4 min 05 s'],
+    [0, '0 min 00 s'],
+    [-5000, '0 min 00 s'],
+  ])('%i ms → %s', (ms, text) => {
+    expect(formatDuration(ms)).toBe(text);
+  });
+});

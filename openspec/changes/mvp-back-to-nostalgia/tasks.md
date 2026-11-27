@@ -59,9 +59,9 @@
 
 ## 8. Revelado y viaje en el tiempo
 
-- [ ] 8.1 Revelado por pregunta (nivel, puntos, Reliquia destacada o mostrada), con tests de componentes
-- [ ] 8.2 Animación del contador de años y paso a la pantalla final, respetando `prefers-reduced-motion`, verificada con Playwright
-- [ ] 8.3 Pantalla final con el tema de época, las curiosidades del año, el desglose, el límite de 1850 y la cuenta atrás al siguiente reto, con tests de componentes
+- [x] 8.1 Revelado por pregunta (nivel, puntos, Reliquia destacada o mostrada), con tests de componentes
+- [x] 8.2 Animación del contador de años y paso a la pantalla final, respetando `prefers-reduced-motion`, verificada con Playwright
+- [x] 8.3 Pantalla final con el tema de época, las curiosidades del año, el desglose, el límite de 1850 y la cuenta atrás al siguiente reto, con tests de componentes
 
 ## 9. Progreso y compartir
 

@@ -84,8 +84,9 @@ describe('PlayPage', () => {
 
     // "Terminar" antes de tiempo
     await user.click(screen.getByRole('button', { name: 'Terminar' }));
-    expect(await screen.findByText('12 puntos')).toBeInTheDocument();
-    expect(screen.getByText(/¡Encontraste la Reliquia/)).toHaveTextContent('Azufaifa');
+    expect(await screen.findByLabelText('Total de la pregunta: 12 puntos')).toBeInTheDocument();
+    expect(screen.getByText('¡Encontraste la Reliquia!')).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Tus respuestas' })).toHaveTextContent('Azufaifa');
 
     // La pregunta 2 no empieza hasta pulsar "Siguiente"
     await wait(10_000);
@@ -94,19 +95,22 @@ describe('PlayPage', () => {
     expect(await screen.findByRole('heading', { level: 2, name: 'Colores' })).toBeInTheDocument();
     await wait(3000);
     await user.click(screen.getByRole('button', { name: 'Terminar' }));
-    expect(await screen.findByText('0 puntos')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Total de la pregunta: 0 puntos')).toBeInTheDocument();
     expect(screen.getByText(/La Reliquia era/)).toHaveTextContent('Bermellón');
 
     await user.click(screen.getByRole('button', { name: 'Siguiente' }));
     await wait(3000);
     await user.type(input(), 'juez{Enter}');
     await user.click(screen.getByRole('button', { name: 'Terminar' }));
-    expect(await screen.findByText('5 puntos')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Total de la pregunta: 5 puntos')).toBeInTheDocument();
 
+    // 12 + 0 + 5 = 17 puntos: de 2030 a 2013.
     await user.click(screen.getByRole('button', { name: 'Viajar' }));
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Resultados' }),
+      screen.getByRole('heading', { level: 1, name: 'Viaje en el tiempo' }),
     ).toBeInTheDocument();
+    await wait(4000);
+    expect(await screen.findByLabelText('Has viajado a 2013')).toBeInTheDocument();
   });
 
   it('al acabarse el tiempo, la pregunta se cierra sola', async () => {
@@ -115,7 +119,7 @@ describe('PlayPage', () => {
     await user.type(input(), 'manzana{Enter}');
     await wait(60_000);
     expect(game.finishQuestion).toHaveBeenCalledOnce();
-    expect(await screen.findByText('1 punto')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Total de la pregunta: 1 puntos')).toBeInTheDocument();
   });
 
   it('si una respuesta llega tarde, la pregunta se cierra', async () => {
@@ -154,7 +158,7 @@ describe('PlayPage', () => {
     await wait(5 * 60_000);
     renderApp('/jugar', fakeAuthApi(), game);
 
-    expect(await screen.findByText('3 puntos')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Total de la pregunta: 3 puntos')).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Tus respuestas' })).toHaveTextContent('Higo');
     expect(screen.getByRole('button', { name: 'Siguiente' })).toBeInTheDocument();
   });

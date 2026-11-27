@@ -3,7 +3,14 @@
 import { vi } from 'vitest';
 import { normalize } from '../domain/normalize';
 import type { Tier } from '../domain/tiers';
-import type { AttemptState, GameApi, QuestionState, Reveal, Today } from '../game/types';
+import type {
+  AttemptState,
+  DayResults,
+  GameApi,
+  QuestionState,
+  Reveal,
+  Today,
+} from '../game/types';
 
 const READING_MS = 3000;
 const ANSWER_MS = 60_000;
@@ -206,6 +213,32 @@ export function fakeGameApi(options: { available?: boolean; number?: number } = 
           total_points: completedAt === null ? null : total(),
         },
       });
+    }),
+
+    getDayResults: vi.fn<GameApi['getDayResults']>(() => {
+      closeExpired();
+      if (attempts.length === 0) return Promise.resolve(null);
+      const results: DayResults = {
+        challenge_date: '2030-03-12',
+        number: options.number ?? 12,
+        provisional: true,
+        completed_at: completedAt === null ? null : iso(completedAt),
+        total_points: completedAt === null ? null : total(),
+        questions: attempts
+          .filter((a) => a.closedAt !== null)
+          .map((a) => {
+            const r = reveal(a);
+            return {
+              position: a.position,
+              prompt: question(a.position).prompt,
+              points: r.points,
+              reliquia: r.reliquia,
+              // Un solo jugador: el 100 % dio cada una de sus respuestas.
+              answers: r.answers.map((answer) => ({ ...answer, percent: 100 })),
+            };
+          }),
+      };
+      return Promise.resolve(results);
     }),
   } satisfies GameApi;
 
