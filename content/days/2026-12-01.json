@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Profesiones",
+      "answers": [
+        {
+          "label": "Médico",
+          "tier": "siempre"
+        },
+        {
+          "label": "Profesor",
+          "tier": "siempre"
+        },
+        {
+          "label": "Abogado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bombero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Policía",
+          "tier": "siempre"
+        },
+        {
+          "label": "Enfermero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ingeniero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cocinero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Arquitecto",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fontanero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Electricista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Panadero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Peluquero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dentista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Veterinario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Carpintero",
+          "tier": "retro"
+        },
+        {
+          "label": "Albañil",
+          "tier": "retro"
+        },
+        {
+          "label": "Periodista",
+          "tier": "retro"
+        },
+        {
+          "label": "Farmacéutico",
+          "tier": "retro"
+        },
+        {
+          "label": "Piloto",
+          "tier": "retro"
+        },
+        {
+          "label": "Notario",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cartero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pescador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Astronauta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Juez",
+          "tier": "vintage"
+        },
+        {
+          "label": "Afilador",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Refrescos y bebidas de tu infancia",
+      "answers": [
+        {
+          "label": "Coca-Cola",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fanta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pepsi",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sprite",
+          "tier": "siempre"
+        },
+        {
+          "label": "Kas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nestea",
+          "tier": "siempre"
+        },
+        {
+          "label": "Aquarius",
+          "tier": "siempre"
+        },
+        {
+          "label": "Trina",
+          "tier": "siempre"
+        },
+        {
+          "label": "Seven Up",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cacaolat",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bitter Kas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Schweppes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mirinda",
+          "tier": "ayer"
+        },
+        {
+          "label": "La Casera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sunny Delight",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tang",
+          "tier": "retro"
+        },
+        {
+          "label": "Zumosol",
+          "tier": "retro"
+        },
+        {
+          "label": "Fruco",
+          "tier": "retro"
+        },
+        {
+          "label": "Cola Cao",
+          "tier": "retro"
+        },
+        {
+          "label": "Clipper",
+          "tier": "retro"
+        },
+        {
+          "label": "Tab",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bifrutas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pepsi Twist",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mosto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Champín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Agua de Seltz",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que encuentras en la playa",
+      "answers": [
+        {
+          "label": "Arena",
+          "tier": "siempre"
+        },
+        {
+          "label": "Toalla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sombrilla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Conchas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Olas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Crema solar",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bañador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chanclas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Socorrista",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cubo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pala",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gaviotas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Medusas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chiringuito",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hamaca",
+          "tier": "ayer"
+        },
+        {
+          "label": "Castillo de arena",
+          "tier": "retro"
+        },
+        {
+          "label": "Algas",
+          "tier": "retro"
+        },
+        {
+          "label": "Cangrejo",
+          "tier": "retro"
+        },
+        {
+          "label": "Nevera portátil",
+          "tier": "retro"
+        },
+        {
+          "label": "Pelota",
+          "tier": "retro"
+        },
+        {
+          "label": "Faro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rastrillo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Colchoneta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estrella de mar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Barca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caballito de mar",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

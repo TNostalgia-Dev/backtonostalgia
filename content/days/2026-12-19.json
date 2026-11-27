@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que se llevan en una maleta de viaje",
+      "answers": [
+        {
+          "label": "Ropa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pijama",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cepillo de dientes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Zapatos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bañador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cargador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Neceser",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ropa interior",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calcetines",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pasaporte",
+          "tier": "ayer"
+        },
+        {
+          "label": "Toalla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gafas de sol",
+          "tier": "ayer"
+        },
+        {
+          "label": "Libro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Crema solar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chaqueta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Adaptador de enchufe",
+          "tier": "retro"
+        },
+        {
+          "label": "Paraguas",
+          "tier": "retro"
+        },
+        {
+          "label": "Botiquín",
+          "tier": "retro"
+        },
+        {
+          "label": "Secador",
+          "tier": "retro"
+        },
+        {
+          "label": "Guía de viaje",
+          "tier": "retro"
+        },
+        {
+          "label": "Plancha de viaje",
+          "tier": "vintage"
+        },
+        {
+          "label": "Candado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Almohada cervical",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cámara de fotos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diario",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cheques de viaje",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Desayunos y meriendas de tu infancia",
+      "answers": [
+        {
+          "label": "Cola Cao",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nesquik",
+          "tier": "siempre"
+        },
+        {
+          "label": "Galletas María",
+          "tier": "siempre"
+        },
+        {
+          "label": "Choco Krispies",
+          "tier": "siempre"
+        },
+        {
+          "label": "Corn Flakes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tostadas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Magdalenas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nocilla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Zumo de naranja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Donuts",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bollycao",
+          "tier": "ayer"
+        },
+        {
+          "label": "Phoskitos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tigretón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pantera Rosa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chocapic",
+          "tier": "ayer"
+        },
+        {
+          "label": "Frosties",
+          "tier": "retro"
+        },
+        {
+          "label": "Galletas Príncipe",
+          "tier": "retro"
+        },
+        {
+          "label": "Tostarica",
+          "tier": "retro"
+        },
+        {
+          "label": "Bimbo",
+          "tier": "retro"
+        },
+        {
+          "label": "Weetabix",
+          "tier": "retro"
+        },
+        {
+          "label": "Pan con aceite",
+          "tier": "vintage"
+        },
+        {
+          "label": "Leche en polvo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sobao pasiego",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ensaimada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Miel",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pan con vino y azúcar",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que hay en un taller mecánico",
+      "answers": [
+        {
+          "label": "Herramientas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Coches",
+          "tier": "siempre"
+        },
+        {
+          "label": "Llave inglesa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gato hidráulico",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ruedas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Aceite",
+          "tier": "siempre"
+        },
+        {
+          "label": "Grasa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mecánicos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Elevador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Destornillador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Martillo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Neumáticos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Batería",
+          "tier": "ayer"
+        },
+        {
+          "label": "Compresor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mono de trabajo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calendario",
+          "tier": "retro"
+        },
+        {
+          "label": "Foso",
+          "tier": "retro"
+        },
+        {
+          "label": "Radio",
+          "tier": "retro"
+        },
+        {
+          "label": "Trapo",
+          "tier": "retro"
+        },
+        {
+          "label": "Alicates",
+          "tier": "retro"
+        },
+        {
+          "label": "Bujías",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carburador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Manómetro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Soldador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Banco de trabajo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Manivela",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

@@ -209,6 +209,10 @@ export type Database = {
       bn_normalize: { Args: { input: string }; Returns: string };
       challenge_date_at: { Args: { ts: string }; Returns: string };
       challenge_day_start: { Args: { d: string }; Returns: string };
+      content_upsert_day: {
+        Args: { p_date: string; p_number: number; p_questions: Json };
+        Returns: string;
+      };
       current_challenge_date: { Args: Record<PropertyKey, never>; Returns: string };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       finish_question: { Args: { p_attempt_id: number }; Returns: Json };

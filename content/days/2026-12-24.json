@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Monumentos y lugares famosos de España",
+      "answers": [
+        {
+          "label": "Sagrada Familia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Alhambra",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mezquita de Córdoba",
+          "tier": "siempre"
+        },
+        {
+          "label": "Acueducto de Segovia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Puerta de Alcalá",
+          "tier": "siempre"
+        },
+        {
+          "label": "Giralda",
+          "tier": "siempre"
+        },
+        {
+          "label": "Museo del Prado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Catedral de Santiago",
+          "tier": "siempre"
+        },
+        {
+          "label": "Guggenheim",
+          "tier": "siempre"
+        },
+        {
+          "label": "Park Güell",
+          "tier": "ayer"
+        },
+        {
+          "label": "Torre de Hércules",
+          "tier": "ayer"
+        },
+        {
+          "label": "Plaza Mayor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Palacio Real",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ciudad de las Artes y las Ciencias",
+          "tier": "ayer"
+        },
+        {
+          "label": "Teide",
+          "tier": "ayer"
+        },
+        {
+          "label": "Torre del Oro",
+          "tier": "retro"
+        },
+        {
+          "label": "Casa Batlló",
+          "tier": "retro"
+        },
+        {
+          "label": "Muralla de Ávila",
+          "tier": "retro"
+        },
+        {
+          "label": "Monasterio de El Escorial",
+          "tier": "retro"
+        },
+        {
+          "label": "Cibeles",
+          "tier": "retro"
+        },
+        {
+          "label": "Teatro romano de Mérida",
+          "tier": "vintage"
+        },
+        {
+          "label": "Puente Nuevo de Ronda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Castillo de Loarre",
+          "tier": "vintage"
+        },
+        {
+          "label": "Catedral de Burgos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Las Médulas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ciudad Encantada",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas de los años 2000",
+      "answers": [
+        {
+          "label": "Messenger",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tuenti",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fotolog",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nokia 3310",
+          "tier": "siempre"
+        },
+        {
+          "label": "iPod",
+          "tier": "siempre"
+        },
+        {
+          "label": "MP3",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gran Hermano",
+          "tier": "siempre"
+        },
+        {
+          "label": "Operación Triunfo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pendrive",
+          "tier": "siempre"
+        },
+        {
+          "label": "Politonos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bluetooth",
+          "tier": "ayer"
+        },
+        {
+          "label": "Emoticonos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Webcam",
+          "tier": "ayer"
+        },
+        {
+          "label": "PSP",
+          "tier": "ayer"
+        },
+        {
+          "label": "Crocs",
+          "tier": "ayer"
+        },
+        {
+          "label": "Myspace",
+          "tier": "retro"
+        },
+        {
+          "label": "Zumbido",
+          "tier": "retro"
+        },
+        {
+          "label": "Módem",
+          "tier": "retro"
+        },
+        {
+          "label": "DVD",
+          "tier": "retro"
+        },
+        {
+          "label": "Jamba",
+          "tier": "retro"
+        },
+        {
+          "label": "eMule",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ares",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kazaa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Napster",
+          "tier": "vintage"
+        },
+        {
+          "label": "Winamp",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fondo de Windows XP",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se pueden atar",
+      "answers": [
+        {
+          "label": "Cordones",
+          "tier": "siempre"
+        },
+        {
+          "label": "Zapatos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Corbata",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pelo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Perro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Barco",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lazo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cuerda",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bolsa de basura",
+          "tier": "siempre"
+        },
+        {
+          "label": "Globo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Caballo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Paquete",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cinturón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bufanda",
+          "tier": "ayer"
+        },
+        {
+          "label": "Delantal",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cabos",
+          "tier": "retro"
+        },
+        {
+          "label": "Hamaca",
+          "tier": "retro"
+        },
+        {
+          "label": "Pañuelo",
+          "tier": "retro"
+        },
+        {
+          "label": "Saco",
+          "tier": "retro"
+        },
+        {
+          "label": "Cabra",
+          "tier": "retro"
+        },
+        {
+          "label": "Corsé",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gavilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fardo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tienda de campaña",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cabos sueltos",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que hay en un hotel",
+      "answers": [
+        {
+          "label": "Habitaciones",
+          "tier": "siempre"
+        },
+        {
+          "label": "Recepción",
+          "tier": "siempre"
+        },
+        {
+          "label": "Camas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ascensor",
+          "tier": "siempre"
+        },
+        {
+          "label": "Piscina",
+          "tier": "siempre"
+        },
+        {
+          "label": "Toallas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Desayuno",
+          "tier": "siempre"
+        },
+        {
+          "label": "Llaves",
+          "tier": "siempre"
+        },
+        {
+          "label": "Wifi",
+          "tier": "siempre"
+        },
+        {
+          "label": "Minibar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Restaurante",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gimnasio",
+          "tier": "ayer"
+        },
+        {
+          "label": "Spa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Caja fuerte",
+          "tier": "ayer"
+        },
+        {
+          "label": "Albornoz",
+          "tier": "ayer"
+        },
+        {
+          "label": "Servicio de habitaciones",
+          "tier": "retro"
+        },
+        {
+          "label": "Champú pequeño",
+          "tier": "retro"
+        },
+        {
+          "label": "Conserje",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartel de no molestar",
+          "tier": "retro"
+        },
+        {
+          "label": "Botones",
+          "tier": "retro"
+        },
+        {
+          "label": "Portero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ascensorista",
+          "tier": "vintage"
+        },
+        {
+          "label": "Libro de reclamaciones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Máquina de hielo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Biblia en la mesilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gorro de ducha",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Juegos de mesa",
+      "answers": [
+        {
+          "label": "Parchís",
+          "tier": "siempre"
+        },
+        {
+          "label": "Monopoly",
+          "tier": "siempre"
+        },
+        {
+          "label": "Oca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ajedrez",
+          "tier": "siempre"
+        },
+        {
+          "label": "Trivial",
+          "tier": "siempre"
+        },
+        {
+          "label": "Damas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cluedo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Uno",
+          "tier": "siempre"
+        },
+        {
+          "label": "Scrabble",
+          "tier": "siempre"
+        },
+        {
+          "label": "Risk",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pictionary",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jenga",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tabú",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dominó",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hundir la flota",
+          "tier": "ayer"
+        },
+        {
+          "label": "Quién es quién",
+          "tier": "retro"
+        },
+        {
+          "label": "Party",
+          "tier": "retro"
+        },
+        {
+          "label": "Conecta 4",
+          "tier": "retro"
+        },
+        {
+          "label": "Tragabolas",
+          "tier": "retro"
+        },
+        {
+          "label": "Mastermind",
+          "tier": "retro"
+        },
+        {
+          "label": "Stratego",
+          "tier": "vintage"
+        },
+        {
+          "label": "Backgammon",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tres en raya",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hotel",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rummikub",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mahjong",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que pican",
+      "answers": [
+        {
+          "label": "Mosquito",
+          "tier": "siempre"
+        },
+        {
+          "label": "Guindilla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Abeja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pimienta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Avispa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ortiga",
+          "tier": "siempre"
+        },
+        {
+          "label": "Wasabi",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chile",
+          "tier": "siempre"
+        },
+        {
+          "label": "Jalapeño",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pulga",
+          "tier": "ayer"
+        },
+        {
+          "label": "Medusa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Escorpión",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mostaza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jersey de lana",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tabasco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pica pica",
+          "tier": "retro"
+        },
+        {
+          "label": "Barba",
+          "tier": "retro"
+        },
+        {
+          "label": "Cactus",
+          "tier": "retro"
+        },
+        {
+          "label": "Hormiga",
+          "tier": "retro"
+        },
+        {
+          "label": "Rábano picante",
+          "tier": "retro"
+        },
+        {
+          "label": "Chinche",
+          "tier": "vintage"
+        },
+        {
+          "label": "Garrapata",
+          "tier": "vintage"
+        },
+        {
+          "label": "Erizo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jengibre",
+          "tier": "vintage"
+        },
+        {
+          "label": "Piojo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Peces",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

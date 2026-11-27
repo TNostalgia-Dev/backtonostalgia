@@ -31,10 +31,10 @@
 
 ## 4. Contenido
 
-- [ ] 4.1 Esquema `zod` del contenido diario y validador `pnpm content:check`, con tests unitarios para el contenido válido y para cada regla rota
-- [ ] 4.2 Generar el contenido de los primeros 30 días (90 preguntas, mezcla de preguntas generales y de nostalgia, ≥25 respuestas por pregunta con rareza) y verificar que `pnpm content:check` pasa
-- [ ] 4.3 Script `pnpm content:push --env dev|prod` (upsert idempotente) y verificar que dos ejecuciones seguidas dejan los mismos datos
-- [ ] 4.4 Generar `src/content/years.json` (1850–2026, 1–3 curiosidades por año con fuente) y un test que comprueba que no falta ningún año
+- [x] 4.1 Esquema `zod` del contenido diario y validador `pnpm content:check`, con tests unitarios para el contenido válido y para cada regla rota
+- [x] 4.2 Generar el contenido de los primeros 30 días (90 preguntas, mezcla de preguntas generales y de nostalgia, ≥25 respuestas por pregunta con rareza) y verificar que `pnpm content:check` pasa
+- [x] 4.3 Script `pnpm content:push --env dev|prod` (upsert idempotente) y verificar que dos ejecuciones seguidas dejan los mismos datos
+- [x] 4.4 Generar `src/content/years.json` (1850–2026, 1–3 curiosidades por año con fuente) y un test que comprueba que no falta ningún año
 
 ## 5. Frontend base y estilo retro
 

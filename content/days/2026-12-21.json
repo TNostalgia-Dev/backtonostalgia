@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que te pones en invierno",
+      "answers": [
+        {
+          "label": "Abrigo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bufanda",
+          "tier": "siempre"
+        },
+        {
+          "label": "Guantes",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gorro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Botas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Jersey",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calcetines gordos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chaqueta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Plumas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Orejeras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Paraguas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chubasquero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pijama de franela",
+          "tier": "ayer"
+        },
+        {
+          "label": "Leotardos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sudadera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Braga de cuello",
+          "tier": "retro"
+        },
+        {
+          "label": "Gabardina",
+          "tier": "retro"
+        },
+        {
+          "label": "Rebeca",
+          "tier": "retro"
+        },
+        {
+          "label": "Zapatillas de casa",
+          "tier": "retro"
+        },
+        {
+          "label": "Camiseta térmica",
+          "tier": "retro"
+        },
+        {
+          "label": "Pasamontañas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Capa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Manguito",
+          "tier": "vintage"
+        },
+        {
+          "label": "Poncho",
+          "tier": "vintage"
+        },
+        {
+          "label": "Trenca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Katiuskas",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que se hacían en un videoclub",
+      "answers": [
+        {
+          "label": "Alquilar películas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Devolver la cinta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rebobinar",
+          "tier": "siempre"
+        },
+        {
+          "label": "Multas por retraso",
+          "tier": "siempre"
+        },
+        {
+          "label": "Carné de socio",
+          "tier": "siempre"
+        },
+        {
+          "label": "Estrenos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Palomitas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Videojuegos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cartelera",
+          "tier": "siempre"
+        },
+        {
+          "label": "Novedades",
+          "tier": "ayer"
+        },
+        {
+          "label": "Elegir por la carátula",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pedir recomendación",
+          "tier": "ayer"
+        },
+        {
+          "label": "Reservar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Películas de terror",
+          "tier": "ayer"
+        },
+        {
+          "label": "VHS",
+          "tier": "ayer"
+        },
+        {
+          "label": "Beta",
+          "tier": "retro"
+        },
+        {
+          "label": "Colas del viernes",
+          "tier": "retro"
+        },
+        {
+          "label": "Cajas vacías",
+          "tier": "retro"
+        },
+        {
+          "label": "Póster de película",
+          "tier": "retro"
+        },
+        {
+          "label": "Caja de chuches",
+          "tier": "retro"
+        },
+        {
+          "label": "Blockbuster",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sección de adultos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alquilar una consola",
+          "tier": "vintage"
+        },
+        {
+          "label": "Revistas de cine",
+          "tier": "vintage"
+        },
+        {
+          "label": "Laserdisc",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rebobinadora",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas verdes",
+      "answers": [
+        {
+          "label": "Hierba",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lechuga",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rana",
+          "tier": "siempre"
+        },
+        {
+          "label": "Árbol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Aceituna",
+          "tier": "siempre"
+        },
+        {
+          "label": "Brócoli",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pepino",
+          "tier": "siempre"
+        },
+        {
+          "label": "Kiwi",
+          "tier": "siempre"
+        },
+        {
+          "label": "Esmeralda",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lima",
+          "tier": "ayer"
+        },
+        {
+          "label": "Semáforo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Guisantes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cocodrilo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Shrek",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hulk",
+          "tier": "ayer"
+        },
+        {
+          "label": "Musgo",
+          "tier": "retro"
+        },
+        {
+          "label": "Alga",
+          "tier": "retro"
+        },
+        {
+          "label": "Dólar",
+          "tier": "retro"
+        },
+        {
+          "label": "Espinacas",
+          "tier": "retro"
+        },
+        {
+          "label": "Loro",
+          "tier": "retro"
+        },
+        {
+          "label": "Absenta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jade",
+          "tier": "vintage"
+        },
+        {
+          "label": "Menta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pistacho",
+          "tier": "vintage"
+        },
+        {
+          "label": "Grillo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rayo verde",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

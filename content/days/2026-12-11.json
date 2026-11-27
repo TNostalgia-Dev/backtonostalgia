@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que se pueden leer",
+      "answers": [
+        {
+          "label": "Libro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Periódico",
+          "tier": "siempre"
+        },
+        {
+          "label": "Revista",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cómic",
+          "tier": "siempre"
+        },
+        {
+          "label": "Carta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mensaje",
+          "tier": "siempre"
+        },
+        {
+          "label": "Novela",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cartel",
+          "tier": "siempre"
+        },
+        {
+          "label": "Correo electrónico",
+          "tier": "siempre"
+        },
+        {
+          "label": "Menú",
+          "tier": "ayer"
+        },
+        {
+          "label": "Etiqueta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Receta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Manual de instrucciones",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mapa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Subtítulos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Poema",
+          "tier": "retro"
+        },
+        {
+          "label": "Diccionario",
+          "tier": "retro"
+        },
+        {
+          "label": "Prospecto",
+          "tier": "retro"
+        },
+        {
+          "label": "Horóscopo",
+          "tier": "retro"
+        },
+        {
+          "label": "Partitura",
+          "tier": "retro"
+        },
+        {
+          "label": "Enciclopedia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Telegrama",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pergamino",
+          "tier": "vintage"
+        },
+        {
+          "label": "Braille",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jeroglífico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Labios",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas de la oficina de los 90",
+      "answers": [
+        {
+          "label": "Fax",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fotocopiadora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Grapadora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Máquina de escribir",
+          "tier": "siempre"
+        },
+        {
+          "label": "Disquete",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ordenador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Teléfono",
+          "tier": "siempre"
+        },
+        {
+          "label": "Archivador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calculadora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Post-it",
+          "tier": "ayer"
+        },
+        {
+          "label": "Impresora matricial",
+          "tier": "ayer"
+        },
+        {
+          "label": "Agenda de papel",
+          "tier": "ayer"
+        },
+        {
+          "label": "Busca",
+          "tier": "ayer"
+        },
+        {
+          "label": "Típex",
+          "tier": "ayer"
+        },
+        {
+          "label": "Clips",
+          "tier": "ayer"
+        },
+        {
+          "label": "Monitor de tubo",
+          "tier": "retro"
+        },
+        {
+          "label": "Rolodex",
+          "tier": "retro"
+        },
+        {
+          "label": "Papel continuo",
+          "tier": "retro"
+        },
+        {
+          "label": "Perforadora",
+          "tier": "retro"
+        },
+        {
+          "label": "Fluorescentes",
+          "tier": "retro"
+        },
+        {
+          "label": "Ceniceros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Télex",
+          "tier": "vintage"
+        },
+        {
+          "label": "Microfichas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Papel de calco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dictáfono",
+          "tier": "vintage"
+        },
+        {
+          "label": "Reloj de fichar",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que tienen alas",
+      "answers": [
+        {
+          "label": "Pájaro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Avión",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mariposa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ángel",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mosca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Abeja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Murciélago",
+          "tier": "siempre"
+        },
+        {
+          "label": "Dragón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gallina",
+          "tier": "siempre"
+        },
+        {
+          "label": "Avispa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mosquito",
+          "tier": "ayer"
+        },
+        {
+          "label": "Libélula",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hada",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pato",
+          "tier": "ayer"
+        },
+        {
+          "label": "Paloma",
+          "tier": "ayer"
+        },
+        {
+          "label": "Avestruz",
+          "tier": "retro"
+        },
+        {
+          "label": "Pingüino",
+          "tier": "retro"
+        },
+        {
+          "label": "Cupido",
+          "tier": "retro"
+        },
+        {
+          "label": "Planeador",
+          "tier": "retro"
+        },
+        {
+          "label": "Polilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Escarabajo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Grifo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pegaso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mariquita",
+          "tier": "vintage"
+        },
+        {
+          "label": "Saltamontes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nariz",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

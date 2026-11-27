@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Comidas típicas españolas",
+      "answers": [
+        {
+          "label": "Paella",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tortilla de patatas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gazpacho",
+          "tier": "siempre"
+        },
+        {
+          "label": "Jamón",
+          "tier": "siempre"
+        },
+        {
+          "label": "Croquetas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cocido",
+          "tier": "siempre"
+        },
+        {
+          "label": "Churros",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fabada",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pulpo a la gallega",
+          "tier": "siempre"
+        },
+        {
+          "label": "Patatas bravas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Salmorejo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calamares",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pisto",
+          "tier": "ayer"
+        },
+        {
+          "label": "Migas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lentejas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Callos",
+          "tier": "retro"
+        },
+        {
+          "label": "Pimientos de Padrón",
+          "tier": "retro"
+        },
+        {
+          "label": "Crema catalana",
+          "tier": "retro"
+        },
+        {
+          "label": "Ensaladilla rusa",
+          "tier": "retro"
+        },
+        {
+          "label": "Torrijas",
+          "tier": "retro"
+        },
+        {
+          "label": "Escalivada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pote gallego",
+          "tier": "vintage"
+        },
+        {
+          "label": "Porra antequerana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Michirones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ajoblanco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Zarangollo",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que coleccionabas de pequeño",
+      "answers": [
+        {
+          "label": "Cromos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tazos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sellos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Canicas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Chapas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Monedas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pegatinas",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cartas Pokémon",
+          "tier": "siempre"
+        },
+        {
+          "label": "Muñecos",
+          "tier": "siempre"
+        },
+        {
+          "label": "Gomas de borrar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Postales",
+          "tier": "ayer"
+        },
+        {
+          "label": "Llaveros",
+          "tier": "ayer"
+        },
+        {
+          "label": "Piedras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Conchas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cómics",
+          "tier": "ayer"
+        },
+        {
+          "label": "Servilletas",
+          "tier": "retro"
+        },
+        {
+          "label": "Papeles de carta",
+          "tier": "retro"
+        },
+        {
+          "label": "Calendarios de bolsillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Figuras de Kinder",
+          "tier": "retro"
+        },
+        {
+          "label": "Pins",
+          "tier": "retro"
+        },
+        {
+          "label": "Cajas de cerillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Billetes antiguos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Posavasos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hojas secas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Minerales",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vitolas",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que tienen teclas",
+      "answers": [
+        {
+          "label": "Teclado",
+          "tier": "siempre"
+        },
+        {
+          "label": "Piano",
+          "tier": "siempre"
+        },
+        {
+          "label": "Móvil",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calculadora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mando a distancia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ordenador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Máquina de escribir",
+          "tier": "siempre"
+        },
+        {
+          "label": "Portátil",
+          "tier": "siempre"
+        },
+        {
+          "label": "Teléfono",
+          "tier": "siempre"
+        },
+        {
+          "label": "Acordeón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cajero automático",
+          "tier": "ayer"
+        },
+        {
+          "label": "Microondas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ascensor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Órgano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sintetizador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Caja registradora",
+          "tier": "retro"
+        },
+        {
+          "label": "Telefonillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Datáfono",
+          "tier": "retro"
+        },
+        {
+          "label": "Consola",
+          "tier": "retro"
+        },
+        {
+          "label": "Fax",
+          "tier": "retro"
+        },
+        {
+          "label": "Clavicordio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Clavecín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Celesta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Telégrafo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Teletipo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Enigma",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

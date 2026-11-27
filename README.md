@@ -33,6 +33,8 @@ La especificación completa está en [`openspec/changes/mvp-back-to-nostalgia/`]
 | `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones   |
 | `pnpm db:test`                 | Tests pgTAP de `supabase/tests/`                      |
 | `pnpm db:types`                | Regenera `src/api/database.types.ts`                  |
+| `pnpm content:check`           | Valida `content/days/*.json`                          |
+| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`)          |
 | `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000     |
 | `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate       |
 

@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Partes del cuerpo humano",
+      "answers": [
+        {
+          "label": "Cabeza",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mano",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pie",
+          "tier": "siempre"
+        },
+        {
+          "label": "Brazo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pierna",
+          "tier": "siempre"
+        },
+        {
+          "label": "Ojo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Nariz",
+          "tier": "siempre"
+        },
+        {
+          "label": "Boca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Oreja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Rodilla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Codo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hombro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dedo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cuello",
+          "tier": "ayer"
+        },
+        {
+          "label": "Espalda",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tobillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Muñeca",
+          "tier": "retro"
+        },
+        {
+          "label": "Ombligo",
+          "tier": "retro"
+        },
+        {
+          "label": "Ceja",
+          "tier": "retro"
+        },
+        {
+          "label": "Pestaña",
+          "tier": "retro"
+        },
+        {
+          "label": "Clavícula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esternón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cadera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nuca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Axila",
+          "tier": "vintage"
+        },
+        {
+          "label": "Úvula",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que había en casa de tus abuelos",
+      "answers": [
+        {
+          "label": "Brasero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mesa camilla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tapete de ganchillo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Figuritas de porcelana",
+          "tier": "siempre"
+        },
+        {
+          "label": "Radio",
+          "tier": "siempre"
+        },
+        {
+          "label": "Reloj de pared",
+          "tier": "siempre"
+        },
+        {
+          "label": "Máquina de coser",
+          "tier": "siempre"
+        },
+        {
+          "label": "Botijo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mecedora",
+          "tier": "siempre"
+        },
+        {
+          "label": "Calendario de santos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Televisor de tubo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Enciclopedia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Teléfono de rueda",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bote de caramelos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cuadro de la Última Cena",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tocadiscos",
+          "tier": "retro"
+        },
+        {
+          "label": "Muñeca flamenca",
+          "tier": "retro"
+        },
+        {
+          "label": "Lata de galletas",
+          "tier": "retro"
+        },
+        {
+          "label": "Barómetro",
+          "tier": "retro"
+        },
+        {
+          "label": "Ceniceros",
+          "tier": "retro"
+        },
+        {
+          "label": "Escupidera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plancha de carbón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Quinqué",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cocina de leña",
+          "tier": "vintage"
+        },
+        {
+          "label": "Molinillo de café",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pianola",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que vuelan",
+      "answers": [
+        {
+          "label": "Pájaro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Avión",
+          "tier": "siempre"
+        },
+        {
+          "label": "Helicóptero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mosca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mariposa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Cometa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Dron",
+          "tier": "siempre"
+        },
+        {
+          "label": "Abeja",
+          "tier": "siempre"
+        },
+        {
+          "label": "Globo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Avioneta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Murciélago",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mosquito",
+          "tier": "ayer"
+        },
+        {
+          "label": "Paloma",
+          "tier": "ayer"
+        },
+        {
+          "label": "Águila",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cohete",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hoja",
+          "tier": "retro"
+        },
+        {
+          "label": "Planeador",
+          "tier": "retro"
+        },
+        {
+          "label": "Parapente",
+          "tier": "retro"
+        },
+        {
+          "label": "Libélula",
+          "tier": "retro"
+        },
+        {
+          "label": "Avispa",
+          "tier": "retro"
+        },
+        {
+          "label": "Zepelín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ala delta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Boomerang",
+          "tier": "vintage"
+        },
+        {
+          "label": "Avión de papel",
+          "tier": "vintage"
+        },
+        {
+          "label": "Polilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pez volador",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}

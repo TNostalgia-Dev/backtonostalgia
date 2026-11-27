@@ -1,0 +1,331 @@
+{
+  "questions": [
+    {
+      "prompt": "Ciudades de España",
+      "answers": [
+        {
+          "label": "Madrid",
+          "tier": "siempre"
+        },
+        {
+          "label": "Barcelona",
+          "tier": "siempre"
+        },
+        {
+          "label": "Valencia",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sevilla",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bilbao",
+          "tier": "siempre"
+        },
+        {
+          "label": "Málaga",
+          "tier": "siempre"
+        },
+        {
+          "label": "Zaragoza",
+          "tier": "siempre"
+        },
+        {
+          "label": "Granada",
+          "tier": "siempre"
+        },
+        {
+          "label": "Salamanca",
+          "tier": "siempre"
+        },
+        {
+          "label": "Córdoba",
+          "tier": "ayer"
+        },
+        {
+          "label": "Toledo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Santander",
+          "tier": "ayer"
+        },
+        {
+          "label": "Alicante",
+          "tier": "ayer"
+        },
+        {
+          "label": "San Sebastián",
+          "tier": "ayer"
+        },
+        {
+          "label": "Valladolid",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cádiz",
+          "tier": "retro"
+        },
+        {
+          "label": "Oviedo",
+          "tier": "retro"
+        },
+        {
+          "label": "Murcia",
+          "tier": "retro"
+        },
+        {
+          "label": "Burgos",
+          "tier": "retro"
+        },
+        {
+          "label": "León",
+          "tier": "retro"
+        },
+        {
+          "label": "Soria",
+          "tier": "vintage"
+        },
+        {
+          "label": "Teruel",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cuenca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Zamora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ávila",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mondoñedo",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas típicas de los veranos de tu infancia",
+      "answers": [
+        {
+          "label": "Piscina",
+          "tier": "siempre"
+        },
+        {
+          "label": "Playa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Helados",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bicicleta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Vacaciones",
+          "tier": "siempre"
+        },
+        {
+          "label": "Pueblo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Siesta",
+          "tier": "siempre"
+        },
+        {
+          "label": "Fiestas del pueblo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Vacaciones Santillana",
+          "tier": "siempre"
+        },
+        {
+          "label": "Verbena",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mosquitos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Campamento",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chanclas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Polos de hielo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cine de verano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Colchoneta",
+          "tier": "retro"
+        },
+        {
+          "label": "Sandía",
+          "tier": "retro"
+        },
+        {
+          "label": "Grillos",
+          "tier": "retro"
+        },
+        {
+          "label": "Tortilla en la playa",
+          "tier": "retro"
+        },
+        {
+          "label": "Granizado",
+          "tier": "retro"
+        },
+        {
+          "label": "Abanico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Botijo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Toldo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Petanca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sombrero de paja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Seiscientos",
+          "tier": "reliquia"
+        }
+      ]
+    },
+    {
+      "prompt": "Cosas que hacen ruido",
+      "answers": [
+        {
+          "label": "Despertador",
+          "tier": "siempre"
+        },
+        {
+          "label": "Moto",
+          "tier": "siempre"
+        },
+        {
+          "label": "Perro",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sirena",
+          "tier": "siempre"
+        },
+        {
+          "label": "Bocina",
+          "tier": "siempre"
+        },
+        {
+          "label": "Trueno",
+          "tier": "siempre"
+        },
+        {
+          "label": "Tambor",
+          "tier": "siempre"
+        },
+        {
+          "label": "Timbre",
+          "tier": "siempre"
+        },
+        {
+          "label": "Alarma",
+          "tier": "siempre"
+        },
+        {
+          "label": "Taladro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Aspiradora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Avión",
+          "tier": "ayer"
+        },
+        {
+          "label": "Petardo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Martillo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bebé",
+          "tier": "ayer"
+        },
+        {
+          "label": "Batidora",
+          "tier": "retro"
+        },
+        {
+          "label": "Gallo",
+          "tier": "retro"
+        },
+        {
+          "label": "Campana",
+          "tier": "retro"
+        },
+        {
+          "label": "Silbato",
+          "tier": "retro"
+        },
+        {
+          "label": "Cortacésped",
+          "tier": "retro"
+        },
+        {
+          "label": "Matasuegras",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carraca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gong",
+          "tier": "vintage"
+        },
+        {
+          "label": "Claxon",
+          "tier": "vintage"
+        },
+        {
+          "label": "Olla exprés",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cigarra",
+          "tier": "reliquia"
+        }
+      ]
+    }
+  ]
+}
