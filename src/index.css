@@ -1,1 +1,265 @@
 @import 'tailwindcss';
+/* Tipografías OFL autoalojadas (sin Google Fonts, por el RGPD). */
+@import '@fontsource/press-start-2p/400.css';
+@import '@fontsource/vt323/400.css';
+
+/*
+ * Sistema visual retro (design.md, decisión 11).
+ * Los colores son variables: cada época las redefine con [data-era="..."], y
+ * las utilidades de Tailwind (bg-bg, text-ink, border-line...) las siguen.
+ */
+@theme {
+  --font-display: 'Press Start 2P', ui-monospace, monospace;
+  --font-body: 'VT323', ui-monospace, monospace;
+
+  /* Tema base: monitor de fósforo ámbar. */
+  --color-bg: #0d0b08;
+  --color-surface: #1a1610;
+  --color-ink: #f5e6c8;
+  --color-muted: #a8977a;
+  --color-line: #5c4f3a;
+  --color-accent: #ffb000;
+  --color-accent-ink: #1a1000;
+  --color-accent-2: #3dff7a;
+  --color-danger: #ff5a4e;
+}
+
+:root {
+  --scanline: rgb(0 0 0 / 0.22);
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------------
+ * Temas por época (spec time-travel-results, design.md decisión 11)
+ * ------------------------------------------------------------------------- */
+
+[data-era] {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* Neón moderno */
+[data-era='2020s'] {
+  --color-bg: #0f0f1a;
+  --color-surface: #1c1c2e;
+  --color-ink: #f2f2f7;
+  --color-muted: #9d9db8;
+  --color-line: #3a3a5c;
+  --color-accent: #8b6cff;
+  --color-accent-ink: #0f0f1a;
+  --color-accent-2: #00e0c6;
+}
+
+/* Diseño plano */
+[data-era='2010s'] {
+  --color-bg: #f4f1ea;
+  --color-surface: #ffffff;
+  --color-ink: #1f1f1f;
+  --color-muted: #5c5c5c;
+  --color-line: #cfc8b8;
+  --color-accent: #d6363c;
+  --color-accent-ink: #ffffff;
+  --color-accent-2: #007a70;
+  --scanline: rgb(0 0 0 / 0.05);
+  color-scheme: light;
+}
+
+/* Web 2.0 */
+[data-era='2000s'] {
+  --color-bg: #0a1a33;
+  --color-surface: #13294d;
+  --color-ink: #e8f1ff;
+  --color-muted: #93a8c8;
+  --color-line: #2f4f80;
+  --color-accent: #4fc3ff;
+  --color-accent-ink: #04192b;
+  --color-accent-2: #b4ff3c;
+}
+
+/* Rosa y turquesa */
+[data-era='1990s'] {
+  --color-bg: #1b0b2e;
+  --color-surface: #2d1a47;
+  --color-ink: #fff3fb;
+  --color-muted: #b9a0c9;
+  --color-line: #5a3d80;
+  --color-accent: #ff3fa4;
+  --color-accent-ink: #2b0016;
+  --color-accent-2: #2de2e6;
+}
+
+/* Synthwave */
+[data-era='1980s'] {
+  --color-bg: #12001f;
+  --color-surface: #24003d;
+  --color-ink: #fdf0ff;
+  --color-muted: #b391c7;
+  --color-line: #4f1f73;
+  --color-accent: #ff2a6d;
+  --color-accent-ink: #1f0010;
+  --color-accent-2: #05d9e8;
+}
+
+/* Naranja y mostaza */
+[data-era='1970s'] {
+  --color-bg: #2b1a0e;
+  --color-surface: #3d2614;
+  --color-ink: #fbe8c8;
+  --color-muted: #c4a27c;
+  --color-line: #6b4628;
+  --color-accent: #f0892a;
+  --color-accent-ink: #2b1400;
+  --color-accent-2: #d9b23a;
+}
+
+/* Pop art */
+[data-era='1960s'] {
+  --color-bg: #fdf3e1;
+  --color-surface: #fffaf0;
+  --color-ink: #2a1f3d;
+  --color-muted: #5f5a6b;
+  --color-line: #e0c9a6;
+  --color-accent: #c92a37;
+  --color-accent-ink: #ffffff;
+  --color-accent-2: #b85a12;
+  --scanline: rgb(0 0 0 / 0.05);
+  color-scheme: light;
+}
+
+/* Cafetería americana */
+[data-era='1950s'] {
+  --color-bg: #e8f6f3;
+  --color-surface: #ffffff;
+  --color-ink: #1f2d3d;
+  --color-muted: #4f6370;
+  --color-line: #b9d9d2;
+  --color-accent: #c43d57;
+  --color-accent-ink: #ffffff;
+  --color-accent-2: #1f7f96;
+  --scanline: rgb(0 0 0 / 0.05);
+  color-scheme: light;
+}
+
+/* Caqui de posguerra */
+[data-era='1940s'] {
+  --color-bg: #2e2b1f;
+  --color-surface: #3e3a2a;
+  --color-ink: #ede4c8;
+  --color-muted: #b3aa8c;
+  --color-line: #5e5840;
+  --color-accent: #c8b45a;
+  --color-accent-ink: #1e1a08;
+  --color-accent-2: #d9604c;
+}
+
+/* Art déco */
+[data-era='1930s'] {
+  --color-bg: #101820;
+  --color-surface: #1d2833;
+  --color-ink: #f0e6d2;
+  --color-muted: #a8a08e;
+  --color-line: #3b4a59;
+  --color-accent: #d4af37;
+  --color-accent-ink: #1a1402;
+  --color-accent-2: #4fbfae;
+}
+
+/* Cine mudo: blanco, negro y oro */
+[data-era='1920s'] {
+  --color-bg: #0b0b0b;
+  --color-surface: #1a1a1a;
+  --color-ink: #f5efe0;
+  --color-muted: #a39d8f;
+  --color-line: #3d3a33;
+  --color-accent: #c9a646;
+  --color-accent-ink: #1a1404;
+  --color-accent-2: #e0e0e0;
+}
+
+/* Sepia */
+[data-era='1910s'] {
+  --color-bg: #ece3d0;
+  --color-surface: #f7f0e1;
+  --color-ink: #2b2218;
+  --color-muted: #5e5244;
+  --color-line: #cdbd9c;
+  --color-accent: #7a3b2e;
+  --color-accent-ink: #ffffff;
+  --color-accent-2: #4a5a3c;
+  --scanline: rgb(60 40 20 / 0.06);
+  color-scheme: light;
+}
+
+/* Fotografía antigua */
+[data-era='1900s'] {
+  --color-bg: #f1e6cf;
+  --color-surface: #faf3e2;
+  --color-ink: #3a2c1e;
+  --color-muted: #66553f;
+  --color-line: #d4c09b;
+  --color-accent: #84521f;
+  --color-accent-ink: #ffffff;
+  --color-accent-2: #4f6340;
+  --scanline: rgb(60 40 20 / 0.06);
+  color-scheme: light;
+}
+
+/* Daguerrotipo */
+[data-era='1850-1899'] {
+  --color-bg: #e9dcc0;
+  --color-surface: #f4ead3;
+  --color-ink: #2e2418;
+  --color-muted: #5f523f;
+  --color-line: #c9b58f;
+  --color-accent: #6b4226;
+  --color-accent-ink: #ffffff;
+  --color-accent-2: #44403a;
+  --scanline: rgb(60 40 20 / 0.08);
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.375rem;
+    line-height: 1.35;
+    -webkit-font-smoothing: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent-2);
+    outline-offset: 3px;
+  }
+}
+
+/* Marco CRT: líneas de barrido y viñeta. Solo decorativo. */
+@utility crt {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 2px, var(--scanline) 2px 3px),
+      radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.25) 100%);
+  }
+}
+
+/* Sombra de píxel bajo botones y tarjetas. */
+@utility pixel-shadow {
+  box-shadow: 4px 4px 0 0 var(--color-line);
+}

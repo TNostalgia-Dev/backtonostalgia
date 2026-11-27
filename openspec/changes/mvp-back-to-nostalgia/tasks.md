@@ -38,10 +38,10 @@
 
 ## 5. Frontend base y estilo retro
 
-- [ ] 5.1 Rutas, layout, pie con enlace a Privacidad y página 404, con tests de navegación
-- [ ] 5.2 Sistema visual retro (tipografías autoalojadas, paleta, botones, campo de texto, marco CRT) y logo SVG; verificar con `playwright-cli` que la interfaz se ve bien en 360 px y en escritorio
-- [ ] 5.3 Dominio puro en `src/domain/` (`tiers`, `normalize` con la misma batería de casos que SQL, `yearTravel`, `eraForYear`), con tests unitarios al 100 %
-- [ ] 5.4 Temas por época (14 temas por variables CSS) y verificar en capturas que cada tema se aplica con `data-era`
+- [x] 5.1 Rutas, layout, pie con enlace a Privacidad y página 404, con tests de navegación
+- [x] 5.2 Sistema visual retro (tipografías autoalojadas, paleta, botones, campo de texto, marco CRT) y logo SVG; verificar con `playwright-cli` que la interfaz se ve bien en 360 px y en escritorio
+- [x] 5.3 Dominio puro en `src/domain/` (`tiers`, `normalize` con la misma batería de casos que SQL, `yearTravel`, `eraForYear`), con tests unitarios al 100 %
+- [x] 5.4 Temas por época (14 temas por variables CSS) y verificar en capturas que cada tema se aplica con `data-era`
 
 ## 6. Cuenta del jugador
 

@@ -9,3 +9,4 @@ openspec
 supabase/config.jsonc
 supabase/.temp
 supabase/.branches
+.playwright-cli
