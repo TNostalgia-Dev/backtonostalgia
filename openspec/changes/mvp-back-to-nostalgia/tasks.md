@@ -51,11 +51,11 @@
 
 ## 7. Pantalla de juego
 
-- [ ] 7.1 `useGameMachine` (inicio, lectura, respuesta, revelado, siguiente, viaje) con tests del reducer
-- [ ] 7.2 Cuenta atrás sincronizada con el desfase del servidor y aviso en los últimos 10 s, con tests que usan relojes simulados
-- [ ] 7.3 Campo de respuesta: enviar con Enter, aviso de inválida, "Ya la tienes", lista de aceptadas sin rareza, con tests de componentes
-- [ ] 7.4 Sugerencia de autocompletado (debounce de 200 ms, cancelación, aceptar con toque o Tab), con tests de componentes
-- [ ] 7.5 Botón "Terminar" y reanudación tras recargar en mitad de una pregunta, verificados con Playwright
+- [x] 7.1 `useGameMachine` (inicio, lectura, respuesta, revelado, siguiente, viaje) con tests del reducer
+- [x] 7.2 Cuenta atrás sincronizada con el desfase del servidor y aviso en los últimos 10 s, con tests que usan relojes simulados
+- [x] 7.3 Campo de respuesta: enviar con Enter, aviso de inválida, "Ya la tienes", lista de aceptadas sin rareza, con tests de componentes
+- [x] 7.4 Sugerencia de autocompletado (debounce de 200 ms, cancelación, aceptar con toque o Tab), con tests de componentes
+- [x] 7.5 Botón "Terminar" y reanudación tras recargar en mitad de una pregunta, verificados con Playwright
 
 ## 8. Revelado y viaje en el tiempo
 

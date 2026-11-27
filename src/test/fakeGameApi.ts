@@ -1,0 +1,215 @@
+// GameApi en memoria que imita las reglas del servidor con la hora de Date.now()
+// (usar con vi.useFakeTimers / vi.setSystemTime).
+import { vi } from 'vitest';
+import { normalize } from '../domain/normalize';
+import type { Tier } from '../domain/tiers';
+import type { AttemptState, GameApi, QuestionState, Reveal, Today } from '../game/types';
+
+const READING_MS = 3000;
+const ANSWER_MS = 60_000;
+const TOLERANCE_MS = 2000;
+const POINTS: Record<Tier, number> = { siempre: 1, ayer: 2, retro: 3, vintage: 5, reliquia: 10 };
+
+export const QUESTIONS: { prompt: string; answers: Record<string, Tier> }[] = [
+  {
+    prompt: 'Frutas',
+    answers: {
+      Manzana: 'siempre',
+      Kiwi: 'ayer',
+      Higo: 'retro',
+      Caqui: 'vintage',
+      Azufaifa: 'reliquia',
+    },
+  },
+  {
+    prompt: 'Colores',
+    answers: {
+      Rojo: 'siempre',
+      Gris: 'ayer',
+      Lila: 'retro',
+      Ocre: 'vintage',
+      Bermellón: 'reliquia',
+    },
+  },
+  {
+    prompt: 'Profesiones',
+    answers: {
+      Médico: 'siempre',
+      Fontanero: 'ayer',
+      Piloto: 'retro',
+      Juez: 'vintage',
+      Afilador: 'reliquia',
+    },
+  },
+];
+
+interface Attempt {
+  id: number;
+  position: number;
+  readingEndsAt: number;
+  endsAt: number;
+  closedAt: number | null;
+  accepted: string[];
+}
+
+export function fakeGameApi(options: { available?: boolean; number?: number } = {}) {
+  const attempts: Attempt[] = [];
+  let completedAt: number | null = null;
+
+  const iso = (ms: number) => new Date(ms).toISOString();
+  const question = (position: number) => QUESTIONS[position - 1]!;
+  const tierOf = (position: number, label: string) => question(position).answers[label]!;
+
+  function reveal(attempt: Attempt): Reveal {
+    const answers = attempt.accepted.map((label) => {
+      const tier = tierOf(attempt.position, label);
+      return { label, tier, points: POINTS[tier] };
+    });
+    const reliquia = Object.entries(question(attempt.position).answers).find(
+      ([, tier]) => tier === 'reliquia',
+    )![0];
+    return {
+      points: answers.reduce((sum, a) => sum + a.points, 0),
+      answers,
+      reliquia,
+      found_reliquia: attempt.accepted.includes(reliquia),
+    };
+  }
+
+  function total() {
+    return attempts.reduce((sum, a) => sum + reveal(a).points, 0);
+  }
+
+  function close(attempt: Attempt, at: number) {
+    attempt.closedAt ??= at;
+    if (attempts.length === 3 && attempts.every((a) => a.closedAt !== null)) {
+      completedAt ??= at;
+    }
+  }
+
+  function closeExpired() {
+    const now = Date.now();
+    for (const attempt of attempts) {
+      if (attempt.closedAt === null && now > attempt.endsAt + TOLERANCE_MS)
+        close(attempt, attempt.endsAt);
+    }
+  }
+
+  function state(attempt: Attempt): AttemptState {
+    const now = Date.now();
+    return {
+      attempt_id: attempt.id,
+      position: attempt.position,
+      prompt: question(attempt.position).prompt,
+      status:
+        attempt.closedAt !== null ? 'closed' : now < attempt.readingEndsAt ? 'reading' : 'open',
+      reading_ends_at: iso(attempt.readingEndsAt),
+      ends_at: iso(attempt.endsAt),
+      accepted: [...attempt.accepted],
+      reveal: attempt.closedAt === null ? null : reveal(attempt),
+    };
+  }
+
+  function find(attemptId: number) {
+    const attempt = attempts.find((a) => a.id === attemptId);
+    if (attempt === undefined) throw new Error('attempt_not_found');
+    return attempt;
+  }
+
+  const api = {
+    getToday: vi.fn<GameApi['getToday']>(() => {
+      closeExpired();
+      const questions: QuestionState[] = [1, 2, 3].map((position) => {
+        const attempt = attempts.find((a) => a.position === position);
+        return attempt === undefined ? { position, status: 'pending' } : state(attempt);
+      });
+      const today: Today = {
+        server_now: iso(Date.now()),
+        challenge_date: '2030-03-12',
+        number: options.number ?? 12,
+        available: options.available ?? true,
+        next_challenge_at: '2030-03-13T08:00:00.000Z',
+        play_deadline: '2030-03-13T08:15:00.000Z',
+        play:
+          attempts.length === 0
+            ? null
+            : {
+                started_at: iso(attempts[0]!.readingEndsAt - READING_MS),
+                completed_at: completedAt === null ? null : iso(completedAt),
+                total_points: completedAt === null ? null : total(),
+              },
+        questions: options.available === false ? [] : questions,
+      };
+      return Promise.resolve(today);
+    }),
+
+    startQuestion: vi.fn<GameApi['startQuestion']>((position) => {
+      closeExpired();
+      const existing = attempts.find((a) => a.position === position);
+      if (existing !== undefined)
+        return Promise.resolve({ ...state(existing), server_now: iso(Date.now()) });
+      const now = Date.now();
+      const attempt: Attempt = {
+        id: 100 + position,
+        position,
+        readingEndsAt: now + READING_MS,
+        endsAt: now + READING_MS + ANSWER_MS,
+        closedAt: null,
+        accepted: [],
+      };
+      attempts.push(attempt);
+      return Promise.resolve({ ...state(attempt), server_now: iso(now) });
+    }),
+
+    submitAnswer: vi.fn<GameApi['submitAnswer']>((attemptId, text) => {
+      const attempt = find(attemptId);
+      const now = Date.now();
+      if (attempt.closedAt !== null) return Promise.resolve({ status: 'closed' });
+      if (now > attempt.endsAt + TOLERANCE_MS) {
+        close(attempt, attempt.endsAt);
+        return Promise.resolve({ status: 'closed' });
+      }
+      if (now < attempt.readingEndsAt) return Promise.resolve({ status: 'reading' });
+      const label = Object.keys(question(attempt.position).answers).find(
+        (l) => normalize(l) === normalize(text),
+      );
+      if (label === undefined) return Promise.resolve({ status: 'invalid' });
+      if (attempt.accepted.includes(label)) return Promise.resolve({ status: 'duplicate', label });
+      attempt.accepted.push(label);
+      return Promise.resolve({
+        status: 'accepted',
+        label,
+        accepted_count: attempt.accepted.length,
+      });
+    }),
+
+    suggestAnswer: vi.fn<GameApi['suggestAnswer']>((attemptId, text) => {
+      const attempt = find(attemptId);
+      const match = Object.keys(question(attempt.position).answers).find(
+        (l) =>
+          !attempt.accepted.includes(l) &&
+          normalize(l).startsWith(normalize(text).slice(0, 3)) &&
+          normalize(l) !== normalize(text),
+      );
+      return Promise.resolve(match ?? null);
+    }),
+
+    finishQuestion: vi.fn<GameApi['finishQuestion']>((attemptId) => {
+      const attempt = find(attemptId);
+      close(attempt, Math.min(Date.now(), attempt.endsAt));
+      return Promise.resolve({
+        attempt_id: attempt.id,
+        position: attempt.position,
+        reveal: reveal(attempt),
+        play: {
+          completed_at: completedAt === null ? null : iso(completedAt),
+          total_points: completedAt === null ? null : total(),
+        },
+      });
+    }),
+  } satisfies GameApi;
+
+  return api;
+}
+
+export type FakeGameApi = ReturnType<typeof fakeGameApi>;
