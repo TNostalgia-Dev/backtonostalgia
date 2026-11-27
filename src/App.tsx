@@ -3,6 +3,7 @@ import { Layout } from './layout/Layout';
 import { HomePage } from './pages/HomePage';
 import { AccountPage } from './pages/AccountPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PlayPage } from './pages/PlayPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
 // Rutas de design.md, decisión 10. El router (BrowserRouter) lo pone main.tsx,
@@ -12,7 +13,7 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="jugar" element={<PlaceholderPage title="Jugar" />} />
+        <Route path="jugar" element={<PlayPage />} />
         <Route path="resultados" element={<PlaceholderPage title="Resultados" />} />
         <Route path="estadisticas" element={<PlaceholderPage title="Estadísticas" />} />
         <Route path="cuenta" element={<AccountPage />} />

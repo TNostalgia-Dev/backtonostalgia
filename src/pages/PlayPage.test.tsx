@@ -1,0 +1,218 @@
+import { act, cleanup, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { GameFailure } from '../game/gameApi';
+import { fakeAuthApi } from '../test/fakeAuthApi';
+import { fakeGameApi } from '../test/fakeGameApi';
+import { renderApp } from '../test/renderApp';
+
+let user: ReturnType<typeof userEvent.setup>;
+
+beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  vi.setSystemTime(new Date('2030-03-12T09:00:00Z'));
+  user = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) });
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
+const timer = () => screen.getByRole('timer');
+
+async function startGame() {
+  const game = fakeGameApi();
+  renderApp('/jugar', fakeAuthApi(), game);
+  await user.click(await screen.findByRole('button', { name: 'Empezar' }));
+  return game;
+}
+
+describe('PlayPage', () => {
+  it('muestra el número del reto antes de empezar', async () => {
+    renderApp('/jugar');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Reto #12' })).toBeInTheDocument();
+  });
+
+  it('lectura de 3 s con el campo deshabilitado y después 60 s para responder', async () => {
+    await startGame();
+    expect(screen.getByRole('heading', { level: 2, name: 'Frutas' })).toBeInTheDocument();
+    expect(input()).toBeDisabled();
+    expect(timer()).toHaveAccessibleName(/^Lectura: [23] segundos$/);
+
+    await wait(3000);
+    expect(input()).toBeEnabled();
+    expect(timer()).toHaveAccessibleName(/^Tiempo para responder: (59|60) segundos$/);
+  });
+
+  it('avisa en los últimos 10 segundos', async () => {
+    await startGame();
+    // Margen de unos segundos: el reloj real también avanza (shouldAdvanceTime).
+    await wait(3000 + 45_000);
+    expect(timer()).not.toHaveAttribute('data-warning');
+    await wait(7000);
+    expect(timer()).toHaveAttribute('data-warning', 'true');
+  });
+
+  it('la cuenta atrás usa la hora del servidor aunque el dispositivo vaya adelantado', async () => {
+    const game = fakeGameApi();
+    // El servidor va 30 s por detrás del dispositivo.
+    game.getToday.mockImplementation(async () => ({
+      ...(await fakeGameApi().getToday()),
+      server_now: '2030-03-12T08:59:30.000Z',
+    }));
+    game.startQuestion.mockResolvedValueOnce({
+      ...(await fakeGameApi().startQuestion(1)),
+      server_now: '2030-03-12T08:59:30.000Z',
+      reading_ends_at: '2030-03-12T08:59:33.000Z',
+      ends_at: '2030-03-12T09:00:33.000Z',
+    });
+    renderApp('/jugar', fakeAuthApi(), game);
+    await user.click(await screen.findByRole('button', { name: 'Empezar' }));
+    expect(timer()).toHaveAccessibleName(/^Lectura: [23] segundos$/);
+  });
+
+  it('partida completa: responder, terminar, revelar, siguiente y viajar', async () => {
+    const game = await startGame();
+    await wait(3000);
+    await user.type(input(), 'kiwi{Enter}');
+    await user.type(input(), 'azufaifa{Enter}');
+    expect(screen.getByRole('list', { name: 'Respuestas aceptadas' })).toHaveTextContent(
+      'KiwiAzufaifa',
+    );
+
+    // "Terminar" antes de tiempo
+    await user.click(screen.getByRole('button', { name: 'Terminar' }));
+    expect(await screen.findByText('12 puntos')).toBeInTheDocument();
+    expect(screen.getByText(/¡Encontraste la Reliquia/)).toHaveTextContent('Azufaifa');
+
+    // La pregunta 2 no empieza hasta pulsar "Siguiente"
+    await wait(10_000);
+    expect(game.startQuestion).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
+    expect(await screen.findByRole('heading', { level: 2, name: 'Colores' })).toBeInTheDocument();
+    await wait(3000);
+    await user.click(screen.getByRole('button', { name: 'Terminar' }));
+    expect(await screen.findByText('0 puntos')).toBeInTheDocument();
+    expect(screen.getByText(/La Reliquia era/)).toHaveTextContent('Bermellón');
+
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
+    await wait(3000);
+    await user.type(input(), 'juez{Enter}');
+    await user.click(screen.getByRole('button', { name: 'Terminar' }));
+    expect(await screen.findByText('5 puntos')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Viajar' }));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Resultados' }),
+    ).toBeInTheDocument();
+  });
+
+  it('al acabarse el tiempo, la pregunta se cierra sola', async () => {
+    const game = await startGame();
+    await wait(3000);
+    await user.type(input(), 'manzana{Enter}');
+    await wait(60_000);
+    expect(game.finishQuestion).toHaveBeenCalledOnce();
+    expect(await screen.findByText('1 punto')).toBeInTheDocument();
+  });
+
+  it('si una respuesta llega tarde, la pregunta se cierra', async () => {
+    const game = await startGame();
+    await wait(3000);
+    game.submitAnswer.mockResolvedValueOnce({ status: 'closed' });
+    await user.type(input(), 'kiwi{Enter}');
+    expect(await screen.findByRole('button', { name: 'Siguiente' })).toBeInTheDocument();
+  });
+
+  it('al recargar en mitad de una pregunta, continúa con el tiempo restante y sus respuestas', async () => {
+    const game = await startGame();
+    await wait(3000 + 17_000);
+    await user.type(input(), 'kiwi{Enter}');
+
+    // "Recarga": la app se monta de nuevo 15 s después.
+    cleanup();
+    await wait(15_000);
+    renderApp('/jugar', fakeAuthApi(), game);
+
+    expect(await screen.findByRole('heading', { level: 2, name: 'Frutas' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Respuestas aceptadas' })).toHaveTextContent('Kiwi');
+    // 60 - 17 - 15 = 28 s (menos lo que tarda en escribir).
+    expect(
+      Number(/(\d+) segundos/.exec(timer().getAttribute('aria-label') ?? '')?.[1]),
+    ).toBeGreaterThanOrEqual(27);
+    expect(input()).toBeEnabled();
+  });
+
+  it('al volver con la pregunta caducada, muestra su revelado', async () => {
+    const game = await startGame();
+    await wait(3000);
+    await user.type(input(), 'higo{Enter}');
+
+    cleanup();
+    await wait(5 * 60_000);
+    renderApp('/jugar', fakeAuthApi(), game);
+
+    expect(await screen.findByText('3 puntos')).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Tus respuestas' })).toHaveTextContent('Higo');
+    expect(screen.getByRole('button', { name: 'Siguiente' })).toBeInTheDocument();
+  });
+
+  it('si ya jugó hoy, no le deja jugar otra vez', async () => {
+    const game = fakeGameApi();
+    game.getToday.mockResolvedValueOnce({
+      ...(await fakeGameApi().getToday()),
+      play: {
+        started_at: '2030-03-12T09:00:00Z',
+        completed_at: '2030-03-12T09:05:00Z',
+        total_points: 30,
+      },
+    });
+    renderApp('/jugar', fakeAuthApi(), game);
+    expect(await screen.findByText(/Ya has jugado el reto de hoy/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver tus resultados' })).toHaveAttribute(
+      'href',
+      '/resultados',
+    );
+  });
+
+  it('sin reto hoy, dice cuándo empieza el siguiente', async () => {
+    renderApp('/jugar', fakeAuthApi(), fakeGameApi({ available: false }));
+    expect(await screen.findByText(/Hoy no hay reto/)).toBeInTheDocument();
+  });
+
+  it('si falla la conexión, permite reintentar', async () => {
+    const game = fakeGameApi();
+    game.getToday.mockRejectedValueOnce(new Error('red'));
+    renderApp('/jugar', fakeAuthApi(), game);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No se ha podido conectar con el juego',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Reintentar' }));
+    expect(await screen.findByRole('button', { name: 'Empezar' })).toBeInTheDocument();
+  });
+
+  it('muestra los errores del juego', async () => {
+    const game = fakeGameApi();
+    game.startQuestion.mockRejectedValueOnce(new GameFailure('Ya has jugado el reto de hoy.'));
+    renderApp('/jugar', fakeAuthApi(), game);
+    await user.click(await screen.findByRole('button', { name: 'Empezar' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Ya has jugado el reto de hoy.');
+  });
+
+  it('si no hay sesión, no pide el reto y permite reintentar', async () => {
+    const auth = fakeAuthApi();
+    auth.ensurePlayer.mockRejectedValueOnce(new Error('sin red'));
+    const game = fakeGameApi();
+    renderApp('/jugar', auth, game);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No se ha podido conectar con el juego.',
+    );
+    expect(game.getToday).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'Reintentar' }));
+    expect(await screen.findByRole('button', { name: 'Empezar' })).toBeInTheDocument();
+  });
+});

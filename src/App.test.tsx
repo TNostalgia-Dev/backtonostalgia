@@ -45,7 +45,7 @@ describe('App', () => {
   it('el botón Jugar lleva a la partida', async () => {
     renderAt('/');
     await userEvent.click(screen.getByRole('link', { name: 'Jugar' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Jugar' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Reto #12' })).toBeInTheDocument();
   });
 
   it('el logo vuelve al inicio', async () => {

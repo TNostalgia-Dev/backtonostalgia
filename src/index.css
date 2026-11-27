@@ -259,6 +259,20 @@
   }
 }
 
+/* Respuesta no válida: sacudida breve del campo (solo con motion-safe). */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
 /* Sombra de píxel bajo botones y tarjetas. */
 @utility pixel-shadow {
   box-shadow: 4px 4px 0 0 var(--color-line);
