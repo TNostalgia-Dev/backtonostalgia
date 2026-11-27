@@ -1,0 +1,51 @@
+name: SonarQube
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: sonarqube-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sonarqube:
+    name: SonarQube (quality gate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # historial completo para el blame de SonarQube
+
+      # SonarQube Community es gratuito: se levanta un servidor efímero en el propio runner.
+      # Se arranca primero para que inicie mientras se instalan dependencias y se ejecutan los tests.
+      - name: Arrancar SonarQube Community
+        run: |
+          docker run -d --name sonarqube -p 9000:9000 \
+            -e SONAR_SEARCH_JAVAADDITIONALOPTS="-Dnode.store.allow_mmap=false" \
+            sonarqube:community
+
+      - uses: ./.github/actions/setup
+
+      # Workflow independiente: genera su propia cobertura en lugar de depender del workflow Test.
+      - name: Tests con cobertura
+        run: pnpm test:coverage
+
+      - name: Analizar y comprobar quality gate
+        env:
+          SONAR_HOST_URL: http://localhost:9000
+          SONAR_ADMIN_PASSWORD: ${{ secrets.SONAR_ADMIN_PASSWORD || 'Ephemeral-CI-Passw0rd!' }}
+          SCANNER_HOST_URL: http://localhost:9000
+          SCANNER_NETWORK: host
+        run: bash scripts/sonar-scan.sh
+
+      - name: Logs de SonarQube si falla
+        if: failure()
+        run: docker logs sonarqube | tail -n 100
