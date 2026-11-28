@@ -58,6 +58,14 @@ El quality gate exige:
 
 Los resultados se ven en http://localhost:9000.
 
+Si el quality gate falla, `sonar:scan` muestra la causa al final: las condiciones que no se cumplen, con su valor y su umbral, y el detalle que las explica:
+
+- bugs, vulnerabilidades o issues de mantenibilidad, con fichero y línea;
+- security hotspots sin revisar;
+- ficheros con menos cobertura o con más duplicación.
+
+El script sigue terminando con error. El informe está en `scripts/sonar/`.
+
 > En Windows, `bash` puede apuntar a WSL. Ejecuta el escaneo desde Git Bash, o desde WSL con la integración de Docker Desktop activada.
 
 ## Trabajar en local
@@ -115,6 +123,12 @@ Cada comprobación es un workflow independiente en `.github/workflows/`. Todos s
 | `sonarqube.yml` | Levanta un SonarQube Community efímero, genera su propia cobertura y exige el quality gate |
 
 El workflow de SonarQube no depende de `test.yml`: genera su propia cobertura para poder ejecutarse por separado. No necesita secretos, porque el servidor se crea y se destruye en cada ejecución. Como no guarda histórico, el quality gate se evalúa sobre todo el código, no solo sobre el código nuevo.
+
+El dashboard de ese servidor desaparece al acabar el job. Por eso, si el quality gate falla, la causa se muestra en tres sitios:
+
+- al final del log del paso "Analizar y comprobar quality gate";
+- en el resumen del job;
+- como anotaciones en la pestaña _Files changed_ del PR, hasta 10.
 
 Para que un PR no se pueda fusionar si algo falla, marca los cinco checks como obligatorios en la protección de la rama `main`.
 

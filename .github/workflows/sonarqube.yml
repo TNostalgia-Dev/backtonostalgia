@@ -46,6 +46,13 @@ jobs:
           SCANNER_NETWORK: host
         run: bash scripts/sonar-scan.sh
 
-      - name: Logs de SonarQube si falla
+      # Si el gate falla, la causa ya la muestra sonar-scan.sh. Los logs del
+      # servidor solo sirven si SonarQube no llegó a arrancar.
+      - name: Logs de SonarQube si no arrancó
         if: failure()
-        run: docker logs sonarqube | tail -n 100
+        run: |
+          if curl -fsS http://localhost:9000/api/system/status | grep -q '"status":"UP"'; then
+            echo "SonarQube está en marcha; la causa del fallo está en el paso anterior."
+          else
+            docker logs sonarqube | tail -n 100
+          fi
