@@ -103,5 +103,5 @@ export function NeonRoad() {
     };
   }, []);
 
-  return <canvas ref={ref} className="neon-road" aria-hidden="true" />;
+  return <canvas ref={ref} className="neon-road" />;
 }

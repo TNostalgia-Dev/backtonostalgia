@@ -264,7 +264,7 @@
     z-index: -2;
     pointer-events: none;
     opacity: var(--decor);
-    background:
+    background-image:
       radial-gradient(ellipse 80% 45% at 50% 0%, rgb(155 48 255 / 0.3), transparent 70%),
       radial-gradient(ellipse 70% 28% at 50% 100%, rgb(255 47 185 / 0.24), transparent 70%),
       radial-gradient(1px 1px at 12% 18%, #ffffff90 50%, transparent),
