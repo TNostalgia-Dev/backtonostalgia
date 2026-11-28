@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Button, ButtonLink } from './Button';
 import { CrtFrame } from './CrtFrame';
 import { LOGO_PIXELS } from './logoPixels';
+import { LoadingStatus, SkeletonBlock } from './Skeleton';
 import { TextInput } from './TextInput';
 
 describe('Button', () => {
@@ -70,6 +71,20 @@ describe('CrtFrame', () => {
   it('muestra su contenido', () => {
     render(<CrtFrame>Hola</CrtFrame>);
     expect(screen.getByText('Hola')).toHaveClass('crt');
+  });
+});
+
+describe('LoadingStatus', () => {
+  it('anuncia un único «Cargando…» y oculta los bloques', () => {
+    render(
+      <LoadingStatus>
+        <SkeletonBlock className="h-6" />
+        <p>bloque</p>
+      </LoadingStatus>,
+    );
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+    expect(screen.getByText('bloque').closest('[aria-hidden="true"]')).not.toBeNull();
   });
 });
 

@@ -30,6 +30,14 @@ function renderStats(value: MyStats) {
 const stat = (label: string) => screen.getByText(label).nextElementSibling;
 
 describe('StatsPage', () => {
+  it('mientras cargan las estadísticas, muestra el skeleton y anuncia «Cargando…»', async () => {
+    const game = fakeGameApi();
+    game.getMyStats.mockReturnValue(new Promise(() => undefined));
+    renderApp('/estadisticas', fakeAuthApi(), game);
+    expect(await screen.findByRole('status')).toHaveTextContent('Cargando…');
+    expect(screen.queryByText('Días jugados')).not.toBeInTheDocument();
+  });
+
   it('muestra días jugados, media, rachas, mejor puntuación con su año y año más antiguo', async () => {
     renderStats(stats());
     await screen.findByText('Días jugados');

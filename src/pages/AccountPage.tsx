@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { Button } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
+import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
 import { TextInput } from '../components/TextInput';
 import { AuthFailure } from '../auth/authApi';
 import { useAuth } from '../auth/authContext';
@@ -143,13 +144,31 @@ function DeleteData() {
   );
 }
 
+function AccountSkeleton() {
+  return (
+    <LoadingStatus>
+      <CrtFrame className="flex flex-col gap-4">
+        <SkeletonBlock className="h-7 w-1/3" />
+        <SkeletonBlock className="h-6 w-full" />
+      </CrtFrame>
+      <CrtFrame className="flex flex-col gap-4">
+        <SkeletonBlock className="h-7 w-1/2" />
+        <SkeletonBlock className="h-6 w-full" />
+        <SkeletonBlock className="h-6 w-4/5" />
+        <SkeletonBlock className="h-11 w-full" />
+        <SkeletonBlock className="h-11 w-40" />
+      </CrtFrame>
+    </LoadingStatus>
+  );
+}
+
 export function AccountPage() {
   const { status, player, error, api, setPlayer, retry } = useAuth();
 
   if (status === 'loading') {
     return (
       <Page title="Tu cuenta">
-        <p role="status">Cargando…</p>
+        <AccountSkeleton />
       </Page>
     );
   }
