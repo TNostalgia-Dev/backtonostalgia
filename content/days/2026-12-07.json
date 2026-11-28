@@ -168,10 +168,6 @@
           "tier": "retro"
         },
         {
-          "label": "Nutella",
-          "tier": "retro"
-        },
-        {
           "label": "Quesitos",
           "tier": "retro"
         },
@@ -301,6 +297,10 @@
         },
         {
           "label": "Membrillo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nutella",
           "tier": "vintage"
         },
         {

@@ -112,10 +112,6 @@
           "tier": "ayer"
         },
         {
-          "label": "Economista",
-          "tier": "ayer"
-        },
-        {
           "label": "Informático",
           "tier": "ayer"
         },
@@ -129,10 +125,6 @@
         },
         {
           "label": "Secretario",
-          "tier": "ayer"
-        },
-        {
-          "label": "Recepcionista",
           "tier": "ayer"
         },
         {
@@ -200,14 +192,6 @@
           "tier": "ayer"
         },
         {
-          "label": "Diseñador",
-          "tier": "ayer"
-        },
-        {
-          "label": "Administrativo",
-          "tier": "ayer"
-        },
-        {
           "label": "Funcionario",
           "tier": "ayer"
         },
@@ -217,10 +201,6 @@
         },
         {
           "label": "Científico",
-          "tier": "ayer"
-        },
-        {
-          "label": "Presentador",
           "tier": "ayer"
         },
         {
@@ -449,6 +429,26 @@
         },
         {
           "label": "Comercial",
+          "tier": "retro"
+        },
+        {
+          "label": "Economista",
+          "tier": "retro"
+        },
+        {
+          "label": "Recepcionista",
+          "tier": "retro"
+        },
+        {
+          "label": "Administrativo",
+          "tier": "retro"
+        },
+        {
+          "label": "Presentador",
+          "tier": "retro"
+        },
+        {
+          "label": "Diseñador",
           "tier": "retro"
         },
         {

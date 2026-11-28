@@ -176,6 +176,10 @@
           "tier": "retro"
         },
         {
+          "label": "Cueva de Altamira",
+          "tier": "retro"
+        },
+        {
           "label": "Teatro romano de Mérida",
           "tier": "vintage"
         },
@@ -196,10 +200,6 @@
           "tier": "vintage"
         },
         {
-          "label": "Monasterio de Montserrat",
-          "tier": "vintage"
-        },
-        {
           "label": "Castillo de Coca",
           "tier": "vintage"
         },
@@ -209,10 +209,6 @@
         },
         {
           "label": "San Juan de Gaztelugatxe",
-          "tier": "vintage"
-        },
-        {
-          "label": "Cueva de Altamira",
           "tier": "vintage"
         },
         {
@@ -477,10 +473,6 @@
           "tier": "retro"
         },
         {
-          "label": "Paquito el Chocolatero",
-          "tier": "retro"
-        },
-        {
           "label": "Chikilicuatre",
           "tier": "retro"
         },
@@ -502,10 +494,6 @@
         },
         {
           "label": "Los Lunnis",
-          "tier": "retro"
-        },
-        {
-          "label": "Rebelde Way",
           "tier": "retro"
         },
         {

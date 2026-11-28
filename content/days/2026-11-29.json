@@ -52,14 +52,6 @@
           "tier": "siempre"
         },
         {
-          "label": "Taza",
-          "tier": "siempre"
-        },
-        {
-          "label": "Grifo",
-          "tier": "siempre"
-        },
-        {
           "label": "Tostadora",
           "tier": "ayer"
         },
@@ -96,7 +88,7 @@
           "tier": "ayer"
         },
         {
-          "label": "Campana extractora",
+          "label": "Campana",
           "tier": "ayer"
         },
         {
@@ -116,11 +108,7 @@
           "tier": "ayer"
         },
         {
-          "label": "Cubo de basura",
-          "tier": "ayer"
-        },
-        {
-          "label": "Lavadora",
+          "label": "Cubo de la basura",
           "tier": "ayer"
         },
         {
@@ -133,10 +121,6 @@
         },
         {
           "label": "Jarra",
-          "tier": "ayer"
-        },
-        {
-          "label": "Bol",
           "tier": "ayer"
         },
         {
@@ -161,6 +145,14 @@
         },
         {
           "label": "Sal",
+          "tier": "ayer"
+        },
+        {
+          "label": "Taza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Grifo",
           "tier": "ayer"
         },
         {
@@ -305,6 +297,14 @@
         },
         {
           "label": "Parrilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Lavadora",
+          "tier": "retro"
+        },
+        {
+          "label": "Bol",
           "tier": "retro"
         },
         {
@@ -617,6 +617,14 @@
           "tier": "retro"
         },
         {
+          "label": "Futurama",
+          "tier": "retro"
+        },
+        {
+          "label": "Padre de familia",
+          "tier": "retro"
+        },
+        {
           "label": "Lleno por favor",
           "tier": "vintage"
         },
@@ -674,14 +682,6 @@
         },
         {
           "label": "Babylon 5",
-          "tier": "vintage"
-        },
-        {
-          "label": "Futurama",
-          "tier": "vintage"
-        },
-        {
-          "label": "Padre de familia",
           "tier": "vintage"
         },
         {

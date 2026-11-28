@@ -192,6 +192,14 @@
           "tier": "retro"
         },
         {
+          "label": "Porsche",
+          "tier": "retro"
+        },
+        {
+          "label": "Jaguar",
+          "tier": "retro"
+        },
+        {
           "label": "Lancia",
           "tier": "vintage"
         },
@@ -201,14 +209,6 @@
         },
         {
           "label": "Alfa Romeo",
-          "tier": "vintage"
-        },
-        {
-          "label": "Porsche",
-          "tier": "vintage"
-        },
-        {
-          "label": "Jaguar",
           "tier": "vintage"
         },
         {

@@ -457,10 +457,6 @@
           "tier": "ayer"
         },
         {
-          "label": "Teleñecos",
-          "tier": "ayer"
-        },
-        {
           "label": "Ruperta",
           "tier": "ayer"
         },
@@ -498,22 +494,6 @@
         },
         {
           "label": "Doña Rogelia",
-          "tier": "retro"
-        },
-        {
-          "label": "Peggy",
-          "tier": "retro"
-        },
-        {
-          "label": "Animal",
-          "tier": "retro"
-        },
-        {
-          "label": "Gonzo",
-          "tier": "retro"
-        },
-        {
-          "label": "Fozzie",
           "tier": "retro"
         },
         {
@@ -585,6 +565,10 @@
           "tier": "retro"
         },
         {
+          "label": "Los Trotamúsicos",
+          "tier": "retro"
+        },
+        {
           "label": "Leticia Sabater",
           "tier": "vintage"
         },
@@ -610,6 +594,10 @@
         },
         {
           "label": "Kiko Ledgard",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los Chiripitifláuticos",
           "tier": "vintage"
         },
         {

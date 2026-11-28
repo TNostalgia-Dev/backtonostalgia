@@ -49,6 +49,12 @@ Con el umbral de la tarea 2.5 quedan 189 avisos. Todos se han revisado: son pare
   - 29 días, 87 preguntas, 7016 respuestas (7094 con el día congelado). Entre 50 y 150 por pregunta; ninguna fuera de rango.
   - Reparto: siempre 797, ayer 1448, retro 2567, vintage 2117, reliquia 87 (una por pregunta).
   - 27 respuestas aparecen en dos preguntas del mismo día (Socorrista en profesiones y playa, Ventilador en frías y ruido…). Cada una es correcta en las dos y se validan por separado, así que se aceptan.
+- [x] 4.8 Segunda revisión completa (2026-11-28, tras el merge de #10): corrección y tier de cada respuesta frente a las que ya existían en su pregunta. Verificación: `pnpm content:check` sin errores, entre 50 y 150 respuestas por pregunta y tests en verde.
+  - 36 tiers ajustados, casi todos un nivel hacia abajo (Taza y Grifo de siempre a ayer; Frontenis, Economista, Lavadora y Marciano de ayer a retro…). Tres son respuestas que ya existían y tenían un error claro: Porsche y Jaguar de vintage a retro, y Lápiz (en casete) de vintage a ayer.
+  - 20 quitadas: cosas que el móvil no sustituyó (Ordenador, Correo electrónico, Disquete, Módem); instrumentos con llaves y no teclas (Clarinete, Saxofón, Flauta travesera); personajes de The Muppet Show, que no es española (Teleñecos, Peggy, Animal, Gonzo, Fozzie); Twister no es de mesa; Monasterio de Montserrat, variante de Montserrat; Rebelde Way y Paquito el Chocolatero no son propios de los 2000; Setas y Champiñones no se plantan; Pijama nuevo; Tetris en el Nokia.
+  - 5 añadidas para no bajar de 50: Interfono, Báscula y Máquina Perkins (teclas); Los Trotamúsicos y Los Chiripitifláuticos (tele infantil española).
+  - 3 etiquetas cambiadas a la forma que se escribe: Campana extractora → Campana (cocina y electrodomésticos) y Cubo de basura → Cubo de la basura.
+  - Resultado: 7001 respuestas en los días ampliados (7079 con el día congelado).
 
 ## 5. Carga y comprobación
 
