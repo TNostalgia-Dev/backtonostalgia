@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { dateFromFileName, MIN_ANSWERS, validateContent, type ContentFile } from './schema.ts';
+import {
+  dateFromFileName,
+  MIN_ANSWERS,
+  MIN_ANSWERS_LEGACY,
+  validateContent,
+  type ContentFile,
+} from './schema.ts';
 
 /** Respuesta sin validar: el nivel puede ser cualquier texto. */
 interface RawAnswer {
@@ -7,7 +13,7 @@ interface RawAnswer {
   tier: string;
 }
 
-/** Pregunta válida: 25 respuestas con una única Reliquia. */
+/** Pregunta válida en un día ampliado: 50 respuestas con una única Reliquia. */
 function question(overrides: { prompt?: string; answers?: RawAnswer[] } = {}) {
   const answers: RawAnswer[] = Array.from({ length: MIN_ANSWERS - 1 }, (_, i) => ({
     label: `Respuesta ${String(i + 1)}`,
@@ -59,12 +65,134 @@ describe('validateContent', () => {
     ]);
   });
 
-  it('exige al menos 25 respuestas por pregunta', () => {
+  it('exige al menos 50 respuestas por pregunta desde la fecha de ampliación', () => {
     const short = question();
     short.answers = short.answers.slice(1);
+    expect(short.answers).toHaveLength(MIN_ANSWERS - 1);
     expect(
       messages([day('2030-03-11.json', { questions: [short, question(), question()] })]),
+    ).toEqual(['Cada pregunta necesita al menos 50 respuestas']);
+    expect(question().answers).toHaveLength(MIN_ANSWERS);
+  });
+
+  it('mantiene el mínimo de 25 en los días anteriores a la fecha de ampliación', () => {
+    const legacy = question();
+    legacy.answers = legacy.answers.slice(-26);
+    const short = question();
+    short.answers = short.answers.slice(-(MIN_ANSWERS_LEGACY - 1));
+    const options = { expandedFrom: '2030-03-12' };
+
+    expect(
+      validateContent(
+        [day('2030-03-11.json', { questions: [legacy, legacy, legacy] }), day('2030-03-12.json')],
+        options,
+      ).issues,
+    ).toEqual([]);
+    expect(
+      validateContent(
+        [day('2030-03-11.json', { questions: [short, legacy, legacy] })],
+        options,
+      ).issues.map((issue) => issue.message),
     ).toEqual(['Cada pregunta necesita al menos 25 respuestas']);
+    expect(
+      validateContent([day('2030-03-12.json', { questions: [legacy, legacy, legacy] })], options)
+        .issues,
+    ).toHaveLength(3);
+  });
+
+  it.each([
+    ['Moneda', 'Monedas'],
+    ['Gafas de sol', 'Gafa de sol'],
+    ['Lápiz', 'Lápices'],
+  ])('rechaza %j y %j en la misma pregunta', (first, second) => {
+    const pair = question();
+    pair.answers = [
+      ...pair.answers,
+      { label: first, tier: 'siempre' },
+      { label: second, tier: 'retro' },
+    ];
+    const result = validateContent([
+      day('2030-03-11.json', { questions: [pair, question(), question()] }),
+    ]);
+    expect(result.issues).toEqual([
+      {
+        file: '2030-03-11.json',
+        path: 'questions.0.answers.51.label',
+        message: `"${second}" y "${first}" son la misma respuesta en singular y en plural: deja solo una`,
+      },
+    ]);
+  });
+
+  it('acepta palabras distintas parecidas y avisa de ellas', () => {
+    const similar = question();
+    similar.answers = [
+      ...similar.answers,
+      { label: 'Gato', tier: 'siempre' },
+      { label: 'Pato', tier: 'retro' },
+    ];
+    const result = validateContent([
+      day('2030-03-11.json', { questions: [similar, question(), question()] }),
+    ]);
+    expect(result.issues).toEqual([]);
+    expect(result.warnings).toContainEqual({
+      file: '2030-03-11.json',
+      path: 'questions.0.answers.51.label',
+      message: '"Pato" se parece mucho a "Gato": comprueba que son respuestas distintas',
+    });
+  });
+
+  it('ajusta el umbral de casi iguales a la longitud, como la sugerencia', () => {
+    const pairs = question();
+    pairs.answers = [
+      ...pairs.answers,
+      { label: 'Vaca', tier: 'siempre' },
+      { label: 'Oca', tier: 'retro' },
+      { label: 'Carnero', tier: 'vintage' },
+      { label: 'Cordero', tier: 'retro' },
+    ];
+    const result = validateContent([
+      day('2030-03-11.json', { questions: [pairs, question(), question()] }),
+    ]);
+    const messages = result.warnings.map((warning) => warning.message);
+    expect(result.issues).toEqual([]);
+    expect(messages).not.toContain(
+      '"Oca" se parece mucho a "Vaca": comprueba que son respuestas distintas',
+    );
+    expect(messages).toContain(
+      '"Cordero" se parece mucho a "Carnero": comprueba que son respuestas distintas',
+    );
+  });
+
+  it('avisa de los plurales en -ces', () => {
+    const ces = question();
+    ces.answers = [...ces.answers, { label: 'Peces', tier: 'ayer' }];
+    const result = validateContent([
+      day('2030-03-11.json', { questions: [ces, question(), question()] }),
+    ]);
+    expect(result.issues).toEqual([]);
+    expect(result.warnings).toContainEqual({
+      file: '2030-03-11.json',
+      path: 'questions.0.answers.50.label',
+      message: '"Peces" es un plural en -ces: la sugerencia no ayuda a quien escriba el singular',
+    });
+  });
+
+  it('no avisa de respuestas claramente distintas', () => {
+    const distinct = question({
+      answers: [
+        ...['Móvil', 'Llaves', 'Cartera', 'Pañuelo'].map((label) => ({ label, tier: 'siempre' })),
+        ...Array.from({ length: MIN_ANSWERS - 5 }, (_, i) => ({
+          label: `Objeto número ${'x'.repeat(3 * (i + 1))}`,
+          tier: 'vintage',
+        })),
+        { label: 'Dedal', tier: 'reliquia' },
+      ],
+    });
+    const result = validateContent([
+      day('2030-03-11.json', { questions: [distinct, distinct, distinct] }),
+    ]);
+    expect(result.issues).toEqual([]);
+    expect(result.warnings).toEqual([]);
   });
 
   it('exige exactamente una Reliquia por pregunta', () => {
@@ -94,7 +222,7 @@ describe('validateContent', () => {
     expect(result.issues).toEqual([
       {
         file: '2030-03-11.json',
-        path: 'questions.0.answers.26.label',
+        path: 'questions.0.answers.51.label',
         message: '"MOVIL" repite "Móvil" tras normalizar',
       },
     ]);
@@ -106,7 +234,7 @@ describe('validateContent', () => {
     const result = validateContent([
       day('2030-03-11.json', { questions: [unknown, question(), question()] }),
     ]);
-    expect(result.issues.map((issue) => issue.path)).toEqual(['questions.0.answers.25.tier']);
+    expect(result.issues.map((issue) => issue.path)).toEqual(['questions.0.answers.50.tier']);
   });
 
   it.each([

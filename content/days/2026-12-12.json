@@ -64,6 +64,50 @@
           "tier": "ayer"
         },
         {
+          "label": "Gambas al ajillo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pescaíto frito",
+          "tier": "ayer"
+        },
+        {
+          "label": "Huevos rotos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Albóndigas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Empanada gallega",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fideuá",
+          "tier": "ayer"
+        },
+        {
+          "label": "Arroz negro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Arroz con leche",
+          "tier": "ayer"
+        },
+        {
+          "label": "Flan",
+          "tier": "ayer"
+        },
+        {
+          "label": "Natillas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Turrón",
+          "tier": "ayer"
+        },
+        {
           "label": "Callos",
           "tier": "retro"
         },
@@ -84,6 +128,118 @@
           "tier": "retro"
         },
         {
+          "label": "Polvorones",
+          "tier": "retro"
+        },
+        {
+          "label": "Mazapán",
+          "tier": "retro"
+        },
+        {
+          "label": "Roscón de Reyes",
+          "tier": "retro"
+        },
+        {
+          "label": "Ensaimada",
+          "tier": "retro"
+        },
+        {
+          "label": "Sobrasada",
+          "tier": "retro"
+        },
+        {
+          "label": "Chorizo",
+          "tier": "retro"
+        },
+        {
+          "label": "Morcilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Lacón con grelos",
+          "tier": "retro"
+        },
+        {
+          "label": "Caldo gallego",
+          "tier": "retro"
+        },
+        {
+          "label": "Marmitako",
+          "tier": "retro"
+        },
+        {
+          "label": "Bacalao al pil pil",
+          "tier": "retro"
+        },
+        {
+          "label": "Pintxos",
+          "tier": "retro"
+        },
+        {
+          "label": "Tapas",
+          "tier": "retro"
+        },
+        {
+          "label": "Espetos",
+          "tier": "retro"
+        },
+        {
+          "label": "Boquerones en vinagre",
+          "tier": "retro"
+        },
+        {
+          "label": "Rabo de toro",
+          "tier": "retro"
+        },
+        {
+          "label": "Cochinillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Cordero asado",
+          "tier": "retro"
+        },
+        {
+          "label": "Pan con tomate",
+          "tier": "retro"
+        },
+        {
+          "label": "Cachopo",
+          "tier": "retro"
+        },
+        {
+          "label": "Menestra",
+          "tier": "retro"
+        },
+        {
+          "label": "Papas arrugadas",
+          "tier": "retro"
+        },
+        {
+          "label": "Mojo picón",
+          "tier": "retro"
+        },
+        {
+          "label": "Flamenquín",
+          "tier": "retro"
+        },
+        {
+          "label": "Buñuelos",
+          "tier": "retro"
+        },
+        {
+          "label": "Rosquillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarta de Santiago",
+          "tier": "retro"
+        },
+        {
+          "label": "Sopa de ajo",
+          "tier": "retro"
+        },
+        {
           "label": "Escalivada",
           "tier": "vintage"
         },
@@ -101,6 +257,102 @@
         },
         {
           "label": "Ajoblanco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bacalao a la vizcaína",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lechazo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Olla podrida",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escudella",
+          "tier": "vintage"
+        },
+        {
+          "label": "Butifarra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Patatas a la riojana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pochas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gofio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gazpachuelo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Puchero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caldero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Arroz a banda",
+          "tier": "vintage"
+        },
+        {
+          "label": "All i pebre",
+          "tier": "vintage"
+        },
+        {
+          "label": "Leche frita",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pestiños",
+          "tier": "vintage"
+        },
+        {
+          "label": "Filloas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Quesada pasiega",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sobaos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Morteruelo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gachas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Duelos y quebrantos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ajoarriero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gazpacho manchego",
+          "tier": "vintage"
+        },
+        {
+          "label": "Patatas revolconas",
           "tier": "vintage"
         },
         {
@@ -173,6 +425,26 @@
           "tier": "ayer"
         },
         {
+          "label": "Tebeos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Playmobil",
+          "tier": "ayer"
+        },
+        {
+          "label": "Barbies",
+          "tier": "ayer"
+        },
+        {
+          "label": "Coches de juguete",
+          "tier": "ayer"
+        },
+        {
+          "label": "Peluches",
+          "tier": "ayer"
+        },
+        {
           "label": "Servilletas",
           "tier": "retro"
         },
@@ -193,6 +465,62 @@
           "tier": "retro"
         },
         {
+          "label": "Peonzas",
+          "tier": "retro"
+        },
+        {
+          "label": "Gogos",
+          "tier": "retro"
+        },
+        {
+          "label": "Lápices",
+          "tier": "retro"
+        },
+        {
+          "label": "Gormitis",
+          "tier": "retro"
+        },
+        {
+          "label": "Pulseras",
+          "tier": "retro"
+        },
+        {
+          "label": "Fotos",
+          "tier": "retro"
+        },
+        {
+          "label": "Autógrafos",
+          "tier": "retro"
+        },
+        {
+          "label": "Dinosaurios",
+          "tier": "retro"
+        },
+        {
+          "label": "Discos",
+          "tier": "retro"
+        },
+        {
+          "label": "Casetes",
+          "tier": "retro"
+        },
+        {
+          "label": "Revistas",
+          "tier": "retro"
+        },
+        {
+          "label": "Libros",
+          "tier": "retro"
+        },
+        {
+          "label": "Soldaditos",
+          "tier": "retro"
+        },
+        {
+          "label": "Lego",
+          "tier": "retro"
+        },
+        {
           "label": "Cajas de cerillas",
           "tier": "vintage"
         },
@@ -210,6 +538,82 @@
         },
         {
           "label": "Minerales",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cartas Magic",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cartas Yu-Gi-Oh",
+          "tier": "vintage"
+        },
+        {
+          "label": "Medallas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fósiles",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mariposas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Insectos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plumas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Figuritas del roscón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Entradas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Envoltorios",
+          "tier": "vintage"
+        },
+        {
+          "label": "Latas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mecheros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sobres de azúcar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jabones de hotel",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muestras de perfume",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dedales",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cucharillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muñecas del mundo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fascículos",
           "tier": "vintage"
         },
         {
@@ -302,6 +706,50 @@
           "tier": "retro"
         },
         {
+          "label": "Máquina expendedora",
+          "tier": "retro"
+        },
+        {
+          "label": "Caja fuerte",
+          "tier": "retro"
+        },
+        {
+          "label": "Alarma",
+          "tier": "retro"
+        },
+        {
+          "label": "Cabina telefónica",
+          "tier": "retro"
+        },
+        {
+          "label": "Melódica",
+          "tier": "retro"
+        },
+        {
+          "label": "BlackBerry",
+          "tier": "retro"
+        },
+        {
+          "label": "Radiocasete",
+          "tier": "retro"
+        },
+        {
+          "label": "Vídeo",
+          "tier": "retro"
+        },
+        {
+          "label": "Equipo de música",
+          "tier": "retro"
+        },
+        {
+          "label": "Impresora",
+          "tier": "retro"
+        },
+        {
+          "label": "Fotocopiadora",
+          "tier": "retro"
+        },
+        {
           "label": "Clavicordio",
           "tier": "vintage"
         },
@@ -319,6 +767,66 @@
         },
         {
           "label": "Teletipo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Busca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lavadora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pianola",
+          "tier": "vintage"
+        },
+        {
+          "label": "Armonio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Clarinete",
+          "tier": "vintage"
+        },
+        {
+          "label": "Saxofón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Flauta travesera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bandoneón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Agenda electrónica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diccionario electrónico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Walkman",
+          "tier": "vintage"
+        },
+        {
+          "label": "Linotipia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Contestador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mesa de mezclas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cerradura de código",
           "tier": "vintage"
         },
         {

@@ -64,6 +64,94 @@
           "tier": "ayer"
         },
         {
+          "label": "Cajas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Verduras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Huevos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Yogures",
+          "tier": "ayer"
+        },
+        {
+          "label": "Agua",
+          "tier": "ayer"
+        },
+        {
+          "label": "Refrescos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cerveza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vino",
+          "tier": "ayer"
+        },
+        {
+          "label": "Aceite",
+          "tier": "ayer"
+        },
+        {
+          "label": "Arroz",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pasta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Galletas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cereales",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chocolate",
+          "tier": "ayer"
+        },
+        {
+          "label": "Patatas fritas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Embutido",
+          "tier": "ayer"
+        },
+        {
+          "label": "Queso",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jamón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Detergente",
+          "tier": "ayer"
+        },
+        {
+          "label": "Papel higiénico",
+          "tier": "ayer"
+        },
+        {
+          "label": "Precios",
+          "tier": "ayer"
+        },
+        {
+          "label": "Clientes",
+          "tier": "ayer"
+        },
+        {
           "label": "Charcutería",
           "tier": "retro"
         },
@@ -84,6 +172,142 @@
           "tier": "retro"
         },
         {
+          "label": "Legumbres",
+          "tier": "retro"
+        },
+        {
+          "label": "Conservas",
+          "tier": "retro"
+        },
+        {
+          "label": "Golosinas",
+          "tier": "retro"
+        },
+        {
+          "label": "Champú",
+          "tier": "retro"
+        },
+        {
+          "label": "Gel",
+          "tier": "retro"
+        },
+        {
+          "label": "Pasta de dientes",
+          "tier": "retro"
+        },
+        {
+          "label": "Pañales",
+          "tier": "retro"
+        },
+        {
+          "label": "Lejía",
+          "tier": "retro"
+        },
+        {
+          "label": "Suavizante",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolsas de basura",
+          "tier": "retro"
+        },
+        {
+          "label": "Comida para mascotas",
+          "tier": "retro"
+        },
+        {
+          "label": "Congelados",
+          "tier": "retro"
+        },
+        {
+          "label": "Helados",
+          "tier": "retro"
+        },
+        {
+          "label": "Pizzas",
+          "tier": "retro"
+        },
+        {
+          "label": "Carteles",
+          "tier": "retro"
+        },
+        {
+          "label": "Código de barras",
+          "tier": "retro"
+        },
+        {
+          "label": "Cajas de autocobro",
+          "tier": "retro"
+        },
+        {
+          "label": "Reponedores",
+          "tier": "retro"
+        },
+        {
+          "label": "Panadería",
+          "tier": "retro"
+        },
+        {
+          "label": "Pescadería",
+          "tier": "retro"
+        },
+        {
+          "label": "Carnicería",
+          "tier": "retro"
+        },
+        {
+          "label": "Frutería",
+          "tier": "retro"
+        },
+        {
+          "label": "Perfumería",
+          "tier": "retro"
+        },
+        {
+          "label": "Puertas automáticas",
+          "tier": "retro"
+        },
+        {
+          "label": "Parking",
+          "tier": "retro"
+        },
+        {
+          "label": "Atención al cliente",
+          "tier": "retro"
+        },
+        {
+          "label": "Folletos",
+          "tier": "retro"
+        },
+        {
+          "label": "2x1",
+          "tier": "retro"
+        },
+        {
+          "label": "Mostrador",
+          "tier": "retro"
+        },
+        {
+          "label": "Marca blanca",
+          "tier": "retro"
+        },
+        {
+          "label": "Hacendado",
+          "tier": "retro"
+        },
+        {
+          "label": "Pan de molde",
+          "tier": "retro"
+        },
+        {
+          "label": "Bollería",
+          "tier": "retro"
+        },
+        {
+          "label": "Pilas",
+          "tier": "retro"
+        },
+        {
           "label": "Etiquetadora",
           "tier": "vintage"
         },
@@ -101,6 +325,66 @@
         },
         {
           "label": "Vigilante",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bayetas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estropajos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Arena de gato",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ascensor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rampa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Taquillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hoja de reclamaciones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tarjeta de cliente",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cupones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hilo musical",
+          "tier": "vintage"
+        },
+        {
+          "label": "Turnos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Guantes de plástico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Flores",
+          "tier": "vintage"
+        },
+        {
+          "label": "Revistas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bombillas",
           "tier": "vintage"
         },
         {
@@ -173,6 +457,30 @@
           "tier": "ayer"
         },
         {
+          "label": "Teleñecos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ruperta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lucho",
+          "tier": "ayer"
+        },
+        {
+          "label": "Enrique y Ana",
+          "tier": "ayer"
+        },
+        {
+          "label": "Yupi",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bruja Avería",
+          "tier": "ayer"
+        },
+        {
           "label": "Gaby",
           "tier": "retro"
         },
@@ -193,6 +501,90 @@
           "tier": "retro"
         },
         {
+          "label": "Peggy",
+          "tier": "retro"
+        },
+        {
+          "label": "Animal",
+          "tier": "retro"
+        },
+        {
+          "label": "Gonzo",
+          "tier": "retro"
+        },
+        {
+          "label": "Fozzie",
+          "tier": "retro"
+        },
+        {
+          "label": "Milikito",
+          "tier": "retro"
+        },
+        {
+          "label": "Rody",
+          "tier": "retro"
+        },
+        {
+          "label": "Teresa Rabal",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Cantajuegos",
+          "tier": "retro"
+        },
+        {
+          "label": "Pocoyó",
+          "tier": "retro"
+        },
+        {
+          "label": "Cobi",
+          "tier": "retro"
+        },
+        {
+          "label": "Naranjito",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Fruittis",
+          "tier": "retro"
+        },
+        {
+          "label": "David el Gnomo",
+          "tier": "retro"
+        },
+        {
+          "label": "D'Artacán",
+          "tier": "retro"
+        },
+        {
+          "label": "Willy Fog",
+          "tier": "retro"
+        },
+        {
+          "label": "Ruy",
+          "tier": "retro"
+        },
+        {
+          "label": "La familia Telerín",
+          "tier": "retro"
+        },
+        {
+          "label": "Astrako",
+          "tier": "retro"
+        },
+        {
+          "label": "Alaska",
+          "tier": "retro"
+        },
+        {
+          "label": "Don Cicuta",
+          "tier": "retro"
+        },
+        {
+          "label": "Lublú",
+          "tier": "retro"
+        },
+        {
           "label": "Leticia Sabater",
           "tier": "vintage"
         },
@@ -210,6 +602,14 @@
         },
         {
           "label": "Mari Carmen y sus muñecos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Las Tacañonas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kiko Ledgard",
           "tier": "vintage"
         },
         {
@@ -282,6 +682,30 @@
           "tier": "ayer"
         },
         {
+          "label": "Dibujo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Retrato",
+          "tier": "ayer"
+        },
+        {
+          "label": "Papel",
+          "tier": "ayer"
+        },
+        {
+          "label": "Techo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mandala",
+          "tier": "ayer"
+        },
+        {
+          "label": "Libro de colorear",
+          "tier": "ayer"
+        },
+        {
           "label": "Camiseta",
           "tier": "retro"
         },
@@ -302,6 +726,122 @@
           "tier": "retro"
         },
         {
+          "label": "Paisaje",
+          "tier": "retro"
+        },
+        {
+          "label": "Bodegón",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartulina",
+          "tier": "retro"
+        },
+        {
+          "label": "Folio",
+          "tier": "retro"
+        },
+        {
+          "label": "Suelo",
+          "tier": "retro"
+        },
+        {
+          "label": "Ventana",
+          "tier": "retro"
+        },
+        {
+          "label": "Silla",
+          "tier": "retro"
+        },
+        {
+          "label": "Mesa",
+          "tier": "retro"
+        },
+        {
+          "label": "Armario",
+          "tier": "retro"
+        },
+        {
+          "label": "Bicicleta",
+          "tier": "retro"
+        },
+        {
+          "label": "Moto",
+          "tier": "retro"
+        },
+        {
+          "label": "Cejas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pestañas",
+          "tier": "retro"
+        },
+        {
+          "label": "Cuerpo",
+          "tier": "retro"
+        },
+        {
+          "label": "Calabaza",
+          "tier": "retro"
+        },
+        {
+          "label": "Piedras",
+          "tier": "retro"
+        },
+        {
+          "label": "Maceta",
+          "tier": "retro"
+        },
+        {
+          "label": "Jarrón",
+          "tier": "retro"
+        },
+        {
+          "label": "Plato",
+          "tier": "retro"
+        },
+        {
+          "label": "Miniaturas",
+          "tier": "retro"
+        },
+        {
+          "label": "Maqueta",
+          "tier": "retro"
+        },
+        {
+          "label": "Tela",
+          "tier": "retro"
+        },
+        {
+          "label": "Casco",
+          "tier": "retro"
+        },
+        {
+          "label": "Monopatín",
+          "tier": "retro"
+        },
+        {
+          "label": "Paso de cebra",
+          "tier": "retro"
+        },
+        {
+          "label": "Carretera",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartel",
+          "tier": "retro"
+        },
+        {
+          "label": "Pancarta",
+          "tier": "retro"
+        },
+        {
+          "label": "Postal",
+          "tier": "retro"
+        },
+        {
           "label": "Abanico",
           "tier": "vintage"
         },
@@ -319,6 +859,78 @@
         },
         {
           "label": "Figura de plomo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Persiana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Avión",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tren",
+          "tier": "vintage"
+        },
+        {
+          "label": "Conchas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muñeca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bolso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gorra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Seda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tabla de surf",
+          "tier": "vintage"
+        },
+        {
+          "label": "Guitarra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Decorado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fresco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Icono",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vidriera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cúpula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Campo de fútbol",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bandera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Figuras del belén",
           "tier": "vintage"
         },
         {

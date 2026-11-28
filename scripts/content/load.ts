@@ -7,7 +7,7 @@ export const DAYS_DIR = path.resolve(import.meta.dirname, '../../content/days');
 
 export async function loadContent(
   dir = DAYS_DIR,
-): Promise<{ issues: ContentIssue[]; days: ValidDay[] }> {
+): Promise<{ issues: ContentIssue[]; warnings: ContentIssue[]; days: ValidDay[] }> {
   const names = (await readdir(dir)).filter((name) => name.endsWith('.json'));
   const parseIssues: ContentIssue[] = [];
   const files = [];
@@ -28,7 +28,18 @@ export async function loadContent(
   const result = validateContent(files);
   return parseIssues.length === 0
     ? result
-    : { issues: [...parseIssues, ...result.issues], days: [] };
+    : { issues: [...parseIssues, ...result.issues], warnings: result.warnings, days: [] };
+}
+
+/** Muestra los avisos de revisión, que no impiden cargar el contenido. */
+export function printWarnings(warnings: readonly ContentIssue[]): void {
+  if (warnings.length === 0) {
+    return;
+  }
+  console.warn(`${String(warnings.length)} avisos para revisar a mano (no impiden cargar):`);
+  for (const warning of warnings) {
+    console.warn(`  ! ${formatIssue(warning)}`);
+  }
 }
 
 export function formatIssue(issue: ContentIssue): string {

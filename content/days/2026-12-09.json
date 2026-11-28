@@ -64,6 +64,42 @@
           "tier": "ayer"
         },
         {
+          "label": "Pupitres",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ventanas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Puerta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cuadernos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pizarra digital",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pantalla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Horario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Armario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Exámenes",
+          "tier": "ayer"
+        },
+        {
           "label": "Corcho",
           "tier": "retro"
         },
@@ -84,6 +120,122 @@
           "tier": "retro"
         },
         {
+          "label": "Estuches",
+          "tier": "retro"
+        },
+        {
+          "label": "Lápices",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolígrafos",
+          "tier": "retro"
+        },
+        {
+          "label": "Radiador",
+          "tier": "retro"
+        },
+        {
+          "label": "Persianas",
+          "tier": "retro"
+        },
+        {
+          "label": "Altavoces",
+          "tier": "retro"
+        },
+        {
+          "label": "Fluorescentes",
+          "tier": "retro"
+        },
+        {
+          "label": "Murales",
+          "tier": "retro"
+        },
+        {
+          "label": "Dibujos",
+          "tier": "retro"
+        },
+        {
+          "label": "Carteles",
+          "tier": "retro"
+        },
+        {
+          "label": "Diccionarios",
+          "tier": "retro"
+        },
+        {
+          "label": "Taquillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Abrigos",
+          "tier": "retro"
+        },
+        {
+          "label": "Batas",
+          "tier": "retro"
+        },
+        {
+          "label": "Tijeras",
+          "tier": "retro"
+        },
+        {
+          "label": "Pegamento",
+          "tier": "retro"
+        },
+        {
+          "label": "Plastilina",
+          "tier": "retro"
+        },
+        {
+          "label": "Pinturas",
+          "tier": "retro"
+        },
+        {
+          "label": "Rotuladores",
+          "tier": "retro"
+        },
+        {
+          "label": "Delegado",
+          "tier": "retro"
+        },
+        {
+          "label": "Compañeros",
+          "tier": "retro"
+        },
+        {
+          "label": "Mapamundi",
+          "tier": "retro"
+        },
+        {
+          "label": "Chinchetas",
+          "tier": "retro"
+        },
+        {
+          "label": "Folios",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartulinas",
+          "tier": "retro"
+        },
+        {
+          "label": "Sacapuntas",
+          "tier": "retro"
+        },
+        {
+          "label": "Timbre",
+          "tier": "retro"
+        },
+        {
+          "label": "Fotocopias",
+          "tier": "retro"
+        },
+        {
+          "label": "Televisión",
+          "tier": "retro"
+        },
+        {
           "label": "Tarima",
           "tier": "vintage"
         },
@@ -101,6 +253,78 @@
         },
         {
           "label": "Puntero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cortinas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Enchufes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lista de clase",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plantas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Compás",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escuadra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cartabón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Transportador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Microscopio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Grapadora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Megafonía",
+          "tier": "vintage"
+        },
+        {
+          "label": "Extintor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ventilador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Aire acondicionado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estufa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Retroproyector",
+          "tier": "vintage"
+        },
+        {
+          "label": "Transparencias",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diapositivas",
           "tier": "vintage"
         },
         {
@@ -173,6 +397,30 @@
           "tier": "ayer"
         },
         {
+          "label": "El Informal",
+          "tier": "ayer"
+        },
+        {
+          "label": "Quién sabe dónde",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cine de barrio",
+          "tier": "ayer"
+        },
+        {
+          "label": "Humor amarillo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Club Disney",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vídeos de primera",
+          "tier": "ayer"
+        },
+        {
           "label": "Hola Raffaella",
           "tier": "retro"
         },
@@ -193,6 +441,74 @@
           "tier": "retro"
         },
         {
+          "label": "Noche de fiesta",
+          "tier": "retro"
+        },
+        {
+          "label": "Esta noche cruzamos el Mississippi",
+          "tier": "retro"
+        },
+        {
+          "label": "Tómbola",
+          "tier": "retro"
+        },
+        {
+          "label": "Furor",
+          "tier": "retro"
+        },
+        {
+          "label": "Música sí",
+          "tier": "retro"
+        },
+        {
+          "label": "La quinta marcha",
+          "tier": "retro"
+        },
+        {
+          "label": "El tiempo es oro",
+          "tier": "retro"
+        },
+        {
+          "label": "Lo que necesitas es amor",
+          "tier": "retro"
+        },
+        {
+          "label": "Informe semanal",
+          "tier": "retro"
+        },
+        {
+          "label": "Los mundos de Yupi",
+          "tier": "retro"
+        },
+        {
+          "label": "El show de Benny Hill",
+          "tier": "retro"
+        },
+        {
+          "label": "Moros y cristianos",
+          "tier": "retro"
+        },
+        {
+          "label": "La parodia nacional",
+          "tier": "retro"
+        },
+        {
+          "label": "Pressing catch",
+          "tier": "retro"
+        },
+        {
+          "label": "Bricomanía",
+          "tier": "retro"
+        },
+        {
+          "label": "Con las manos en la masa",
+          "tier": "retro"
+        },
+        {
+          "label": "El hombre y la Tierra",
+          "tier": "retro"
+        },
+        {
           "label": "Si lo sé no vengo",
           "tier": "vintage"
         },
@@ -210,6 +526,62 @@
         },
         {
           "label": "Hablando se entiende la basca",
+          "tier": "vintage"
+        },
+        {
+          "label": "3x4",
+          "tier": "vintage"
+        },
+        {
+          "label": "El peor programa de la semana",
+          "tier": "vintage"
+        },
+        {
+          "label": "VIP Guay",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estudio estadio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ahí te quiero ver",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esta es su vida",
+          "tier": "vintage"
+        },
+        {
+          "label": "Desayuna con alegría",
+          "tier": "vintage"
+        },
+        {
+          "label": "La cometa blanca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Juego de niños",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tal cual",
+          "tier": "vintage"
+        },
+        {
+          "label": "Al ataque",
+          "tier": "vintage"
+        },
+        {
+          "label": "Peligrosamente juntas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lingo",
+          "tier": "vintage"
+        },
+        {
+          "label": "La clave",
           "tier": "vintage"
         },
         {
@@ -282,6 +654,30 @@
           "tier": "ayer"
         },
         {
+          "label": "Cerveza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Refresco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Muñeco de nieve",
+          "tier": "ayer"
+        },
+        {
+          "label": "Oso polar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Iceberg",
+          "tier": "ayer"
+        },
+        {
+          "label": "Aire acondicionado",
+          "tier": "ayer"
+        },
+        {
           "label": "Gazpacho",
           "tier": "retro"
         },
@@ -302,6 +698,74 @@
           "tier": "retro"
         },
         {
+          "label": "Polo Sur",
+          "tier": "retro"
+        },
+        {
+          "label": "Viento",
+          "tier": "retro"
+        },
+        {
+          "label": "Ventisca",
+          "tier": "retro"
+        },
+        {
+          "label": "Ola de frío",
+          "tier": "retro"
+        },
+        {
+          "label": "Enero",
+          "tier": "retro"
+        },
+        {
+          "label": "Pista de hielo",
+          "tier": "retro"
+        },
+        {
+          "label": "Foca",
+          "tier": "retro"
+        },
+        {
+          "label": "Ártico",
+          "tier": "retro"
+        },
+        {
+          "label": "Groenlandia",
+          "tier": "retro"
+        },
+        {
+          "label": "Siberia",
+          "tier": "retro"
+        },
+        {
+          "label": "Alaska",
+          "tier": "retro"
+        },
+        {
+          "label": "Sorbete",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolsa de hielo",
+          "tier": "retro"
+        },
+        {
+          "label": "Ducha fría",
+          "tier": "retro"
+        },
+        {
+          "label": "Pies fríos",
+          "tier": "retro"
+        },
+        {
+          "label": "Ventilador",
+          "tier": "retro"
+        },
+        {
+          "label": "Madrugada",
+          "tier": "retro"
+        },
+        {
           "label": "Cierzo",
           "tier": "vintage"
         },
@@ -319,6 +783,58 @@
         },
         {
           "label": "Morgue",
+          "tier": "vintage"
+        },
+        {
+          "label": "Morsa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Laponia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mármol",
+          "tier": "vintage"
+        },
+        {
+          "label": "Metal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Espacio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nitrógeno líquido",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hielo seco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cámara frigorífica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vichyssoise",
+          "tier": "vintage"
+        },
+        {
+          "label": "Salmorejo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ajoblanco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Burgos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escalofrío",
           "tier": "vintage"
         },
         {

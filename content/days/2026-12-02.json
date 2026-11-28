@@ -64,6 +64,30 @@
           "tier": "ayer"
         },
         {
+          "label": "Órgano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Maracas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Triángulo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Platillos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sintetizador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bombo",
+          "tier": "ayer"
+        },
+        {
           "label": "Gaita",
           "tier": "retro"
         },
@@ -84,6 +108,42 @@
           "tier": "retro"
         },
         {
+          "label": "Bongos",
+          "tier": "retro"
+        },
+        {
+          "label": "Timbal",
+          "tier": "retro"
+        },
+        {
+          "label": "Viola",
+          "tier": "retro"
+        },
+        {
+          "label": "Corneta",
+          "tier": "retro"
+        },
+        {
+          "label": "Cajón",
+          "tier": "retro"
+        },
+        {
+          "label": "Campanas",
+          "tier": "retro"
+        },
+        {
+          "label": "Gong",
+          "tier": "retro"
+        },
+        {
+          "label": "Ocarina",
+          "tier": "retro"
+        },
+        {
+          "label": "Zambomba",
+          "tier": "retro"
+        },
+        {
           "label": "Oboe",
           "tier": "vintage"
         },
@@ -101,6 +161,142 @@
         },
         {
           "label": "Banjo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mandolina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Laúd",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bandurria",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sitar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Didgeridoo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Theremín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fagot",
+          "tier": "vintage"
+        },
+        {
+          "label": "Trompa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Clavecín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Clavicordio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Celesta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Marimba",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vibráfono",
+          "tier": "vintage"
+        },
+        {
+          "label": "Metalófono",
+          "tier": "vintage"
+        },
+        {
+          "label": "Djembé",
+          "tier": "vintage"
+        },
+        {
+          "label": "Güiro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cencerro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carillón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tamboril",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dulzaina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Txalaparta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Txistu",
+          "tier": "vintage"
+        },
+        {
+          "label": "Charango",
+          "tier": "vintage"
+        },
+        {
+          "label": "Balalaika",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kazoo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Melódica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bandoneón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lira",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cítara",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carraca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pianola",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bombardino",
+          "tier": "vintage"
+        },
+        {
+          "label": "Flautín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Congas",
           "tier": "vintage"
         },
         {
@@ -173,6 +369,54 @@
           "tier": "ayer"
         },
         {
+          "label": "Bob Esponja",
+          "tier": "ayer"
+        },
+        {
+          "label": "Los Simpson",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tom y Jerry",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bugs Bunny",
+          "tier": "ayer"
+        },
+        {
+          "label": "Popeye",
+          "tier": "ayer"
+        },
+        {
+          "label": "Scooby Doo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Inspector Gadget",
+          "tier": "ayer"
+        },
+        {
+          "label": "Las Tortugas Ninja",
+          "tier": "ayer"
+        },
+        {
+          "label": "Detective Conan",
+          "tier": "ayer"
+        },
+        {
+          "label": "Spiderman",
+          "tier": "ayer"
+        },
+        {
+          "label": "La pantera rosa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mickey Mouse",
+          "tier": "ayer"
+        },
+        {
           "label": "David el Gnomo",
           "tier": "retro"
         },
@@ -193,6 +437,142 @@
           "tier": "retro"
         },
         {
+          "label": "El Pájaro Loco",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Supersónicos",
+          "tier": "retro"
+        },
+        {
+          "label": "Arale",
+          "tier": "retro"
+        },
+        {
+          "label": "Ranma",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Thundercats",
+          "tier": "retro"
+        },
+        {
+          "label": "He-Man",
+          "tier": "retro"
+        },
+        {
+          "label": "Tintín",
+          "tier": "retro"
+        },
+        {
+          "label": "Astérix",
+          "tier": "retro"
+        },
+        {
+          "label": "Batman",
+          "tier": "retro"
+        },
+        {
+          "label": "X-Men",
+          "tier": "retro"
+        },
+        {
+          "label": "Las tres mellizas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pocoyó",
+          "tier": "retro"
+        },
+        {
+          "label": "Peppa Pig",
+          "tier": "retro"
+        },
+        {
+          "label": "Caillou",
+          "tier": "retro"
+        },
+        {
+          "label": "Johnny Bravo",
+          "tier": "retro"
+        },
+        {
+          "label": "El laboratorio de Dexter",
+          "tier": "retro"
+        },
+        {
+          "label": "Coraje el perro cobarde",
+          "tier": "retro"
+        },
+        {
+          "label": "Hey Arnold",
+          "tier": "retro"
+        },
+        {
+          "label": "Rugrats",
+          "tier": "retro"
+        },
+        {
+          "label": "Animaniacs",
+          "tier": "retro"
+        },
+        {
+          "label": "Pinky y Cerebro",
+          "tier": "retro"
+        },
+        {
+          "label": "Tiny Toons",
+          "tier": "retro"
+        },
+        {
+          "label": "Sonic",
+          "tier": "retro"
+        },
+        {
+          "label": "Naruto",
+          "tier": "retro"
+        },
+        {
+          "label": "One Piece",
+          "tier": "retro"
+        },
+        {
+          "label": "Beyblade",
+          "tier": "retro"
+        },
+        {
+          "label": "Hamtaro",
+          "tier": "retro"
+        },
+        {
+          "label": "Garfield",
+          "tier": "retro"
+        },
+        {
+          "label": "Mortadelo y Filemón",
+          "tier": "retro"
+        },
+        {
+          "label": "Silvestre y Piolín",
+          "tier": "retro"
+        },
+        {
+          "label": "Correcaminos",
+          "tier": "retro"
+        },
+        {
+          "label": "Pato Donald",
+          "tier": "retro"
+        },
+        {
+          "label": "Winnie the Pooh",
+          "tier": "retro"
+        },
+        {
+          "label": "Pingu",
+          "tier": "retro"
+        },
+        {
           "label": "Érase una vez el hombre",
           "tier": "vintage"
         },
@@ -210,6 +590,102 @@
         },
         {
           "label": "Los Snorkels",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los Trotamúsicos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sandokán",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mofli el último koala",
+          "tier": "vintage"
+        },
+        {
+          "label": "La familia Telerín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pumuky",
+          "tier": "vintage"
+        },
+        {
+          "label": "She-Ra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ed Edd y Eddy",
+          "tier": "vintage"
+        },
+        {
+          "label": "Doug",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gargoyles",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alfred J. Kwak",
+          "tier": "vintage"
+        },
+        {
+          "label": "Yu-Gi-Oh",
+          "tier": "vintage"
+        },
+        {
+          "label": "Doctor Snuggles",
+          "tier": "vintage"
+        },
+        {
+          "label": "Marsupilami",
+          "tier": "vintage"
+        },
+        {
+          "label": "Calimero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nils Holgersson",
+          "tier": "vintage"
+        },
+        {
+          "label": "Comando G",
+          "tier": "vintage"
+        },
+        {
+          "label": "Candy Candy",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lucky Luke",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los osos Gummi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Osos Amorosos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mi pequeño Pony",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los Cazafantasmas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Clifford",
+          "tier": "vintage"
+        },
+        {
+          "label": "Arthur",
           "tier": "vintage"
         },
         {
@@ -282,6 +758,38 @@
           "tier": "ayer"
         },
         {
+          "label": "Hamburguesas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Salchichas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Empanadillas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Varitas de merluza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calamares",
+          "tier": "ayer"
+        },
+        {
+          "label": "Carne picada",
+          "tier": "ayer"
+        },
+        {
+          "label": "Merluza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Canelones",
+          "tier": "ayer"
+        },
+        {
           "label": "Polos",
           "tier": "retro"
         },
@@ -302,6 +810,106 @@
           "tier": "retro"
         },
         {
+          "label": "Guisos",
+          "tier": "retro"
+        },
+        {
+          "label": "Arroz",
+          "tier": "retro"
+        },
+        {
+          "label": "Pasta",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarta",
+          "tier": "retro"
+        },
+        {
+          "label": "Bizcocho",
+          "tier": "retro"
+        },
+        {
+          "label": "Fresas",
+          "tier": "retro"
+        },
+        {
+          "label": "Frutos rojos",
+          "tier": "retro"
+        },
+        {
+          "label": "Zumo",
+          "tier": "retro"
+        },
+        {
+          "label": "Leche",
+          "tier": "retro"
+        },
+        {
+          "label": "Yogur",
+          "tier": "retro"
+        },
+        {
+          "label": "Albóndigas",
+          "tier": "retro"
+        },
+        {
+          "label": "Salmón",
+          "tier": "retro"
+        },
+        {
+          "label": "Bacalao",
+          "tier": "retro"
+        },
+        {
+          "label": "Pulpo",
+          "tier": "retro"
+        },
+        {
+          "label": "Langostinos",
+          "tier": "retro"
+        },
+        {
+          "label": "Atún",
+          "tier": "retro"
+        },
+        {
+          "label": "Espinacas",
+          "tier": "retro"
+        },
+        {
+          "label": "Judías verdes",
+          "tier": "retro"
+        },
+        {
+          "label": "Brócoli",
+          "tier": "retro"
+        },
+        {
+          "label": "Maíz",
+          "tier": "retro"
+        },
+        {
+          "label": "Menestra",
+          "tier": "retro"
+        },
+        {
+          "label": "Puré",
+          "tier": "retro"
+        },
+        {
+          "label": "Nuggets",
+          "tier": "retro"
+        },
+        {
+          "label": "San Jacobos",
+          "tier": "retro"
+        },
+        {
+          "label": "Cruasanes",
+          "tier": "retro"
+        },
+        {
           "label": "Leche materna",
           "tier": "vintage"
         },
@@ -319,6 +927,154 @@
         },
         {
           "label": "Cubitos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cocido",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tortilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Masa de pizza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Galletas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plátano",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mango",
+          "tier": "vintage"
+        },
+        {
+          "label": "Uvas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nata",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jamón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chorizo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Embutido",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bacon",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cordero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sardinas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Boquerones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sepia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mejillones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rape",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pimientos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cebolla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ajo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Champiñones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gazpacho",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sofrito",
+          "tier": "vintage"
+        },
+        {
+          "label": "Flamenquines",
+          "tier": "vintage"
+        },
+        {
+          "label": "Churros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tortitas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Granizado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sorbete",
+          "tier": "vintage"
+        },
+        {
+          "label": "Flash",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cerveza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jarras de cerveza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Óvulos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cuenta bancaria",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sueldo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Precios",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lago",
           "tier": "vintage"
         },
         {

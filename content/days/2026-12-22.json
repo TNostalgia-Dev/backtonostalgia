@@ -64,6 +64,34 @@
           "tier": "ayer"
         },
         {
+          "label": "Lectores",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estudiantes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mostrador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Wifi",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cuentos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Novelas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Marcapáginas",
+          "tier": "ayer"
+        },
+        {
           "label": "Atlas",
           "tier": "retro"
         },
@@ -84,6 +112,118 @@
           "tier": "retro"
         },
         {
+          "label": "Internet",
+          "tier": "retro"
+        },
+        {
+          "label": "Impresora",
+          "tier": "retro"
+        },
+        {
+          "label": "Fotocopias",
+          "tier": "retro"
+        },
+        {
+          "label": "Enchufes",
+          "tier": "retro"
+        },
+        {
+          "label": "Tebeos",
+          "tier": "retro"
+        },
+        {
+          "label": "Sección infantil",
+          "tier": "retro"
+        },
+        {
+          "label": "DVD",
+          "tier": "retro"
+        },
+        {
+          "label": "Películas",
+          "tier": "retro"
+        },
+        {
+          "label": "CD",
+          "tier": "retro"
+        },
+        {
+          "label": "Mapas",
+          "tier": "retro"
+        },
+        {
+          "label": "Libros de texto",
+          "tier": "retro"
+        },
+        {
+          "label": "Apuntes",
+          "tier": "retro"
+        },
+        {
+          "label": "Hemeroteca",
+          "tier": "retro"
+        },
+        {
+          "label": "Sillones",
+          "tier": "retro"
+        },
+        {
+          "label": "Flexos",
+          "tier": "retro"
+        },
+        {
+          "label": "Carro de libros",
+          "tier": "retro"
+        },
+        {
+          "label": "Catálogo",
+          "tier": "retro"
+        },
+        {
+          "label": "Código de barras",
+          "tier": "retro"
+        },
+        {
+          "label": "Buzón de devoluciones",
+          "tier": "retro"
+        },
+        {
+          "label": "Niños",
+          "tier": "retro"
+        },
+        {
+          "label": "Opositores",
+          "tier": "retro"
+        },
+        {
+          "label": "Cuentacuentos",
+          "tier": "retro"
+        },
+        {
+          "label": "Taquillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Reloj",
+          "tier": "retro"
+        },
+        {
+          "label": "Tablón de anuncios",
+          "tier": "retro"
+        },
+        {
+          "label": "Club de lectura",
+          "tier": "retro"
+        },
+        {
+          "label": "Polvo",
+          "tier": "retro"
+        },
+        {
+          "label": "Globo terráqueo",
+          "tier": "retro"
+        },
+        {
           "label": "Microfilm",
           "tier": "vintage"
         },
@@ -101,6 +241,66 @@
         },
         {
           "label": "Escalera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Manga",
+          "tier": "vintage"
+        },
+        {
+          "label": "Audiolibros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Archivo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pergaminos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Signatura",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tejuelo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Arco antirrobo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Papelera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Baños",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fuente de agua",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ventanales",
+          "tier": "vintage"
+        },
+        {
+          "label": "Exposición",
+          "tier": "vintage"
+        },
+        {
+          "label": "Olor a libro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lupa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bustos",
           "tier": "vintage"
         },
         {
@@ -173,6 +373,22 @@
           "tier": "ayer"
         },
         {
+          "label": "Radio extraíble",
+          "tier": "ayer"
+        },
+        {
+          "label": "Papá no corras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Triángulos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Alfombrillas",
+          "tier": "ayer"
+        },
+        {
           "label": "Gato",
           "tier": "retro"
         },
@@ -193,6 +409,54 @@
           "tier": "retro"
         },
         {
+          "label": "Fundas de los asientos",
+          "tier": "retro"
+        },
+        {
+          "label": "Bandeja trasera",
+          "tier": "retro"
+        },
+        {
+          "label": "Caja de pañuelos",
+          "tier": "retro"
+        },
+        {
+          "label": "Botiquín",
+          "tier": "retro"
+        },
+        {
+          "label": "Guía Campsa",
+          "tier": "retro"
+        },
+        {
+          "label": "Callejero",
+          "tier": "retro"
+        },
+        {
+          "label": "Cintas de gasolinera",
+          "tier": "retro"
+        },
+        {
+          "label": "Altavoces",
+          "tier": "retro"
+        },
+        {
+          "label": "Alerón",
+          "tier": "retro"
+        },
+        {
+          "label": "Parasol",
+          "tier": "retro"
+        },
+        {
+          "label": "Monedas",
+          "tier": "retro"
+        },
+        {
+          "label": "Caramelos",
+          "tier": "retro"
+        },
+        {
           "label": "Estárter",
           "tier": "vintage"
         },
@@ -210,6 +474,58 @@
         },
         {
           "label": "Cortinillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Toalla en el asiento",
+          "tier": "vintage"
+        },
+        {
+          "label": "San Cristóbal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pegatina de la E",
+          "tier": "vintage"
+        },
+        {
+          "label": "Extintor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bombillas de repuesto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ecualizador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gasolina con plomo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Faros amarillos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Faros escamoteables",
+          "tier": "vintage"
+        },
+        {
+          "label": "Spoiler",
+          "tier": "vintage"
+        },
+        {
+          "label": "Teléfono de coche",
+          "tier": "vintage"
+        },
+        {
+          "label": "Emisora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Detector de radares",
           "tier": "vintage"
         },
         {
@@ -282,6 +598,26 @@
           "tier": "ayer"
         },
         {
+          "label": "Caldo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Macedonia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Alubias",
+          "tier": "ayer"
+        },
+        {
+          "label": "Guiso",
+          "tier": "ayer"
+        },
+        {
+          "label": "Crema catalana",
+          "tier": "ayer"
+        },
+        {
           "label": "Gachas",
           "tier": "retro"
         },
@@ -302,6 +638,78 @@
           "tier": "retro"
         },
         {
+          "label": "Consomé",
+          "tier": "retro"
+        },
+        {
+          "label": "Compota",
+          "tier": "retro"
+        },
+        {
+          "label": "Danonino",
+          "tier": "retro"
+        },
+        {
+          "label": "Petit Suisse",
+          "tier": "retro"
+        },
+        {
+          "label": "Arroz caldoso",
+          "tier": "retro"
+        },
+        {
+          "label": "Paella",
+          "tier": "retro"
+        },
+        {
+          "label": "Estofado",
+          "tier": "retro"
+        },
+        {
+          "label": "Puchero",
+          "tier": "retro"
+        },
+        {
+          "label": "Marmitako",
+          "tier": "retro"
+        },
+        {
+          "label": "Tiramisú",
+          "tier": "retro"
+        },
+        {
+          "label": "Gelatina",
+          "tier": "retro"
+        },
+        {
+          "label": "Chocolate a la taza",
+          "tier": "retro"
+        },
+        {
+          "label": "Granizado",
+          "tier": "retro"
+        },
+        {
+          "label": "Sorbete",
+          "tier": "retro"
+        },
+        {
+          "label": "Potitos",
+          "tier": "retro"
+        },
+        {
+          "label": "Muesli",
+          "tier": "retro"
+        },
+        {
+          "label": "Nocilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Jarabe",
+          "tier": "retro"
+        },
+        {
           "label": "Caviar",
           "tier": "vintage"
         },
@@ -319,6 +727,58 @@
         },
         {
           "label": "Porridge",
+          "tier": "vintage"
+        },
+        {
+          "label": "Michirones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pote",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ajoblanco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vichyssoise",
+          "tier": "vintage"
+        },
+        {
+          "label": "Crema pastelera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Melón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kiwi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Aguacate",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pomelo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bullabesa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Leche condensada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dulce de leche",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sopa de miso",
           "tier": "vintage"
         },
         {

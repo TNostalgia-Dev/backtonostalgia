@@ -40,6 +40,14 @@
           "tier": "siempre"
         },
         {
+          "label": "Camarero",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mecánico",
+          "tier": "siempre"
+        },
+        {
           "label": "Fontanero",
           "tier": "ayer"
         },
@@ -64,6 +72,174 @@
           "tier": "ayer"
         },
         {
+          "label": "Taxista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pintor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Carnicero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pescadero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Frutero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jardinero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Camionero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Conductor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Azafata",
+          "tier": "ayer"
+        },
+        {
+          "label": "Psicólogo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Economista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Informático",
+          "tier": "ayer"
+        },
+        {
+          "label": "Programador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Contable",
+          "tier": "ayer"
+        },
+        {
+          "label": "Secretario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Recepcionista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dependiente",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cajero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vendedor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Barrendero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Basurero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Militar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Soldado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Actor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cantante",
+          "tier": "ayer"
+        },
+        {
+          "label": "Músico",
+          "tier": "ayer"
+        },
+        {
+          "label": "Escritor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Futbolista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fisioterapeuta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Empresario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Agricultor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fotógrafo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Diseñador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Administrativo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Funcionario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Repartidor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Científico",
+          "tier": "ayer"
+        },
+        {
+          "label": "Presentador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cirujano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Maestro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Entrenador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Político",
+          "tier": "ayer"
+        },
+        {
           "label": "Carpintero",
           "tier": "retro"
         },
@@ -84,6 +260,198 @@
           "tier": "retro"
         },
         {
+          "label": "Óptico",
+          "tier": "retro"
+        },
+        {
+          "label": "Banquero",
+          "tier": "retro"
+        },
+        {
+          "label": "Granjero",
+          "tier": "retro"
+        },
+        {
+          "label": "Ganadero",
+          "tier": "retro"
+        },
+        {
+          "label": "Pastor",
+          "tier": "retro"
+        },
+        {
+          "label": "Modelo",
+          "tier": "retro"
+        },
+        {
+          "label": "Bailarín",
+          "tier": "retro"
+        },
+        {
+          "label": "Torero",
+          "tier": "retro"
+        },
+        {
+          "label": "Cura",
+          "tier": "retro"
+        },
+        {
+          "label": "Fiscal",
+          "tier": "retro"
+        },
+        {
+          "label": "Conserje",
+          "tier": "retro"
+        },
+        {
+          "label": "Portero",
+          "tier": "retro"
+        },
+        {
+          "label": "Vigilante",
+          "tier": "retro"
+        },
+        {
+          "label": "Guardia civil",
+          "tier": "retro"
+        },
+        {
+          "label": "Detective",
+          "tier": "retro"
+        },
+        {
+          "label": "Socorrista",
+          "tier": "retro"
+        },
+        {
+          "label": "Mensajero",
+          "tier": "retro"
+        },
+        {
+          "label": "Chófer",
+          "tier": "retro"
+        },
+        {
+          "label": "Marinero",
+          "tier": "retro"
+        },
+        {
+          "label": "Minero",
+          "tier": "retro"
+        },
+        {
+          "label": "Leñador",
+          "tier": "retro"
+        },
+        {
+          "label": "Zapatero",
+          "tier": "retro"
+        },
+        {
+          "label": "Sastre",
+          "tier": "retro"
+        },
+        {
+          "label": "Costurera",
+          "tier": "retro"
+        },
+        {
+          "label": "Cerrajero",
+          "tier": "retro"
+        },
+        {
+          "label": "Biólogo",
+          "tier": "retro"
+        },
+        {
+          "label": "Químico",
+          "tier": "retro"
+        },
+        {
+          "label": "Físico",
+          "tier": "retro"
+        },
+        {
+          "label": "Investigador",
+          "tier": "retro"
+        },
+        {
+          "label": "Arqueólogo",
+          "tier": "retro"
+        },
+        {
+          "label": "Traductor",
+          "tier": "retro"
+        },
+        {
+          "label": "Bibliotecario",
+          "tier": "retro"
+        },
+        {
+          "label": "Locutor",
+          "tier": "retro"
+        },
+        {
+          "label": "Youtuber",
+          "tier": "retro"
+        },
+        {
+          "label": "Payaso",
+          "tier": "retro"
+        },
+        {
+          "label": "Mago",
+          "tier": "retro"
+        },
+        {
+          "label": "Pastelero",
+          "tier": "retro"
+        },
+        {
+          "label": "Barman",
+          "tier": "retro"
+        },
+        {
+          "label": "Chef",
+          "tier": "retro"
+        },
+        {
+          "label": "Matrona",
+          "tier": "retro"
+        },
+        {
+          "label": "Pediatra",
+          "tier": "retro"
+        },
+        {
+          "label": "Psiquiatra",
+          "tier": "retro"
+        },
+        {
+          "label": "Nutricionista",
+          "tier": "retro"
+        },
+        {
+          "label": "Masajista",
+          "tier": "retro"
+        },
+        {
+          "label": "Árbitro",
+          "tier": "retro"
+        },
+        {
+          "label": "Escultor",
+          "tier": "retro"
+        },
+        {
+          "label": "Dibujante",
+          "tier": "retro"
+        },
+        {
+          "label": "Comercial",
+          "tier": "retro"
+        },
+        {
           "label": "Notario",
           "tier": "vintage"
         },
@@ -101,6 +469,134 @@
         },
         {
           "label": "Juez",
+          "tier": "vintage"
+        },
+        {
+          "label": "Monja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fraile",
+          "tier": "vintage"
+        },
+        {
+          "label": "Espía",
+          "tier": "vintage"
+        },
+        {
+          "label": "Maquinista",
+          "tier": "vintage"
+        },
+        {
+          "label": "Revisor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Herrero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Modista",
+          "tier": "vintage"
+        },
+        {
+          "label": "Joyero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Relojero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tapicero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ebanista",
+          "tier": "vintage"
+        },
+        {
+          "label": "Astrónomo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Geólogo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Librero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Domador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sumiller",
+          "tier": "vintage"
+        },
+        {
+          "label": "Quiosquero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estanquero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lotero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sereno",
+          "tier": "vintage"
+        },
+        {
+          "label": "Deshollinador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Botones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Limpiabotas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lechero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Comadrona",
+          "tier": "vintage"
+        },
+        {
+          "label": "Logopeda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Podólogo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diplomático",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alfarero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ilustrador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Crupier",
+          "tier": "vintage"
+        },
+        {
+          "label": "Controlador aéreo",
           "tier": "vintage"
         },
         {
@@ -173,6 +669,34 @@
           "tier": "ayer"
         },
         {
+          "label": "Nesquik",
+          "tier": "ayer"
+        },
+        {
+          "label": "Horchata",
+          "tier": "ayer"
+        },
+        {
+          "label": "Granizado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Zumo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Batido",
+          "tier": "ayer"
+        },
+        {
+          "label": "Leche",
+          "tier": "ayer"
+        },
+        {
+          "label": "Don Simón",
+          "tier": "ayer"
+        },
+        {
           "label": "Tang",
           "tier": "retro"
         },
@@ -193,6 +717,50 @@
           "tier": "retro"
         },
         {
+          "label": "Gaseosa",
+          "tier": "retro"
+        },
+        {
+          "label": "Limonada",
+          "tier": "retro"
+        },
+        {
+          "label": "Naranjada",
+          "tier": "retro"
+        },
+        {
+          "label": "Actimel",
+          "tier": "retro"
+        },
+        {
+          "label": "Yop",
+          "tier": "retro"
+        },
+        {
+          "label": "Minute Maid",
+          "tier": "retro"
+        },
+        {
+          "label": "Lipton",
+          "tier": "retro"
+        },
+        {
+          "label": "Gatorade",
+          "tier": "retro"
+        },
+        {
+          "label": "Powerade",
+          "tier": "retro"
+        },
+        {
+          "label": "Trinaranjus",
+          "tier": "retro"
+        },
+        {
+          "label": "Chocolate caliente",
+          "tier": "retro"
+        },
+        {
           "label": "Tónica",
           "tier": "vintage"
         },
@@ -210,6 +778,58 @@
         },
         {
           "label": "Champín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Juver",
+          "tier": "vintage"
+        },
+        {
+          "label": "Granini",
+          "tier": "vintage"
+        },
+        {
+          "label": "Isostar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ginger ale",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dr Pepper",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cherry Coke",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pago",
+          "tier": "vintage"
+        },
+        {
+          "label": "Zarzaparrilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Leche merengada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Agua de cebada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Laccao",
+          "tier": "vintage"
+        },
+        {
+          "label": "Okey",
+          "tier": "vintage"
+        },
+        {
+          "label": "Puleva",
           "tier": "vintage"
         },
         {
@@ -258,6 +878,18 @@
           "tier": "siempre"
         },
         {
+          "label": "Mar",
+          "tier": "siempre"
+        },
+        {
+          "label": "Sol",
+          "tier": "siempre"
+        },
+        {
+          "label": "Agua",
+          "tier": "siempre"
+        },
+        {
           "label": "Cubo",
           "tier": "ayer"
         },
@@ -282,6 +914,70 @@
           "tier": "ayer"
         },
         {
+          "label": "Gafas de sol",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bikini",
+          "tier": "ayer"
+        },
+        {
+          "label": "Peces",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rocas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Piedras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tumbona",
+          "tier": "ayer"
+        },
+        {
+          "label": "Paseo marítimo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ducha",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bandera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Barco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Surfista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gorra",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sombrero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Helado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Flotador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bronceador",
+          "tier": "ayer"
+        },
+        {
           "label": "Castillo de arena",
           "tier": "retro"
         },
@@ -302,6 +998,146 @@
           "tier": "retro"
         },
         {
+          "label": "Velero",
+          "tier": "retro"
+        },
+        {
+          "label": "Moto de agua",
+          "tier": "retro"
+        },
+        {
+          "label": "Tabla de surf",
+          "tier": "retro"
+        },
+        {
+          "label": "Libro",
+          "tier": "retro"
+        },
+        {
+          "label": "Bocadillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Sandía",
+          "tier": "retro"
+        },
+        {
+          "label": "Cerveza",
+          "tier": "retro"
+        },
+        {
+          "label": "Palmera",
+          "tier": "retro"
+        },
+        {
+          "label": "Dunas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pareo",
+          "tier": "retro"
+        },
+        {
+          "label": "Esterilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Manguitos",
+          "tier": "retro"
+        },
+        {
+          "label": "Gafas de buceo",
+          "tier": "retro"
+        },
+        {
+          "label": "Aletas",
+          "tier": "retro"
+        },
+        {
+          "label": "Tubo",
+          "tier": "retro"
+        },
+        {
+          "label": "Raquetas",
+          "tier": "retro"
+        },
+        {
+          "label": "Cometa",
+          "tier": "retro"
+        },
+        {
+          "label": "Kayak",
+          "tier": "retro"
+        },
+        {
+          "label": "Caña de pescar",
+          "tier": "retro"
+        },
+        {
+          "label": "Boya",
+          "tier": "retro"
+        },
+        {
+          "label": "Basura",
+          "tier": "retro"
+        },
+        {
+          "label": "Papelera",
+          "tier": "retro"
+        },
+        {
+          "label": "Huellas",
+          "tier": "retro"
+        },
+        {
+          "label": "Marea",
+          "tier": "retro"
+        },
+        {
+          "label": "Viento",
+          "tier": "retro"
+        },
+        {
+          "label": "Turistas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pasarela",
+          "tier": "retro"
+        },
+        {
+          "label": "Paella",
+          "tier": "retro"
+        },
+        {
+          "label": "Fiambrera",
+          "tier": "retro"
+        },
+        {
+          "label": "Radio",
+          "tier": "retro"
+        },
+        {
+          "label": "Móvil",
+          "tier": "retro"
+        },
+        {
+          "label": "Periódico",
+          "tier": "retro"
+        },
+        {
+          "label": "Camiseta",
+          "tier": "retro"
+        },
+        {
+          "label": "Sandalias",
+          "tier": "retro"
+        },
+        {
+          "label": "Lancha",
+          "tier": "retro"
+        },
+        {
           "label": "Faro",
           "tier": "vintage"
         },
@@ -319,6 +1155,162 @@
         },
         {
           "label": "Barca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Revista",
+          "tier": "vintage"
+        },
+        {
+          "label": "Acantilado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rompeolas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Espigón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Puerto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muelle",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hidropedal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cruz Roja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Masajista",
+          "tier": "vintage"
+        },
+        {
+          "label": "Erizo de mar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pulpo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mejillones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lapas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Coquinas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Navajas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Delfín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tortuga",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plástico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Colillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Espuma",
+          "tier": "vintage"
+        },
+        {
+          "label": "Puesta de sol",
+          "tier": "vintage"
+        },
+        {
+          "label": "Guiris",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nudistas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lavapiés",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sardinas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Espetos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tortilla de patatas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Termo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Crucigramas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Abanico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pamela",
+          "tier": "vintage"
+        },
+        {
+          "label": "Visera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Neopreno",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bodyboard",
+          "tier": "vintage"
+        },
+        {
+          "label": "Paddle surf",
+          "tier": "vintage"
+        },
+        {
+          "label": "Windsurf",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kitesurf",
+          "tier": "vintage"
+        },
+        {
+          "label": "Yate",
+          "tier": "vintage"
+        },
+        {
+          "label": "Guijarros",
           "tier": "vintage"
         },
         {

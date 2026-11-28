@@ -64,6 +64,62 @@
           "tier": "ayer"
         },
         {
+          "label": "Recepcionista",
+          "tier": "ayer"
+        },
+        {
+          "label": "Huéspedes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Maletas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pasillos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Parking",
+          "tier": "ayer"
+        },
+        {
+          "label": "Terraza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Buffet",
+          "tier": "ayer"
+        },
+        {
+          "label": "Secador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Televisión",
+          "tier": "ayer"
+        },
+        {
+          "label": "Aire acondicionado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Zapatillas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gel",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estrellas",
+          "tier": "ayer"
+        },
+        {
           "label": "Servicio de habitaciones",
           "tier": "retro"
         },
@@ -84,6 +140,110 @@
           "tier": "retro"
         },
         {
+          "label": "Camareras de piso",
+          "tier": "retro"
+        },
+        {
+          "label": "Turistas",
+          "tier": "retro"
+        },
+        {
+          "label": "Carro de maletas",
+          "tier": "retro"
+        },
+        {
+          "label": "Escaleras",
+          "tier": "retro"
+        },
+        {
+          "label": "Cafetería",
+          "tier": "retro"
+        },
+        {
+          "label": "Comedor",
+          "tier": "retro"
+        },
+        {
+          "label": "Jacuzzi",
+          "tier": "retro"
+        },
+        {
+          "label": "Sauna",
+          "tier": "retro"
+        },
+        {
+          "label": "Hamacas",
+          "tier": "retro"
+        },
+        {
+          "label": "Animadores",
+          "tier": "retro"
+        },
+        {
+          "label": "Lavandería",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarjeta",
+          "tier": "retro"
+        },
+        {
+          "label": "Mando a distancia",
+          "tier": "retro"
+        },
+        {
+          "label": "Teléfono",
+          "tier": "retro"
+        },
+        {
+          "label": "Calefacción",
+          "tier": "retro"
+        },
+        {
+          "label": "Cortinas",
+          "tier": "retro"
+        },
+        {
+          "label": "Mesilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Armario",
+          "tier": "retro"
+        },
+        {
+          "label": "Perchas",
+          "tier": "retro"
+        },
+        {
+          "label": "Espejo",
+          "tier": "retro"
+        },
+        {
+          "label": "Escritorio",
+          "tier": "retro"
+        },
+        {
+          "label": "Botellas de agua",
+          "tier": "retro"
+        },
+        {
+          "label": "Jaboncillos",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolígrafo",
+          "tier": "retro"
+        },
+        {
+          "label": "Mapa de la ciudad",
+          "tier": "retro"
+        },
+        {
+          "label": "Folletos",
+          "tier": "retro"
+        },
+        {
           "label": "Portero",
           "tier": "vintage"
         },
@@ -101,6 +261,62 @@
         },
         {
           "label": "Biblia en la mesilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Salida de emergencia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Salones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sala de conferencias",
+          "tier": "vintage"
+        },
+        {
+          "label": "Discoteca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tienda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Peluquería",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plancha",
+          "tier": "vintage"
+        },
+        {
+          "label": "Servicio de despertador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hervidor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bombón en la almohada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kit dental",
+          "tier": "vintage"
+        },
+        {
+          "label": "Costurero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bolsa de lavandería",
+          "tier": "vintage"
+        },
+        {
+          "label": "Papel de carta",
           "tier": "vintage"
         },
         {
@@ -173,6 +389,42 @@
           "tier": "ayer"
         },
         {
+          "label": "Catan",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dobble",
+          "tier": "ayer"
+        },
+        {
+          "label": "Baraja española",
+          "tier": "ayer"
+        },
+        {
+          "label": "Póker",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mus",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chinchón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bingo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Juego de la vida",
+          "tier": "ayer"
+        },
+        {
+          "label": "Operación",
+          "tier": "ayer"
+        },
+        {
           "label": "Quién es quién",
           "tier": "retro"
         },
@@ -193,6 +445,82 @@
           "tier": "retro"
         },
         {
+          "label": "Carcassonne",
+          "tier": "retro"
+        },
+        {
+          "label": "Dixit",
+          "tier": "retro"
+        },
+        {
+          "label": "Virus",
+          "tier": "retro"
+        },
+        {
+          "label": "Jungle Speed",
+          "tier": "retro"
+        },
+        {
+          "label": "Brisca",
+          "tier": "retro"
+        },
+        {
+          "label": "Tute",
+          "tier": "retro"
+        },
+        {
+          "label": "Cinquillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Solitario",
+          "tier": "retro"
+        },
+        {
+          "label": "Escoba",
+          "tier": "retro"
+        },
+        {
+          "label": "Dados",
+          "tier": "retro"
+        },
+        {
+          "label": "Serpientes y escaleras",
+          "tier": "retro"
+        },
+        {
+          "label": "Damas chinas",
+          "tier": "retro"
+        },
+        {
+          "label": "Mikado",
+          "tier": "retro"
+        },
+        {
+          "label": "Twister",
+          "tier": "retro"
+        },
+        {
+          "label": "Scattergories",
+          "tier": "retro"
+        },
+        {
+          "label": "Aventureros al tren",
+          "tier": "retro"
+        },
+        {
+          "label": "Lince",
+          "tier": "retro"
+        },
+        {
+          "label": "Simón",
+          "tier": "retro"
+        },
+        {
+          "label": "Scotland Yard",
+          "tier": "retro"
+        },
+        {
           "label": "Stratego",
           "tier": "vintage"
         },
@@ -210,6 +538,42 @@
         },
         {
           "label": "Rummikub",
+          "tier": "vintage"
+        },
+        {
+          "label": "Go",
+          "tier": "vintage"
+        },
+        {
+          "label": "Boggle",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cranium",
+          "tier": "vintage"
+        },
+        {
+          "label": "HeroQuest",
+          "tier": "vintage"
+        },
+        {
+          "label": "Warhammer",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dungeons & Dragons",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pandemic",
+          "tier": "vintage"
+        },
+        {
+          "label": "Exploding Kittens",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diplomacy",
           "tier": "vintage"
         },
         {
@@ -282,6 +646,34 @@
           "tier": "ayer"
         },
         {
+          "label": "Pimientos de Padrón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cayena",
+          "tier": "ayer"
+        },
+        {
+          "label": "Salsa brava",
+          "tier": "ayer"
+        },
+        {
+          "label": "Curry",
+          "tier": "ayer"
+        },
+        {
+          "label": "Araña",
+          "tier": "ayer"
+        },
+        {
+          "label": "Serpiente",
+          "tier": "ayer"
+        },
+        {
+          "label": "Etiqueta de la ropa",
+          "tier": "ayer"
+        },
+        {
           "label": "Pica pica",
           "tier": "retro"
         },
@@ -302,6 +694,74 @@
           "tier": "retro"
         },
         {
+          "label": "Pimentón picante",
+          "tier": "retro"
+        },
+        {
+          "label": "Ajo",
+          "tier": "retro"
+        },
+        {
+          "label": "Cebolla",
+          "tier": "retro"
+        },
+        {
+          "label": "Habanero",
+          "tier": "retro"
+        },
+        {
+          "label": "Piri piri",
+          "tier": "retro"
+        },
+        {
+          "label": "Tábano",
+          "tier": "retro"
+        },
+        {
+          "label": "Abejorro",
+          "tier": "retro"
+        },
+        {
+          "label": "Víbora",
+          "tier": "retro"
+        },
+        {
+          "label": "Procesionaria",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarántula",
+          "tier": "retro"
+        },
+        {
+          "label": "Cardo",
+          "tier": "retro"
+        },
+        {
+          "label": "Zarza",
+          "tier": "retro"
+        },
+        {
+          "label": "Varicela",
+          "tier": "retro"
+        },
+        {
+          "label": "Polen",
+          "tier": "retro"
+        },
+        {
+          "label": "Cloro",
+          "tier": "retro"
+        },
+        {
+          "label": "Sol",
+          "tier": "retro"
+        },
+        {
+          "label": "Alcohol",
+          "tier": "retro"
+        },
+        {
           "label": "Chinche",
           "tier": "vintage"
         },
@@ -319,6 +779,62 @@
         },
         {
           "label": "Piojo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kimchi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Harissa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sriracha",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ciempiés",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pez araña",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hiedra venenosa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sarna",
+          "tier": "vintage"
+        },
+        {
+          "label": "Urticaria",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cicatriz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escayola",
+          "tier": "vintage"
+        },
+        {
+          "label": "Humo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Curiosidad",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gaseosa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Agua oxigenada",
           "tier": "vintage"
         },
         {
