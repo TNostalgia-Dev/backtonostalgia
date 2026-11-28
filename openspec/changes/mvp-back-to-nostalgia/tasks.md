@@ -83,7 +83,7 @@
 ## 12. PWA y despliegue
 
 - [x] 12.1 `vite-plugin-pwa` (manifiesto, iconos, sin cachear las RPC) y verificar en Lighthouse que la app es instalable
-- [ ] 12.2 Proyecto de Vercel con *previews* → dev y `main` → prod, con variables de entorno, y verificar que un PR genera un *preview* funcional
+- [x] 12.2 Proyecto de Vercel con *previews* → dev y `main` → prod, con variables de entorno, y verificar que un PR genera un *preview* funcional
 - [ ] 12.3 Aplicar las migraciones y el contenido a prod y verificar una partida completa en producción
 
 ## 13. Integración final
