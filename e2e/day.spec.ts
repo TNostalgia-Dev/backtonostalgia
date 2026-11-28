@@ -1,0 +1,104 @@
+// 13.1 Un día completo contra Supabase local: tres preguntas con sus
+// revelados, el viaje, compartir y volver a ver los resultados.
+// Contenido: e2e/fixtures/day.json (cargado en global-setup.ts).
+import { expect, test, type Page } from '@playwright/test';
+
+test.use({
+  // Sin animación del viaje, para no esperar al contador.
+  reducedMotion: 'reduce',
+  permissions: ['clipboard-read', 'clipboard-write'],
+});
+
+test.beforeEach(async ({ page }) => {
+  // Compartir debe copiar al portapapeles para poder comprobar el texto.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: undefined });
+  });
+});
+
+const answerBox = (page: Page) => page.getByRole('textbox', { name: 'Tu respuesta' });
+
+/** Juega la pregunta actual: espera a que acabe la lectura, responde y termina. */
+async function playQuestion(page: Page, prompt: string, answers: [typed: string, label: string][]) {
+  await expect(page.getByRole('heading', { level: 2, name: prompt })).toBeVisible();
+  await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
+  for (const [typed, label] of answers) {
+    await answerBox(page).fill(typed);
+    await answerBox(page).press('Enter');
+    await expect(page.getByRole('list', { name: 'Respuestas aceptadas' })).toContainText(label);
+  }
+  await page.getByRole('button', { name: 'Terminar' }).click();
+}
+
+const total = (page: Page) => page.getByLabel(/^Total de la pregunta:/);
+
+test('un día completo: tres preguntas, revelados, viaje, compartir y volver a ver los resultados', async ({
+  page,
+}) => {
+  const challengeYear = Number((process.env.E2E_CHALLENGE_DATE ?? '').slice(0, 4));
+  expect(challengeYear).toBeGreaterThan(2000);
+
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Jugar' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Reto #1' })).toBeVisible();
+  await page.getByRole('button', { name: 'Empezar' }).click();
+
+  // Pregunta 1: Móvil (1) + Dedal (Reliquia, 10) = 11
+  await playQuestion(page, 'Cosas que puedes llevar en el bolsillo', [
+    ['movil', 'Móvil'],
+    ['DEDAL', 'Dedal'],
+  ]);
+  await expect(total(page)).toHaveText('+11 puntos');
+  await expect(page.getByText('¡Encontraste la Reliquia!')).toBeVisible();
+  await page.getByRole('button', { name: 'Siguiente' }).click();
+
+  // Pregunta 2: una inválida (no cuenta) + Rojo (1) + Ocre (5) = 6
+  await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
+  await answerBox(page).fill('nevera');
+  await answerBox(page).press('Enter');
+  await expect(page.getByRole('status').filter({ hasText: 'No está en la lista' })).toBeVisible();
+  await answerBox(page).fill('');
+  await playQuestion(page, 'Colores', [
+    ['rojo', 'Rojo'],
+    ['  ocre ', 'Ocre'],
+  ]);
+  await expect(total(page)).toHaveText('+6 puntos');
+  await expect(page.getByText(/La Reliquia era/)).toContainText('Bermellón');
+  await page.getByRole('button', { name: 'Siguiente' }).click();
+
+  // Pregunta 3: sin respuestas = 0
+  await playQuestion(page, 'Profesiones', []);
+  await expect(total(page)).toHaveText('+0 puntos');
+  await page.getByRole('button', { name: 'Viajar' }).click();
+
+  // Pantalla final: 17 puntos
+  const year = challengeYear - 17;
+  await expect(page).toHaveURL(/\/resultados$/);
+  await expect(page.getByLabel(`Has viajado a ${String(year)}`)).toBeVisible();
+  await expect(page.getByText('Has retrocedido 17 años.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tu partida: 17 puntos' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: `Qué pasaba en ${String(year)}` })).toBeVisible();
+
+  // Compartir: texto sin spoilers
+  await page.getByRole('button', { name: 'Compartir' }).click();
+  await expect(page.getByText('¡Copiado!')).toBeVisible();
+  const shared = await page.evaluate(() => navigator.clipboard.readText());
+  // En Windows el portapapeles devuelve los saltos de línea como \r\n.
+  expect(shared.split(/\r?\n/)).toEqual([
+    `Back to Nostalgia #1 ⏪ ${String(year)} (−17 años)`,
+    '🟨⬜',
+    '🟪⬜',
+    '➖',
+    new URL(page.url()).origin,
+  ]);
+  expect(shared).not.toMatch(/Dedal|Móvil|Rojo|Ocre/);
+
+  // Volver: no deja jugar otra vez y muestra los mismos resultados
+  await page.goto('/jugar');
+  await expect(page.getByText(/Ya has jugado el reto de hoy/)).toBeVisible();
+  await page.getByRole('link', { name: 'Ver tus resultados' }).click();
+  await expect(page.getByLabel(`Has viajado a ${String(year)}`)).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByLabel(`Has viajado a ${String(year)}`)).toBeVisible();
+});

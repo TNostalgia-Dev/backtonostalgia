@@ -30,9 +30,11 @@ export interface AudioEngine {
   setSettings(settings: AudioSettings): void;
 }
 
+const DEFAULT_SETTINGS: AudioSettings = { effects: true, music: true };
+
 export function createAudioEngine(
   createContext: () => AudioContext = () => new AudioContext(),
-  initial: AudioSettings = { effects: true, music: true },
+  initial: AudioSettings = DEFAULT_SETTINGS,
   pattern: Pattern = THEME,
 ): AudioEngine {
   let context: AudioContext | null = null;
