@@ -92,9 +92,10 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   ]);
   expect(shared).not.toMatch(/Dedal|Móvil|Rojo|Ocre/);
 
-  // Volver: no deja jugar otra vez y muestra los mismos resultados
+  // Volver: /jugar lleva a la portada, que ya no ofrece jugar sino ver los mismos resultados
   await page.goto('/jugar');
-  await expect(page.getByText(/Ya has jugado el reto de hoy/)).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('link', { name: 'Jugar', exact: true })).toHaveCount(0);
   await page.getByRole('link', { name: 'Ver tus resultados' }).click();
   await expect(page.getByLabel(`Has viajado a ${String(year)}`)).toBeVisible();
 

@@ -13,5 +13,5 @@
 
 ## 3. Integración
 
-- [ ] 3.1 En `e2e/day.spec.ts`, quitar el clic en "Empezar" y la comprobación del título "Reto #1" antes de la primera pregunta. Verificar que el e2e del día completo pasa.
+- [x] 3.1 En `e2e/day.spec.ts`, quitar el clic en "Empezar" y la comprobación del título "Reto #1" antes de la primera pregunta. Verificar que el e2e del día completo pasa.
 - [x] 3.2 Ejecutar `pnpm lint`, `pnpm typecheck` y `pnpm test`, y comprobar en el navegador, con StrictMode en desarrollo, que "Jugar" en la portada lleva a la fase de lectura sin errores de `question_in_progress`.

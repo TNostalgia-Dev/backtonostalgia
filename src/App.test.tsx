@@ -51,7 +51,7 @@ describe('App', () => {
 
   it('el botón Jugar empieza la primera pregunta sin pantalla intermedia', async () => {
     renderAt('/');
-    await userEvent.click(screen.getByRole('link', { name: 'Jugar' }));
+    await userEvent.click(await screen.findByRole('link', { name: 'Jugar' }));
     expect(await screen.findByRole('heading', { level: 2, name: 'Frutas' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Empezar' })).not.toBeInTheDocument();
   });
