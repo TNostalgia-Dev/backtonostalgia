@@ -30,8 +30,9 @@ const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
 
 async function startGame() {
   const audio = fakeAudioEngine();
-  renderApp('/jugar', fakeAuthApi(), fakeGameApi(), audio);
-  await user.click(await screen.findByRole('button', { name: 'Empezar' }));
+  renderApp('/', fakeAuthApi(), fakeGameApi(), audio);
+  await user.click(screen.getByRole('link', { name: 'Jugar' }));
+  await screen.findByRole('heading', { level: 2, name: 'Frutas' });
   await wait(3000);
   return audio;
 }
@@ -111,6 +112,8 @@ describe('efectos de sonido en la partida', () => {
 
   it('durante la pregunta no hay música', async () => {
     const audio = await startGame();
-    expect(audio.startMusic).not.toHaveBeenCalled();
+    // La música de la portada se para al empezar y no vuelve.
+    expect(audio.startMusic).toHaveBeenCalledOnce();
+    expect(audio.stopMusic).toHaveBeenCalledOnce();
   });
 });

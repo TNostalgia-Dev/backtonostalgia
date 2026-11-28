@@ -130,7 +130,7 @@ export function StatsPage() {
       {loaded.status === 'ready' && loaded.stats.days_played === 0 && (
         <>
           <p>Todavía no has terminado ningún reto. ¡Juega el de hoy para empezar tu racha!</p>
-          <ButtonLink to="/jugar" className="self-start">
+          <ButtonLink to="/" className="self-start">
             Jugar
           </ButtonLink>
         </>
