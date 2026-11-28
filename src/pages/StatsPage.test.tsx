@@ -76,7 +76,7 @@ describe('StatsPage', () => {
       }),
     );
     expect(await screen.findByText(/Todavía no has terminado ningún reto/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Jugar' })).toHaveAttribute('href', '/jugar');
+    expect(screen.getByRole('link', { name: 'Jugar' })).toHaveAttribute('href', '/');
   });
 
   it('muestra guiones si faltan datos', async () => {

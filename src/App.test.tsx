@@ -42,10 +42,18 @@ describe('App', () => {
     );
   });
 
-  it('el botón Jugar lleva a la partida', async () => {
+  it('la portada explica la lectura de 3 s y el minuto para responder', () => {
+    renderAt('/');
+    expect(
+      screen.getByText(/3 segundos para leer cada una y 1 minuto para responder/),
+    ).toBeInTheDocument();
+  });
+
+  it('el botón Jugar empieza la primera pregunta sin pantalla intermedia', async () => {
     renderAt('/');
     await userEvent.click(screen.getByRole('link', { name: 'Jugar' }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Reto #12' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Frutas' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Empezar' })).not.toBeInTheDocument();
   });
 
   it('el logo vuelve al inicio', async () => {
