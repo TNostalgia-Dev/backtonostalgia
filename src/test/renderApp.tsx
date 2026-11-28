@@ -1,6 +1,8 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { App } from '../App';
+import { AudioProvider } from '../audio/AudioProvider';
+import type { AudioEngine } from '../audio/engine';
 import { AuthProvider } from '../auth/AuthProvider';
 import { GameApiContext } from '../game/gameContext';
 import { fakeAuthApi, type FakeAuthApi } from './fakeAuthApi';
@@ -11,13 +13,17 @@ export function renderApp(
   path: string,
   api: FakeAuthApi = fakeAuthApi(),
   game: FakeGameApi = fakeGameApi(),
+  audio?: AudioEngine,
 ): FakeAuthApi {
+  const app = (
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>
+  );
   render(
     <AuthProvider api={api}>
       <GameApiContext value={game}>
-        <MemoryRouter initialEntries={[path]}>
-          <App />
-        </MemoryRouter>
+        {audio === undefined ? app : <AudioProvider engine={audio}>{app}</AudioProvider>}
       </GameApiContext>
     </AuthProvider>,
   );
