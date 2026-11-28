@@ -2,7 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router';
 import { AudioControls } from '../audio/AudioControls';
 import { NeonRoad } from './NeonRoad';
 import { Starfield } from './Starfield';
-import banner from '../assets/banner.webp';
+import logo from '../assets/logo.webp';
 
 const FOOTER_LINKS = [
   { to: '/estadisticas', label: 'Estadísticas' },
@@ -22,22 +22,21 @@ export function Layout() {
         <Link
           to="/"
           aria-label="Back to Nostalgia: inicio"
-          className="group mx-auto block w-full max-w-4xl"
+          className="mx-auto block w-full max-w-xl px-6 pt-6 pb-1 sm:pt-9 sm:pb-2"
         >
-          {/* El recorte quita las franjas transparentes de arriba y abajo. */}
+          {/* El recorte (object-cover) quita el margen transparente alrededor del rótulo. */}
           <img
-            src={banner}
+            src={logo}
             alt=""
-            width={2000}
-            height={440}
+            width={960}
+            height={150}
             fetchPriority="high"
-            className="banner-fade aspect-[2000/440] w-full object-cover transition-[filter] duration-300 group-hover:brightness-125"
+            className="logo-glow aspect-[960/150] w-full object-cover"
           />
         </Link>
-        <div className="neon-horizon" aria-hidden="true" />
       </header>
 
-      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 pt-8 pb-6 sm:px-6">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 pt-5 pb-6 sm:px-6">
         <main className="flex-1">
           <Outlet />
         </main>
