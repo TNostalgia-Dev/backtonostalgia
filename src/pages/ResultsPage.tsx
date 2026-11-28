@@ -13,9 +13,10 @@ import { eraForYear, eraName } from '../domain/eras';
 import { shareText } from '../domain/shareText';
 import { TIER_INFO } from '../domain/tiers';
 import { MIN_YEAR, travelInTime } from '../domain/yearTravel';
-import { formatDuration, serverOffset, useServerNow } from '../game/clock';
+import { serverOffset } from '../game/clock';
 import { GameFailure } from '../game/gameApi';
 import { useGameApi } from '../game/gameContext';
+import { NextChallenge } from '../game/NextChallenge';
 import { ShareButton } from '../game/ShareButton';
 import type { DayResults } from '../game/types';
 
@@ -23,31 +24,6 @@ type Loaded =
   | { status: 'loading' }
   | { status: 'error'; message: string }
   | { status: 'ready'; results: DayResults | null; nextChallengeAt: number; offset: number };
-
-function NextChallenge({ at, offset }: { at: number; offset: number }) {
-  const now = useServerNow(offset, 1000);
-  if (now >= at) {
-    return (
-      <div className="flex flex-col gap-3">
-        <p>¡Ya hay un reto nuevo!</p>
-        <ButtonLink to="/" className="self-start">
-          Jugar
-        </ButtonLink>
-      </div>
-    );
-  }
-  return (
-    <p>
-      El próximo reto empieza en{' '}
-      <span
-        role="timer"
-        className="font-display text-accent-2 neon-text text-xl font-extrabold italic tabular-nums"
-      >
-        {formatDuration(at - now)}
-      </span>
-    </p>
-  );
-}
 
 /** Aplica el tema de la época a toda la página mientras se muestra (antes de pintar, sin parpadeo). */
 function useEraTheme(era: string | null) {

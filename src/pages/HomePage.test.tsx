@@ -1,7 +1,7 @@
 // Acción de la portada según el estado del día (spec daily-challenge).
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameFailure } from '../game/gameApi';
 import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
@@ -117,5 +117,81 @@ describe('HomePage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
     expect(await screen.findByRole('link', { name: 'Jugar' })).toBeInTheDocument();
+  });
+});
+
+describe('HomePage: cuenta atrás hasta el siguiente reto', () => {
+  // 23 h hasta el siguiente reto (today(): 2030-03-13T08:00Z).
+  const UNTIL_NEXT = 23 * 3600 * 1000;
+
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date('2030-03-12T09:00:00Z'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('con el reto completado, muestra cuánto falta para el siguiente', async () => {
+    homeWith(DONE);
+    await screen.findByRole('link', { name: 'Ver tus resultados' });
+    expect(screen.getByText(/El próximo reto empieza en/)).toBeInTheDocument();
+    expect(screen.getByRole('timer')).toHaveTextContent('23 h 00 min 00 s');
+  });
+
+  it('sin el reto completado, no muestra la cuenta atrás', async () => {
+    homeWith({});
+    await screen.findByRole('link', { name: 'Jugar' });
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+  });
+
+  it('con la partida a medias, no muestra la cuenta atrás', async () => {
+    homeWith({
+      play: { started_at: '2030-03-12T09:00:00Z', completed_at: null, total_points: null },
+      questions: [
+        attempt({ status: 'open' }),
+        { position: 2, status: 'pending' },
+        { position: 3, status: 'pending' },
+      ],
+    });
+    await screen.findByRole('link', { name: 'Seguir jugando' });
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+  });
+
+  it('sin reto hoy, no muestra la cuenta atrás', async () => {
+    renderApp('/', fakeAuthApi(), fakeGameApi({ available: false }));
+    await screen.findByText(/Hoy no hay reto/);
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+  });
+
+  it('al llegar la hora, vuelve a consultar el día y ofrece "Jugar"', async () => {
+    const game = fakeGameApi();
+    game.getToday
+      .mockResolvedValueOnce(today(DONE))
+      .mockResolvedValueOnce(today({ server_now: '2030-03-13T08:00:01Z' }));
+    renderApp('/', fakeAuthApi(), game);
+    await screen.findByRole('timer');
+
+    await act(() => vi.advanceTimersByTimeAsync(UNTIL_NEXT + 1000));
+    expect(await screen.findByRole('link', { name: 'Jugar' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Ver tus resultados' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+    expect(game.getToday).toHaveBeenCalledTimes(2);
+  });
+
+  it('si el servidor aún no ha abierto el reto nuevo, no vuelve a consultar', async () => {
+    const game = fakeGameApi();
+    game.getToday
+      .mockResolvedValueOnce(today(DONE))
+      .mockResolvedValueOnce(today({ ...DONE, server_now: '2030-03-13T08:00:01Z' }));
+    renderApp('/', fakeAuthApi(), game);
+    await screen.findByRole('timer');
+
+    await act(() => vi.advanceTimersByTimeAsync(UNTIL_NEXT + 1000));
+    await act(() => vi.advanceTimersByTimeAsync(60_000));
+    expect(game.getToday).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole('link', { name: 'Ver tus resultados' })).toBeInTheDocument();
+    expect(screen.getByRole('timer')).toHaveTextContent('0 min 00 s');
   });
 });
