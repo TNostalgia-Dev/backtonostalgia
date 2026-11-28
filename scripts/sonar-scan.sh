@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Analiza el proyecto con SonarQube y falla si no se cumple el quality gate.
+# Si falla, muestra la causa con scripts/sonar/cli.ts.
 # Requiere Docker, un SonarQube arrancado (pnpm sonar:up) y coverage/lcov.info
 # (pnpm test:coverage).
 #
@@ -36,6 +37,10 @@ if [[ "${SCANNER_NETWORK:-bridge}" != "host" ]]; then
   NETWORK_ARGS+=(--add-host host.docker.internal:host-gateway)
 fi
 
+# Sin un report-task.txt viejo, el informe no confunde este análisis con uno anterior.
+rm -f .scannerwork/report-task.txt 2>/dev/null || true
+
+status=0
 docker run --rm \
   "${NETWORK_ARGS[@]}" \
   -e SONAR_HOST_URL="${SCANNER_HOST_URL:-http://host.docker.internal:9000}" \
@@ -43,4 +48,10 @@ docker run --rm \
   -v "${SRC_DIR}:/usr/src" \
   sonarsource/sonar-scanner-cli \
   -Dsonar.qualitygate.wait=true \
-  -Dsonar.qualitygate.timeout=300
+  -Dsonar.qualitygate.timeout=300 || status=$?
+
+if [[ "$status" -ne 0 ]]; then
+  # Explica la causa (condiciones fallidas, issues...). Nunca cambia el resultado.
+  node scripts/sonar/cli.ts || echo "[sonar-scan] No se pudo generar el informe del quality gate" >&2
+fi
+exit "$status"
