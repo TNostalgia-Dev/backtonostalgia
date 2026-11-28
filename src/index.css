@@ -256,7 +256,7 @@
     caret-color: var(--color-accent);
   }
 
-  /* Cielo: resplandor violeta arriba, brillo rosa en el horizonte y estrellas. */
+  /* Cielo: resplandor violeta arriba, brillo rosa en el horizonte y estrellas tenues fijas (las que titilan van en Starfield.tsx). */
   body::before {
     content: '';
     position: fixed;
@@ -276,32 +276,6 @@
       radial-gradient(1px 1px at 94% 15%, #ffffff90 50%, transparent),
       radial-gradient(1px 1px at 6% 38%, #ffffff80 50%, transparent),
       radial-gradient(1px 1px at 63% 47%, #ffffff60 50%, transparent);
-  }
-
-  /* Suelo: cuadrícula en perspectiva que avanza hacia el jugador. */
-  body::after {
-    content: '';
-    position: fixed;
-    right: -50%;
-    bottom: 0;
-    left: -50%;
-    height: 40vh;
-    z-index: -1;
-    pointer-events: none;
-    opacity: calc(var(--decor) * 0.5);
-    background-image:
-      linear-gradient(to right, rgb(176 38 255 / 0.8) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 47 185 / 0.7) 1px, transparent 1px);
-    background-size: 56px 56px;
-    transform: perspective(300px) rotateX(60deg);
-    transform-origin: 50% 100%;
-    mask-image: linear-gradient(to top, #000 15%, transparent 95%);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    body::after {
-      animation: grid-drive 2.4s linear infinite;
-    }
   }
 
   ::selection {
@@ -326,10 +300,17 @@
   }
 }
 
-@keyframes grid-drive {
-  to {
-    background-position: 0 56px;
-  }
+/* Suelo de neón: lo dibuja NeonRoad.tsx en un canvas; aquí solo el sitio y el fundido. */
+.neon-road {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  height: 36vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: calc(var(--decor) * 0.5);
+  /* Fundido en elipse desde el centro del borde inferior: se apaga hacia los lados y el horizonte. */
+  mask-image: radial-gradient(ellipse 65% 100% at 50% 100%, #000 25%, transparent 80%);
 }
 
 /*
@@ -409,4 +390,112 @@
   box-shadow:
     0 8px 24px -8px color-mix(in srgb, var(--color-accent) 75%, transparent),
     inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+
+/* Rótulo de la cabecera: se funde con el cielo por los cuatro bordes. */
+.banner-fade {
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+
+/* Línea de horizonte de neón bajo la cabecera. */
+.neon-horizon {
+  width: 100%;
+  max-width: 56rem;
+  height: 1px;
+  margin-inline: auto;
+  background: var(--sun);
+  box-shadow: 0 0 12px 1px rgb(255 47 185 / 0.55);
+  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+}
+
+/* Cielo animado (Starfield.tsx): estrellas que titilan y estrellas fugaces. */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--decor);
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.star-bright {
+  box-shadow:
+    0 0 4px 1px currentColor,
+    0 0 10px 2px rgb(255 47 185 / 0.35);
+}
+
+/* Estela de 140px que cruza en diagonal, como las del rótulo. */
+.shooting-star {
+  position: absolute;
+  top: 32%;
+  left: 86%;
+  width: 140px;
+  height: 1px;
+  border-radius: 1px;
+  background: linear-gradient(to right, #fff, rgb(255 47 185 / 0.6) 30%, transparent);
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.6);
+  opacity: 0;
+  transform: rotate(-18deg);
+}
+
+.shooting-star-late {
+  top: 40%;
+  left: 44%;
+  width: 100px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star {
+    animation: twinkle ease-in-out infinite;
+  }
+
+  .shooting-star {
+    animation: shooting-star 11s ease-out infinite 3s;
+  }
+
+  .shooting-star-late {
+    animation-duration: 17s;
+    animation-delay: 9s;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Cruza en el primer 8% del ciclo y el resto del tiempo descansa. */
+@keyframes shooting-star {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) translateX(0);
+  }
+  1.5% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0;
+    transform: rotate(-18deg) translateX(-38vw);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-18deg) translateX(-38vw);
+  }
 }
