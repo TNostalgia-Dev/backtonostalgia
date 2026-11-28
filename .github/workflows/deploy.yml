@@ -1,0 +1,101 @@
+name: Deploy
+
+# Despliegue en Vercel con un token (design.md, decisión 13):
+#   * pull request a main → preview con las variables de Preview (Supabase dev);
+#   * push a main → producción con las de Production (Supabase prod).
+# Se despliega con el token del propietario del proyecto, así que no importa
+# quién firme el commit (en el plan Hobby, Vercel bloquea los despliegues
+# automáticos de commits de autores que no son del equipo).
+#
+# Secretos del repositorio: VERCEL_TOKEN, VERCEL_ORG_ID y VERCEL_PROJECT_ID.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  VERCEL_CLI: vercel@68
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Comprobar los secretos de Vercel
+        id: secrets
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::warning::Faltan los secretos de Vercel; no se despliega."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Elegir entorno
+        if: steps.secrets.outputs.ok == 'true'
+        id: target
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            echo "environment=production" >> "$GITHUB_OUTPUT"
+            echo "flag=--prod" >> "$GITHUB_OUTPUT"
+          else
+            echo "environment=preview" >> "$GITHUB_OUTPUT"
+            echo "flag=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.secrets.outputs.ok == 'true'
+
+      - uses: ./.github/actions/setup
+        if: steps.secrets.outputs.ok == 'true'
+
+      - name: Descargar la configuración y las variables de Vercel
+        if: steps.secrets.outputs.ok == 'true'
+        run: npx --yes "$VERCEL_CLI" pull --yes --environment=${{ steps.target.outputs.environment }} --token="$VERCEL_TOKEN"
+
+      - name: Compilar
+        if: steps.secrets.outputs.ok == 'true'
+        run: npx --yes "$VERCEL_CLI" build ${{ steps.target.outputs.flag }} --token="$VERCEL_TOKEN"
+
+      - name: Desplegar
+        if: steps.secrets.outputs.ok == 'true'
+        id: deploy
+        run: |
+          url=$(npx --yes "$VERCEL_CLI" deploy --prebuilt ${{ steps.target.outputs.flag }} --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "### Despliegue (${{ steps.target.outputs.environment }})" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Enlazar el preview en el pull request
+        if: steps.secrets.outputs.ok == 'true' && github.event_name == 'pull_request'
+        uses: actions/github-script@v8
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        with:
+          script: |
+            const marker = '<!-- vercel-preview -->';
+            const body = `${marker}\n**Preview (Supabase dev):** ${process.env.PREVIEW_URL}\n\nCommit ${context.sha.slice(0, 7)}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const previous = comments.find((comment) => comment.body?.includes(marker));
+            if (previous) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
