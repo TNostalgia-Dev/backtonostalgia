@@ -46,9 +46,19 @@ describe('PrivacyPage', () => {
 });
 
 describe('privacyHasPlaceholders', () => {
-  it('detecta los datos del responsable sin rellenar', () => {
+  it('los datos actuales son de ejemplo y se detectan como pendientes', () => {
+    expect(privacyHasPlaceholders()).toBe(true);
+  });
+
+  it('detecta los datos del responsable sin rellenar o de ejemplo', () => {
     expect(privacyHasPlaceholders({ name: '[Nombre]', contactEmail: 'a@b.es' })).toBe(true);
     expect(privacyHasPlaceholders({ name: 'Ana', contactEmail: '[email]' })).toBe(true);
-    expect(privacyHasPlaceholders({ name: 'Ana', contactEmail: 'ana@example.com' })).toBe(false);
+    expect(privacyHasPlaceholders({ name: 'Ana', contactEmail: 'ana@example.com' })).toBe(true);
+    expect(privacyHasPlaceholders({ name: 'Responsable de ejemplo', contactEmail: 'a@b.es' })).toBe(
+      true,
+    );
+    expect(privacyHasPlaceholders({ name: 'Ana Pérez', contactEmail: 'ana@correo.es' })).toBe(
+      false,
+    );
   });
 });
