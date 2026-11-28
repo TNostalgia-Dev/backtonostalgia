@@ -53,7 +53,9 @@ function QuestionScreen({ question, offset, actions }: QuestionScreenProps) {
           warnAt={reading ? -1 : 10}
         />
       </div>
-      <h2 className="font-display text-base leading-relaxed sm:text-xl">{question.prompt}</h2>
+      <h2 className="font-display text-2xl leading-snug font-semibold sm:text-3xl">
+        {question.prompt}
+      </h2>
       <AnswerInput
         disabled={reading || question.closing || timeUp}
         accepted={question.accepted}

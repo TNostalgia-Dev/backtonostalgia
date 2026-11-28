@@ -1,12 +1,14 @@
 export type ButtonVariant = 'primary' | 'secondary' | 'danger';
 
 const BASE =
-  'inline-flex min-h-12 items-center justify-center gap-2 border-2 px-5 py-3 font-display text-xs uppercase leading-none tracking-wider transition-transform pixel-shadow active:translate-x-0.5 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 py-3 font-display text-base font-extrabold italic uppercase leading-none tracking-wide transition-[transform,filter,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'border-ink bg-accent text-accent-ink hover:brightness-110',
-  secondary: 'border-line bg-surface text-ink hover:border-accent',
-  danger: 'border-ink bg-danger text-black hover:brightness-110',
+  primary:
+    'bg-[image:var(--sun)] text-accent-ink neon-shadow hover:brightness-110 hover:saturate-125',
+  secondary:
+    'border border-accent bg-surface/60 text-ink shadow-[inset_0_0_12px_-4px_var(--color-accent)] hover:bg-accent/15',
+  danger: 'bg-danger text-black neon-shadow hover:brightness-110',
 };
 
 export function buttonClasses(variant: ButtonVariant = 'primary', extra = ''): string {
