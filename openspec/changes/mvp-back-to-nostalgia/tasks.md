@@ -77,8 +77,8 @@
 
 ## 11. Privacidad (RGPD)
 
-- [ ] 11.1 Página `/privacidad` con todos los apartados exigidos por el spec y verificar que está enlazada desde todas las pantallas
-- [ ] 11.2 Test de Playwright que comprueba que todas las peticiones de red van al dominio propio o a Supabase
+- [x] 11.1 Página `/privacidad` con todos los apartados exigidos por el spec y verificar que está enlazada desde todas las pantallas
+- [x] 11.2 Test de Playwright que comprueba que todas las peticiones de red van al dominio propio o a Supabase
 
 ## 12. PWA y despliegue
 

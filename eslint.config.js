@@ -36,7 +36,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['*.config.{js,ts}', 'scripts/**/*.{js,ts}'],
+    files: ['*.config.{js,ts}', 'scripts/**/*.{js,ts}', 'e2e/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
   {
