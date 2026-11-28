@@ -1,0 +1,35 @@
+{
+  "questions": [
+    {
+      "prompt": "Cosas que puedes llevar en el bolsillo",
+      "answers": [
+        { "label": "Móvil", "tier": "siempre" },
+        { "label": "Llaves", "tier": "siempre" },
+        { "label": "Cartera", "tier": "ayer" },
+        { "label": "Mechero", "tier": "retro" },
+        { "label": "Canica", "tier": "vintage" },
+        { "label": "Dedal", "tier": "reliquia" }
+      ]
+    },
+    {
+      "prompt": "Colores",
+      "answers": [
+        { "label": "Rojo", "tier": "siempre" },
+        { "label": "Gris", "tier": "ayer" },
+        { "label": "Lila", "tier": "retro" },
+        { "label": "Ocre", "tier": "vintage" },
+        { "label": "Bermellón", "tier": "reliquia" }
+      ]
+    },
+    {
+      "prompt": "Profesiones",
+      "answers": [
+        { "label": "Médico", "tier": "siempre" },
+        { "label": "Fontanero", "tier": "ayer" },
+        { "label": "Piloto", "tier": "retro" },
+        { "label": "Juez", "tier": "vintage" },
+        { "label": "Afilador", "tier": "reliquia" }
+      ]
+    }
+  ]
+}
