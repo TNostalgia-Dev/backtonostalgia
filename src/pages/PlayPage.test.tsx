@@ -134,6 +134,36 @@ describe('PlayPage', () => {
     ).toBeInTheDocument();
     await wait(4000);
     expect(await screen.findByLabelText('Has viajado a 2013')).toBeInTheDocument();
+    // Resultados pide el reto que se acaba de jugar, no el del día activo.
+    expect(game.getDayResults).toHaveBeenCalledWith('2030-03-12');
+  });
+
+  it('al terminar el reto de ayer en la gracia de las 09:00, ve sus resultados', async () => {
+    const game = fakeGameApi();
+    const getToday = game.getToday.getMockImplementation()!;
+    const getDayResults = game.getDayResults.getMockImplementation()!;
+    // El servidor da el reto de ayer mientras la partida sigue abierta…
+    game.getToday.mockImplementation(async () => ({
+      ...(await getToday()),
+      challenge_date: '2030-03-11',
+    }));
+    // …y, ya completada, sin fecha devolvería el día nuevo (sin jugar).
+    game.getDayResults.mockImplementation(async (date) => {
+      const results = await getDayResults(date);
+      return date === '2030-03-11' && results !== null
+        ? { ...results, challenge_date: '2030-03-11' }
+        : null;
+    });
+    await playFromHome(game);
+    for (const button of ['Siguiente', 'Siguiente', 'Viajar']) {
+      await screen.findByRole('heading', { level: 2 });
+      await wait(3000);
+      await user.click(screen.getByRole('button', { name: 'Terminar' }));
+      await user.click(await screen.findByRole('button', { name: button }));
+    }
+    await wait(4000);
+    expect(await screen.findByLabelText('Has viajado a 2030')).toBeInTheDocument();
+    expect(game.getDayResults).toHaveBeenCalledWith('2030-03-11');
   });
 
   it('al acabarse el tiempo, la pregunta se cierra sola', async () => {

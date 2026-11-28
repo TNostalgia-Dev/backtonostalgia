@@ -115,7 +115,7 @@ El sistema MUST NOT iniciar la primera pregunta del día si el jugador no ha pul
 - **THEN** se le lleva a la portada y la pregunta 1 no se inicia
 
 #### Scenario: Jugar desde Resultados o Estadísticas
-- **WHEN** un jugador pulsa "Jugar" en Resultados o en Estadísticas
+- **WHEN** un jugador pulsa "Jugar" en Estadísticas, o en Resultados cuando la cuenta atrás ha llegado a 0
 - **THEN** llega a la portada
 
 #### Scenario: Reanudar una partida a medias

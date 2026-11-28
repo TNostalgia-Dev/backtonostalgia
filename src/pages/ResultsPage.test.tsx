@@ -169,17 +169,36 @@ describe('ResultsPage', () => {
     expect(screen.getByText('¡Ya hay un reto nuevo!')).toBeInTheDocument();
   });
 
-  it('sin partida, invita a jugar', async () => {
+  it('sin partida, vuelve a la portada', async () => {
     renderResults(null);
-    expect(await screen.findByText('Todavía no has jugado el reto de hoy.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Jugar' })).toHaveAttribute('href', '/');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'El reto de hoy' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Resultados' })).not.toBeInTheDocument();
   });
 
-  it('con la partida a medias, invita a terminarla', async () => {
+  it('con la partida a medias, vuelve a la portada', async () => {
     renderResults(results({ completed_at: null, total_points: null }));
     expect(
-      await screen.findByText('Termina las tres preguntas para viajar en el tiempo.'),
+      await screen.findByRole('heading', { level: 1, name: 'El reto de hoy' }),
     ).toBeInTheDocument();
+  });
+
+  it('sin fecha, pide los resultados del día activo', async () => {
+    const game = renderResults(results());
+    await screen.findByLabelText('Has viajado a 1981');
+    expect(game.getDayResults).toHaveBeenCalledOnce();
+    expect(game.getDayResults.mock.calls[0]?.[0]).toBeUndefined();
+  });
+
+  it('con la fecha del reto jugado (tras el viaje), pide los resultados de ese día', async () => {
+    const game = fakeGameApi();
+    game.getDayResults.mockImplementation((date) =>
+      Promise.resolve(date === '2026-03-11' ? results({ challenge_date: '2026-03-11' }) : null),
+    );
+    renderApp({ pathname: '/resultados', state: { date: '2026-03-11' } }, fakeAuthApi(), game);
+    expect(await screen.findByLabelText('Has viajado a 1981')).toBeInTheDocument();
+    expect(game.getDayResults).toHaveBeenCalledWith('2026-03-11');
   });
 
   it('si falla, permite reintentar', async () => {
