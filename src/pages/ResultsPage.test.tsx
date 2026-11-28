@@ -58,6 +58,14 @@ afterEach(() => {
 });
 
 describe('ResultsPage', () => {
+  it('mientras cargan los resultados, muestra el skeleton sin título visible', async () => {
+    const game = fakeGameApi();
+    game.getDayResults.mockReturnValue(new Promise(() => undefined));
+    renderApp('/resultados', fakeAuthApi(), game);
+    expect(await screen.findByRole('status')).toHaveTextContent('Cargando…');
+    expect(screen.getByRole('heading', { level: 1, name: 'Resultados' })).toHaveClass('sr-only');
+  });
+
   it('muestra el año de destino y los años retrocedidos', async () => {
     renderResults(results());
     expect(await screen.findByLabelText('Has viajado a 1981')).toHaveTextContent('1981');
