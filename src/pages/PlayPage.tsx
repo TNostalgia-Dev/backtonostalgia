@@ -6,6 +6,7 @@ import { useAuth } from '../auth/authContext';
 import { Button, ButtonLink } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
+import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
 import { AnswerInput } from '../game/AnswerInput';
 import { secondsLeft, useServerNow } from '../game/clock';
 import { Countdown } from '../game/Countdown';
@@ -77,6 +78,22 @@ function QuestionScreen({ question, offset, actions }: QuestionScreenProps) {
   );
 }
 
+function QuestionSkeleton() {
+  return (
+    <LoadingStatus>
+      <CrtFrame className="flex flex-col gap-5">
+        <div className="flex items-start justify-between gap-4">
+          <SkeletonBlock className="h-6 w-36" />
+          <SkeletonBlock className="h-12 w-20" />
+        </div>
+        <SkeletonBlock className="h-9 w-3/4" />
+        <SkeletonBlock className="h-12 w-full" />
+        <SkeletonBlock className="h-11 w-32" />
+      </CrtFrame>
+    </LoadingStatus>
+  );
+}
+
 /** Mejor rareza encontrada en una pregunta, o null si no acertó nada. */
 function bestTier(reveal: Reveal): Tier | null {
   return reveal.answers.reduce<Tier | null>(
@@ -137,7 +154,7 @@ export function PlayPage() {
     case 'starting':
       return (
         <Page title="Jugar" hideTitle>
-          <p role="status">Cargando…</p>
+          <QuestionSkeleton />
         </Page>
       );
 

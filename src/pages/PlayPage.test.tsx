@@ -36,6 +36,14 @@ async function startGame() {
 }
 
 describe('PlayPage', () => {
+  it('mientras llega la primera pregunta, muestra el skeleton y anuncia «Cargando…»', async () => {
+    const game = fakeGameApi();
+    game.startQuestion.mockReturnValue(new Promise(() => undefined));
+    await playFromHome(game);
+    expect(await screen.findByRole('status')).toHaveTextContent('Cargando…');
+    expect(screen.queryByRole('textbox', { name: 'Tu respuesta' })).not.toBeInTheDocument();
+  });
+
   it('desde la portada, "Jugar" pide la pregunta 1 una sola vez', async () => {
     const game = await startGame();
     expect(game.startQuestion).toHaveBeenCalledExactlyOnceWith(1);

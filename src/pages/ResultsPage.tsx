@@ -7,6 +7,7 @@ import { useAuth } from '../auth/authContext';
 import { Button, ButtonLink } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
+import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
 import { curiositiesFor } from '../content/years';
 import { eraForYear, eraName } from '../domain/eras';
 import { shareText } from '../domain/shareText';
@@ -189,6 +190,38 @@ function Results({
   );
 }
 
+function ResultsSkeleton() {
+  return (
+    <LoadingStatus>
+      <CrtFrame className="flex flex-col items-center gap-3">
+        <SkeletonBlock className="h-4 w-32" />
+        <SkeletonBlock className="h-20 w-56 sm:h-24 sm:w-72" />
+        <SkeletonBlock className="h-7 w-64 max-w-full" />
+        <SkeletonBlock className="h-11 w-32" />
+      </CrtFrame>
+      <CrtFrame className="flex flex-col gap-4">
+        <SkeletonBlock className="h-7 w-1/2" />
+        <SkeletonBlock className="h-5 w-full" />
+        {Array.from({ length: 5 }, (_, i) => (
+          <div key={i} className="flex flex-col gap-2">
+            <div className="flex justify-between gap-3">
+              <SkeletonBlock className="h-6 w-1/2" />
+              <SkeletonBlock className="h-6 w-10" />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <SkeletonBlock className="h-7 w-36" />
+              <SkeletonBlock className="h-7 w-28" />
+            </div>
+          </div>
+        ))}
+      </CrtFrame>
+      <CrtFrame>
+        <SkeletonBlock className="h-7 w-2/3" />
+      </CrtFrame>
+    </LoadingStatus>
+  );
+}
+
 export function ResultsPage() {
   const auth = useAuth();
   const api = useGameApi();
@@ -226,8 +259,8 @@ export function ResultsPage() {
 
   if (loaded.status === 'loading') {
     return (
-      <Page title="Resultados">
-        <p role="status">Cargando…</p>
+      <Page title="Resultados" hideTitle>
+        <ResultsSkeleton />
       </Page>
     );
   }

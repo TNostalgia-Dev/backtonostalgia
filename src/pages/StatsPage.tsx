@@ -6,6 +6,7 @@ import { useAuth } from '../auth/authContext';
 import { Button, ButtonLink } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
+import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
 import { TIER_INFO, TIERS } from '../domain/tiers';
 import { MIN_YEAR, travelInTime } from '../domain/yearTravel';
 import { GameFailure } from '../game/gameApi';
@@ -78,6 +79,38 @@ function StatsView({ stats }: { stats: MyStats }) {
   );
 }
 
+function StatsSkeleton() {
+  return (
+    <LoadingStatus>
+      <CrtFrame>
+        <div className="grid grid-cols-2 gap-3">
+          {Array.from({ length: 6 }, (_, i) => (
+            <div
+              key={i}
+              className="border-accent/30 bg-bg/50 flex flex-col gap-2 rounded-sm border p-3"
+            >
+              <SkeletonBlock className="h-5 w-2/3" />
+              <SkeletonBlock className="h-8 w-1/2" />
+            </div>
+          ))}
+        </div>
+      </CrtFrame>
+      <CrtFrame className="flex flex-col gap-3">
+        <SkeletonBlock className="h-7 w-3/5" />
+        {Array.from({ length: TIERS.length }, (_, i) => (
+          <div
+            key={i}
+            className="border-line flex justify-between gap-4 border-b border-dashed py-1"
+          >
+            <SkeletonBlock className="h-5 w-1/3" />
+            <SkeletonBlock className="h-5 w-8" />
+          </div>
+        ))}
+      </CrtFrame>
+    </LoadingStatus>
+  );
+}
+
 export function StatsPage() {
   const auth = useAuth();
   const api = useGameApi();
@@ -110,7 +143,7 @@ export function StatsPage() {
 
   return (
     <Page title="Estadísticas">
-      {loaded.status === 'loading' && <p role="status">Cargando…</p>}
+      {loaded.status === 'loading' && <StatsSkeleton />}
       {loaded.status === 'error' && (
         <>
           <p role="alert" className="text-danger">
