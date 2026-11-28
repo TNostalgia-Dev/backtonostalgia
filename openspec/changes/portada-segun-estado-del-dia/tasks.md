@@ -14,4 +14,4 @@
 ## 3. Integración
 
 - [ ] 3.1 En `e2e/day.spec.ts`, el paso "Volver" abre `/jugar`, espera la portada con "Ver tus resultados", lo pulsa y comprueba los resultados. Verificar que el e2e del día completo pasa.
-- [ ] 3.2 Ejecutar `pnpm lint`, `pnpm typecheck` y `pnpm test`, y comprobar en el navegador (dev, con StrictMode) la portada en los estados sin empezar, a medias y completado, y que `/jugar` con el día completado vuelve a la portada.
+- [x] 3.2 Ejecutar `pnpm lint`, `pnpm typecheck` y `pnpm test`, y comprobar en el navegador (dev, con StrictMode) la portada en los estados sin empezar, a medias y completado, y que `/jugar` con el día completado vuelve a la portada.
