@@ -35,3 +35,7 @@ coverage
 
 # Capturas y registros de playwright-cli
 .playwright-cli
+
+# Resultados de Playwright
+test-results
+playwright-report
