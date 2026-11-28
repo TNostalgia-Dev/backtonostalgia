@@ -71,9 +71,9 @@
 
 ## 10. Audio
 
-- [ ] 10.1 `audio/engine.ts` (AudioContext diferido, buses de efectos y música, reanudar en el primer gesto), con tests unitarios sobre un AudioContext simulado
+- [x] 10.1 `audio/engine.ts` (AudioContext diferido, buses de efectos y música, reanudar en el primer gesto), con tests unitarios sobre un AudioContext simulado
 - [ ] 10.2 Efectos (aceptada, rechazada, tic final, cierre, revelado por nivel, Reliquia, viaje), integrados en el juego y verificados a oído
-- [ ] 10.3 Música chiptune en inicio y resultados, controles separados guardados en `localStorage`, con tests de persistencia
+- [x] 10.3 Música chiptune en inicio y resultados, controles separados guardados en `localStorage`, con tests de persistencia
 
 ## 11. Privacidad (RGPD)
 
