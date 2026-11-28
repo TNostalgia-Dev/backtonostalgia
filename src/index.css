@@ -1,32 +1,49 @@
 @import 'tailwindcss';
 /* Tipografías OFL autoalojadas (sin Google Fonts, por el RGPD). */
-@import '@fontsource/press-start-2p/400.css';
+@import '@fontsource/kanit/600.css';
+@import '@fontsource/kanit/800-italic.css';
+@import '@fontsource/kanit/900-italic.css';
 @import '@fontsource/vt323/400.css';
 
 /*
- * Sistema visual retro (design.md, decisión 11).
- * Los colores son variables: cada época las redefine con [data-era="..."], y
- * las utilidades de Tailwind (bg-bg, text-ink, border-line...) las siguen.
+ * Sistema visual synthwave: noche violeta, neón magenta y el degradado
+ * amarillo → naranja → rosa del rótulo. Los colores son variables: cada época
+ * las redefine con [data-era="..."], y las utilidades de Tailwind (bg-bg,
+ * text-ink, border-line...) las siguen.
  */
 @theme {
-  --font-display: 'Press Start 2P', ui-monospace, monospace;
+  --font-display: 'Kanit', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'VT323', ui-monospace, monospace;
 
-  /* Tema base: monitor de fósforo ámbar. */
-  --color-bg: #0d0b08;
-  --color-surface: #1a1610;
-  --color-ink: #f5e6c8;
-  --color-muted: #a8977a;
-  --color-line: #5c4f3a;
-  --color-accent: #ffb000;
-  --color-accent-ink: #1a1000;
-  --color-accent-2: #3dff7a;
-  --color-danger: #ff5a4e;
+  /* Tema base: autopista de neón a medianoche. */
+  --color-bg: #0b0418;
+  --color-surface: #170a2e;
+  --color-ink: #f7ecff;
+  --color-muted: #b9a3d9;
+  --color-line: #4a2378;
+  --color-accent: #ff2fb9;
+  --color-accent-ink: #1c0012;
+  --color-accent-2: #ffd23f;
+  --color-volt: #4dc9ff;
+  --color-danger: #ff5a6a;
 }
 
 :root {
-  --scanline: rgb(0 0 0 / 0.22);
+  --scanline: rgb(0 0 0 / 0.16);
+  /* Degradado del rótulo: amarillo, naranja y rosa. */
+  --sun: linear-gradient(100deg, #ffe14a 0%, #ff8a1f 45%, #ff2fb9 100%);
+  /* Estrellas, resplandor y cuadrícula del fondo; las épocas claras lo apagan. */
+  --decor: 1;
   color-scheme: dark;
+}
+
+[data-era='2010s'],
+[data-era='1960s'],
+[data-era='1950s'],
+[data-era='1910s'],
+[data-era='1900s'],
+[data-era='1850-1899'] {
+  --decor: 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -225,28 +242,106 @@
 @layer base {
   html {
     background-color: var(--color-bg);
+    scrollbar-color: var(--color-line) var(--color-bg);
   }
 
   body {
+    position: relative;
+    isolation: isolate;
     background-color: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: 1.375rem;
     line-height: 1.35;
-    -webkit-font-smoothing: none;
+    caret-color: var(--color-accent);
+  }
+
+  /* Cielo: resplandor violeta arriba, brillo rosa en el horizonte y estrellas tenues fijas (las que titilan van en Starfield.tsx). */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: var(--decor);
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% 0%, rgb(155 48 255 / 0.3), transparent 70%),
+      radial-gradient(ellipse 70% 28% at 50% 100%, rgb(255 47 185 / 0.24), transparent 70%),
+      radial-gradient(1px 1px at 12% 18%, #ffffff90 50%, transparent),
+      radial-gradient(1px 1px at 72% 9%, #ffffffa0 50%, transparent),
+      radial-gradient(1.5px 1.5px at 38% 32%, #ffffffb0 50%, transparent),
+      radial-gradient(1px 1px at 88% 41%, #ffffff80 50%, transparent),
+      radial-gradient(1px 1px at 55% 22%, #ffffff70 50%, transparent),
+      radial-gradient(1.5px 1.5px at 24% 52%, #ffffff70 50%, transparent),
+      radial-gradient(1px 1px at 94% 15%, #ffffff90 50%, transparent),
+      radial-gradient(1px 1px at 6% 38%, #ffffff80 50%, transparent),
+      radial-gradient(1px 1px at 63% 47%, #ffffff60 50%, transparent);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-accent-2);
+    outline: 2px solid var(--color-volt);
     outline-offset: 3px;
+  }
+
+  input:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 1px var(--color-accent),
+      0 6px 20px -6px color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
   }
 }
 
-/* Marco CRT: líneas de barrido y viñeta. Solo decorativo. */
+/* Suelo de neón: lo dibuja NeonRoad.tsx en un canvas; aquí solo el sitio y el fundido. */
+.neon-road {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  height: 36vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: calc(var(--decor) * 0.5);
+  /* Fundido en elipse desde el centro del borde inferior: se apaga hacia los lados y el horizonte. */
+  mask-image: radial-gradient(ellipse 65% 100% at 50% 100%, #000 25%, transparent 80%);
+}
+
+/*
+ * Panel de neón: cristal violeta, filo superior con el degradado del rótulo y
+ * líneas de barrido. Las variables lo adaptan a cada época.
+ */
 @layer components {
   .crt {
     position: relative;
     isolation: isolate;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-surface) 94%, transparent),
+      color-mix(in srgb, var(--color-bg) 90%, transparent)
+    );
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-line));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 20px 50px -22px color-mix(in srgb, var(--color-accent) 60%, transparent),
+      0 10px 24px -14px rgb(0 0 0 / 0.7);
+  }
+
+  .crt::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    right: 10%;
+    left: 10%;
+    height: 2px;
+    background: var(--sun);
+    box-shadow: 0 2px 14px rgb(255 47 185 / 0.55);
   }
 
   .crt::after {
@@ -257,7 +352,7 @@
     pointer-events: none;
     background:
       repeating-linear-gradient(to bottom, transparent 0 2px, var(--scanline) 2px 3px),
-      radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.25) 100%);
+      radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.22) 100%);
   }
 }
 
@@ -275,7 +370,125 @@
   }
 }
 
-/* Sombra de píxel bajo botones y tarjetas. */
-@utility pixel-shadow {
-  box-shadow: 4px 4px 0 0 var(--color-line);
+/* Texto con el degradado del rótulo (títulos de página, como el logo). */
+@utility text-sun {
+  background-image: var(--sun);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgb(255 47 185 / 0.4));
+}
+
+/* Brillo de tubo de neón en el color del texto (cifras y contadores). */
+@utility neon-text {
+  text-shadow:
+    0 0 6px color-mix(in srgb, currentColor 65%, transparent),
+    0 2px 22px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* Resplandor de neón bajo botones. */
+@utility neon-shadow {
+  box-shadow:
+    0 8px 24px -8px color-mix(in srgb, var(--color-accent) 75%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+
+/* Rótulo de la cabecera: brilla como un letrero de neón sobre el cielo. */
+.logo-glow {
+  filter: drop-shadow(0 0 18px rgb(255 47 185 / 0.45)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.6));
+  transition: filter 300ms ease-out;
+}
+
+/* Al pasar por encima (o con foco) el letrero se enciende del todo. */
+a:hover > .logo-glow,
+a:focus-visible > .logo-glow {
+  filter: brightness(1.15) drop-shadow(0 0 10px rgb(255 225 74 / 0.45))
+    drop-shadow(0 0 28px rgb(255 47 185 / 0.85)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.6));
+}
+/* Cielo animado (Starfield.tsx): estrellas que titilan y estrellas fugaces. */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--decor);
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.star-bright {
+  box-shadow:
+    0 0 4px 1px currentColor,
+    0 0 10px 2px rgb(255 47 185 / 0.35);
+}
+
+/* Estela de 140px que cruza en diagonal, como las del rótulo. */
+.shooting-star {
+  position: absolute;
+  top: 32%;
+  left: 86%;
+  width: 140px;
+  height: 1px;
+  border-radius: 1px;
+  background: linear-gradient(to right, #fff, rgb(255 47 185 / 0.6) 30%, transparent);
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.6);
+  opacity: 0;
+  transform: rotate(-18deg);
+}
+
+.shooting-star-late {
+  top: 40%;
+  left: 44%;
+  width: 100px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star {
+    animation: twinkle ease-in-out infinite;
+  }
+
+  .shooting-star {
+    animation: shooting-star 11s ease-out infinite 3s;
+  }
+
+  .shooting-star-late {
+    animation-duration: 17s;
+    animation-delay: 9s;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Cruza en el primer 8% del ciclo y el resto del tiempo descansa. */
+@keyframes shooting-star {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) translateX(0);
+  }
+  1.5% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0;
+    transform: rotate(-18deg) translateX(-38vw);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-18deg) translateX(-38vw);
+  }
 }

@@ -49,7 +49,7 @@ export function ShareButton({ text }: { text: string }) {
             readOnly
             value={text}
             rows={6}
-            className="border-line bg-surface font-body text-ink border-2 p-2 text-lg"
+            className="border-line bg-bg/70 font-body text-ink rounded-sm border p-2 text-lg"
             onFocus={(event) => {
               event.target.select();
             }}

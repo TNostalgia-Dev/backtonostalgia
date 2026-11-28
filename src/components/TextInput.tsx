@@ -25,14 +25,19 @@ export function TextInput({
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={inputId} className={hideLabel ? 'sr-only' : 'font-display text-xs uppercase'}>
+      <label
+        htmlFor={inputId}
+        className={
+          hideLabel ? 'sr-only' : 'font-display text-sm font-semibold tracking-widest uppercase'
+        }
+      >
         {label}
       </label>
       <input
         id={inputId}
         aria-invalid={invalid || undefined}
         aria-describedby={hint === undefined ? undefined : hintId}
-        className={`bg-surface font-body text-ink placeholder:text-muted min-h-12 w-full border-2 px-3 py-2 text-2xl disabled:opacity-50 ${
+        className={`bg-bg/70 font-body text-ink placeholder:text-muted min-h-12 w-full rounded-sm border px-3 py-2 text-2xl disabled:opacity-50 ${
           invalid ? 'border-danger' : 'border-line focus:border-accent'
         } ${className}`}
         {...props}

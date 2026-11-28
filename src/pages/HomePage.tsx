@@ -7,7 +7,7 @@ import { TIER_INFO, TIERS } from '../domain/tiers';
 export function HomePage() {
   useMusic();
   return (
-    <Page title="El reto de hoy" documentTitle="Inicio">
+    <Page title="El reto de hoy" documentTitle="Inicio" hideTitle>
       <CrtFrame className="flex flex-col gap-5">
         <p className="text-2xl">
           3 preguntas. 1 minuto cada una. Escribe todas las respuestas que se te ocurran: cuanto más

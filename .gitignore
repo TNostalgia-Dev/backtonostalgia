@@ -42,3 +42,6 @@ playwright-report
 
 # Enlace local con el proyecto de Vercel
 .vercel
+
+# Caché local del hook de Impeccable
+.impeccable/hook.cache.json

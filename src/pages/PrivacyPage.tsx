@@ -9,7 +9,9 @@ import { PRIVACY_CONTROLLER, PRIVACY_UPDATED } from '../content/privacy';
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-display text-sm uppercase">{title}</h2>
+      <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+        {title}
+      </h2>
       {children}
     </section>
   );

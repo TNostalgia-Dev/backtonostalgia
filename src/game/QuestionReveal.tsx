@@ -21,12 +21,12 @@ export function QuestionReveal({ position, prompt, reveal }: QuestionRevealProps
       <p className="text-muted">Pregunta {position} de 3</p>
       <h2
         id={`reveal-${String(position)}`}
-        className="font-display text-sm leading-relaxed sm:text-base"
+        className="font-display text-xl leading-snug font-semibold sm:text-2xl"
       >
         {prompt}
       </h2>
       <p
-        className="font-display text-accent text-2xl"
+        className="font-display text-accent neon-text text-3xl font-black italic"
         aria-label={`Total de la pregunta: ${String(reveal.points)} puntos`}
       >
         +{reveal.points} {reveal.points === 1 ? 'punto' : 'puntos'}
@@ -43,9 +43,9 @@ export function QuestionReveal({ position, prompt, reveal }: QuestionRevealProps
               <li
                 key={answer.label}
                 data-reliquia={isReliquia || undefined}
-                className={`flex items-center justify-between gap-3 border-2 px-3 py-1 text-xl ${
+                className={`flex items-center justify-between gap-3 rounded-sm border px-3 py-1 text-xl ${
                   isReliquia
-                    ? 'border-accent-2 bg-surface text-accent-2 font-bold motion-safe:animate-pulse'
+                    ? 'border-accent-2 bg-accent-2/10 text-accent-2 shadow-[0_0_18px_-4px_var(--color-accent-2)] motion-safe:animate-pulse'
                     : 'border-line'
                 }`}
               >
@@ -62,7 +62,9 @@ export function QuestionReveal({ position, prompt, reveal }: QuestionRevealProps
       )}
 
       {reveal.found_reliquia ? (
-        <p className="font-display text-accent-2 text-xs uppercase">¡Encontraste la Reliquia!</p>
+        <p className="font-display text-accent-2 neon-text text-base font-extrabold uppercase italic">
+          ¡Encontraste la Reliquia!
+        </p>
       ) : (
         <p className="text-xl">
           La Reliquia era: <strong className="text-accent-2">{reveal.reliquia}</strong>
