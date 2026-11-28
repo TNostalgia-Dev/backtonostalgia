@@ -43,7 +43,7 @@ Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, 
 ## Brand Commitments
 
 - Nombre: **Back to Nostalgia**.
-- Logo oficial: el rótulo "BACK TO NOSTALGIA" de `src/assets/logo.webp` (letras con degradado amarillo → rosa y subrayado de neón, fondo transparente) es la identidad del juego y va en la cabecera.
+- Logo oficial: el letrero de neón "BACK TO NOSTALGIA" de la cabecera (letras perfiladas en amarillo y magenta con una flecha hacia atrás y "TO" pequeño), hecho en texto y SVG con las fuentes y colores del sistema.
 - Tono: español cercano y con tuteo, frases cortas y un toque de humor ("¡Dentro!", "Ya la tienes", "Te has quedado en el presente").
 - Sin dependencias de terceros que rastreen o carguen recursos externos: sin publicidad, sin analítica de terceros y con las fuentes alojadas en el propio proyecto (RGPD).
 

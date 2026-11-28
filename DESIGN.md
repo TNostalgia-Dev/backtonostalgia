@@ -117,7 +117,7 @@ Jugar es conducir de noche hacia el pasado. El jugador avanza por una cuadrícul
 
 Es un sistema oscuro por defecto y de densidad baja: una columna estrecha, pensada para el pulgar, con un solo panel o dos por pantalla y una acción principal clara. El brillo es el recurso de jerarquía: lo que importa (el año de destino, la cuenta atrás, los puntos, el botón de jugar) emite luz; lo demás se queda en violeta apagado.
 
-El rótulo (`src/assets/logo.webp`, fondo transparente) es el logo oficial y, junto con la escena synthwave de la que salió (noche violeta, portal azul y morado, estelas rosas), la fuente de la paleta. Todo color nuevo debe poder encontrarse en ese mundo.
+El rótulo de la cabecera es un letrero de neón hecho con el propio sistema (`src/components/NeonSign.tsx`): "BACK", "TO" y "NOSTALGIA" en Kanit 900 cursiva, solo con contorno y halo de tubo de neón, y una flecha hacia atrás dibujada con el mismo trazo. En escritorio la flecha va entre las palabras con "TO" debajo; en móvil, "BACK" con la flecha y debajo "TO NOSTALGIA". "BACK" y la flecha van en `--color-accent-2`, "TO" y "NOSTALGIA" en `--color-accent`, así que cada época lo repinta; en las épocas claras (`--decor: 0`) pierde el halo y engrosa el trazo. No hay imagen de logo: la fuente de la paleta son las variables del tema base y su noche synthwave (violeta, magenta, amarillo arcade, azul del portal). Todo color nuevo debe poder encontrarse en ese mundo.
 
 **Key Characteristics:**
 
@@ -156,7 +156,7 @@ Una noche violeta casi negra, iluminada por magenta, amarillo arcade y un azul e
 
 ### Named Rules
 
-**The Rótulo Rule.** Ningún color entra en el sistema si no se puede señalar en el rótulo o en su noche de neón. Nada de verdes, turquesas ni grises neutros en el tema base.
+**The Rótulo Rule.** Ningún color entra en el sistema si no se puede señalar en el tema base o en su noche de neón. Nada de verdes, turquesas ni grises neutros en el tema base.
 
 **The One Sun Rule.** El degradado del rótulo aparece como mucho en tres sitios por pantalla: el título, la acción principal y el filo de los paneles. Si cuesta encontrar el botón de jugar, sobra degradado.
 
@@ -273,7 +273,7 @@ El momento estrella: el año baja desde el actual hasta el de destino en Numeral
 
 ### Don't:
 
-- **Don't** sustituyas el rótulo por un logo dibujado ni por texto: el rótulo de `logo.webp` es la identidad oficial.
+- **Don't** vuelvas a un logo en imagen: el rótulo es el letrero de neón en texto, para que siga a las épocas y se vea nítido a cualquier tamaño.
 - **Don't** cargues fuentes, imágenes ni scripts de terceros (RGPD): las fuentes salen de Fontsource y van en el bundle.
 - **Don't** uses sombras duras desplazadas (`4px 4px 0`) ni bordes gruesos de pixel art: eran del tema ámbar anterior.
 - **Don't** introduzcas colores que no estén en el rótulo, como verde, turquesa o gris frío, en el tema base.
