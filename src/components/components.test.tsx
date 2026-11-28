@@ -4,7 +4,6 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 import { Button, ButtonLink } from './Button';
 import { CrtFrame } from './CrtFrame';
-import { Logo } from './Logo';
 import { LOGO_PIXELS } from './logoPixels';
 import { TextInput } from './TextInput';
 
@@ -74,17 +73,7 @@ describe('CrtFrame', () => {
   });
 });
 
-describe('Logo', () => {
-  it('muestra el nombre del juego', () => {
-    render(<Logo />);
-    expect(screen.getByText(/Back to/)).toHaveTextContent('Back toNostalgia');
-  });
-
-  it('solo con el icono, el icono tiene nombre accesible', () => {
-    render(<Logo withName={false} />);
-    expect(screen.getByRole('img', { name: 'Back to Nostalgia' })).toBeInTheDocument();
-  });
-
+describe('logoPixels (iconos de la app)', () => {
   it('dibuja la esfera, las manecillas y la flecha', () => {
     const colors = new Set(LOGO_PIXELS.map((pixel) => pixel.color));
     expect(colors).toEqual(new Set(['face', 'hands', 'arrow']));

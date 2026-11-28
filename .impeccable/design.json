@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T20:00:31.205Z",
+  "title": "Design System: Back to Nostalgia",
+  "extensions": {
+    "colorMeta": {
+      "midnight-violet": {
+        "role": "neutral",
+        "displayName": "Midnight Violet",
+        "canonical": "#0b0418",
+        "tonalRamp": [
+          "hsl(261 71% 15%)",
+          "hsl(261 71% 25%)",
+          "hsl(261 71% 35%)",
+          "hsl(261 71% 45%)",
+          "hsl(261 71% 55%)",
+          "hsl(261 71% 68%)",
+          "hsl(261 71% 80%)",
+          "hsl(261 71% 93%)"
+        ]
+      },
+      "night-glass": {
+        "role": "neutral",
+        "displayName": "Night Glass",
+        "canonical": "#170a2e",
+        "tonalRamp": [
+          "hsl(262 64% 15%)",
+          "hsl(262 64% 25%)",
+          "hsl(262 64% 35%)",
+          "hsl(262 64% 45%)",
+          "hsl(262 64% 55%)",
+          "hsl(262 64% 68%)",
+          "hsl(262 64% 80%)",
+          "hsl(262 64% 93%)"
+        ]
+      },
+      "neon-lilac-ink": {
+        "role": "neutral",
+        "displayName": "Neon Lilac Ink",
+        "canonical": "#f7ecff",
+        "tonalRamp": [
+          "hsl(275 100% 15%)",
+          "hsl(275 100% 25%)",
+          "hsl(275 100% 35%)",
+          "hsl(275 100% 45%)",
+          "hsl(275 100% 55%)",
+          "hsl(275 100% 68%)",
+          "hsl(275 100% 80%)",
+          "hsl(275 100% 93%)"
+        ]
+      },
+      "faded-lavender": {
+        "role": "neutral",
+        "displayName": "Faded Lavender",
+        "canonical": "#b9a3d9",
+        "tonalRamp": [
+          "hsl(264 42% 15%)",
+          "hsl(264 42% 25%)",
+          "hsl(264 42% 35%)",
+          "hsl(264 42% 45%)",
+          "hsl(264 42% 55%)",
+          "hsl(264 42% 68%)",
+          "hsl(264 42% 80%)",
+          "hsl(264 42% 93%)"
+        ]
+      },
+      "grid-purple": {
+        "role": "neutral",
+        "displayName": "Grid Purple",
+        "canonical": "#4a2378",
+        "tonalRamp": [
+          "hsl(268 55% 15%)",
+          "hsl(268 55% 25%)",
+          "hsl(268 55% 35%)",
+          "hsl(268 55% 45%)",
+          "hsl(268 55% 55%)",
+          "hsl(268 55% 68%)",
+          "hsl(268 55% 80%)",
+          "hsl(268 55% 93%)"
+        ]
+      },
+      "hot-magenta": {
+        "role": "primary",
+        "displayName": "Hot Magenta",
+        "canonical": "#ff2fb9",
+        "tonalRamp": [
+          "hsl(320 100% 15%)",
+          "hsl(320 100% 25%)",
+          "hsl(320 100% 35%)",
+          "hsl(320 100% 45%)",
+          "hsl(320 100% 55%)",
+          "hsl(320 100% 68%)",
+          "hsl(320 100% 80%)",
+          "hsl(320 100% 93%)"
+        ]
+      },
+      "magenta-shadow-ink": {
+        "role": "neutral",
+        "displayName": "Magenta Shadow Ink",
+        "canonical": "#1c0012",
+        "tonalRamp": [
+          "hsl(321 100% 15%)",
+          "hsl(321 100% 25%)",
+          "hsl(321 100% 35%)",
+          "hsl(321 100% 45%)",
+          "hsl(321 100% 55%)",
+          "hsl(321 100% 68%)",
+          "hsl(321 100% 80%)",
+          "hsl(321 100% 93%)"
+        ]
+      },
+      "arcade-yellow": {
+        "role": "secondary",
+        "displayName": "Arcade Yellow",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "hsl(46 100% 15%)",
+          "hsl(46 100% 25%)",
+          "hsl(46 100% 35%)",
+          "hsl(46 100% 45%)",
+          "hsl(46 100% 55%)",
+          "hsl(46 100% 68%)",
+          "hsl(46 100% 80%)",
+          "hsl(46 100% 93%)"
+        ]
+      },
+      "volt-blue": {
+        "role": "tertiary",
+        "displayName": "Volt Blue",
+        "canonical": "#4dc9ff",
+        "tonalRamp": [
+          "hsl(198 100% 15%)",
+          "hsl(198 100% 25%)",
+          "hsl(198 100% 35%)",
+          "hsl(198 100% 45%)",
+          "hsl(198 100% 55%)",
+          "hsl(198 100% 68%)",
+          "hsl(198 100% 80%)",
+          "hsl(198 100% 93%)"
+        ]
+      },
+      "warning-red": {
+        "role": "neutral",
+        "displayName": "Warning Red",
+        "canonical": "#ff5a6a",
+        "tonalRamp": [
+          "hsl(354 100% 15%)",
+          "hsl(354 100% 25%)",
+          "hsl(354 100% 35%)",
+          "hsl(354 100% 45%)",
+          "hsl(354 100% 55%)",
+          "hsl(354 100% 68%)",
+          "hsl(354 100% 80%)",
+          "hsl(354 100% 93%)"
+        ]
+      },
+      "sun-yellow": {
+        "role": "tertiary",
+        "displayName": "Sun Yellow",
+        "canonical": "#ffe14a",
+        "tonalRamp": [
+          "hsl(50 100% 15%)",
+          "hsl(50 100% 25%)",
+          "hsl(50 100% 35%)",
+          "hsl(50 100% 45%)",
+          "hsl(50 100% 55%)",
+          "hsl(50 100% 68%)",
+          "hsl(50 100% 80%)",
+          "hsl(50 100% 93%)"
+        ]
+      },
+      "sun-orange": {
+        "role": "tertiary",
+        "displayName": "Sun Orange",
+        "canonical": "#ff8a1f",
+        "tonalRamp": [
+          "hsl(29 100% 15%)",
+          "hsl(29 100% 25%)",
+          "hsl(29 100% 35%)",
+          "hsl(29 100% 45%)",
+          "hsl(29 100% 55%)",
+          "hsl(29 100% 68%)",
+          "hsl(29 100% 80%)",
+          "hsl(29 100% 93%)"
+        ]
+      }
+    },
+    "gradients": [
+      {
+        "name": "sun",
+        "value": "linear-gradient(100deg, #ffe14a 0%, #ff8a1f 45%, #ff2fb9 100%)",
+        "purpose": "Degradado del rótulo: título de página, botón principal, filo de paneles y línea del pie."
+      }
+    ],
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de página con el degradado del rótulo."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Año del viaje y de destino, con brillo de neón."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección y texto de botones."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Enunciado de la pregunta, en redonda."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Todo el texto de lectura, en VT323."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas, época e interruptores de sonido."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-glow",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 20px 50px -22px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 10px 24px -14px rgb(0 0 0 / 0.7)",
+        "purpose": "Todo panel (.crt)."
+      },
+      {
+        "name": "sun-edge",
+        "value": "0 2px 14px rgb(255 47 185 / 0.55)",
+        "purpose": "Filo de degradado sobre cada panel."
+      },
+      {
+        "name": "neon-shadow",
+        "value": "0 8px 24px -8px color-mix(in srgb, var(--color-accent) 75%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.28)",
+        "purpose": "Botones principal y de peligro."
+      },
+      {
+        "name": "neon-text",
+        "value": "0 0 6px color-mix(in srgb, currentColor 65%, transparent), 0 2px 22px color-mix(in srgb, currentColor 45%, transparent)",
+        "purpose": "Cifras grandes y cuenta atrás (text-shadow)."
+      },
+      {
+        "name": "focus-field",
+        "value": "0 0 0 1px var(--color-accent), 0 6px 20px -6px color-mix(in srgb, var(--color-accent) 70%, transparent)",
+        "purpose": "Campo de texto con foco."
+      }
+    ],
+    "motion": [
+      {
+        "name": "grid-drive",
+        "value": "2.4s linear infinite",
+        "purpose": "La cuadrícula avanza 56px por ciclo; solo sin prefers-reduced-motion."
+      },
+      {
+        "name": "button-lift",
+        "value": "200ms ease-out",
+        "purpose": "El botón sube 2px y gana brillo al pasar por encima."
+      },
+      {
+        "name": "shake",
+        "value": "0.3s",
+        "purpose": "Sacudida de 6px del campo ante una respuesta no válida (motion-safe)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal: Jugar, Empezar, Enviar.",
+      "html": "<button class=\"ds-btn-primary\">Jugar</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:4px;font-family:Kanit,ui-sans-serif,system-ui,sans-serif;font-weight:800;font-style:italic;font-size:1rem;letter-spacing:.025em;text-transform:uppercase;line-height:1;cursor:pointer;transition:transform .2s ease-out,filter .2s ease-out,background .2s ease-out;border:0;background:linear-gradient(100deg, #ffe14a 0%, #ff8a1f 45%, #ff2fb9 100%);color:#1c0012;box-shadow:0 8px 24px -8px rgb(255 47 185 / .75),inset 0 1px 0 rgb(255 255 255 / .28)}.ds-btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1) saturate(1.25)}.ds-btn-primary:active{transform:none}.ds-btn-primary:focus-visible{outline:2px solid #4dc9ff;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acciones secundarias: Saltar, Compartir.",
+      "html": "<button class=\"ds-btn-secondary\">Saltar</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:4px;font-family:Kanit,ui-sans-serif,system-ui,sans-serif;font-weight:800;font-style:italic;font-size:1rem;letter-spacing:.025em;text-transform:uppercase;line-height:1;cursor:pointer;transition:transform .2s ease-out,filter .2s ease-out,background .2s ease-out;border:1px solid #ff2fb9;background:rgb(23 10 46 / .6);color:#f7ecff;box-shadow:inset 0 0 12px -4px #ff2fb9}.ds-btn-secondary:hover{transform:translateY(-2px);background:rgb(255 47 185 / .15)}.ds-btn-secondary:focus-visible{outline:2px solid #4dc9ff;outline-offset:3px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Borrar mis datos.",
+      "html": "<button class=\"ds-btn-danger\">Borrar mis datos</button>",
+      "css": ".ds-btn-danger{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:4px;font-family:Kanit,ui-sans-serif,system-ui,sans-serif;font-weight:800;font-style:italic;font-size:1rem;letter-spacing:.025em;text-transform:uppercase;line-height:1;cursor:pointer;transition:transform .2s ease-out,filter .2s ease-out,background .2s ease-out;border:0;background:#ff5a6a;color:#000;box-shadow:0 8px 24px -8px rgb(255 47 185 / .75),inset 0 1px 0 rgb(255 255 255 / .28)}.ds-btn-danger:hover{transform:translateY(-2px);filter:brightness(1.1)}.ds-btn-danger:focus-visible{outline:2px solid #4dc9ff;outline-offset:3px}"
+    },
+    {
+      "name": "Answer Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de respuesta y de email.",
+      "html": "<input class=\"ds-input\" placeholder=\"Escribe aquí\">",
+      "css": ".ds-input{min-height:48px;width:100%;padding:8px 12px;border:1px solid #4a2378;border-radius:4px;background:rgb(11 4 24 / .7);color:#f7ecff;caret-color:#ff2fb9;font-family:VT323,ui-monospace,monospace;font-size:1.5rem}.ds-input::placeholder{color:#b9a3d9}.ds-input:focus-visible{outline:none;border-color:#ff2fb9;box-shadow:0 0 0 1px #ff2fb9,0 6px 20px -6px rgb(255 47 185 / .7)}"
+    },
+    {
+      "name": "Neon Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Contenedor de cada bloque de pantalla, con el filo del rótulo y líneas de barrido.",
+      "html": "<div class=\"ds-panel\"><p>3 preguntas. 1 minuto cada una.</p></div>",
+      "css": ".ds-panel{position:relative;padding:32px;border:1px solid #9d2a98;border-radius:6px;background:linear-gradient(180deg,rgb(23 10 46 / .94),rgb(11 4 24 / .9));color:#f7ecff;font-family:VT323,ui-monospace,monospace;font-size:1.375rem;box-shadow:inset 0 1px 0 rgb(255 255 255 / .06),0 20px 50px -22px rgb(255 47 185 / .6),0 10px 24px -14px rgb(0 0 0 / .7)}.ds-panel::before{content:'';position:absolute;top:-1px;left:10%;right:10%;height:2px;background:linear-gradient(100deg, #ffe14a 0%, #ff8a1f 45%, #ff2fb9 100%);box-shadow:0 2px 14px rgb(255 47 185 / .55)}.ds-panel::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgb(0 0 0 / .16) 2px 3px)}"
+    },
+    {
+      "name": "Answer Chip",
+      "kind": "chip",
+      "refersTo": "chip-answer",
+      "description": "Respuesta aceptada en la lista del jugador.",
+      "html": "<span class=\"ds-chip\">Walkman</span>",
+      "css": ".ds-chip{display:inline-block;padding:0 8px;border:1px solid rgb(255 47 185 / .4);border-radius:4px;background:rgb(255 47 185 / .1);color:#f7ecff;font-family:VT323,ui-monospace,monospace;font-size:1.25rem}"
+    },
+    {
+      "name": "Audio Toggle",
+      "kind": "nav",
+      "refersTo": "toggle-audio-on",
+      "description": "Interruptores de efectos y música en la cabecera.",
+      "html": "<div class=\"ds-toggles\"><button class=\"ds-toggle\" aria-pressed=\"true\">Efectos</button><button class=\"ds-toggle\" aria-pressed=\"false\">Música</button></div>",
+      "css": ".ds-toggles{display:flex;gap:8px}.ds-toggle{padding:2px 12px;border:1px solid #4a2378;border-radius:9999px;background:transparent;color:#b9a3d9;text-decoration:line-through;font-family:Kanit,ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:color .2s}.ds-toggle[aria-pressed=\"true\"]{border-color:#4dc9ff;color:#4dc9ff;text-decoration:none;box-shadow:0 0 12px -3px #4dc9ff}.ds-toggle:hover{color:#f7ecff}.ds-toggle:focus-visible{outline:2px solid #4dc9ff;outline-offset:3px}"
+    },
+    {
+      "name": "Page Title",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Título de página con el degradado del rótulo.",
+      "html": "<h1 class=\"ds-title\">El reto de hoy</h1>",
+      "css": ".ds-title{margin:0;font-family:Kanit,ui-sans-serif,system-ui,sans-serif;font-weight:900;font-style:italic;font-size:3rem;line-height:1;text-transform:uppercase;background-image:linear-gradient(100deg, #ffe14a 0%, #ff8a1f 45%, #ff2fb9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 12px rgb(255 47 185 / .4))}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Autopista de Neón",
+    "overview": "Jugar es conducir de noche hacia el pasado. El jugador avanza por una cuadrícula sin fin bajo un cielo violeta con estrellas, y cada punto que gana le aleja un año más. La interfaz es el salpicadero de ese viaje: paneles de cristal oscuro que flotan sobre la carretera, iluminados por tubos de neón magenta y por el mismo degradado amarillo → naranja → rosa del rótulo. El tono es **nocturno, eléctrico y juguetón**: brilla, pero guiña el ojo; nunca es solemne.\n\nEs un sistema oscuro por defecto y de densidad baja: una columna estrecha, pensada para el pulgar, con un solo panel o dos por pantalla y una acción principal clara. El brillo es el recurso de jerarquía: lo que importa (el año de destino, la cuenta atrás, los puntos, el botón de jugar) emite luz; lo demás se queda en violeta apagado.\n\nEl rótulo synthwave (`src/assets/banner.webp`) es el logo oficial y la fuente de la paleta. Todo color nuevo debe poder encontrarse en esa imagen.",
+    "keyCharacteristics": [
+      "Noche violeta con estrellas fijas y una cuadrícula de neón en perspectiva que avanza hacia el jugador.",
+      "Un único degradado de marca, el del rótulo, reservado para el título de página, el botón principal y el filo de los paneles.",
+      "Brillo de neón como jerarquía: solo lo importante emite luz.",
+      "Títulos en sans pesada y cursiva (Kanit), como las letras del rótulo; texto en VT323, la fuente de terminal pixel.",
+      "Las épocas de la pantalla de resultados redefinen los colores; el sistema funciona por variables."
+    ],
+    "rules": [
+      {
+        "name": "The Rótulo Rule",
+        "body": "Ningún color entra en el sistema si no se puede señalar en el banner. Nada de verdes, turquesas ni grises neutros en el tema base.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Sun Rule",
+        "body": "El degradado del rótulo aparece como mucho en tres sitios por pantalla: el título, la acción principal y el filo de los paneles. Si cuesta encontrar el botón de jugar, sobra degradado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Era Override Rule",
+        "body": "La pantalla de resultados sustituye toda la paleta por la de la época alcanzada (`[data-era]` en `<html>`). Todo componente usa las variables `--color-*`, nunca hex fijos, para heredar el tema de la época. En las épocas claras, `--decor: 0` apaga cielo y cuadrícula.",
+        "section": "colors"
+      },
+      {
+        "name": "The Slant Rule",
+        "body": "La cursiva es para lo que se mueve o se grita: títulos, botones y cifras. El enunciado de la pregunta y el texto de lectura van siempre en redonda.",
+        "section": "typography"
+      },
+      {
+        "name": "The Loaded Weights Rule",
+        "body": "Solo se cargan Kanit 600 redonda, 800 cursiva y 900 cursiva. Cualquier otra combinación la sintetiza el navegador y se ve mal; añade antes el fichero de Fontsource.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow Is Hierarchy Rule",
+        "body": "Solo emite luz lo que el jugador debe mirar ahora: el año, la cuenta atrás, los puntos, la acción principal y la Reliquia. Si todo brilla, nada destaca.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usa siempre las variables `--color-*` y `--sun`, para que las épocas de resultados puedan repintar la pantalla.",
+      "**Do** reserva el degradado del rótulo para el título, la acción principal y el filo de los paneles (The One Sun Rule).",
+      "**Do** haz que brille solo lo que el jugador debe mirar ahora (The Glow Is Hierarchy Rule).",
+      "**Do** usa Kanit cursiva para títulos, botones y cifras, y VT323 para leer.",
+      "**Do** respeta `prefers-reduced-motion`: la cuadrícula se queda quieta y no hay pulsos, sacudidas ni animación del viaje.",
+      "**Do** tematiza también lo que pinta el navegador: selección, cursor, scroll y foco (Volt Blue, 2px, separado 3px)."
+    ],
+    "donts": [
+      "**Don't** sustituyas el rótulo por un logo dibujado ni por texto: el banner es la identidad oficial.",
+      "**Don't** cargues fuentes, imágenes ni scripts de terceros (RGPD): las fuentes salen de Fontsource y van en el bundle.",
+      "**Don't** uses sombras duras desplazadas (`4px 4px 0`) ni bordes gruesos de pixel art: eran del tema ámbar anterior.",
+      "**Don't** introduzcas colores que no estén en el rótulo, como verde, turquesa o gris frío, en el tema base.",
+      "**Don't** pongas el enunciado de la pregunta en mayúsculas ni en cursiva: se lee contra reloj.",
+      "**Don't** anides paneles ni pongas un borde grueso de color en un solo lado de un bloque."
+    ]
+  }
+}

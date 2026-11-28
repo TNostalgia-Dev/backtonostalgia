@@ -1,32 +1,49 @@
 @import 'tailwindcss';
 /* Tipografías OFL autoalojadas (sin Google Fonts, por el RGPD). */
-@import '@fontsource/press-start-2p/400.css';
+@import '@fontsource/kanit/600.css';
+@import '@fontsource/kanit/800-italic.css';
+@import '@fontsource/kanit/900-italic.css';
 @import '@fontsource/vt323/400.css';
 
 /*
- * Sistema visual retro (design.md, decisión 11).
- * Los colores son variables: cada época las redefine con [data-era="..."], y
- * las utilidades de Tailwind (bg-bg, text-ink, border-line...) las siguen.
+ * Sistema visual synthwave: noche violeta, neón magenta y el degradado
+ * amarillo → naranja → rosa del rótulo. Los colores son variables: cada época
+ * las redefine con [data-era="..."], y las utilidades de Tailwind (bg-bg,
+ * text-ink, border-line...) las siguen.
  */
 @theme {
-  --font-display: 'Press Start 2P', ui-monospace, monospace;
+  --font-display: 'Kanit', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'VT323', ui-monospace, monospace;
 
-  /* Tema base: monitor de fósforo ámbar. */
-  --color-bg: #0d0b08;
-  --color-surface: #1a1610;
-  --color-ink: #f5e6c8;
-  --color-muted: #a8977a;
-  --color-line: #5c4f3a;
-  --color-accent: #ffb000;
-  --color-accent-ink: #1a1000;
-  --color-accent-2: #3dff7a;
-  --color-danger: #ff5a4e;
+  /* Tema base: autopista de neón a medianoche. */
+  --color-bg: #0b0418;
+  --color-surface: #170a2e;
+  --color-ink: #f7ecff;
+  --color-muted: #b9a3d9;
+  --color-line: #4a2378;
+  --color-accent: #ff2fb9;
+  --color-accent-ink: #1c0012;
+  --color-accent-2: #ffd23f;
+  --color-volt: #4dc9ff;
+  --color-danger: #ff5a6a;
 }
 
 :root {
-  --scanline: rgb(0 0 0 / 0.22);
+  --scanline: rgb(0 0 0 / 0.16);
+  /* Degradado del rótulo: amarillo, naranja y rosa. */
+  --sun: linear-gradient(100deg, #ffe14a 0%, #ff8a1f 45%, #ff2fb9 100%);
+  /* Estrellas, resplandor y cuadrícula del fondo; las épocas claras lo apagan. */
+  --decor: 1;
   color-scheme: dark;
+}
+
+[data-era='2010s'],
+[data-era='1960s'],
+[data-era='1950s'],
+[data-era='1910s'],
+[data-era='1900s'],
+[data-era='1850-1899'] {
+  --decor: 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -225,28 +242,125 @@
 @layer base {
   html {
     background-color: var(--color-bg);
+    scrollbar-color: var(--color-line) var(--color-bg);
   }
 
   body {
+    position: relative;
+    isolation: isolate;
     background-color: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: 1.375rem;
     line-height: 1.35;
-    -webkit-font-smoothing: none;
+    caret-color: var(--color-accent);
+  }
+
+  /* Cielo: resplandor violeta arriba, brillo rosa en el horizonte y estrellas. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: var(--decor);
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 0%, rgb(155 48 255 / 0.3), transparent 70%),
+      radial-gradient(ellipse 70% 28% at 50% 100%, rgb(255 47 185 / 0.24), transparent 70%),
+      radial-gradient(1px 1px at 12% 18%, #ffffff90 50%, transparent),
+      radial-gradient(1px 1px at 72% 9%, #ffffffa0 50%, transparent),
+      radial-gradient(1.5px 1.5px at 38% 32%, #ffffffb0 50%, transparent),
+      radial-gradient(1px 1px at 88% 41%, #ffffff80 50%, transparent),
+      radial-gradient(1px 1px at 55% 22%, #ffffff70 50%, transparent),
+      radial-gradient(1.5px 1.5px at 24% 52%, #ffffff70 50%, transparent),
+      radial-gradient(1px 1px at 94% 15%, #ffffff90 50%, transparent),
+      radial-gradient(1px 1px at 6% 38%, #ffffff80 50%, transparent),
+      radial-gradient(1px 1px at 63% 47%, #ffffff60 50%, transparent);
+  }
+
+  /* Suelo: cuadrícula en perspectiva que avanza hacia el jugador. */
+  body::after {
+    content: '';
+    position: fixed;
+    right: -50%;
+    bottom: 0;
+    left: -50%;
+    height: 40vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: calc(var(--decor) * 0.5);
+    background-image:
+      linear-gradient(to right, rgb(176 38 255 / 0.8) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 47 185 / 0.7) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transform: perspective(300px) rotateX(60deg);
+    transform-origin: 50% 100%;
+    mask-image: linear-gradient(to top, #000 15%, transparent 95%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body::after {
+      animation: grid-drive 2.4s linear infinite;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-accent-2);
+    outline: 2px solid var(--color-volt);
     outline-offset: 3px;
+  }
+
+  input:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 1px var(--color-accent),
+      0 6px 20px -6px color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
   }
 }
 
-/* Marco CRT: líneas de barrido y viñeta. Solo decorativo. */
+@keyframes grid-drive {
+  to {
+    background-position: 0 56px;
+  }
+}
+
+/*
+ * Panel de neón: cristal violeta, filo superior con el degradado del rótulo y
+ * líneas de barrido. Las variables lo adaptan a cada época.
+ */
 @layer components {
   .crt {
     position: relative;
     isolation: isolate;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-surface) 94%, transparent),
+      color-mix(in srgb, var(--color-bg) 90%, transparent)
+    );
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-line));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 20px 50px -22px color-mix(in srgb, var(--color-accent) 60%, transparent),
+      0 10px 24px -14px rgb(0 0 0 / 0.7);
+  }
+
+  .crt::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    right: 10%;
+    left: 10%;
+    height: 2px;
+    background: var(--sun);
+    box-shadow: 0 2px 14px rgb(255 47 185 / 0.55);
   }
 
   .crt::after {
@@ -257,7 +371,7 @@
     pointer-events: none;
     background:
       repeating-linear-gradient(to bottom, transparent 0 2px, var(--scanline) 2px 3px),
-      radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.25) 100%);
+      radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.22) 100%);
   }
 }
 
@@ -275,7 +389,24 @@
   }
 }
 
-/* Sombra de píxel bajo botones y tarjetas. */
-@utility pixel-shadow {
-  box-shadow: 4px 4px 0 0 var(--color-line);
+/* Texto con el degradado del rótulo (títulos de página, como el logo). */
+@utility text-sun {
+  background-image: var(--sun);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgb(255 47 185 / 0.4));
+}
+
+/* Brillo de tubo de neón en el color del texto (cifras y contadores). */
+@utility neon-text {
+  text-shadow:
+    0 0 6px color-mix(in srgb, currentColor 65%, transparent),
+    0 2px 22px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* Resplandor de neón bajo botones. */
+@utility neon-shadow {
+  box-shadow:
+    0 8px 24px -8px color-mix(in srgb, var(--color-accent) 75%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.28);
 }

@@ -38,7 +38,10 @@ function NextChallenge({ at, offset }: { at: number; offset: number }) {
   return (
     <p>
       El próximo reto empieza en{' '}
-      <span role="timer" className="font-display text-accent-2 text-sm tabular-nums">
+      <span
+        role="timer"
+        className="font-display text-accent-2 neon-text text-xl font-extrabold italic tabular-nums"
+      >
         {formatDuration(at - now)}
       </span>
     </p>
@@ -88,9 +91,11 @@ function Results({
       documentTitle="Resultados"
     >
       <CrtFrame className="flex flex-col items-center gap-3 text-center">
-        <p className="font-display text-muted text-xs uppercase">{eraName(era)}</p>
+        <p className="font-display text-muted text-sm font-semibold tracking-widest uppercase">
+          {eraName(era)}
+        </p>
         <p
-          className="font-display text-accent text-6xl sm:text-7xl"
+          className="font-display text-accent neon-text text-7xl font-black italic sm:text-8xl"
           aria-label={`Has viajado a ${String(travel.year)}`}
         >
           {travel.year}
@@ -101,7 +106,7 @@ function Results({
             : `Has retrocedido ${String(travel.yearsBack)} ${travel.yearsBack === 1 ? 'año' : 'años'}.`}
         </p>
         {travel.reachedLimit && (
-          <p className="border-accent-2 text-accent-2 border-2 px-3 py-1 text-xl">
+          <p className="border-accent-2 text-accent-2 bg-accent-2/10 rounded-sm border px-3 py-1 text-xl">
             ¡Has llegado al límite del viaje! Por ahora no se puede ir más atrás de {MIN_YEAR}.
           </p>
         )}
@@ -110,7 +115,9 @@ function Results({
 
       {curiosities.length > 0 && (
         <CrtFrame className="flex flex-col gap-3">
-          <h2 className="font-display text-sm uppercase">Qué pasaba en {travel.year}</h2>
+          <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+            Qué pasaba en {travel.year}
+          </h2>
           <ul className="flex flex-col gap-2">
             {curiosities.map((curiosity) => (
               <li key={curiosity.text} className="text-xl">
@@ -130,7 +137,7 @@ function Results({
       )}
 
       <CrtFrame className="flex flex-col gap-4">
-        <h2 className="font-display text-sm uppercase">
+        <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
           Tu partida: {points} {points === 1 ? 'punto' : 'puntos'}
         </h2>
         <p className="text-muted">
@@ -151,7 +158,10 @@ function Results({
               ) : (
                 <ul className="flex flex-wrap gap-2">
                   {question.answers.map((answer) => (
-                    <li key={answer.label} className="border-line border-2 px-2 text-lg">
+                    <li
+                      key={answer.label}
+                      className="border-accent/30 bg-accent/5 rounded-sm border px-2 text-lg"
+                    >
                       <span aria-hidden="true">{TIER_INFO[answer.tier].emoji}</span> {answer.label}{' '}
                       <span className="text-muted">
                         {TIER_INFO[answer.tier].label} · +{answer.points}

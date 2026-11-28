@@ -19,9 +19,9 @@ type Loaded =
 
 function Stat({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="border-line bg-surface flex flex-col gap-1 border-2 p-3">
+    <div className="border-accent/30 bg-bg/50 flex flex-col gap-1 rounded-sm border p-3">
       <dt className="text-muted">{label}</dt>
-      <dd className="font-display text-accent text-lg">{children}</dd>
+      <dd className="font-display text-accent text-3xl font-black italic">{children}</dd>
     </div>
   );
 }
@@ -57,7 +57,9 @@ function StatsView({ stats }: { stats: MyStats }) {
       </CrtFrame>
 
       <CrtFrame className="flex flex-col gap-3">
-        <h2 className="font-display text-sm uppercase">Respuestas encontradas</h2>
+        <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+          Respuestas encontradas
+        </h2>
         <ul aria-label="Respuestas por rareza" className="flex flex-col gap-1">
           {[...TIERS].reverse().map((tier) => (
             <li

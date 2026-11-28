@@ -5,13 +5,7 @@ interface CrtFrameProps {
   className?: string;
 }
 
-/** Pantalla con borde grueso, líneas de barrido y viñeta (decorativo). */
+/** Panel de neón con líneas de barrido (decorativo). */
 export function CrtFrame({ children, className = '' }: CrtFrameProps) {
-  return (
-    <div
-      className={`crt border-line bg-surface pixel-shadow overflow-hidden rounded-lg border-4 p-5 sm:p-8 ${className}`}
-    >
-      {children}
-    </div>
-  );
+  return <div className={`crt rounded-md p-5 sm:p-8 ${className}`}>{children}</div>;
 }
