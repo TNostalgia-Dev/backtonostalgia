@@ -37,7 +37,9 @@ if [[ "${SCANNER_NETWORK:-bridge}" != "host" ]]; then
   NETWORK_ARGS+=(--add-host host.docker.internal:host-gateway)
 fi
 
-# Sin un report-task.txt viejo, el informe no confunde este análisis con uno anterior.
+# La imagen del scanner trabaja en /tmp/.scannerwork; se lleva al repo montado para
+# que el informe lea report-task.txt (ceTaskId). Sin un report-task.txt viejo, el
+# informe no confunde este análisis con uno anterior.
 rm -f .scannerwork/report-task.txt 2>/dev/null || true
 
 status=0
@@ -47,6 +49,7 @@ docker run --rm \
   -e SONAR_TOKEN="$TOKEN" \
   -v "${SRC_DIR}:/usr/src" \
   sonarsource/sonar-scanner-cli \
+  -Dsonar.working.directory=/usr/src/.scannerwork \
   -Dsonar.qualitygate.wait=true \
   -Dsonar.qualitygate.timeout=300 || status=$?
 
