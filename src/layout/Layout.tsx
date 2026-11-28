@@ -16,7 +16,7 @@ export function Layout() {
       <Starfield />
       <NeonRoad />
       <header className="flex flex-col">
-        <div className="mx-auto flex w-full max-w-4xl justify-end px-4 pt-2 pb-3 sm:px-6 sm:pt-3 sm:pb-2">
+        <div className="flex w-full justify-end px-4 pt-2 pb-3 sm:px-6 sm:pt-3 sm:pb-2">
           <AudioControls />
         </div>
         <Link
