@@ -71,7 +71,7 @@ describe('StatsPage', () => {
     expect(stat('Año más antiguo')).toHaveTextContent('1850');
   });
 
-  it('sin retos terminados, invita a jugar', async () => {
+  it('sin retos terminados, muestra una tarjeta que lleva al reto de hoy', async () => {
     renderStats(
       stats({
         days_played: 0,
@@ -83,8 +83,13 @@ describe('StatsPage', () => {
         best_streak: 0,
       }),
     );
-    expect(await screen.findByText(/Todavía no has terminado ningún reto/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Jugar' })).toHaveAttribute('href', '/');
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Aún no hay estadísticas' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Termina tu primer reto para empezar tu racha.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ir al reto de hoy' })).toHaveAttribute('href', '/');
+    expect(screen.queryByText('Días jugados')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Estadísticas' })).toHaveClass('sr-only');
   });
 
   it('muestra guiones si faltan datos', async () => {

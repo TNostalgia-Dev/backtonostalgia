@@ -141,8 +141,11 @@ export function StatsPage() {
     };
   }, [api, auth.status, attempt]);
 
+  // Sin retos terminados solo se ve la tarjeta; el título queda para lectores de pantalla.
+  const empty = loaded.status === 'ready' && loaded.stats.days_played === 0;
+
   return (
-    <Page title="Estadísticas">
+    <Page title="Estadísticas" hideTitle={empty}>
       {loaded.status === 'loading' && <StatsSkeleton />}
       {loaded.status === 'error' && (
         <>
@@ -160,13 +163,16 @@ export function StatsPage() {
           </Button>
         </>
       )}
-      {loaded.status === 'ready' && loaded.stats.days_played === 0 && (
-        <>
-          <p>Todavía no has terminado ningún reto. ¡Juega el de hoy para empezar tu racha!</p>
+      {empty && (
+        <CrtFrame className="flex flex-col gap-5">
+          <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+            Aún no hay estadísticas
+          </h2>
+          <p className="text-2xl">Termina tu primer reto para empezar tu racha.</p>
           <ButtonLink to="/" className="self-start">
-            Jugar
+            Ir al reto de hoy
           </ButtonLink>
-        </>
+        </CrtFrame>
       )}
       {loaded.status === 'ready' && loaded.stats.days_played > 0 && (
         <StatsView stats={loaded.stats} />
