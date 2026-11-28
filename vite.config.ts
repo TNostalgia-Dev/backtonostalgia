@@ -16,7 +16,7 @@ export default defineConfig({
     // (otro dominio) siempre van a la red.
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/apple-touch-icon-180x180.png'],
+      includeAssets: ['favicon.svg', 'favicon.ico', 'favicon-96x96.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'Back to Nostalgia',
         short_name: 'Nostalgia',
