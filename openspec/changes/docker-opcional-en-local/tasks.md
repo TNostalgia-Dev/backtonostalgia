@@ -2,10 +2,10 @@
 
 ## 1. E2E aislados de `.env.local`
 
-- [ ] 1.1 En `playwright.config.ts`, obtener `API_URL` y `PUBLISHABLE_KEY` de `supabase status --output json` y pasarlas a Vite en `webServer.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`). Fijar también `E2E_SUPABASE_URL`. Si Supabase local no está arrancado, lanzar el error "Los e2e necesitan Supabase local: pnpm db:start". Verificar: con `.env.local` apuntando a dev y `pnpm db:start`, `pnpm test:e2e` pasa contra local.
+- [x] 1.1 En `playwright.config.ts`, obtener `API_URL` y `PUBLISHABLE_KEY` de `supabase status --output json` y pasarlas a Vite en `webServer.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`). Fijar también `E2E_SUPABASE_URL`. Si Supabase local no está arrancado, lanzar el error "Los e2e necesitan Supabase local: pnpm db:start". Verificar: con `.env.local` apuntando a dev y `pnpm db:start`, `pnpm test:e2e` pasa contra local.
 - [ ] 1.2 Usar un puerto propio para los e2e (p. ej. 5174), para que nunca se reutilice un `pnpm dev` abierto contra dev. Comprobar que `site_url` y las redirecciones de `supabase/config.jsonc` no rompen ningún test con el puerto nuevo. Verificar: `pnpm test:e2e` pasa con `pnpm dev` abierto en 5173.
 - [x] 1.3 Añadir la guarda a `e2e/global-setup.ts` (design.md, decisión 2): abortar si el host no es `127.0.0.1` o `localhost`, o si no coincide con `E2E_SUPABASE_URL`, con un mensaje que explique que sobrescribiría el reto del día. Actualizar el comentario de cabecera. Verificar: con `SUPABASE_URL` u `E2E_SUPABASE_URL` apuntando a la URL de dev, el setup falla con ese mensaje antes de llamar a `content_upsert_day`.
-- [ ] 1.4 Quitar de `.github/workflows/e2e.yml` el paso "Variables de la app (.env.local)", que ya no hace falta. Verificar: el workflow E2E pasa en verde en el PR.
+- [x] 1.4 Quitar de `.github/workflows/e2e.yml` el paso "Variables de la app (.env.local)", que ya no hace falta. Verificar: el workflow E2E pasa en verde en el PR.
 
 ## 2. Scripts contra dev
 
@@ -29,7 +29,7 @@
 
 ## 4. Integración
 
-- [ ] 4.1 Con Docker Desktop cerrado, ejecutar `pnpm lint`, `pnpm typecheck`, `pnpm test` y `pnpm build`, y jugar una partida en `pnpm dev` contra dev. Abrir el PR y verificar que todos los workflows (format, lint, test, build, sonarqube, e2e) pasan en verde.
+- [x] 4.1 Con Docker Desktop cerrado, ejecutar `pnpm lint`, `pnpm typecheck`, `pnpm test` y `pnpm build`, y jugar una partida en `pnpm dev` contra dev. Abrir el PR y verificar que todos los workflows (format, lint, test, build, sonarqube, e2e) pasan en verde.
 
 ## Workflow follow-up
 
