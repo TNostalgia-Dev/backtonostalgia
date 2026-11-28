@@ -212,7 +212,7 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/press-start-2p':
+      '@fontsource/kanit':
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/vt323':
@@ -889,8 +889,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/press-start-2p@5.3.0':
-    resolution: {integrity: sha512-gxWFxdeDglPhEYSwEeooomcaFK8kSQYLQwVxfnOJeYRj2sPEHXjpVtFgEaYfqzOjuAJGrIcJOipu2KY5YkbyuQ==}
+  '@fontsource/kanit@5.3.0':
+    resolution: {integrity: sha512-XrVxf5NWb8QLAEbQS2GYir3AY0WbOLr5Q80fWurnoFWXyc7CWvioGNPC2dxRGZKocMUXbwGhuK+sJqWkRLAWNA==}
 
   '@fontsource/vt323@5.3.0':
     resolution: {integrity: sha512-3w33Rg/0+R1587HQfz4t7Q7e0GGeCqr3wmzIwqdGInUnrGEwMA5eX39GP4Z9wpTQnwfhVOhYuxuRwRUeIcicbw==}
@@ -3970,7 +3970,7 @@ snapshots:
     optionalDependencies:
       '@noble/hashes': 1.8.0
 
-  '@fontsource/press-start-2p@5.3.0': {}
+  '@fontsource/kanit@5.3.0': {}
 
   '@fontsource/vt323@5.3.0': {}
 

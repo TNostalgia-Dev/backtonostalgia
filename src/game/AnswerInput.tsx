@@ -5,6 +5,7 @@
 //   * sugerencia de autocompletado con debounce de 200 ms y cancelación de la
 //     consulta anterior; se acepta con un toque o con Tab y se envía.
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { buttonClasses } from '../components/buttonStyles';
 import { normalize } from '../domain/normalize';
 import type { SubmitResult } from './types';
 
@@ -155,11 +156,7 @@ export function AnswerInput({
               : 'border-line focus:border-accent'
           }`}
         />
-        <button
-          type="submit"
-          disabled={disabled}
-          className="border-ink bg-accent font-display text-accent-ink border-2 px-4 text-xs uppercase disabled:opacity-50"
-        >
+        <button type="submit" disabled={disabled} className={buttonClasses('primary', 'px-4')}>
           Enviar
         </button>
       </form>
@@ -172,7 +169,7 @@ export function AnswerInput({
               setSuggested(null);
               void send(suggestion, text);
             }}
-            className="border-accent-2 text-accent-2 border-2 border-dashed px-3 py-1 text-xl"
+            className="border-accent-2 text-accent-2 rounded-sm border border-dashed px-3 py-1 text-xl"
           >
             ¿Querías decir <strong>{suggestion}</strong>? <span className="text-muted">(Tab)</span>
           </button>
@@ -192,12 +189,18 @@ export function AnswerInput({
       </p>
 
       <section aria-labelledby="accepted-title">
-        <h3 id="accepted-title" className="font-display text-xs uppercase">
+        <h3
+          id="accepted-title"
+          className="font-display text-sm font-semibold tracking-widest uppercase"
+        >
           Tus respuestas ({accepted.length})
         </h3>
         <ul className="mt-2 flex flex-wrap gap-2" aria-label="Respuestas aceptadas">
           {accepted.map((label) => (
-            <li key={label} className="border-line bg-surface border-2 px-2 text-xl">
+            <li
+              key={label}
+              className="border-accent/40 bg-accent/10 rounded-sm border px-2 text-xl"
+            >
               {label}
             </li>
           ))}

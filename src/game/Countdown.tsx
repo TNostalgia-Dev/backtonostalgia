@@ -15,7 +15,7 @@ export function Countdown({ seconds, label, warnAt = 10 }: CountdownProps) {
       role="timer"
       aria-label={`${label}: ${String(seconds)} segundos`}
       data-warning={warning || undefined}
-      className={`font-display text-3xl tabular-nums sm:text-4xl ${
+      className={`font-display neon-text text-4xl font-black italic tabular-nums sm:text-5xl ${
         warning ? 'text-danger motion-safe:animate-pulse' : 'text-accent-2'
       }`}
     >

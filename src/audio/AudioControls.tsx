@@ -7,7 +7,7 @@ export function AudioControls() {
     setSettings({ ...settings, [key]: !settings[key] });
   };
   const className = (on: boolean) =>
-    `border-2 px-2 py-1 font-display text-[0.6rem] uppercase ${on ? 'border-accent-2 text-accent-2' : 'border-line text-muted line-through'}`;
+    `rounded-full border px-3 py-0.5 font-display text-xs font-semibold tracking-widest uppercase transition-colors ${on ? 'border-volt text-volt shadow-[0_0_12px_-3px_var(--color-volt)]' : 'border-line text-muted line-through hover:text-ink'}`;
 
   return (
     <div role="group" aria-label="Sonido" className="flex gap-2">

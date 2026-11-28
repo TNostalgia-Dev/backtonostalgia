@@ -112,9 +112,9 @@ function DeleteData() {
       role="alertdialog"
       aria-labelledby="delete-title"
       aria-describedby="delete-text"
-      className="border-danger flex flex-col gap-3 border-2 p-4"
+      className="border-danger bg-danger/5 flex flex-col gap-3 rounded-sm border p-4"
     >
-      <p id="delete-title" className="font-display text-xs uppercase">
+      <p id="delete-title" className="font-display text-sm font-semibold tracking-widest uppercase">
         ¿Borrar todos tus datos?
       </p>
       <p id="delete-text">
@@ -170,7 +170,9 @@ export function AccountPage() {
   return (
     <Page title="Tu cuenta">
       <CrtFrame className="flex flex-col gap-4">
-        <h2 className="font-display text-sm uppercase">Tu identidad</h2>
+        <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+          Tu identidad
+        </h2>
         {player.email === null ? (
           <p>Juegas sin cuenta: tu progreso se guarda solo en este navegador.</p>
         ) : (
@@ -190,7 +192,9 @@ export function AccountPage() {
       {player.email === null && (
         <>
           <CrtFrame className="flex flex-col gap-4">
-            <h2 className="font-display text-sm uppercase">Vincular un email</h2>
+            <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+              Vincular un email
+            </h2>
             <p>
               Guarda tu racha y tus estadísticas y juega desde otros dispositivos. Sin contraseñas:
               te enviamos un enlace.
@@ -206,11 +210,13 @@ export function AccountPage() {
           </CrtFrame>
 
           <CrtFrame className="flex flex-col gap-4">
-            <h2 className="font-display text-sm uppercase">¿Ya tienes cuenta?</h2>
+            <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+              ¿Ya tienes cuenta?
+            </h2>
             <p>
               Si vinculaste tu email en otro dispositivo, entra con él para recuperar tu progreso.
             </p>
-            <p className="border-accent border-l-4 pl-3">
+            <p className="border-accent/40 bg-accent/10 rounded-sm border px-3 py-2">
               Atención: si entras con tu email, el progreso que tengas en este dispositivo sin
               cuenta no se conservará.
             </p>
@@ -227,7 +233,9 @@ export function AccountPage() {
       )}
 
       <CrtFrame className="flex flex-col gap-4">
-        <h2 className="font-display text-sm uppercase">Borrar mis datos</h2>
+        <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+          Borrar mis datos
+        </h2>
         <p>
           Elimina tu identidad y todo tu progreso. El juego volverá a empezar como la primera vez.
         </p>
