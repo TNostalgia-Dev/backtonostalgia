@@ -5,24 +5,29 @@ context: |
   All artifacts must be written in es.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  tasks:
+    - >-
+      Browser checks are performed by the agent with playwright-cli against the dev
+      app (`pnpm dev`, http://localhost:5173, Supabase dev; skill verificar-en-navegador),
+      never by the user. Never write a task that asks for a manual check.
+    - >-
+      Write each browser check as concrete, automatable steps with an observable
+      expected result (route, visible heading or text, button), e.g. "abrir /resultados
+      sin haber jugado -> la ruta es / y se ve el encabezado 'El reto de hoy'".
+    - >-
+      States that depend on the server clock (09:00 grace window, day change, day
+      without a challenge) cannot be reproduced in the browser: verify them with unit
+      or pgTAP tests and say so in the task.
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - >-
+        For any task that includes a browser check, load the skill verificar-en-navegador
+        and run the check yourself with playwright-cli before marking the task done.
+        Do not leave it to the user. Play only as an anonymous player through the UI:
+        never write content or run admin operations against Supabase dev.
+      - >-
+        Report each browser check with its result and evidence (route, text found,
+        screenshot), plus anything that could not be verified and why.
