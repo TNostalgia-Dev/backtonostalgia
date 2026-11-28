@@ -64,6 +64,18 @@
           "tier": "ayer"
         },
         {
+          "label": "Frontenis",
+          "tier": "ayer"
+        },
+        {
+          "label": "Softball",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tenis de mesa",
+          "tier": "ayer"
+        },
+        {
           "label": "Hockey",
           "tier": "retro"
         },
@@ -84,6 +96,26 @@
           "tier": "retro"
         },
         {
+          "label": "Pickleball",
+          "tier": "retro"
+        },
+        {
+          "label": "Minigolf",
+          "tier": "retro"
+        },
+        {
+          "label": "Raquetbol",
+          "tier": "retro"
+        },
+        {
+          "label": "Fútbol playa",
+          "tier": "retro"
+        },
+        {
+          "label": "Vóley playa",
+          "tier": "retro"
+        },
+        {
           "label": "Polo",
           "tier": "vintage"
         },
@@ -101,6 +133,70 @@
         },
         {
           "label": "Cesta punta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fútbol australiano",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fútbol gaélico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Netball",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sepak takraw",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cróquet",
+          "tier": "vintage"
+        },
+        {
+          "label": "Floorball",
+          "tier": "vintage"
+        },
+        {
+          "label": "Datchball",
+          "tier": "vintage"
+        },
+        {
+          "label": "Goalball",
+          "tier": "vintage"
+        },
+        {
+          "label": "Snooker",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pelota valenciana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bola canaria",
+          "tier": "vintage"
+        },
+        {
+          "label": "Futvóley",
+          "tier": "vintage"
+        },
+        {
+          "label": "Teqball",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tchoukball",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pichi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kin-ball",
           "tier": "vintage"
         },
         {
@@ -173,6 +269,54 @@
           "tier": "ayer"
         },
         {
+          "label": "Libreta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Zumo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fruta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Carpeta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Archivador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fluorescentes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lápices de colores",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pinturas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Folios",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cromos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Botella de agua",
+          "tier": "ayer"
+        },
+        {
+          "label": "Merienda",
+          "tier": "ayer"
+        },
+        {
           "label": "Pegamento",
           "tier": "retro"
         },
@@ -193,6 +337,122 @@
           "tier": "retro"
         },
         {
+          "label": "Bata",
+          "tier": "retro"
+        },
+        {
+          "label": "Chándal",
+          "tier": "retro"
+        },
+        {
+          "label": "Llaves",
+          "tier": "retro"
+        },
+        {
+          "label": "Pañuelos",
+          "tier": "retro"
+        },
+        {
+          "label": "Portaminas",
+          "tier": "retro"
+        },
+        {
+          "label": "Plastidecor",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartulina",
+          "tier": "retro"
+        },
+        {
+          "label": "Celo",
+          "tier": "retro"
+        },
+        {
+          "label": "Grapadora",
+          "tier": "retro"
+        },
+        {
+          "label": "Chicles",
+          "tier": "retro"
+        },
+        {
+          "label": "Caramelos",
+          "tier": "retro"
+        },
+        {
+          "label": "Balón",
+          "tier": "retro"
+        },
+        {
+          "label": "Canicas",
+          "tier": "retro"
+        },
+        {
+          "label": "Tazos",
+          "tier": "retro"
+        },
+        {
+          "label": "Móvil",
+          "tier": "retro"
+        },
+        {
+          "label": "Gafas",
+          "tier": "retro"
+        },
+        {
+          "label": "Táper",
+          "tier": "retro"
+        },
+        {
+          "label": "Monedas",
+          "tier": "retro"
+        },
+        {
+          "label": "Paraguas",
+          "tier": "retro"
+        },
+        {
+          "label": "Zapatillas de deporte",
+          "tier": "retro"
+        },
+        {
+          "label": "Escuadra",
+          "tier": "retro"
+        },
+        {
+          "label": "Pegatinas",
+          "tier": "retro"
+        },
+        {
+          "label": "Gorra",
+          "tier": "retro"
+        },
+        {
+          "label": "Galletas",
+          "tier": "retro"
+        },
+        {
+          "label": "Bollicao",
+          "tier": "retro"
+        },
+        {
+          "label": "Chocolatina",
+          "tier": "retro"
+        },
+        {
+          "label": "Reloj",
+          "tier": "retro"
+        },
+        {
+          "label": "Auriculares",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartera",
+          "tier": "retro"
+        },
+        {
           "label": "Transportador",
           "tier": "vintage"
         },
@@ -210,6 +470,186 @@
         },
         {
           "label": "Tizas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Minas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gomets",
+          "tier": "vintage"
+        },
+        {
+          "label": "Clips",
+          "tier": "vintage"
+        },
+        {
+          "label": "Peonza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Yoyó",
+          "tier": "vintage"
+        },
+        {
+          "label": "Game Boy",
+          "tier": "vintage"
+        },
+        {
+          "label": "Walkman",
+          "tier": "vintage"
+        },
+        {
+          "label": "Discman",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tamagotchi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cantimplora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Servilleta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chubasquero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Toalla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bañador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gorro de piscina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diario",
+          "tier": "vintage"
+        },
+        {
+          "label": "Boletín de notas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Justificante",
+          "tier": "vintage"
+        },
+        {
+          "label": "Atlas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cuadernos Rubio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cola blanca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pinceles",
+          "tier": "vintage"
+        },
+        {
+          "label": "Acuarelas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Témperas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Punzón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tiritas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Llavero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Álbum de cromos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cartas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tebeos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pluma",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cartuchos de tinta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bloc",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pipas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gusanitos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chupa Chups",
+          "tier": "vintage"
+        },
+        {
+          "label": "Comba",
+          "tier": "vintage"
+        },
+        {
+          "label": "Goma elástica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chapas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muñeca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bufanda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Guantes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cepillo de dientes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Batido",
+          "tier": "vintage"
+        },
+        {
+          "label": "MP3",
           "tier": "vintage"
         },
         {
@@ -282,6 +722,22 @@
           "tier": "ayer"
         },
         {
+          "label": "Azul marino",
+          "tier": "ayer"
+        },
+        {
+          "label": "Púrpura",
+          "tier": "ayer"
+        },
+        {
+          "label": "Salmón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Caqui",
+          "tier": "ayer"
+        },
+        {
           "label": "Granate",
           "tier": "retro"
         },
@@ -302,6 +758,42 @@
           "tier": "retro"
         },
         {
+          "label": "Malva",
+          "tier": "retro"
+        },
+        {
+          "label": "Crema",
+          "tier": "retro"
+        },
+        {
+          "label": "Mostaza",
+          "tier": "retro"
+        },
+        {
+          "label": "Coral",
+          "tier": "retro"
+        },
+        {
+          "label": "Rosa palo",
+          "tier": "retro"
+        },
+        {
+          "label": "Bronce",
+          "tier": "retro"
+        },
+        {
+          "label": "Castaño",
+          "tier": "retro"
+        },
+        {
+          "label": "Verde lima",
+          "tier": "retro"
+        },
+        {
+          "label": "Verde botella",
+          "tier": "retro"
+        },
+        {
           "label": "Ocre",
           "tier": "vintage"
         },
@@ -319,6 +811,150 @@
         },
         {
           "label": "Burdeos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lavanda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carmesí",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escarlata",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esmeralda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Índigo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jade",
+          "tier": "vintage"
+        },
+        {
+          "label": "Aguamarina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cobre",
+          "tier": "vintage"
+        },
+        {
+          "label": "Marfil",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hueso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Arena",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chocolate",
+          "tier": "vintage"
+        },
+        {
+          "label": "Canela",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caramelo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Avellana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pistacho",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cereza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Frambuesa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Teja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Terracota",
+          "tier": "vintage"
+        },
+        {
+          "label": "Siena",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sepia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Champán",
+          "tier": "vintage"
+        },
+        {
+          "label": "Perla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Antracita",
+          "tier": "vintage"
+        },
+        {
+          "label": "Marengo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Verde manzana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Azul eléctrico",
+          "tier": "vintage"
+        },
+        {
+          "label": "Azul cobalto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ámbar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Melocotón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ciruela",
+          "tier": "vintage"
+        },
+        {
+          "label": "Berenjena",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rosa chicle",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carmín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Verde oliva",
           "tier": "vintage"
         },
         {

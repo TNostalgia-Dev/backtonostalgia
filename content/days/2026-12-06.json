@@ -40,6 +40,22 @@
           "tier": "siempre"
         },
         {
+          "label": "Pelo",
+          "tier": "siempre"
+        },
+        {
+          "label": "Diente",
+          "tier": "siempre"
+        },
+        {
+          "label": "Lengua",
+          "tier": "siempre"
+        },
+        {
+          "label": "Corazón",
+          "tier": "siempre"
+        },
+        {
           "label": "Rodilla",
           "tier": "ayer"
         },
@@ -64,6 +80,86 @@
           "tier": "ayer"
         },
         {
+          "label": "Labio",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mejilla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Frente",
+          "tier": "ayer"
+        },
+        {
+          "label": "Barbilla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Uña",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pecho",
+          "tier": "ayer"
+        },
+        {
+          "label": "Barriga",
+          "tier": "ayer"
+        },
+        {
+          "label": "Culo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Muslo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Talón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cerebro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pulmón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hígado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Riñón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estómago",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hueso",
+          "tier": "ayer"
+        },
+        {
+          "label": "Piel",
+          "tier": "ayer"
+        },
+        {
+          "label": "Músculo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Garganta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cintura",
+          "tier": "ayer"
+        },
+        {
           "label": "Tobillo",
           "tier": "retro"
         },
@@ -84,6 +180,138 @@
           "tier": "retro"
         },
         {
+          "label": "Pulgar",
+          "tier": "retro"
+        },
+        {
+          "label": "Sangre",
+          "tier": "retro"
+        },
+        {
+          "label": "Tripa",
+          "tier": "retro"
+        },
+        {
+          "label": "Nalga",
+          "tier": "retro"
+        },
+        {
+          "label": "Glúteo",
+          "tier": "retro"
+        },
+        {
+          "label": "Pantorrilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Gemelo",
+          "tier": "retro"
+        },
+        {
+          "label": "Espinilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Planta del pie",
+          "tier": "retro"
+        },
+        {
+          "label": "Palma",
+          "tier": "retro"
+        },
+        {
+          "label": "Antebrazo",
+          "tier": "retro"
+        },
+        {
+          "label": "Bíceps",
+          "tier": "retro"
+        },
+        {
+          "label": "Pezón",
+          "tier": "retro"
+        },
+        {
+          "label": "Columna",
+          "tier": "retro"
+        },
+        {
+          "label": "Costilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Cráneo",
+          "tier": "retro"
+        },
+        {
+          "label": "Mandíbula",
+          "tier": "retro"
+        },
+        {
+          "label": "Pómulo",
+          "tier": "retro"
+        },
+        {
+          "label": "Párpado",
+          "tier": "retro"
+        },
+        {
+          "label": "Pupila",
+          "tier": "retro"
+        },
+        {
+          "label": "Tímpano",
+          "tier": "retro"
+        },
+        {
+          "label": "Encía",
+          "tier": "retro"
+        },
+        {
+          "label": "Muela",
+          "tier": "retro"
+        },
+        {
+          "label": "Colmillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Paladar",
+          "tier": "retro"
+        },
+        {
+          "label": "Nuez",
+          "tier": "retro"
+        },
+        {
+          "label": "Intestino",
+          "tier": "retro"
+        },
+        {
+          "label": "Apéndice",
+          "tier": "retro"
+        },
+        {
+          "label": "Arteria",
+          "tier": "retro"
+        },
+        {
+          "label": "Vena",
+          "tier": "retro"
+        },
+        {
+          "label": "Nervio",
+          "tier": "retro"
+        },
+        {
+          "label": "Meñique",
+          "tier": "retro"
+        },
+        {
+          "label": "Nudillo",
+          "tier": "retro"
+        },
+        {
           "label": "Clavícula",
           "tier": "vintage"
         },
@@ -101,6 +329,182 @@
         },
         {
           "label": "Axila",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tríceps",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ingle",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vértebra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sien",
+          "tier": "vintage"
+        },
+        {
+          "label": "Iris",
+          "tier": "vintage"
+        },
+        {
+          "label": "Retina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lagrimal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lóbulo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fosa nasal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Amígdala",
+          "tier": "vintage"
+        },
+        {
+          "label": "Laringe",
+          "tier": "vintage"
+        },
+        {
+          "label": "Faringe",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tráquea",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esófago",
+          "tier": "vintage"
+        },
+        {
+          "label": "Colon",
+          "tier": "vintage"
+        },
+        {
+          "label": "Páncreas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vesícula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bazo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vejiga",
+          "tier": "vintage"
+        },
+        {
+          "label": "Próstata",
+          "tier": "vintage"
+        },
+        {
+          "label": "Útero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ovario",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tiroides",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diafragma",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tendón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ligamento",
+          "tier": "vintage"
+        },
+        {
+          "label": "Menisco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cartílago",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rótula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fémur",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tibia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Peroné",
+          "tier": "vintage"
+        },
+        {
+          "label": "Húmero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cúbito",
+          "tier": "vintage"
+        },
+        {
+          "label": "Omóplato",
+          "tier": "vintage"
+        },
+        {
+          "label": "Coxis",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pelvis",
+          "tier": "vintage"
+        },
+        {
+          "label": "Médula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Neurona",
+          "tier": "vintage"
+        },
+        {
+          "label": "Patilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Coronilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Entrecejo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sobaco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Empeine",
           "tier": "vintage"
         },
         {
@@ -173,6 +577,42 @@
           "tier": "ayer"
         },
         {
+          "label": "Vitrina",
+          "tier": "ayer"
+        },
+        {
+          "label": "Aparador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Crucifijo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estufa de butano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bombona de butano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Costurero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chimenea",
+          "tier": "ayer"
+        },
+        {
+          "label": "Baúl",
+          "tier": "ayer"
+        },
+        {
+          "label": "Álbum de fotos",
+          "tier": "ayer"
+        },
+        {
           "label": "Tocadiscos",
           "tier": "retro"
         },
@@ -193,6 +633,158 @@
           "tier": "retro"
         },
         {
+          "label": "Gotelé",
+          "tier": "retro"
+        },
+        {
+          "label": "Tresillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Fotos en blanco y negro",
+          "tier": "retro"
+        },
+        {
+          "label": "Estampitas",
+          "tier": "retro"
+        },
+        {
+          "label": "Rosario",
+          "tier": "retro"
+        },
+        {
+          "label": "Biblia",
+          "tier": "retro"
+        },
+        {
+          "label": "Hule",
+          "tier": "retro"
+        },
+        {
+          "label": "Botella de anís",
+          "tier": "retro"
+        },
+        {
+          "label": "Mueble bar",
+          "tier": "retro"
+        },
+        {
+          "label": "Dedal",
+          "tier": "retro"
+        },
+        {
+          "label": "Ovillos de lana",
+          "tier": "retro"
+        },
+        {
+          "label": "Vinilos",
+          "tier": "retro"
+        },
+        {
+          "label": "Casete",
+          "tier": "retro"
+        },
+        {
+          "label": "Revista Hola",
+          "tier": "retro"
+        },
+        {
+          "label": "Bastón",
+          "tier": "retro"
+        },
+        {
+          "label": "Dentadura postiza",
+          "tier": "retro"
+        },
+        {
+          "label": "Pastillero",
+          "tier": "retro"
+        },
+        {
+          "label": "Zapatillas de cuadros",
+          "tier": "retro"
+        },
+        {
+          "label": "Abanico",
+          "tier": "retro"
+        },
+        {
+          "label": "Pesetas",
+          "tier": "retro"
+        },
+        {
+          "label": "Hucha",
+          "tier": "retro"
+        },
+        {
+          "label": "Galletas María",
+          "tier": "retro"
+        },
+        {
+          "label": "Porrón",
+          "tier": "retro"
+        },
+        {
+          "label": "Olla exprés",
+          "tier": "retro"
+        },
+        {
+          "label": "Mortero",
+          "tier": "retro"
+        },
+        {
+          "label": "Leña",
+          "tier": "retro"
+        },
+        {
+          "label": "Sillón orejero",
+          "tier": "retro"
+        },
+        {
+          "label": "Cómoda",
+          "tier": "retro"
+        },
+        {
+          "label": "Naftalina",
+          "tier": "retro"
+        },
+        {
+          "label": "Plumero",
+          "tier": "retro"
+        },
+        {
+          "label": "Matamoscas",
+          "tier": "retro"
+        },
+        {
+          "label": "Canario",
+          "tier": "retro"
+        },
+        {
+          "label": "Patio",
+          "tier": "retro"
+        },
+        {
+          "label": "Macetas",
+          "tier": "retro"
+        },
+        {
+          "label": "Geranios",
+          "tier": "retro"
+        },
+        {
+          "label": "Máquina de escribir",
+          "tier": "retro"
+        },
+        {
+          "label": "Foto de boda",
+          "tier": "retro"
+        },
+        {
+          "label": "Reloj de cuco",
+          "tier": "retro"
+        },
+        {
           "label": "Escupidera",
           "tier": "vintage"
         },
@@ -210,6 +802,102 @@
         },
         {
           "label": "Molinillo de café",
+          "tier": "vintage"
+        },
+        {
+          "label": "Transistor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Agenda de teléfonos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Batín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Peineta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mantilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dulce de membrillo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bota de vino",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sifón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fresquera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alacena",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fuelle",
+          "tier": "vintage"
+        },
+        {
+          "label": "Atizador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Silla de enea",
+          "tier": "vintage"
+        },
+        {
+          "label": "Arcón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tocador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jabón Lagarto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cortina de tiras",
+          "tier": "vintage"
+        },
+        {
+          "label": "Huerto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gallinas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Candil",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tabla de lavar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Palangana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jofaina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Orinal",
           "tier": "vintage"
         },
         {
@@ -282,6 +970,34 @@
           "tier": "ayer"
         },
         {
+          "label": "Gaviota",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mariquita",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ovni",
+          "tier": "ayer"
+        },
+        {
+          "label": "Nave espacial",
+          "tier": "ayer"
+        },
+        {
+          "label": "Paracaídas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Globo aerostático",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pompas de jabón",
+          "tier": "ayer"
+        },
+        {
           "label": "Hoja",
           "tier": "retro"
         },
@@ -302,6 +1018,134 @@
           "tier": "retro"
         },
         {
+          "label": "Golondrina",
+          "tier": "retro"
+        },
+        {
+          "label": "Cigüeña",
+          "tier": "retro"
+        },
+        {
+          "label": "Halcón",
+          "tier": "retro"
+        },
+        {
+          "label": "Búho",
+          "tier": "retro"
+        },
+        {
+          "label": "Cuervo",
+          "tier": "retro"
+        },
+        {
+          "label": "Gorrión",
+          "tier": "retro"
+        },
+        {
+          "label": "Buitre",
+          "tier": "retro"
+        },
+        {
+          "label": "Loro",
+          "tier": "retro"
+        },
+        {
+          "label": "Pato",
+          "tier": "retro"
+        },
+        {
+          "label": "Abejorro",
+          "tier": "retro"
+        },
+        {
+          "label": "Ángel",
+          "tier": "retro"
+        },
+        {
+          "label": "Superman",
+          "tier": "retro"
+        },
+        {
+          "label": "Peter Pan",
+          "tier": "retro"
+        },
+        {
+          "label": "Dragón",
+          "tier": "retro"
+        },
+        {
+          "label": "Hada",
+          "tier": "retro"
+        },
+        {
+          "label": "Bruja",
+          "tier": "retro"
+        },
+        {
+          "label": "Satélite",
+          "tier": "retro"
+        },
+        {
+          "label": "Misil",
+          "tier": "retro"
+        },
+        {
+          "label": "Bala",
+          "tier": "retro"
+        },
+        {
+          "label": "Flecha",
+          "tier": "retro"
+        },
+        {
+          "label": "Frisbi",
+          "tier": "retro"
+        },
+        {
+          "label": "Paracaidista",
+          "tier": "retro"
+        },
+        {
+          "label": "Fuegos artificiales",
+          "tier": "retro"
+        },
+        {
+          "label": "Plumas",
+          "tier": "retro"
+        },
+        {
+          "label": "Diente de león",
+          "tier": "retro"
+        },
+        {
+          "label": "Humo",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolsa de plástico",
+          "tier": "retro"
+        },
+        {
+          "label": "Colibrí",
+          "tier": "retro"
+        },
+        {
+          "label": "Flamenco",
+          "tier": "retro"
+        },
+        {
+          "label": "Canario",
+          "tier": "retro"
+        },
+        {
+          "label": "Periquito",
+          "tier": "retro"
+        },
+        {
+          "label": "Cisne",
+          "tier": "retro"
+        },
+        {
           "label": "Zepelín",
           "tier": "vintage"
         },
@@ -319,6 +1163,110 @@
         },
         {
           "label": "Polilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hormiga voladora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cucaracha",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pegaso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alfombra mágica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Transbordador espacial",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hidroavión",
+          "tier": "vintage"
+        },
+        {
+          "label": "Autogiro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jetpack",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chispas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Polen",
+          "tier": "vintage"
+        },
+        {
+          "label": "Polvo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ceniza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tiempo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ardilla voladora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pterodáctilo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pelícano",
+          "tier": "vintage"
+        },
+        {
+          "label": "Albatros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cóndor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Garza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Grulla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vencejo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Petirrojo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mirlo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lechuza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Urraca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ganso",
           "tier": "vintage"
         },
         {

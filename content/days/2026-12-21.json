@@ -64,6 +64,42 @@
           "tier": "ayer"
         },
         {
+          "label": "Anorak",
+          "tier": "ayer"
+        },
+        {
+          "label": "Forro polar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Camiseta interior",
+          "tier": "ayer"
+        },
+        {
+          "label": "Medias",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bata",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chaleco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cazadora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chaquetón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Botas de agua",
+          "tier": "ayer"
+        },
+        {
           "label": "Braga de cuello",
           "tier": "retro"
         },
@@ -84,6 +120,58 @@
           "tier": "retro"
         },
         {
+          "label": "Pana",
+          "tier": "retro"
+        },
+        {
+          "label": "Manta",
+          "tier": "retro"
+        },
+        {
+          "label": "Cuello alto",
+          "tier": "retro"
+        },
+        {
+          "label": "Chupa",
+          "tier": "retro"
+        },
+        {
+          "label": "Parka",
+          "tier": "retro"
+        },
+        {
+          "label": "Boina",
+          "tier": "retro"
+        },
+        {
+          "label": "Manoplas",
+          "tier": "retro"
+        },
+        {
+          "label": "Calentadores",
+          "tier": "retro"
+        },
+        {
+          "label": "Mallas",
+          "tier": "retro"
+        },
+        {
+          "label": "Botines",
+          "tier": "retro"
+        },
+        {
+          "label": "Pañuelo",
+          "tier": "retro"
+        },
+        {
+          "label": "Cacao para los labios",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolsa de agua caliente",
+          "tier": "retro"
+        },
+        {
           "label": "Pasamontañas",
           "tier": "vintage"
         },
@@ -101,6 +189,42 @@
         },
         {
           "label": "Trenca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mitones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pelliza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Zamarra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Toquilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estola",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mantón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Calzoncillos largos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Crema hidratante",
           "tier": "vintage"
         },
         {
@@ -173,6 +297,34 @@
           "tier": "ayer"
         },
         {
+          "label": "Tráileres",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ofertas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Películas de dibujos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Películas de acción",
+          "tier": "ayer"
+        },
+        {
+          "label": "Películas de Disney",
+          "tier": "ayer"
+        },
+        {
+          "label": "DVD",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vídeo",
+          "tier": "ayer"
+        },
+        {
           "label": "Beta",
           "tier": "retro"
         },
@@ -193,6 +345,46 @@
           "tier": "retro"
         },
         {
+          "label": "Comedias",
+          "tier": "retro"
+        },
+        {
+          "label": "Clásicos",
+          "tier": "retro"
+        },
+        {
+          "label": "Buzón de devoluciones",
+          "tier": "retro"
+        },
+        {
+          "label": "Dependiente",
+          "tier": "retro"
+        },
+        {
+          "label": "Juegos de PlayStation",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartuchos",
+          "tier": "retro"
+        },
+        {
+          "label": "Lista de espera",
+          "tier": "retro"
+        },
+        {
+          "label": "Refrescos",
+          "tier": "retro"
+        },
+        {
+          "label": "Sección infantil",
+          "tier": "retro"
+        },
+        {
+          "label": "Mostrador",
+          "tier": "retro"
+        },
+        {
           "label": "Blockbuster",
           "tier": "vintage"
         },
@@ -210,6 +402,38 @@
         },
         {
           "label": "Laserdisc",
+          "tier": "vintage"
+        },
+        {
+          "label": "Blu-ray",
+          "tier": "vintage"
+        },
+        {
+          "label": "Juegos de Mega Drive",
+          "tier": "vintage"
+        },
+        {
+          "label": "Expositores de cartón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Código de barras",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fotogramas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Películas de segunda mano",
+          "tier": "vintage"
+        },
+        {
+          "label": "Películas del Oeste",
+          "tier": "vintage"
+        },
+        {
+          "label": "Películas de ciencia ficción",
           "tier": "vintage"
         },
         {
@@ -282,6 +506,82 @@
           "tier": "ayer"
         },
         {
+          "label": "Césped",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hoja",
+          "tier": "ayer"
+        },
+        {
+          "label": "Planta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bosque",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cactus",
+          "tier": "ayer"
+        },
+        {
+          "label": "Aguacate",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calabacín",
+          "tier": "ayer"
+        },
+        {
+          "label": "Judías verdes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Perejil",
+          "tier": "ayer"
+        },
+        {
+          "label": "Trébol",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lagarto",
+          "tier": "ayer"
+        },
+        {
+          "label": "Saltamontes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Yoda",
+          "tier": "ayer"
+        },
+        {
+          "label": "Grinch",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tortugas Ninja",
+          "tier": "ayer"
+        },
+        {
+          "label": "Marciano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mesa de billar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Campo de fútbol",
+          "tier": "ayer"
+        },
+        {
+          "label": "Farmacia",
+          "tier": "ayer"
+        },
+        {
           "label": "Musgo",
           "tier": "retro"
         },
@@ -302,6 +602,154 @@
           "tier": "retro"
         },
         {
+          "label": "Pino",
+          "tier": "retro"
+        },
+        {
+          "label": "Manzana",
+          "tier": "retro"
+        },
+        {
+          "label": "Uva",
+          "tier": "retro"
+        },
+        {
+          "label": "Pimiento",
+          "tier": "retro"
+        },
+        {
+          "label": "Espárragos",
+          "tier": "retro"
+        },
+        {
+          "label": "Alcachofa",
+          "tier": "retro"
+        },
+        {
+          "label": "Apio",
+          "tier": "retro"
+        },
+        {
+          "label": "Acelgas",
+          "tier": "retro"
+        },
+        {
+          "label": "Albahaca",
+          "tier": "retro"
+        },
+        {
+          "label": "Hierbabuena",
+          "tier": "retro"
+        },
+        {
+          "label": "Pera",
+          "tier": "retro"
+        },
+        {
+          "label": "Sandía",
+          "tier": "retro"
+        },
+        {
+          "label": "Habas",
+          "tier": "retro"
+        },
+        {
+          "label": "Hiedra",
+          "tier": "retro"
+        },
+        {
+          "label": "Helecho",
+          "tier": "retro"
+        },
+        {
+          "label": "Iguana",
+          "tier": "retro"
+        },
+        {
+          "label": "Camaleón",
+          "tier": "retro"
+        },
+        {
+          "label": "Tortuga",
+          "tier": "retro"
+        },
+        {
+          "label": "Mantis religiosa",
+          "tier": "retro"
+        },
+        {
+          "label": "Oruga",
+          "tier": "retro"
+        },
+        {
+          "label": "Periquito",
+          "tier": "retro"
+        },
+        {
+          "label": "Rana Gustavo",
+          "tier": "retro"
+        },
+        {
+          "label": "Peter Pan",
+          "tier": "retro"
+        },
+        {
+          "label": "Pizarra",
+          "tier": "retro"
+        },
+        {
+          "label": "Salida de emergencia",
+          "tier": "retro"
+        },
+        {
+          "label": "Contenedor de vidrio",
+          "tier": "retro"
+        },
+        {
+          "label": "Uniforme militar",
+          "tier": "retro"
+        },
+        {
+          "label": "Guardia Civil",
+          "tier": "retro"
+        },
+        {
+          "label": "Té verde",
+          "tier": "retro"
+        },
+        {
+          "label": "Guacamole",
+          "tier": "retro"
+        },
+        {
+          "label": "Moho",
+          "tier": "retro"
+        },
+        {
+          "label": "Mocos",
+          "tier": "retro"
+        },
+        {
+          "label": "Selva",
+          "tier": "retro"
+        },
+        {
+          "label": "Prado",
+          "tier": "retro"
+        },
+        {
+          "label": "Jardín",
+          "tier": "retro"
+        },
+        {
+          "label": "Parque",
+          "tier": "retro"
+        },
+        {
+          "label": "Betis",
+          "tier": "retro"
+        },
+        {
           "label": "Absenta",
           "tier": "vintage"
         },
@@ -319,6 +767,62 @@
         },
         {
           "label": "Grillo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pulgón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bulbasaur",
+          "tier": "vintage"
+        },
+        {
+          "label": "Piccolo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mike Wazowski",
+          "tier": "vintage"
+        },
+        {
+          "label": "Billete de 100",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kryptonita",
+          "tier": "vintage"
+        },
+        {
+          "label": "Matcha",
+          "tier": "vintage"
+        },
+        {
+          "label": "Wasabi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pesto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Salsa verde",
+          "tier": "vintage"
+        },
+        {
+          "label": "Envidia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esperanza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Irlanda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Matrix",
           "tier": "vintage"
         },
         {

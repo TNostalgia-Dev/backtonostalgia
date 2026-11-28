@@ -64,6 +64,54 @@
           "tier": "ayer"
         },
         {
+          "label": "Desodorante",
+          "tier": "ayer"
+        },
+        {
+          "label": "Crema",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cepillo del pelo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bastoncillos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Toallitas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Papelera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Azulejos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Grifo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mampara",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cisterna",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ambientador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Acondicionador",
+          "tier": "ayer"
+        },
+        {
           "label": "Alfombrilla",
           "tier": "retro"
         },
@@ -84,6 +132,82 @@
           "tier": "retro"
         },
         {
+          "label": "Espuma de afeitar",
+          "tier": "retro"
+        },
+        {
+          "label": "Colutorio",
+          "tier": "retro"
+        },
+        {
+          "label": "Hilo dental",
+          "tier": "retro"
+        },
+        {
+          "label": "Algodón",
+          "tier": "retro"
+        },
+        {
+          "label": "Laca",
+          "tier": "retro"
+        },
+        {
+          "label": "Gomina",
+          "tier": "retro"
+        },
+        {
+          "label": "Plancha del pelo",
+          "tier": "retro"
+        },
+        {
+          "label": "Maquillaje",
+          "tier": "retro"
+        },
+        {
+          "label": "Perfume",
+          "tier": "retro"
+        },
+        {
+          "label": "Pinzas",
+          "tier": "retro"
+        },
+        {
+          "label": "Cortaúñas",
+          "tier": "retro"
+        },
+        {
+          "label": "Compresas",
+          "tier": "retro"
+        },
+        {
+          "label": "Tampones",
+          "tier": "retro"
+        },
+        {
+          "label": "Cesto de la ropa sucia",
+          "tier": "retro"
+        },
+        {
+          "label": "Lavadora",
+          "tier": "retro"
+        },
+        {
+          "label": "Radiador",
+          "tier": "retro"
+        },
+        {
+          "label": "Tapón",
+          "tier": "retro"
+        },
+        {
+          "label": "Jabonera",
+          "tier": "retro"
+        },
+        {
+          "label": "Patito de goma",
+          "tier": "retro"
+        },
+        {
           "label": "Albornoz",
           "tier": "vintage"
         },
@@ -101,6 +225,102 @@
         },
         {
           "label": "Toallero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rizador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pintalabios",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rímel",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lima de uñas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tijeras",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esmalte de uñas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Quitaesmalte",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pañales",
+          "tier": "vintage"
+        },
+        {
+          "label": "Calentador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Extractor",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alcachofa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Desagüe",
+          "tier": "vintage"
+        },
+        {
+          "label": "Revistas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Portacepillos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Taburete",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sales de baño",
+          "tier": "vintage"
+        },
+        {
+          "label": "Velas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Manopla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Piedra pómez",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tinte",
+          "tier": "vintage"
+        },
+        {
+          "label": "Horquillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Termómetro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Enchufe",
+          "tier": "vintage"
+        },
+        {
+          "label": "Percha",
           "tier": "vintage"
         },
         {
@@ -173,6 +393,46 @@
           "tier": "ayer"
         },
         {
+          "label": "Julio Iglesias",
+          "tier": "ayer"
+        },
+        {
+          "label": "Isabel Pantoja",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ana Belén",
+          "tier": "ayer"
+        },
+        {
+          "label": "Víctor Manuel",
+          "tier": "ayer"
+        },
+        {
+          "label": "Joaquín Sabina",
+          "tier": "ayer"
+        },
+        {
+          "label": "Miguel Ríos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Los Pecos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Parchís",
+          "tier": "ayer"
+        },
+        {
+          "label": "Azúcar Moreno",
+          "tier": "ayer"
+        },
+        {
+          "label": "Luz Casal",
+          "tier": "ayer"
+        },
+        {
           "label": "Gabinete Caligari",
           "tier": "retro"
         },
@@ -193,6 +453,126 @@
           "tier": "retro"
         },
         {
+          "label": "Raphael",
+          "tier": "retro"
+        },
+        {
+          "label": "Camilo Sesto",
+          "tier": "retro"
+        },
+        {
+          "label": "Rocío Jurado",
+          "tier": "retro"
+        },
+        {
+          "label": "Joan Manuel Serrat",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Chichos",
+          "tier": "retro"
+        },
+        {
+          "label": "Burning",
+          "tier": "retro"
+        },
+        {
+          "label": "Leño",
+          "tier": "retro"
+        },
+        {
+          "label": "Rosendo",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Suaves",
+          "tier": "retro"
+        },
+        {
+          "label": "Medina Azahara",
+          "tier": "retro"
+        },
+        {
+          "label": "Ramoncín",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Toreros Muertos",
+          "tier": "retro"
+        },
+        {
+          "label": "La Polla Records",
+          "tier": "retro"
+        },
+        {
+          "label": "Kortatu",
+          "tier": "retro"
+        },
+        {
+          "label": "Seguridad Social",
+          "tier": "retro"
+        },
+        {
+          "label": "Presuntos Implicados",
+          "tier": "retro"
+        },
+        {
+          "label": "Modestia Aparte",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Inhumanos",
+          "tier": "retro"
+        },
+        {
+          "label": "La Orquesta Mondragón",
+          "tier": "retro"
+        },
+        {
+          "label": "Rocío Dúrcal",
+          "tier": "retro"
+        },
+        {
+          "label": "José Luis Perales",
+          "tier": "retro"
+        },
+        {
+          "label": "Tino Casal",
+          "tier": "retro"
+        },
+        {
+          "label": "Paloma San Basilio",
+          "tier": "retro"
+        },
+        {
+          "label": "Georgie Dann",
+          "tier": "retro"
+        },
+        {
+          "label": "El Fary",
+          "tier": "retro"
+        },
+        {
+          "label": "Ketama",
+          "tier": "retro"
+        },
+        {
+          "label": "Camarón",
+          "tier": "retro"
+        },
+        {
+          "label": "La Guardia",
+          "tier": "retro"
+        },
+        {
+          "label": "Celtas Cortos",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Rebeldes",
+          "tier": "retro"
+        },
+        {
           "label": "Olé Olé",
           "tier": "vintage"
         },
@@ -210,6 +590,74 @@
         },
         {
           "label": "Glutamato Ye-Yé",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kiko Veneno",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los Nikis",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pistones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Los Zombies",
+          "tier": "vintage"
+        },
+        {
+          "label": "La Mode",
+          "tier": "vintage"
+        },
+        {
+          "label": "Derribos Arias",
+          "tier": "vintage"
+        },
+        {
+          "label": "Paraíso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Las Vulpes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Eskorbuto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esclarecidos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Martirio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chiquetete",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pata Negra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Def Con Dos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Coz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Topo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ñu",
           "tier": "vintage"
         },
         {
@@ -282,6 +730,22 @@
           "tier": "ayer"
         },
         {
+          "label": "Guisantes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Maíz",
+          "tier": "ayer"
+        },
+        {
+          "label": "Col",
+          "tier": "ayer"
+        },
+        {
+          "label": "Repollo",
+          "tier": "ayer"
+        },
+        {
           "label": "Puerro",
           "tier": "retro"
         },
@@ -302,6 +766,38 @@
           "tier": "retro"
         },
         {
+          "label": "Lombarda",
+          "tier": "retro"
+        },
+        {
+          "label": "Habas",
+          "tier": "retro"
+        },
+        {
+          "label": "Cebolleta",
+          "tier": "retro"
+        },
+        {
+          "label": "Rúcula",
+          "tier": "retro"
+        },
+        {
+          "label": "Canónigos",
+          "tier": "retro"
+        },
+        {
+          "label": "Escarola",
+          "tier": "retro"
+        },
+        {
+          "label": "Boniato",
+          "tier": "retro"
+        },
+        {
+          "label": "Pepinillo",
+          "tier": "retro"
+        },
+        {
           "label": "Acelga",
           "tier": "vintage"
         },
@@ -319,6 +815,70 @@
         },
         {
           "label": "Col de Bruselas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kale",
+          "tier": "vintage"
+        },
+        {
+          "label": "Berros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cardo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Borraja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Grelos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hinojo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Colinabo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Okra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Yuca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chalota",
+          "tier": "vintage"
+        },
+        {
+          "label": "Brotes de soja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pak choi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Romanesco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tirabeques",
+          "tier": "vintage"
+        },
+        {
+          "label": "Achicoria",
+          "tier": "vintage"
+        },
+        {
+          "label": "Guindilla",
           "tier": "vintage"
         },
         {

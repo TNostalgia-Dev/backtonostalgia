@@ -64,6 +64,38 @@
           "tier": "ayer"
         },
         {
+          "label": "Skoda",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dacia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Suzuki",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mitsubishi",
+          "tier": "ayer"
+        },
+        {
+          "label": "Land Rover",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mini",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jeep",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cupra",
+          "tier": "ayer"
+        },
+        {
           "label": "Ferrari",
           "tier": "retro"
         },
@@ -84,6 +116,82 @@
           "tier": "retro"
         },
         {
+          "label": "Smart",
+          "tier": "retro"
+        },
+        {
+          "label": "Chevrolet",
+          "tier": "retro"
+        },
+        {
+          "label": "Lexus",
+          "tier": "retro"
+        },
+        {
+          "label": "Subaru",
+          "tier": "retro"
+        },
+        {
+          "label": "Lamborghini",
+          "tier": "retro"
+        },
+        {
+          "label": "Maserati",
+          "tier": "retro"
+        },
+        {
+          "label": "Bentley",
+          "tier": "retro"
+        },
+        {
+          "label": "Rolls Royce",
+          "tier": "retro"
+        },
+        {
+          "label": "Aston Martin",
+          "tier": "retro"
+        },
+        {
+          "label": "Bugatti",
+          "tier": "retro"
+        },
+        {
+          "label": "McLaren",
+          "tier": "retro"
+        },
+        {
+          "label": "Dodge",
+          "tier": "retro"
+        },
+        {
+          "label": "Cadillac",
+          "tier": "retro"
+        },
+        {
+          "label": "Chrysler",
+          "tier": "retro"
+        },
+        {
+          "label": "Hummer",
+          "tier": "retro"
+        },
+        {
+          "label": "Daewoo",
+          "tier": "retro"
+        },
+        {
+          "label": "Rover",
+          "tier": "retro"
+        },
+        {
+          "label": "BYD",
+          "tier": "retro"
+        },
+        {
+          "label": "Lada",
+          "tier": "retro"
+        },
+        {
           "label": "Lancia",
           "tier": "vintage"
         },
@@ -101,6 +209,114 @@
         },
         {
           "label": "Jaguar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lincoln",
+          "tier": "vintage"
+        },
+        {
+          "label": "Buick",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pontiac",
+          "tier": "vintage"
+        },
+        {
+          "label": "Infiniti",
+          "tier": "vintage"
+        },
+        {
+          "label": "Acura",
+          "tier": "vintage"
+        },
+        {
+          "label": "DS",
+          "tier": "vintage"
+        },
+        {
+          "label": "MG",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lotus",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ssangyong",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tata",
+          "tier": "vintage"
+        },
+        {
+          "label": "Polestar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Abarth",
+          "tier": "vintage"
+        },
+        {
+          "label": "Talbot",
+          "tier": "vintage"
+        },
+        {
+          "label": "Simca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Austin",
+          "tier": "vintage"
+        },
+        {
+          "label": "Morris",
+          "tier": "vintage"
+        },
+        {
+          "label": "Trabant",
+          "tier": "vintage"
+        },
+        {
+          "label": "Isuzu",
+          "tier": "vintage"
+        },
+        {
+          "label": "Daihatsu",
+          "tier": "vintage"
+        },
+        {
+          "label": "Santana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hispano Suiza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Barreiros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ebro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Datsun",
+          "tier": "vintage"
+        },
+        {
+          "label": "DeLorean",
+          "tier": "vintage"
+        },
+        {
+          "label": "Koenigsegg",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pagani",
           "tier": "vintage"
         },
         {
@@ -173,6 +389,46 @@
           "tier": "ayer"
         },
         {
+          "label": "Langostinos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Marisco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bailar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Puerta del Sol",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cristina Pedroche",
+          "tier": "ayer"
+        },
+        {
+          "label": "Propósitos de año nuevo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Resaca",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chocolate con churros",
+          "tier": "ayer"
+        },
+        {
+          "label": "Abrazos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cuenta atrás",
+          "tier": "ayer"
+        },
+        {
           "label": "Especial de Martes y Trece",
           "tier": "retro"
         },
@@ -193,6 +449,74 @@
           "tier": "retro"
         },
         {
+          "label": "Gambas",
+          "tier": "retro"
+        },
+        {
+          "label": "Cordero asado",
+          "tier": "retro"
+        },
+        {
+          "label": "Lentejuelas",
+          "tier": "retro"
+        },
+        {
+          "label": "Guirnaldas",
+          "tier": "retro"
+        },
+        {
+          "label": "Discoteca",
+          "tier": "retro"
+        },
+        {
+          "label": "Anne Igartiburu",
+          "tier": "retro"
+        },
+        {
+          "label": "Especial de José Mota",
+          "tier": "retro"
+        },
+        {
+          "label": "Confundir los cuartos",
+          "tier": "retro"
+        },
+        {
+          "label": "Atragantarse con las uvas",
+          "tier": "retro"
+        },
+        {
+          "label": "SMS",
+          "tier": "retro"
+        },
+        {
+          "label": "Sidra",
+          "tier": "retro"
+        },
+        {
+          "label": "Tomar copas",
+          "tier": "retro"
+        },
+        {
+          "label": "Jamón",
+          "tier": "retro"
+        },
+        {
+          "label": "Canapés",
+          "tier": "retro"
+        },
+        {
+          "label": "Entremeses",
+          "tier": "retro"
+        },
+        {
+          "label": "Estrenar algo",
+          "tier": "retro"
+        },
+        {
+          "label": "Fiesta en casa",
+          "tier": "retro"
+        },
+        {
           "label": "Llamar a la familia",
           "tier": "vintage"
         },
@@ -210,6 +534,42 @@
         },
         {
           "label": "Champán",
+          "tier": "vintage"
+        },
+        {
+          "label": "Purpurina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pelucas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Antifaz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pelar las uvas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Anís",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sopa de marisco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Besugo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lombarda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cochinillo",
           "tier": "vintage"
         },
         {
@@ -282,6 +642,50 @@
           "tier": "ayer"
         },
         {
+          "label": "Ducha",
+          "tier": "ayer"
+        },
+        {
+          "label": "Oreja",
+          "tier": "ayer"
+        },
+        {
+          "label": "Nariz",
+          "tier": "ayer"
+        },
+        {
+          "label": "Raqueta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cerradura",
+          "tier": "ayer"
+        },
+        {
+          "label": "Enchufe",
+          "tier": "ayer"
+        },
+        {
+          "label": "CD",
+          "tier": "ayer"
+        },
+        {
+          "label": "Boca",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hucha",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fregadero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pajita",
+          "tier": "ayer"
+        },
+        {
           "label": "Bolos",
           "tier": "retro"
         },
@@ -302,6 +706,126 @@
           "tier": "retro"
         },
         {
+          "label": "Tamiz",
+          "tier": "retro"
+        },
+        {
+          "label": "Vaqueros rotos",
+          "tier": "retro"
+        },
+        {
+          "label": "Rejilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Portería",
+          "tier": "retro"
+        },
+        {
+          "label": "Canasta",
+          "tier": "retro"
+        },
+        {
+          "label": "Espumadera",
+          "tier": "retro"
+        },
+        {
+          "label": "Pimentero",
+          "tier": "retro"
+        },
+        {
+          "label": "Ojal",
+          "tier": "retro"
+        },
+        {
+          "label": "Tuerca",
+          "tier": "retro"
+        },
+        {
+          "label": "Arandela",
+          "tier": "retro"
+        },
+        {
+          "label": "Armónica",
+          "tier": "retro"
+        },
+        {
+          "label": "Guitarra",
+          "tier": "retro"
+        },
+        {
+          "label": "Rosquilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Pan",
+          "tier": "retro"
+        },
+        {
+          "label": "Hormiguero",
+          "tier": "retro"
+        },
+        {
+          "label": "Madriguera",
+          "tier": "retro"
+        },
+        {
+          "label": "Mesa de billar",
+          "tier": "retro"
+        },
+        {
+          "label": "Cesta",
+          "tier": "retro"
+        },
+        {
+          "label": "Máscara",
+          "tier": "retro"
+        },
+        {
+          "label": "Buzón",
+          "tier": "retro"
+        },
+        {
+          "label": "Bañera",
+          "tier": "retro"
+        },
+        {
+          "label": "Lavabo",
+          "tier": "retro"
+        },
+        {
+          "label": "Alcantarilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Tubo",
+          "tier": "retro"
+        },
+        {
+          "label": "Manguera",
+          "tier": "retro"
+        },
+        {
+          "label": "Embudo",
+          "tier": "retro"
+        },
+        {
+          "label": "Perforadora",
+          "tier": "retro"
+        },
+        {
+          "label": "Mosquitera",
+          "tier": "retro"
+        },
+        {
+          "label": "Persiana",
+          "tier": "retro"
+        },
+        {
+          "label": "Altavoz",
+          "tier": "retro"
+        },
+        {
           "label": "Capa de ozono",
           "tier": "vintage"
         },
@@ -319,6 +843,54 @@
         },
         {
           "label": "Pasamontañas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Criba",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pasapurés",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bagel",
+          "tier": "vintage"
+        },
+        {
+          "label": "Piedra pómez",
+          "tier": "vintage"
+        },
+        {
+          "label": "Coral",
+          "tier": "vintage"
+        },
+        {
+          "label": "Topera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Careta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Antifaz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muela",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pipa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tarjeta perforada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Celosía",
           "tier": "vintage"
         },
         {
