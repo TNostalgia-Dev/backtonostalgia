@@ -69,6 +69,15 @@ Organización `backtonostalgia`, región `eu-central-1` (Frankfurt), plan gratui
 
 Las contraseñas de las bases de datos están en `supabase/.env.local`, que no se commitea. Pídeselas a quien creó los proyectos o cámbialas en el panel.
 
+## Despliegue (Vercel)
+
+Proyecto `backtonostalgia` en el equipo `back-to-nostalgia` de Vercel, conectado a este repositorio:
+
+- Cada rama o pull request genera un _preview_ que usa Supabase **dev**.
+- `main` se publica en producción (https://backtonostalgia.vercel.app) y usa Supabase **prod**.
+- Variables: `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (clave pública) por entorno, y `ENABLE_EXPERIMENTAL_COREPACK=1` para usar la versión de pnpm de `packageManager`.
+- Los _previews_ están protegidos con el inicio de sesión de Vercel.
+
 ## CI (GitHub Actions)
 
 Cada comprobación es un workflow independiente en `.github/workflows/`. Todos se ejecutan en cada push a `main`, en cada pull request contra `main` y a mano (`workflow_dispatch`), y comparten la preparación del entorno (`.github/actions/setup`):
