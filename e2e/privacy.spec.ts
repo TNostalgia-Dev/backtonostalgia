@@ -15,7 +15,7 @@ const ROUTES = [
 function allowedHosts(baseURL: string | undefined): Set<string> {
   const supabase = process.env.E2E_SUPABASE_URL;
   if (baseURL === undefined || supabase === undefined || supabase === '') {
-    throw new Error('Faltan baseURL o VITE_SUPABASE_URL (.env.local)');
+    throw new Error('Faltan baseURL o E2E_SUPABASE_URL (playwright.config.ts)');
   }
   return new Set([new URL(baseURL).host, new URL(supabase).host]);
 }

@@ -24,7 +24,7 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
-    "db:types": "supabase gen types typescript --local --schema public > src/api/database.types.ts && prettier --write src/api/database.types.ts",
+    "db:types": "supabase gen types typescript --remote=smoujflatfseziqygvex --schema public > src/api/database.types.ts && prettier --write src/api/database.types.ts",
     "content:check": "node scripts/content/check.ts",
     "sonar:up": "docker compose -f docker-compose.sonar.yml up -d",
     "sonar:down": "docker compose -f docker-compose.sonar.yml down",

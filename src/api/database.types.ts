@@ -1,6 +1,11 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: '17.1';
+  };
   public: {
     Tables: {
       answers: {
@@ -11,18 +16,17 @@ export type Database = {
           question_id: number;
           tier: Database['public']['Enums']['tier'];
         };
-        ComputedFields: never;
         Insert: {
           id?: never;
           label: string;
-          normalized?: never;
+          normalized?: string | null;
           question_id: number;
           tier: Database['public']['Enums']['tier'];
         };
         Update: {
           id?: never;
           label?: string;
-          normalized?: never;
+          normalized?: string | null;
           question_id?: number;
           tier?: Database['public']['Enums']['tier'];
         };
@@ -41,7 +45,6 @@ export type Database = {
           challenge_date: string;
           number: number;
         };
-        ComputedFields: never;
         Insert: {
           challenge_date: string;
           number: number;
@@ -61,7 +64,6 @@ export type Database = {
           total_points: number | null;
           user_id: string;
         };
-        ComputedFields: never;
         Insert: {
           challenge_date: string;
           completed_at?: string | null;
@@ -99,7 +101,6 @@ export type Database = {
           reading_ends_at: string;
           suggestions: number;
         };
-        ComputedFields: never;
         Insert: {
           closed_at?: string | null;
           ends_at: string;
@@ -144,7 +145,6 @@ export type Database = {
           position: number;
           prompt: string;
         };
-        ComputedFields: never;
         Insert: {
           challenge_date: string;
           id?: never;
@@ -173,7 +173,6 @@ export type Database = {
           attempt_id: number;
           created_at: string;
         };
-        ComputedFields: never;
         Insert: {
           answer_id: number;
           attempt_id: number;
@@ -213,16 +212,25 @@ export type Database = {
         Args: { p_date: string; p_number: number; p_questions: Json };
         Returns: string;
       };
-      current_challenge_date: { Args: Record<PropertyKey, never>; Returns: string };
-      delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
+      current_challenge_date: { Args: never; Returns: string };
+      delete_my_account: { Args: never; Returns: undefined };
       finish_question: { Args: { p_attempt_id: number }; Returns: Json };
       get_day_results: { Args: { p_date?: string }; Returns: Json };
-      get_my_stats: { Args: Record<PropertyKey, never>; Returns: Json };
-      get_today: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_stats: { Args: never; Returns: Json };
+      get_today: { Args: never; Returns: Json };
       start_question: { Args: { p_position: number }; Returns: Json };
-      submit_answer: { Args: { p_attempt_id: number; p_text: string }; Returns: Json };
-      suggest_answer: { Args: { p_attempt_id: number; p_text: string }; Returns: string };
-      tier_points: { Args: { t: Database['public']['Enums']['tier'] }; Returns: number };
+      submit_answer: {
+        Args: { p_attempt_id: number; p_text: string };
+        Returns: Json;
+      };
+      suggest_answer: {
+        Args: { p_attempt_id: number; p_text: string };
+        Returns: string;
+      };
+      tier_points: {
+        Args: { t: Database['public']['Enums']['tier'] };
+        Returns: number;
+      };
     };
     Enums: {
       tier: 'siempre' | 'ayer' | 'retro' | 'vintage' | 'reliquia';
@@ -247,7 +255,9 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
       Row: infer R;
@@ -270,7 +280,9 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Insert: infer I;
     }
@@ -292,7 +304,9 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Update: infer U;
     }
@@ -314,7 +328,9 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
     ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
@@ -328,7 +344,9 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
     ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]

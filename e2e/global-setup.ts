@@ -2,31 +2,32 @@
 // reto del día de juego actual. Necesita Supabase local arrancado
 // (pnpm db:start) y, para repetirlo con otro contenido, una base de datos
 // limpia (pnpm db:reset): un día ya jugado no se puede modificar.
-import { execSync } from 'node:child_process';
+//
+// Solo se ejecuta contra Supabase local: contra dev o prod sobrescribiría el
+// reto del día de verdad.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '../src/api/database.types.ts';
+import { isLocalUrl, localSupabase } from './local-supabase.ts';
 
 const FIXTURE = path.resolve(import.meta.dirname, 'fixtures/day.json');
 
-function localSupabase(): { url: string; key: string } {
-  // El binario del proyecto (en Windows, node_modules\.bin\supabase.cmd vía la shell).
-  const cli = path.join('node_modules', '.bin', 'supabase');
-  const output = execSync(`${cli} status --output json`, {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  const status = JSON.parse(output.slice(output.indexOf('{'))) as {
-    API_URL: string;
-    SECRET_KEY: string;
-  };
-  return { url: status.API_URL, key: status.SECRET_KEY };
+/** Aborta si el Supabase de los tests o el de la app no es el local. */
+export function assertLocalSupabase(setupUrl: string, appUrl: string | undefined): void {
+  const target = appUrl === undefined || appUrl === '' ? setupUrl : appUrl;
+  if (!isLocalUrl(setupUrl) || !isLocalUrl(target) || setupUrl !== target) {
+    throw new Error(
+      `Los e2e solo se ejecutan contra Supabase local (pnpm db:start): cargan su propio reto ` +
+        `del día con content_upsert_day y sobrescribirían el de ${target}.`,
+    );
+  }
 }
 
 export default async function globalSetup(): Promise<void> {
-  const { url, key } = localSupabase();
-  const supabase = createClient<Database>(url, key, { auth: { persistSession: false } });
+  const { url, secretKey } = localSupabase();
+  assertLocalSupabase(url, process.env.E2E_SUPABASE_URL);
+  const supabase = createClient<Database>(url, secretKey, { auth: { persistSession: false } });
 
   const { data: date, error: dateError } = await supabase.rpc('current_challenge_date');
   if (dateError !== null) throw new Error(`current_challenge_date: ${dateError.message}`);
