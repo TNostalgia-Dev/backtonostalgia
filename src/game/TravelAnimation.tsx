@@ -54,11 +54,13 @@ export function TravelAnimation({ fromYear, points, onDone }: TravelAnimationPro
 
   return (
     <div className="flex flex-col items-center gap-6 py-10 text-center">
-      <p className="font-display text-muted text-xs uppercase">Viajando en el tiempo…</p>
+      <p className="font-display text-muted text-sm font-semibold tracking-widest uppercase">
+        Viajando en el tiempo…
+      </p>
       <p
         aria-hidden="true"
         data-testid="travel-year"
-        className="font-display text-accent text-6xl tabular-nums sm:text-8xl"
+        className="font-display text-accent neon-text text-7xl font-black italic tabular-nums sm:text-9xl"
       >
         {year}
       </p>

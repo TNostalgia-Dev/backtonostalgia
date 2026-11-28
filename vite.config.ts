@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-const BACKGROUND = '#0d0b08';
+const BACKGROUND = '#0b0418';
 
 // https://vite.dev/config/
 export default defineConfig({
