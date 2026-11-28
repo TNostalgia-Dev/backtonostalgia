@@ -87,7 +87,9 @@ Devuelve una sola etiqueta, la de menor distancia (en caso de empate, por orden 
 
 ### 13. Entornos y despliegue
 - Dos proyectos de Supabase en `eu-central-1`: `backtonostalgia-dev` y `backtonostalgia-prod`.
-- Migraciones en `supabase/migrations`, aplicadas con `supabase db push`; en local, `supabase start` (requiere Docker).
+- Migraciones en `supabase/migrations`, aplicadas con `supabase db push`.
+- En local se trabaja contra el proyecto dev, sin Docker (change `docker-opcional-en-local`).
+- Docker es opcional: hace falta para `supabase start`, que usan los e2e y pgTAP, y para SonarQube.
 - Vercel: los *previews* apuntan a dev y la rama `main` a prod, mediante las variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` y `VITE_PUBLIC_URL`.
 - PWA con `vite-plugin-pwa`: manifiesto, iconos y caché de la app; las RPC nunca se cachean.
 
@@ -106,7 +108,7 @@ Devuelve una sola etiqueta, la de menor distancia (en caso de empate, por orden 
 - Tests:
   - Vitest + Testing Library para el dominio y los componentes;
   - pgTAP (`supabase test db`) para las funciones SQL;
-  - Playwright para el flujo completo contra Supabase local (con `playwright-cli` para explorar durante el desarrollo).
+  - Playwright para el flujo completo, siempre contra Supabase local (en CI, o en local con Docker), con `playwright-cli` para explorar durante el desarrollo.
 
 ## Risks / Trade-offs
 

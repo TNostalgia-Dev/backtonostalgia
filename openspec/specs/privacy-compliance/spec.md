@@ -1,0 +1,35 @@
+# privacy-compliance Specification
+
+## Purpose
+
+Define lo que el jugador debe ver y lo que el sistema debe garantizar para cumplir el RGPD: información sobre el tratamiento de datos, almacenamiento mínimo y ausencia de rastreo de terceros.
+
+## Requirements
+
+### Requirement: Política de privacidad accesible
+El sistema SHALL ofrecer una página de política de privacidad en español, enlazada desde todas las pantallas fuera del periodo de respuesta, que indique responsable, datos tratados, finalidad, base legal, plazo de conservación, encargados del tratamiento y cómo ejercer los derechos.
+
+#### Scenario: Abrir la política
+- **WHEN** el jugador pulsa "Privacidad" en el pie de página
+- **THEN** ve la política de privacidad completa
+
+### Requirement: Datos mínimos
+El sistema SHALL tratar solo los datos necesarios para el juego: identificador del jugador, sus respuestas y partidas, ajustes y, si lo vincula, su email. El email MUST NOT mostrarse a otros jugadores.
+
+#### Scenario: Revisión de datos guardados
+- **WHEN** se revisan los datos guardados de un jugador sin email vinculado
+- **THEN** solo contienen su identificador anónimo, partidas, respuestas y ajustes
+
+### Requirement: Sin rastreo de terceros
+El sistema MUST NOT cargar publicidad, analítica de terceros ni recursos externos que revelen la IP del jugador a terceros, aparte de los proveedores de alojamiento y base de datos. El almacenamiento local SHALL limitarse a lo estrictamente necesario, por lo que no se mostrará banner de cookies.
+
+#### Scenario: Carga de la página
+- **WHEN** se abre el juego y se inspeccionan las peticiones de red
+- **THEN** solo hay peticiones al dominio del juego y a la base de datos del juego
+
+### Requirement: Datos alojados en la UE
+Los datos de los jugadores SHALL almacenarse en una región de la Unión Europea.
+
+#### Scenario: Comprobación de región
+- **WHEN** se revisa la configuración de los proyectos de base de datos de dev y prod
+- **THEN** ambos están en una región de la UE
