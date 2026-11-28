@@ -2,7 +2,7 @@
 
 Juego web diario de respuestas raras: 3 preguntas, 1 minuto por pregunta y tantas respuestas como se te ocurran. Cada respuesta tiene una rareza oculta (1, 2, 3, 5 o 10 puntos) y cada punto te lleva un año atrás en el tiempo.
 
-La especificación completa está en [`openspec/changes/mvp-back-to-nostalgia/`](openspec/changes/mvp-back-to-nostalgia/).
+La especificación está en [`openspec/specs/`](openspec/specs/). Los cambios ya terminados, con su propuesta, diseño y tareas, están en [`openspec/changes/archive/`](openspec/changes/archive/).
 
 ## Stack
 
