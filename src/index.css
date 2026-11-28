@@ -243,11 +243,13 @@
 }
 
 /* Marco CRT: líneas de barrido y viñeta. Solo decorativo. */
-@utility crt {
-  position: relative;
-  isolation: isolate;
+@layer components {
+  .crt {
+    position: relative;
+    isolation: isolate;
+  }
 
-  &::after {
+  .crt::after {
     content: '';
     position: absolute;
     inset: 0;

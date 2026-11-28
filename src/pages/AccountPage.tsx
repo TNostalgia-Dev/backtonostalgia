@@ -6,9 +6,8 @@ import { Page } from '../components/Page';
 import { TextInput } from '../components/TextInput';
 import { AuthFailure } from '../auth/authApi';
 import { useAuth } from '../auth/authContext';
+import { looksLikeEmail } from '../lib/email';
 import { clearAppData } from '../lib/localData';
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type FormStatus =
   | { kind: 'idle' }
@@ -36,7 +35,7 @@ function EmailForm({ label, submitLabel, onSubmit }: EmailFormProps) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = email.trim();
-    if (!EMAIL_PATTERN.test(trimmed)) {
+    if (!looksLikeEmail(trimmed)) {
       setStatus({ kind: 'error', message: 'Escribe un email válido.' });
       return;
     }
