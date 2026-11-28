@@ -392,25 +392,18 @@
     inset 0 1px 0 rgb(255 255 255 / 0.28);
 }
 
-/* Rótulo de la cabecera: se funde con el cielo por los cuatro bordes. */
-.banner-fade {
-  mask-image:
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent);
-  mask-composite: intersect;
+/* Rótulo de la cabecera: brilla como un letrero de neón sobre el cielo. */
+.logo-glow {
+  filter: drop-shadow(0 0 18px rgb(255 47 185 / 0.45)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.6));
+  transition: filter 300ms ease-out;
 }
 
-/* Línea de horizonte de neón bajo la cabecera. */
-.neon-horizon {
-  width: 100%;
-  max-width: 56rem;
-  height: 1px;
-  margin-inline: auto;
-  background: var(--sun);
-  box-shadow: 0 0 12px 1px rgb(255 47 185 / 0.55);
-  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+/* Al pasar por encima (o con foco) el letrero se enciende del todo. */
+a:hover > .logo-glow,
+a:focus-visible > .logo-glow {
+  filter: brightness(1.15) drop-shadow(0 0 10px rgb(255 225 74 / 0.45))
+    drop-shadow(0 0 28px rgb(255 47 185 / 0.85)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.6));
 }
-
 /* Cielo animado (Starfield.tsx): estrellas que titilan y estrellas fugaces. */
 .starfield {
   position: fixed;

@@ -117,7 +117,7 @@ Jugar es conducir de noche hacia el pasado. El jugador avanza por una cuadrícul
 
 Es un sistema oscuro por defecto y de densidad baja: una columna estrecha, pensada para el pulgar, con un solo panel o dos por pantalla y una acción principal clara. El brillo es el recurso de jerarquía: lo que importa (el año de destino, la cuenta atrás, los puntos, el botón de jugar) emite luz; lo demás se queda en violeta apagado.
 
-El rótulo synthwave (`src/assets/banner.webp`) es el logo oficial y la fuente de la paleta. Todo color nuevo debe poder encontrarse en esa imagen.
+El rótulo (`src/assets/logo.webp`, fondo transparente) es el logo oficial y, junto con la escena synthwave de la que salió (noche violeta, portal azul y morado, estelas rosas), la fuente de la paleta. Todo color nuevo debe poder encontrarse en ese mundo.
 
 **Key Characteristics:**
 
@@ -156,7 +156,7 @@ Una noche violeta casi negra, iluminada por magenta, amarillo arcade y un azul e
 
 ### Named Rules
 
-**The Rótulo Rule.** Ningún color entra en el sistema si no se puede señalar en el banner. Nada de verdes, turquesas ni grises neutros en el tema base.
+**The Rótulo Rule.** Ningún color entra en el sistema si no se puede señalar en el rótulo o en su noche de neón. Nada de verdes, turquesas ni grises neutros en el tema base.
 
 **The One Sun Rule.** El degradado del rótulo aparece como mucho en tres sitios por pantalla: el título, la acción principal y el filo de los paneles. Si cuesta encontrar el botón de jugar, sobra degradado.
 
@@ -187,7 +187,7 @@ Una noche violeta casi negra, iluminada por magenta, amarillo arcade y un azul e
 
 ## Layout
 
-La cabecera es una banda más ancha que el contenido (56rem como máximo): arriba a la derecha, los interruptores de sonido; debajo, el rótulo a todo el ancho de la banda, y cierra una línea de horizonte de neón. Debajo va una sola columna centrada de 42rem como máximo, con márgenes de 16px en móvil y 24px desde 640px, que empieza 32px por debajo del horizonte y separa contenido y pie 32px. Dentro de una página, el título y los paneles se separan 24px; dentro de un panel, los grupos van a 12–20px. Los paneles tienen 20px de relleno en móvil y 32px desde 640px.
+La cabecera es una banda más ancha que el contenido (56rem como máximo): arriba a la derecha, los interruptores de sonido; debajo, el rótulo centrado (36rem como máximo). Debajo va una sola columna centrada de 42rem como máximo, con márgenes de 16px en móvil y 24px desde 640px, que empieza 20px por debajo del rótulo y separa contenido y pie 32px. Dentro de una página, el título y los paneles se separan 24px (en inicio el título solo existe para lectores de pantalla y el panel va directamente bajo el rótulo); dentro de un panel, los grupos van a 12–20px. Los paneles tienen 20px de relleno en móvil y 32px desde 640px.
 
 El cielo y la cuadrícula son fijos y cubren la ventana. El cielo tiene dos capas de estrellas: unas tenues fijas y 46 (`Starfield`) que titilan cada una a su ritmo (2,5–6,5 s, entre el 20% y el 100% de opacidad), algunas con halo. Además, dos estrellas fugaces cruzan en diagonal cada 11 y 17 s, como las estelas del rótulo. Solo se animan la opacidad y el transform, y con movimiento reducido todo se queda quieto. La cuadrícula ocupa el 36% inferior y la dibuja un canvas (`NeonRoad`) en perspectiva (celdas de 56px en el borde inferior, filas cada 28px), fundida en elipse desde el centro del borde inferior (`radial-gradient(ellipse 65% 100% at 50% 100%)`), así que se apaga hacia los lados y hacia el horizonte. Las estrellas que titilan se quedan por encima de la carretera (hasta el 58% del alto). No se hace con CSS: una capa inclinada con `rotateX` hace parpadear las líneas lejanas al moverse.
 
@@ -248,7 +248,7 @@ Llamativos y con empuje: parecen letreros encendidos.
 
 ### Navigation
 
-- **Header:** el rótulo es el enlace a inicio. Se funde con el cielo por los cuatro bordes (máscara de 7% a los lados y 14–16% arriba y abajo) y brilla un 25% más al pasar por encima. Debajo, una línea de horizonte de 1px con el degradado del rótulo, resplandor magenta y extremos fundidos.
+- **Header:** el rótulo es el enlace a inicio: centrado, 36rem de ancho como máximo, recortado a su contenido (`object-cover`, proporción 960/150) y con un resplandor magenta (`drop-shadow(0 0 18px)`) que lo hace brillar como un letrero sobre el cielo; al pasar por encima o con foco se enciende del todo: más brillo (`brightness(1.15)`), un halo amarillo cercano y el resplandor magenta a 28px.
 - **Sonido:** una píldora de cristal (Midnight Violet al 60%, borde Grid Purple, desenfoque) con dos botones circulares de 28px en móvil y 36px desde 640px e iconos de trazo de 1.75px (altavoz y nota). Encendidos, en Volt Blue con fondo y resplandor azul; apagados, en Faded Lavender cruzados por una barra. El nombre accesible es "Efectos" y "Música", con `aria-pressed`.
 - **Footer:** separado por una línea de 1px con el degradado del rótulo. Los enlaces son texto subrayado (1px): Faded Lavender en reposo, Neon Lilac Ink al pasar por encima y magenta en la página activa.
 
@@ -273,7 +273,7 @@ El momento estrella: el año baja desde el actual hasta el de destino en Numeral
 
 ### Don't:
 
-- **Don't** sustituyas el rótulo por un logo dibujado ni por texto: el banner es la identidad oficial.
+- **Don't** sustituyas el rótulo por un logo dibujado ni por texto: el rótulo de `logo.webp` es la identidad oficial.
 - **Don't** cargues fuentes, imágenes ni scripts de terceros (RGPD): las fuentes salen de Fontsource y van en el bundle.
 - **Don't** uses sombras duras desplazadas (`4px 4px 0`) ni bordes gruesos de pixel art: eran del tema ámbar anterior.
 - **Don't** introduzcas colores que no estén en el rótulo, como verde, turquesa o gris frío, en el tema base.
