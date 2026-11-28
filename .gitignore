@@ -39,3 +39,6 @@ coverage
 # Resultados de Playwright
 test-results
 playwright-report
+
+# Enlace local con el proyecto de Vercel
+.vercel
