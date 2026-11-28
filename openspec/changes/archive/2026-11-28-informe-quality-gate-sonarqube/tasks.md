@@ -10,18 +10,30 @@
 ## 2. CLI y enganche en `sonar:scan`
 
 - [x] 2.1 Añadir la parte CLI (`scripts/sonar/cli.ts`, con el cliente HTTP en `report.ts`): peticiones con `fetch` y autenticación Basic `admin:SONAR_ADMIN_PASSWORD` contra `SONAR_HOST_URL`, salida por stdout y, si `GITHUB_ACTIONS=true`, anotaciones y escritura en `$GITHUB_STEP_SUMMARY`. Cualquier error de red o una respuesta inesperada se avisa por stderr y sale con 0. Verificar con un test que mockea `fetch` y comprueba la secuencia de llamadas (`ce/task`, luego `project_status?analysisId=…` y luego solo los detalles de las condiciones en `ERROR`).
-- [ ] 2.2 Modificar `scripts/sonar-scan.sh` para capturar el código de salida del scanner sin que `set -e` corte el script. Si es distinto de 0, debe ejecutar `node scripts/sonar/cli.ts` (ignorando su fallo con un aviso) y salir con el código original. Verificar en local, con Docker arrancado, que `pnpm sonar:scan` sobre esta rama sigue pasando y no imprime informe.
+- [x] 2.2 Modificar `scripts/sonar-scan.sh` para capturar el código de salida del scanner sin que `set -e` corte el script. Si es distinto de 0, debe ejecutar `node scripts/sonar/cli.ts` (ignorando su fallo con un aviso) y salir con el código original. Verificar en local, con Docker arrancado, que `pnpm sonar:scan` sobre esta rama sigue pasando y no imprime informe.
 - [x] 2.3 Documentar en `README.md` (sección "SonarQube en local" y tabla de workflows) que, si el gate falla, el script muestra la causa y, en CI, también la muestra en anotaciones del PR y en el resumen del job. Verificar que el texto coincide con el comportamiento de 2.1 y 2.2.
 
 ## 3. Workflow
 
-- [ ] 3.1 En `.github/workflows/sonarqube.yml`, cambiar el paso "Logs de SonarQube si falla" para que solo vuelque `docker logs` cuando `api/system/status` no responde `UP`. Verificar que la sintaxis del workflow es válida con `actionlint` (si está disponible) o en la primera ejecución en el PR.
+- [x] 3.1 En `.github/workflows/sonarqube.yml`, cambiar el paso "Logs de SonarQube si falla" para que solo vuelque `docker logs` cuando `api/system/status` no responde `UP`. Verificar que la sintaxis del workflow es válida con `actionlint` (si está disponible) o en la primera ejecución en el PR.
 
 ## 4. Verificación de integración
 
-- [ ] 4.1 Abrir el PR de esta change y comprobar que el check de SonarQube pasa y que el log no muestra informe.
-- [ ] 4.2 Forzar un fallo del gate en una rama temporal desde la de esta change (por ejemplo, con un bug deliberado de reliability en un fichero de `src/`) y comprobar en el job que aparecen la condición fallida, el issue con fichero y línea, la anotación en *Files changed* y el resumen del job. Después, borrar la rama.
-- [ ] 4.3 Comprobar contra la versión de `sonarqube:community` de CI que las listas de detalle no llegan vacías cuando la condición falla. Si llegan vacías, ajustar el nombre de los parámetros de la API (decisión 3).
+- [x] 4.1 Abrir el PR de esta change y comprobar que el check de SonarQube pasa y que el log no muestra informe.
+- [x] 4.2 Forzar un fallo del gate en una rama temporal desde la de esta change (por ejemplo, con un bug deliberado de reliability en un fichero de `src/`) y comprobar en el job que aparecen la condición fallida, el issue con fichero y línea, la anotación en *Files changed* y el resumen del job. Después, borrar la rama.
+- [x] 4.3 Comprobar contra la versión de `sonarqube:community` de CI que las listas de detalle no llegan vacías cuando la condición falla. Si llegan vacías, ajustar el nombre de los parámetros de la API (decisión 3).
+
+## Notas de verificación
+
+- 2.2: verificada en CI y no en local, porque no había Docker. En #7 el gate pasó sin informe. En #8 falló, el informe se mostró y se conservó el código de salida 3.
+- La verificación 4.2 destapó dos fallos, que se corrigieron en #7:
+  - la imagen del scanner escribe `report-task.txt` en `/tmp/.scannerwork`, fuera del repo; ahora se usa `-Dsonar.working.directory`;
+  - el contenedor no corre como root, así que `.scannerwork` se crea antes con permisos.
+- 4.2 y 4.3, en #8 (bug deliberado + `feat/ui-synthwave-neon`):
+  - se mostró `Reliability rating: E` con `src/index.css:275 css:S9424` y `src/sonarProbe.ts:3 typescript:S6679`;
+  - las dos anotaciones aparecieron en el check;
+  - la lista de detalle no llegó vacía, así que los parámetros de la API (`impactSoftwareQualities`) son correctos;
+  - el resumen del job lo genera el mismo código (tiene test), pero no se revisó en la interfaz de GitHub.
 
 ## Workflow follow-up
 
