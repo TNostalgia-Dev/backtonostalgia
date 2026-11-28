@@ -38,8 +38,11 @@ if [[ "${SCANNER_NETWORK:-bridge}" != "host" ]]; then
 fi
 
 # La imagen del scanner trabaja en /tmp/.scannerwork; se lleva al repo montado para
-# que el informe lea report-task.txt (ceTaskId). Sin un report-task.txt viejo, el
-# informe no confunde este análisis con uno anterior.
+# que el informe lea report-task.txt (ceTaskId). El contenedor no corre como root,
+# así que la carpeta se crea antes con permiso de escritura para todos. Sin un
+# report-task.txt viejo, el informe no confunde este análisis con uno anterior.
+mkdir -p .scannerwork
+chmod a+rwx .scannerwork 2>/dev/null || true
 rm -f .scannerwork/report-task.txt 2>/dev/null || true
 
 status=0

@@ -4,7 +4,7 @@
 
 - `scripts/sonar-scan.sh` ejecuta `sonarsource/sonar-scanner-cli` en Docker con `-Dsonar.qualitygate.wait=true`. Si el gate falla, el scanner sale con código 3 y, como el script tiene `set -e`, el script termina ahí. Si falla por otro motivo (red, configuración, timeout), sale con otro código distinto de 0.
 - El token de análisis lo genera `scripts/sonar-setup.sh`. Las credenciales de admin (`SONAR_ADMIN_PASSWORD`) ya están en el entorno del script, tanto en local como en CI.
-- El scanner escribe `report-task.txt` (con `ceTaskId`, `serverUrl`, `dashboardUrl`…) en su directorio de trabajo. La imagen `sonar-scanner-cli` lo pone en `/tmp/.scannerwork`, fuera del volumen montado, así que `sonar-scan.sh` pasa `-Dsonar.working.directory=/usr/src/.scannerwork` para que quede en la raíz del repo (descubierto en la verificación 4.2).
+- El scanner escribe `report-task.txt` (con `ceTaskId`, `serverUrl`, `dashboardUrl`…) en su directorio de trabajo. La imagen `sonar-scanner-cli` lo pone en `/tmp/.scannerwork`, fuera del volumen montado, así que `sonar-scan.sh` pasa `-Dsonar.working.directory=/usr/src/.scannerwork` para que quede en la raíz del repo. Como el contenedor no corre como root, el script crea antes `.scannerwork` con permiso de escritura para todos. Ambas cosas se descubrieron en la verificación 4.2.
 - En CI el servidor es efímero y el gate se evalúa sobre todo el código. En local el servidor es persistente (volúmenes de `docker-compose.sonar.yml`) y puede guardar análisis anteriores y hotspots ya revisados.
 - `scripts/content/*.ts` ya se ejecuta con `node` directamente (Node ≥ 24 elimina los tipos) y se prueba con Vitest (`scripts/**/*.test.ts`). `tsconfig.node.json` y ESLint ya cubren `scripts/**/*.ts`.
 
