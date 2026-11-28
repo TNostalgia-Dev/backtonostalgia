@@ -172,7 +172,7 @@ Una noche violeta casi negra, iluminada por magenta, amarillo arcade y un azul e
 
 ### Hierarchy
 
-- **Display** (900 cursiva, 1.875rem → 3rem, line-height 1, mayúsculas): el título de cada página, relleno con el degradado del rótulo.
+- **Display** (900 cursiva, 1.875rem → 3rem, line-height 1, mayúsculas): el título de cada página, relleno con el degradado del rótulo y centrado en su propio panel.
 - **Numeral** (900 cursiva, 4.5rem → 8rem, con brillo de neón): el año del viaje y el de destino. Cifras tabulares mientras cuentan.
 - **Headline** (800 cursiva, 1.25rem, tracking 0.025em, mayúsculas): títulos de sección dentro de los paneles y texto de botones (1rem).
 - **Title** (600 redonda, 1.5rem → 1.875rem, line-height 1.375): el enunciado de la pregunta. Sin mayúsculas, porque se lee rápido con el reloj en marcha.
@@ -187,7 +187,7 @@ Una noche violeta casi negra, iluminada por magenta, amarillo arcade y un azul e
 
 ## Layout
 
-La cabecera es una banda más ancha que el contenido (56rem como máximo): arriba a la derecha, los interruptores de sonido; debajo, el rótulo centrado (36rem como máximo). Debajo va una sola columna centrada de 42rem como máximo, con márgenes de 16px en móvil y 24px desde 640px, que empieza 20px por debajo del rótulo y separa contenido y pie 32px. Dentro de una página, el título y los paneles se separan 24px (en inicio el título solo existe para lectores de pantalla y el panel va directamente bajo el rótulo); dentro de un panel, los grupos van a 12–20px. Los paneles tienen 20px de relleno en móvil y 32px desde 640px.
+La cabecera es una banda más ancha que el contenido (56rem como máximo): arriba a la derecha, los interruptores de sonido; debajo, el rótulo centrado (36rem como máximo). Debajo va una sola columna centrada de 42rem como máximo, con márgenes de 16px en móvil y 24px desde 640px, que empieza 20px por debajo del rótulo y separa contenido y pie 32px. Dentro de una página, el título visible va centrado en su propio panel, que solo lo contiene a él, y ese panel y los de contenido se separan 24px (en inicio el título solo existe para lectores de pantalla, no hay panel de título y el primer panel va directamente bajo el rótulo); dentro de un panel, los grupos van a 12–20px. Los paneles tienen 20px de relleno en móvil y 32px desde 640px.
 
 El cielo y la cuadrícula son fijos y cubren la ventana. El cielo tiene dos capas de estrellas: unas tenues fijas y 46 (`Starfield`) que titilan cada una a su ritmo (2,5–6,5 s, entre el 20% y el 100% de opacidad), algunas con halo. Además, dos estrellas fugaces cruzan en diagonal cada 11 y 17 s, como las estelas del rótulo. Solo se animan la opacidad y el transform, y con movimiento reducido todo se queda quieto. La cuadrícula ocupa el 36% inferior y la dibuja un canvas (`NeonRoad`) en perspectiva (celdas de 56px en el borde inferior, filas cada 28px), fundida en elipse desde el centro del borde inferior (`radial-gradient(ellipse 65% 100% at 50% 100%)`), así que se apaga hacia los lados y hacia el horizonte. Las estrellas que titilan se quedan por encima de la carretera (hasta el 58% del alto). No se hace con CSS: una capa inclinada con `rotateX` hace parpadear las líneas lejanas al moverse.
 
@@ -238,6 +238,7 @@ Llamativos y con empuje: parecen letreros encendidos.
 - **Border:** 1px, mezcla de magenta al 35% con Grid Purple.
 - **Internal Padding:** 20px en móvil y 32px desde 640px.
 - No se anidan paneles dentro de paneles.
+- **Title panel:** el título visible de cada página va solo en un panel, centrado y ajustado al texto para que el degradado lo cubra entero. Si la página oculta su título, no hay panel.
 
 ### Inputs / Fields
 
