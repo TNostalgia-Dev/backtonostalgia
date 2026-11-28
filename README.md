@@ -95,9 +95,9 @@ Las contraseñas de las bases de datos están en `supabase/.env.local`, que no s
 
 ## Despliegue (Vercel)
 
-Proyecto `backtonostalgia` en el equipo `back-to-nostalgia` de Vercel, conectado a este repositorio:
+Proyecto `backtonostalgia` en el equipo `tn-ostalgia-develop` de Vercel (plan Hobby). No usa la integración de Git de Vercel (`git.deploymentEnabled: false` en `vercel.json`). Despliega el workflow `deploy.yml` con un token de ese equipo, guardado en los secrets del repositorio `VERCEL_TOKEN`, `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID`. Si el token caduca, crea otro en la cuenta del equipo y actualiza `VERCEL_TOKEN`.
 
-- Cada rama o pull request genera un _preview_ que usa Supabase **dev**.
+- Cada pull request contra `main` genera un _preview_ que usa Supabase **dev**.
 - `main` se publica en producción (https://backtonostalgia.vercel.app) y usa Supabase **prod**.
 - Variables: `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (clave pública) por entorno, y `ENABLE_EXPERIMENTAL_COREPACK=1` para usar la versión de pnpm de `packageManager`.
 - Los _previews_ están protegidos con el inicio de sesión de Vercel.
