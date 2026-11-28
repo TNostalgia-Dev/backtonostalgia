@@ -89,7 +89,7 @@
 ## 13. Integración final
 
 - [x] 13.1 Test E2E de Playwright con un día completo (3 preguntas, revelados, viaje, compartir, volver y ver resultados) contra Supabase local, integrado en CI
-- [ ] 13.2 Quality gate de SonarQube en verde sobre `main` y CI completa en verde
+- [x] 13.2 Quality gate de SonarQube en verde sobre `main` y CI completa en verde
 
 ## Workflow follow-up
 
