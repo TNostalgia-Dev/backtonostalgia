@@ -64,6 +64,26 @@
           "tier": "ayer"
         },
         {
+          "label": "Nesquik",
+          "tier": "ayer"
+        },
+        {
+          "label": "Café solo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Descafeinado",
+          "tier": "ayer"
+        },
+        {
+          "label": "Expreso",
+          "tier": "ayer"
+        },
+        {
+          "label": "Té verde",
+          "tier": "ayer"
+        },
+        {
           "label": "Café bombón",
           "tier": "retro"
         },
@@ -84,6 +104,38 @@
           "tier": "retro"
         },
         {
+          "label": "Café americano",
+          "tier": "retro"
+        },
+        {
+          "label": "Café irlandés",
+          "tier": "retro"
+        },
+        {
+          "label": "Leche manchada",
+          "tier": "retro"
+        },
+        {
+          "label": "Té rojo",
+          "tier": "retro"
+        },
+        {
+          "label": "Té negro",
+          "tier": "retro"
+        },
+        {
+          "label": "Valeriana",
+          "tier": "retro"
+        },
+        {
+          "label": "Consomé",
+          "tier": "retro"
+        },
+        {
+          "label": "Nescafé",
+          "tier": "retro"
+        },
+        {
           "label": "Mate",
           "tier": "vintage"
         },
@@ -101,6 +153,58 @@
         },
         {
           "label": "Grog",
+          "tier": "vintage"
+        },
+        {
+          "label": "Macchiato",
+          "tier": "vintage"
+        },
+        {
+          "label": "Café asiático",
+          "tier": "vintage"
+        },
+        {
+          "label": "Matcha",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hierbaluisa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Melisa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sake",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chocolate blanco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Atole",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tisana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Agua con limón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Café de puchero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Café de olla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Té moruno",
           "tier": "vintage"
         },
         {
@@ -173,6 +277,30 @@
           "tier": "ayer"
         },
         {
+          "label": "H&M",
+          "tier": "ayer"
+        },
+        {
+          "label": "Springfield",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mango",
+          "tier": "ayer"
+        },
+        {
+          "label": "Stradivarius",
+          "tier": "ayer"
+        },
+        {
+          "label": "New Balance",
+          "tier": "ayer"
+        },
+        {
+          "label": "Asics",
+          "tier": "ayer"
+        },
+        {
           "label": "Lacoste",
           "tier": "retro"
         },
@@ -193,6 +321,106 @@
           "tier": "retro"
         },
         {
+          "label": "Massimo Dutti",
+          "tier": "retro"
+        },
+        {
+          "label": "Desigual",
+          "tier": "retro"
+        },
+        {
+          "label": "Ralph Lauren",
+          "tier": "retro"
+        },
+        {
+          "label": "Timberland",
+          "tier": "retro"
+        },
+        {
+          "label": "Lee",
+          "tier": "retro"
+        },
+        {
+          "label": "Wrangler",
+          "tier": "retro"
+        },
+        {
+          "label": "Rip Curl",
+          "tier": "retro"
+        },
+        {
+          "label": "O'Neill",
+          "tier": "retro"
+        },
+        {
+          "label": "Roxy",
+          "tier": "retro"
+        },
+        {
+          "label": "DC",
+          "tier": "retro"
+        },
+        {
+          "label": "Skechers",
+          "tier": "retro"
+        },
+        {
+          "label": "Umbro",
+          "tier": "retro"
+        },
+        {
+          "label": "Champion",
+          "tier": "retro"
+        },
+        {
+          "label": "Kelme",
+          "tier": "retro"
+        },
+        {
+          "label": "Joma",
+          "tier": "retro"
+        },
+        {
+          "label": "Munich",
+          "tier": "retro"
+        },
+        {
+          "label": "Coronel Tapioca",
+          "tier": "retro"
+        },
+        {
+          "label": "Dr. Martens",
+          "tier": "retro"
+        },
+        {
+          "label": "Caterpillar",
+          "tier": "retro"
+        },
+        {
+          "label": "Panama Jack",
+          "tier": "retro"
+        },
+        {
+          "label": "Camper",
+          "tier": "retro"
+        },
+        {
+          "label": "Calvin Klein",
+          "tier": "retro"
+        },
+        {
+          "label": "Guess",
+          "tier": "retro"
+        },
+        {
+          "label": "Cortefiel",
+          "tier": "retro"
+        },
+        {
+          "label": "Fred Perry",
+          "tier": "retro"
+        },
+        {
           "label": "El Charro",
           "tier": "vintage"
         },
@@ -210,6 +438,86 @@
         },
         {
           "label": "Victoria",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dockers",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carhartt",
+          "tier": "vintage"
+        },
+        {
+          "label": "Element",
+          "tier": "vintage"
+        },
+        {
+          "label": "Etnies",
+          "tier": "vintage"
+        },
+        {
+          "label": "Globe",
+          "tier": "vintage"
+        },
+        {
+          "label": "Airwalk",
+          "tier": "vintage"
+        },
+        {
+          "label": "Le Coq Sportif",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ellesse",
+          "tier": "vintage"
+        },
+        {
+          "label": "John Smith",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chiruca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Custo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sfera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Blanco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pimkie",
+          "tier": "vintage"
+        },
+        {
+          "label": "Promod",
+          "tier": "vintage"
+        },
+        {
+          "label": "Inside",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lefties",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jack & Jones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lonsdale",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alpha Industries",
           "tier": "vintage"
         },
         {
@@ -282,6 +590,70 @@
           "tier": "ayer"
         },
         {
+          "label": "Taza",
+          "tier": "ayer"
+        },
+        {
+          "label": "Botella",
+          "tier": "ayer"
+        },
+        {
+          "label": "Juguete",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cuerda",
+          "tier": "ayer"
+        },
+        {
+          "label": "Globo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Papel",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pantalón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Silla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Coche",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bombilla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Diente",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pierna",
+          "tier": "ayer"
+        },
+        {
+          "label": "Brazo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Amistad",
+          "tier": "ayer"
+        },
+        {
+          "label": "Reglas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Copa",
+          "tier": "ayer"
+        },
+        {
           "label": "Hielo",
           "tier": "retro"
         },
@@ -302,6 +674,138 @@
           "tier": "retro"
         },
         {
+          "label": "Televisión",
+          "tier": "retro"
+        },
+        {
+          "label": "Lápiz",
+          "tier": "retro"
+        },
+        {
+          "label": "Hilo",
+          "tier": "retro"
+        },
+        {
+          "label": "Goma elástica",
+          "tier": "retro"
+        },
+        {
+          "label": "Camiseta",
+          "tier": "retro"
+        },
+        {
+          "label": "Calcetín",
+          "tier": "retro"
+        },
+        {
+          "label": "Cremallera",
+          "tier": "retro"
+        },
+        {
+          "label": "Paraguas",
+          "tier": "retro"
+        },
+        {
+          "label": "Lavadora",
+          "tier": "retro"
+        },
+        {
+          "label": "Tubería",
+          "tier": "retro"
+        },
+        {
+          "label": "Lámpara",
+          "tier": "retro"
+        },
+        {
+          "label": "Puerta",
+          "tier": "retro"
+        },
+        {
+          "label": "Cerradura",
+          "tier": "retro"
+        },
+        {
+          "label": "Llave",
+          "tier": "retro"
+        },
+        {
+          "label": "Uña",
+          "tier": "retro"
+        },
+        {
+          "label": "Nariz",
+          "tier": "retro"
+        },
+        {
+          "label": "Costilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Ligamento",
+          "tier": "retro"
+        },
+        {
+          "label": "Matrimonio",
+          "tier": "retro"
+        },
+        {
+          "label": "Compromiso",
+          "tier": "retro"
+        },
+        {
+          "label": "Trato",
+          "tier": "retro"
+        },
+        {
+          "label": "Acuerdo",
+          "tier": "retro"
+        },
+        {
+          "label": "Pacto",
+          "tier": "retro"
+        },
+        {
+          "label": "Ley",
+          "tier": "retro"
+        },
+        {
+          "label": "Nuez",
+          "tier": "retro"
+        },
+        {
+          "label": "Galleta",
+          "tier": "retro"
+        },
+        {
+          "label": "Tableta",
+          "tier": "retro"
+        },
+        {
+          "label": "Mando",
+          "tier": "retro"
+        },
+        {
+          "label": "Consola",
+          "tier": "retro"
+        },
+        {
+          "label": "Auriculares",
+          "tier": "retro"
+        },
+        {
+          "label": "Cargador",
+          "tier": "retro"
+        },
+        {
+          "label": "Cable",
+          "tier": "retro"
+        },
+        {
+          "label": "Cabeza",
+          "tier": "retro"
+        },
+        {
           "label": "Barrera del sonido",
           "tier": "vintage"
         },
@@ -319,6 +823,54 @@
         },
         {
           "label": "Molde",
+          "tier": "vintage"
+        },
+        {
+          "label": "Menisco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rutina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Monotonía",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esquemas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tabúes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Aguas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cascarón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Voz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Empate",
+          "tier": "vintage"
+        },
+        {
+          "label": "Racha",
+          "tier": "vintage"
+        },
+        {
+          "label": "Saque",
+          "tier": "vintage"
+        },
+        {
+          "label": "Filas",
           "tier": "vintage"
         },
         {

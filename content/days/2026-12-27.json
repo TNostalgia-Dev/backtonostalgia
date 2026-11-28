@@ -64,6 +64,58 @@
           "tier": "ayer"
         },
         {
+          "label": "Comida de Navidad",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cena de empresa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Abrir regalos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Decorar la casa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Poner luces",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ver películas navideñas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Comer marisco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Comer cordero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Brindar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vacaciones",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hacer galletas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ir de compras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mazapán",
+          "tier": "ayer"
+        },
+        {
           "label": "Felicitaciones",
           "tier": "retro"
         },
@@ -84,6 +136,110 @@
           "tier": "retro"
         },
         {
+          "label": "Escribir a Papá Noel",
+          "tier": "retro"
+        },
+        {
+          "label": "Niños de San Ildefonso",
+          "tier": "retro"
+        },
+        {
+          "label": "Pedrea",
+          "tier": "retro"
+        },
+        {
+          "label": "Calendario de adviento",
+          "tier": "retro"
+        },
+        {
+          "label": "Corona de adviento",
+          "tier": "retro"
+        },
+        {
+          "label": "Muérdago",
+          "tier": "retro"
+        },
+        {
+          "label": "Acebo",
+          "tier": "retro"
+        },
+        {
+          "label": "Flor de Pascua",
+          "tier": "retro"
+        },
+        {
+          "label": "Espumillón",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolas de Navidad",
+          "tier": "retro"
+        },
+        {
+          "label": "Estrella del árbol",
+          "tier": "retro"
+        },
+        {
+          "label": "Caganer",
+          "tier": "retro"
+        },
+        {
+          "label": "Belén viviente",
+          "tier": "retro"
+        },
+        {
+          "label": "Caramelos de la cabalgata",
+          "tier": "retro"
+        },
+        {
+          "label": "Zapatos en la ventana",
+          "tier": "retro"
+        },
+        {
+          "label": "Agua para los camellos",
+          "tier": "retro"
+        },
+        {
+          "label": "Carbón dulce",
+          "tier": "retro"
+        },
+        {
+          "label": "Sopa de galets",
+          "tier": "retro"
+        },
+        {
+          "label": "Pandereta",
+          "tier": "retro"
+        },
+        {
+          "label": "Especial de Raphael",
+          "tier": "retro"
+        },
+        {
+          "label": "Concierto de Año Nuevo",
+          "tier": "retro"
+        },
+        {
+          "label": "Salto de esquí",
+          "tier": "retro"
+        },
+        {
+          "label": "Día de los Inocentes",
+          "tier": "retro"
+        },
+        {
+          "label": "Bromas",
+          "tier": "retro"
+        },
+        {
+          "label": "Jersey navideño",
+          "tier": "retro"
+        },
+        {
+          "label": "Hacer muñecos de nieve",
+          "tier": "retro"
+        },
+        {
           "label": "Aguinaldo",
           "tier": "vintage"
         },
@@ -101,6 +257,54 @@
         },
         {
           "label": "Misa del gallo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pastorada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Musgo para el belén",
+          "tier": "vintage"
+        },
+        {
+          "label": "Río de papel de plata",
+          "tier": "vintage"
+        },
+        {
+          "label": "Peladillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cava",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sidra",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cardo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Besugo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pavo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pularda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escudella",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pijama nuevo",
           "tier": "vintage"
         },
         {
@@ -173,6 +377,42 @@
           "tier": "ayer"
         },
         {
+          "label": "Antena",
+          "tier": "ayer"
+        },
+        {
+          "label": "Juegos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Melodía de Nokia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vibración",
+          "tier": "ayer"
+        },
+        {
+          "label": "Reloj",
+          "tier": "ayer"
+        },
+        {
+          "label": "Despertador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cronómetro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calendario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cargador",
+          "tier": "ayer"
+        },
+        {
           "label": "Logo del operador",
           "tier": "retro"
         },
@@ -193,6 +433,94 @@
           "tier": "retro"
         },
         {
+          "label": "Tarjeta SIM",
+          "tier": "retro"
+        },
+        {
+          "label": "PIN",
+          "tier": "retro"
+        },
+        {
+          "label": "Saldo",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarjeta prepago",
+          "tier": "retro"
+        },
+        {
+          "label": "Buzón de voz",
+          "tier": "retro"
+        },
+        {
+          "label": "Iconos",
+          "tier": "retro"
+        },
+        {
+          "label": "Menú",
+          "tier": "retro"
+        },
+        {
+          "label": "Tecla de colgar",
+          "tier": "retro"
+        },
+        {
+          "label": "Tecla de llamar",
+          "tier": "retro"
+        },
+        {
+          "label": "Joystick",
+          "tier": "retro"
+        },
+        {
+          "label": "Tetris",
+          "tier": "retro"
+        },
+        {
+          "label": "Bantumi",
+          "tier": "retro"
+        },
+        {
+          "label": "Pairs",
+          "tier": "retro"
+        },
+        {
+          "label": "Perfiles",
+          "tier": "retro"
+        },
+        {
+          "label": "Temporizador",
+          "tier": "retro"
+        },
+        {
+          "label": "Conversor de monedas",
+          "tier": "retro"
+        },
+        {
+          "label": "Notas",
+          "tier": "retro"
+        },
+        {
+          "label": "Recordatorios",
+          "tier": "retro"
+        },
+        {
+          "label": "Bluetooth",
+          "tier": "retro"
+        },
+        {
+          "label": "Cámara",
+          "tier": "retro"
+        },
+        {
+          "label": "Manos libres",
+          "tier": "retro"
+        },
+        {
+          "label": "Pegatinas",
+          "tier": "retro"
+        },
+        {
           "label": "WAP",
           "tier": "vintage"
         },
@@ -210,6 +538,46 @@
         },
         {
           "label": "Cordón para colgar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rapid Roll",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sudoku",
+          "tier": "vintage"
+        },
+        {
+          "label": "MMS",
+          "tier": "vintage"
+        },
+        {
+          "label": "Indicador de cobertura",
+          "tier": "vintage"
+        },
+        {
+          "label": "Llamada en espera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Desvío de llamadas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Batería de níquel",
+          "tier": "vintage"
+        },
+        {
+          "label": "Conector del cargador fino",
+          "tier": "vintage"
+        },
+        {
+          "label": "Funda de cuero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Clip para el cinturón",
           "tier": "vintage"
         },
         {
@@ -282,6 +650,82 @@
           "tier": "ayer"
         },
         {
+          "label": "Fuego",
+          "tier": "ayer"
+        },
+        {
+          "label": "Velas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fuegos artificiales",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lámpara",
+          "tier": "ayer"
+        },
+        {
+          "label": "Farola",
+          "tier": "ayer"
+        },
+        {
+          "label": "Neón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Luces de Navidad",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cristal",
+          "tier": "ayer"
+        },
+        {
+          "label": "Agua",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hielo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Nieve",
+          "tier": "ayer"
+        },
+        {
+          "label": "Anillo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Collar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pendientes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Medalla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Trofeo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Coche nuevo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Zapatos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Charco",
+          "tier": "ayer"
+        },
+        {
           "label": "Bola de discoteca",
           "tier": "retro"
         },
@@ -302,6 +746,162 @@
           "tier": "retro"
         },
         {
+          "label": "Brillantina",
+          "tier": "retro"
+        },
+        {
+          "label": "Laca de uñas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pintalabios",
+          "tier": "retro"
+        },
+        {
+          "label": "Brillo de labios",
+          "tier": "retro"
+        },
+        {
+          "label": "Gomina",
+          "tier": "retro"
+        },
+        {
+          "label": "Pelo",
+          "tier": "retro"
+        },
+        {
+          "label": "Perla",
+          "tier": "retro"
+        },
+        {
+          "label": "Esmeralda",
+          "tier": "retro"
+        },
+        {
+          "label": "Rubí",
+          "tier": "retro"
+        },
+        {
+          "label": "Zafiro",
+          "tier": "retro"
+        },
+        {
+          "label": "Cobre",
+          "tier": "retro"
+        },
+        {
+          "label": "Bronce",
+          "tier": "retro"
+        },
+        {
+          "label": "Acero",
+          "tier": "retro"
+        },
+        {
+          "label": "Metal",
+          "tier": "retro"
+        },
+        {
+          "label": "Cromo",
+          "tier": "retro"
+        },
+        {
+          "label": "Moneda",
+          "tier": "retro"
+        },
+        {
+          "label": "Tesoro",
+          "tier": "retro"
+        },
+        {
+          "label": "Corona",
+          "tier": "retro"
+        },
+        {
+          "label": "Espada",
+          "tier": "retro"
+        },
+        {
+          "label": "Escudo",
+          "tier": "retro"
+        },
+        {
+          "label": "Armadura",
+          "tier": "retro"
+        },
+        {
+          "label": "Mar",
+          "tier": "retro"
+        },
+        {
+          "label": "Lago",
+          "tier": "retro"
+        },
+        {
+          "label": "Rocío",
+          "tier": "retro"
+        },
+        {
+          "label": "Sudor",
+          "tier": "retro"
+        },
+        {
+          "label": "Lágrimas",
+          "tier": "retro"
+        },
+        {
+          "label": "Sonrisa",
+          "tier": "retro"
+        },
+        {
+          "label": "Estrella fugaz",
+          "tier": "retro"
+        },
+        {
+          "label": "Cometa",
+          "tier": "retro"
+        },
+        {
+          "label": "Meteorito",
+          "tier": "retro"
+        },
+        {
+          "label": "Satélite",
+          "tier": "retro"
+        },
+        {
+          "label": "Semáforo",
+          "tier": "retro"
+        },
+        {
+          "label": "Televisión",
+          "tier": "retro"
+        },
+        {
+          "label": "Led",
+          "tier": "retro"
+        },
+        {
+          "label": "Pulsera luminosa",
+          "tier": "retro"
+        },
+        {
+          "label": "Barra luminosa",
+          "tier": "retro"
+        },
+        {
+          "label": "Pegatinas fosforescentes",
+          "tier": "retro"
+        },
+        {
+          "label": "Reloj",
+          "tier": "retro"
+        },
+        {
+          "label": "Gafas de sol",
+          "tier": "retro"
+        },
+        {
           "label": "Nácar",
           "tier": "vintage"
         },
@@ -319,6 +919,78 @@
         },
         {
           "label": "Pan de oro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pirita",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cuarzo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Platino",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mercurio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tornasol",
+          "tier": "vintage"
+        },
+        {
+          "label": "Escamas de pez",
+          "tier": "vintage"
+        },
+        {
+          "label": "Medusa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plancton",
+          "tier": "vintage"
+        },
+        {
+          "label": "Aurora boreal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dientes blancos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Uñas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Suelo fregado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Abrillantador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cristalería",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lingote",
+          "tier": "vintage"
+        },
+        {
+          "label": "Árbol de Navidad",
           "tier": "vintage"
         },
         {

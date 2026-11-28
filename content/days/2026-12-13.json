@@ -64,6 +64,46 @@
           "tier": "ayer"
         },
         {
+          "label": "Aspirina",
+          "tier": "ayer"
+        },
+        {
+          "label": "Antibióticos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Crema hidratante",
+          "tier": "ayer"
+        },
+        {
+          "label": "Colirio",
+          "tier": "ayer"
+        },
+        {
+          "label": "Spray nasal",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vitaminas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cepillo de dientes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pasta de dientes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Toallitas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Compresas",
+          "tier": "ayer"
+        },
+        {
           "label": "Leche infantil",
           "tier": "retro"
         },
@@ -84,6 +124,122 @@
           "tier": "retro"
         },
         {
+          "label": "Frenadol",
+          "tier": "retro"
+        },
+        {
+          "label": "Protector labial",
+          "tier": "retro"
+        },
+        {
+          "label": "Suero fisiológico",
+          "tier": "retro"
+        },
+        {
+          "label": "Antipiojos",
+          "tier": "retro"
+        },
+        {
+          "label": "Hilo dental",
+          "tier": "retro"
+        },
+        {
+          "label": "Colutorio",
+          "tier": "retro"
+        },
+        {
+          "label": "Desodorante",
+          "tier": "retro"
+        },
+        {
+          "label": "Tampones",
+          "tier": "retro"
+        },
+        {
+          "label": "Esparadrapo",
+          "tier": "retro"
+        },
+        {
+          "label": "Betadine",
+          "tier": "retro"
+        },
+        {
+          "label": "Tensiómetro",
+          "tier": "retro"
+        },
+        {
+          "label": "Guantes",
+          "tier": "retro"
+        },
+        {
+          "label": "Test de antígenos",
+          "tier": "retro"
+        },
+        {
+          "label": "Anticonceptivos",
+          "tier": "retro"
+        },
+        {
+          "label": "Pomada",
+          "tier": "retro"
+        },
+        {
+          "label": "Valeriana",
+          "tier": "retro"
+        },
+        {
+          "label": "Laxantes",
+          "tier": "retro"
+        },
+        {
+          "label": "Almax",
+          "tier": "retro"
+        },
+        {
+          "label": "Omeprazol",
+          "tier": "retro"
+        },
+        {
+          "label": "Jeringuillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Inhalador",
+          "tier": "retro"
+        },
+        {
+          "label": "Gafas de lectura",
+          "tier": "retro"
+        },
+        {
+          "label": "Líquido de lentillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Tapones para los oídos",
+          "tier": "retro"
+        },
+        {
+          "label": "Repelente de mosquitos",
+          "tier": "retro"
+        },
+        {
+          "label": "Aloe vera",
+          "tier": "retro"
+        },
+        {
+          "label": "Champú",
+          "tier": "retro"
+        },
+        {
+          "label": "Biodramina",
+          "tier": "retro"
+        },
+        {
+          "label": "Nolotil",
+          "tier": "retro"
+        },
+        {
           "label": "Mercromina",
           "tier": "vintage"
         },
@@ -101,6 +257,98 @@
         },
         {
           "label": "Sales de baño",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lendrera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lubricante",
+          "tier": "vintage"
+        },
+        {
+          "label": "Papilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Somníferos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Melatonina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tila",
+          "tier": "vintage"
+        },
+        {
+          "label": "Manzanilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sal de frutas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bicarbonato",
+          "tier": "vintage"
+        },
+        {
+          "label": "Insulina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Glucómetro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muletas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Plantillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Medias de compresión",
+          "tier": "vintage"
+        },
+        {
+          "label": "Faja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rodillera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tobillera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muñequera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Collarín",
+          "tier": "vintage"
+        },
+        {
+          "label": "Antihistamínicos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Corticoides",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vacunas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Juanolas",
           "tier": "vintage"
         },
         {
@@ -173,6 +421,50 @@
           "tier": "ayer"
         },
         {
+          "label": "El imperio contraataca",
+          "tier": "ayer"
+        },
+        {
+          "label": "Depredador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rambo",
+          "tier": "ayer"
+        },
+        {
+          "label": "El resplandor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Blade Runner",
+          "tier": "ayer"
+        },
+        {
+          "label": "Scarface",
+          "tier": "ayer"
+        },
+        {
+          "label": "Aterriza como puedas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Loca academia de policía",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pesadilla en Elm Street",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jungla de cristal",
+          "tier": "ayer"
+        },
+        {
+          "label": "La sirenita",
+          "tier": "ayer"
+        },
+        {
           "label": "Bitelchús",
           "tier": "retro"
         },
@@ -193,6 +485,118 @@
           "tier": "retro"
         },
         {
+          "label": "El retorno del Jedi",
+          "tier": "retro"
+        },
+        {
+          "label": "Aliens",
+          "tier": "retro"
+        },
+        {
+          "label": "Rain Man",
+          "tier": "retro"
+        },
+        {
+          "label": "La princesa prometida",
+          "tier": "retro"
+        },
+        {
+          "label": "Quién engañó a Roger Rabbit",
+          "tier": "retro"
+        },
+        {
+          "label": "Cuenta conmigo",
+          "tier": "retro"
+        },
+        {
+          "label": "Poltergeist",
+          "tier": "retro"
+        },
+        {
+          "label": "Viernes 13",
+          "tier": "retro"
+        },
+        {
+          "label": "Platoon",
+          "tier": "retro"
+        },
+        {
+          "label": "La chaqueta metálica",
+          "tier": "retro"
+        },
+        {
+          "label": "La mosca",
+          "tier": "retro"
+        },
+        {
+          "label": "Amadeus",
+          "tier": "retro"
+        },
+        {
+          "label": "Memorias de África",
+          "tier": "retro"
+        },
+        {
+          "label": "Gandhi",
+          "tier": "retro"
+        },
+        {
+          "label": "Fama",
+          "tier": "retro"
+        },
+        {
+          "label": "Flashdance",
+          "tier": "retro"
+        },
+        {
+          "label": "Oficial y caballero",
+          "tier": "retro"
+        },
+        {
+          "label": "Atracción fatal",
+          "tier": "retro"
+        },
+        {
+          "label": "Wall Street",
+          "tier": "retro"
+        },
+        {
+          "label": "Los intocables",
+          "tier": "retro"
+        },
+        {
+          "label": "Cariño he encogido a los niños",
+          "tier": "retro"
+        },
+        {
+          "label": "Muñeco diabólico",
+          "tier": "retro"
+        },
+        {
+          "label": "Superdetective en Hollywood",
+          "tier": "retro"
+        },
+        {
+          "label": "Mujeres al borde de un ataque de nervios",
+          "tier": "retro"
+        },
+        {
+          "label": "Los santos inocentes",
+          "tier": "retro"
+        },
+        {
+          "label": "La vaquilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Fievel y el nuevo mundo",
+          "tier": "retro"
+        },
+        {
+          "label": "En busca del valle encantado",
+          "tier": "retro"
+        },
+        {
           "label": "Laberinto",
           "tier": "vintage"
         },
@@ -210,6 +614,90 @@
         },
         {
           "label": "Tron",
+          "tier": "vintage"
+        },
+        {
+          "label": "Todo en un día",
+          "tier": "vintage"
+        },
+        {
+          "label": "Akira",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mi vecino Totoro",
+          "tier": "vintage"
+        },
+        {
+          "label": "El último emperador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tootsie",
+          "tier": "vintage"
+        },
+        {
+          "label": "Esta casa es una ruina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jóvenes ocultos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Noche de miedo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Un hombre lobo americano en Londres",
+          "tier": "vintage"
+        },
+        {
+          "label": "La cosa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hellraiser",
+          "tier": "vintage"
+        },
+        {
+          "label": "Contacto sangriento",
+          "tier": "vintage"
+        },
+        {
+          "label": "La colmena",
+          "tier": "vintage"
+        },
+        {
+          "label": "El sur",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bajarse al moro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Qué he hecho yo para merecer esto",
+          "tier": "vintage"
+        },
+        {
+          "label": "El Lute",
+          "tier": "vintage"
+        },
+        {
+          "label": "Annie",
+          "tier": "vintage"
+        },
+        {
+          "label": "Oliver y su pandilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Basil el ratón superdetective",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tod y Toby",
           "tier": "vintage"
         },
         {
@@ -282,6 +770,18 @@
           "tier": "ayer"
         },
         {
+          "label": "Tormenta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Globos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fuegos artificiales",
+          "tier": "ayer"
+        },
+        {
           "label": "Constelaciones",
           "tier": "retro"
         },
@@ -302,6 +802,70 @@
           "tier": "retro"
         },
         {
+          "label": "Cohetes",
+          "tier": "retro"
+        },
+        {
+          "label": "Nieve",
+          "tier": "retro"
+        },
+        {
+          "label": "Granizo",
+          "tier": "retro"
+        },
+        {
+          "label": "Niebla",
+          "tier": "retro"
+        },
+        {
+          "label": "Humo",
+          "tier": "retro"
+        },
+        {
+          "label": "Paracaidistas",
+          "tier": "retro"
+        },
+        {
+          "label": "Parapente",
+          "tier": "retro"
+        },
+        {
+          "label": "Murciélagos",
+          "tier": "retro"
+        },
+        {
+          "label": "Contaminación",
+          "tier": "retro"
+        },
+        {
+          "label": "Estela",
+          "tier": "retro"
+        },
+        {
+          "label": "Venus",
+          "tier": "retro"
+        },
+        {
+          "label": "Marte",
+          "tier": "retro"
+        },
+        {
+          "label": "Estrella Polar",
+          "tier": "retro"
+        },
+        {
+          "label": "Osa Mayor",
+          "tier": "retro"
+        },
+        {
+          "label": "Galaxias",
+          "tier": "retro"
+        },
+        {
+          "label": "Lluvia de estrellas",
+          "tier": "retro"
+        },
+        {
           "label": "Vía Láctea",
           "tier": "vintage"
         },
@@ -319,6 +883,62 @@
         },
         {
           "label": "Ovni",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ala delta",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bengalas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Júpiter",
+          "tier": "vintage"
+        },
+        {
+          "label": "Saturno",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lucero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Asteroides",
+          "tier": "vintage"
+        },
+        {
+          "label": "Halo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Atmósfera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Capa de ozono",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estación espacial",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hubble",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cúmulos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cirros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bandada",
           "tier": "vintage"
         },
         {

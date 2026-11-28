@@ -64,6 +64,122 @@
           "tier": "ayer"
         },
         {
+          "label": "Camisetas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pijamas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jerséis",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pañuelos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Medias",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bragas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calzoncillos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sujetadores",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cuchillos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cucharas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tenedores",
+          "tier": "ayer"
+        },
+        {
+          "label": "Servilletas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Manteles",
+          "tier": "ayer"
+        },
+        {
+          "label": "Paños de cocina",
+          "tier": "ayer"
+        },
+        {
+          "label": "Documentos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cartas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sobres",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sellos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lápices",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rotuladores",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gomas de borrar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cuadernos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Agenda",
+          "tier": "ayer"
+        },
+        {
+          "label": "Medicinas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tiritas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gafas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mandos a distancia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cables",
+          "tier": "ayer"
+        },
+        {
+          "label": "Auriculares",
+          "tier": "ayer"
+        },
+        {
           "label": "Destornillador",
           "tier": "retro"
         },
@@ -84,6 +200,178 @@
           "tier": "retro"
         },
         {
+          "label": "Mechero",
+          "tier": "retro"
+        },
+        {
+          "label": "Clips",
+          "tier": "retro"
+        },
+        {
+          "label": "Grapas",
+          "tier": "retro"
+        },
+        {
+          "label": "Chinchetas",
+          "tier": "retro"
+        },
+        {
+          "label": "Celo",
+          "tier": "retro"
+        },
+        {
+          "label": "Pegamento",
+          "tier": "retro"
+        },
+        {
+          "label": "Martillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Clavos",
+          "tier": "retro"
+        },
+        {
+          "label": "Tornillos",
+          "tier": "retro"
+        },
+        {
+          "label": "Metro",
+          "tier": "retro"
+        },
+        {
+          "label": "Bombillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Abrelatas",
+          "tier": "retro"
+        },
+        {
+          "label": "Sacacorchos",
+          "tier": "retro"
+        },
+        {
+          "label": "Abrebotellas",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolsas de plástico",
+          "tier": "retro"
+        },
+        {
+          "label": "Papel de aluminio",
+          "tier": "retro"
+        },
+        {
+          "label": "Papel film",
+          "tier": "retro"
+        },
+        {
+          "label": "Folletos",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarjetas de visita",
+          "tier": "retro"
+        },
+        {
+          "label": "Contratos",
+          "tier": "retro"
+        },
+        {
+          "label": "Escrituras",
+          "tier": "retro"
+        },
+        {
+          "label": "Libro de familia",
+          "tier": "retro"
+        },
+        {
+          "label": "Cartilla de vacunación",
+          "tier": "retro"
+        },
+        {
+          "label": "Joyas",
+          "tier": "retro"
+        },
+        {
+          "label": "Relojes",
+          "tier": "retro"
+        },
+        {
+          "label": "Pulseras",
+          "tier": "retro"
+        },
+        {
+          "label": "Pendientes",
+          "tier": "retro"
+        },
+        {
+          "label": "Collares",
+          "tier": "retro"
+        },
+        {
+          "label": "Monedas",
+          "tier": "retro"
+        },
+        {
+          "label": "Dinero",
+          "tier": "retro"
+        },
+        {
+          "label": "Hilo",
+          "tier": "retro"
+        },
+        {
+          "label": "Agujas",
+          "tier": "retro"
+        },
+        {
+          "label": "Costurero",
+          "tier": "retro"
+        },
+        {
+          "label": "Botones",
+          "tier": "retro"
+        },
+        {
+          "label": "Imperdibles",
+          "tier": "retro"
+        },
+        {
+          "label": "Pinzas",
+          "tier": "retro"
+        },
+        {
+          "label": "Corbatas",
+          "tier": "retro"
+        },
+        {
+          "label": "Cinturones",
+          "tier": "retro"
+        },
+        {
+          "label": "Guantes",
+          "tier": "retro"
+        },
+        {
+          "label": "Bufandas",
+          "tier": "retro"
+        },
+        {
+          "label": "Gorros",
+          "tier": "retro"
+        },
+        {
+          "label": "Termómetro",
+          "tier": "retro"
+        },
+        {
+          "label": "Mascarillas",
+          "tier": "retro"
+        },
+        {
           "label": "Cartas de amor",
           "tier": "vintage"
         },
@@ -101,6 +389,122 @@
         },
         {
           "label": "Botones sueltos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diario",
+          "tier": "vintage"
+        },
+        {
+          "label": "Postales",
+          "tier": "vintage"
+        },
+        {
+          "label": "Billetes de tren antiguos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Entradas de conciertos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tickets",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dibujos de los niños",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dientes de leche",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pulseras de hospital",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chupetes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mechones de pelo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rosario",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estampitas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Medallas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Anillo de compromiso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Herramientas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Llave Allen",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cinta métrica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carta a los Reyes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Libreta de ahorros",
+          "tier": "vintage"
+        },
+        {
+          "label": "Talonario",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cupones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cartas de la baraja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dados",
+          "tier": "vintage"
+        },
+        {
+          "label": "Canicas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cromos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Disquetes",
+          "tier": "vintage"
+        },
+        {
+          "label": "CD",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cintas de casete",
+          "tier": "vintage"
+        },
+        {
+          "label": "Móviles viejos",
           "tier": "vintage"
         },
         {
@@ -173,6 +577,66 @@
           "tier": "ayer"
         },
         {
+          "label": "Monedas de 25 pesetas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Duros",
+          "tier": "ayer"
+        },
+        {
+          "label": "Joystick",
+          "tier": "ayer"
+        },
+        {
+          "label": "Botones",
+          "tier": "ayer"
+        },
+        {
+          "label": "Marcianitos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Máquina de baile",
+          "tier": "ayer"
+        },
+        {
+          "label": "Coches de carreras",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pistolas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Grúa de peluches",
+          "tier": "ayer"
+        },
+        {
+          "label": "Máquina de boxeo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dardos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ping pong",
+          "tier": "ayer"
+        },
+        {
+          "label": "Super Mario Bros",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bolos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cabinas de fotos",
+          "tier": "ayer"
+        },
+        {
           "label": "Arkanoid",
           "tier": "retro"
         },
@@ -193,6 +657,142 @@
           "tier": "retro"
         },
         {
+          "label": "Daytona USA",
+          "tier": "retro"
+        },
+        {
+          "label": "Time Crisis",
+          "tier": "retro"
+        },
+        {
+          "label": "House of the Dead",
+          "tier": "retro"
+        },
+        {
+          "label": "Point Blank",
+          "tier": "retro"
+        },
+        {
+          "label": "Sega Rally",
+          "tier": "retro"
+        },
+        {
+          "label": "Virtua Fighter",
+          "tier": "retro"
+        },
+        {
+          "label": "King of Fighters",
+          "tier": "retro"
+        },
+        {
+          "label": "Samurai Shodown",
+          "tier": "retro"
+        },
+        {
+          "label": "Puzzle Bobble",
+          "tier": "retro"
+        },
+        {
+          "label": "Bomberman",
+          "tier": "retro"
+        },
+        {
+          "label": "Puyo Puyo",
+          "tier": "retro"
+        },
+        {
+          "label": "Snow Bros",
+          "tier": "retro"
+        },
+        {
+          "label": "Golden Tee",
+          "tier": "retro"
+        },
+        {
+          "label": "Tortugas Ninja",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Simpson",
+          "tier": "retro"
+        },
+        {
+          "label": "X-Men",
+          "tier": "retro"
+        },
+        {
+          "label": "Cadillacs and Dinosaurs",
+          "tier": "retro"
+        },
+        {
+          "label": "1942",
+          "tier": "retro"
+        },
+        {
+          "label": "Commando",
+          "tier": "retro"
+        },
+        {
+          "label": "Ghouls'n Ghosts",
+          "tier": "retro"
+        },
+        {
+          "label": "Contra",
+          "tier": "retro"
+        },
+        {
+          "label": "Gauntlet",
+          "tier": "retro"
+        },
+        {
+          "label": "Rampage",
+          "tier": "retro"
+        },
+        {
+          "label": "Paperboy",
+          "tier": "retro"
+        },
+        {
+          "label": "Track & Field",
+          "tier": "retro"
+        },
+        {
+          "label": "Dance Dance Revolution",
+          "tier": "retro"
+        },
+        {
+          "label": "Pump It Up",
+          "tier": "retro"
+        },
+        {
+          "label": "Encargado",
+          "tier": "retro"
+        },
+        {
+          "label": "Humo de tabaco",
+          "tier": "retro"
+        },
+        {
+          "label": "Chicles en la máquina",
+          "tier": "retro"
+        },
+        {
+          "label": "Insert coin",
+          "tier": "retro"
+        },
+        {
+          "label": "Game Over",
+          "tier": "retro"
+        },
+        {
+          "label": "Iniciales",
+          "tier": "retro"
+        },
+        {
+          "label": "Continuar",
+          "tier": "retro"
+        },
+        {
           "label": "Asteroids",
           "tier": "vintage"
         },
@@ -210,6 +810,118 @@
         },
         {
           "label": "Golden Axe",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pong",
+          "tier": "vintage"
+        },
+        {
+          "label": "Centipede",
+          "tier": "vintage"
+        },
+        {
+          "label": "Defender",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dig Dug",
+          "tier": "vintage"
+        },
+        {
+          "label": "Moon Patrol",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tempest",
+          "tier": "vintage"
+        },
+        {
+          "label": "Robotron",
+          "tier": "vintage"
+        },
+        {
+          "label": "Xevious",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gyruss",
+          "tier": "vintage"
+        },
+        {
+          "label": "Phoenix",
+          "tier": "vintage"
+        },
+        {
+          "label": "Galaxian",
+          "tier": "vintage"
+        },
+        {
+          "label": "Burger Time",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tron",
+          "tier": "vintage"
+        },
+        {
+          "label": "Battlezone",
+          "tier": "vintage"
+        },
+        {
+          "label": "Elevator Action",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kung-Fu Master",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rygar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Shinobi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Altered Beast",
+          "tier": "vintage"
+        },
+        {
+          "label": "Wonder Boy",
+          "tier": "vintage"
+        },
+        {
+          "label": "Toki",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bomb Jack",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pang",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tumble Pop",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mercs",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sunset Riders",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dungeons & Dragons",
+          "tier": "vintage"
+        },
+        {
+          "label": "Neo Geo",
           "tier": "vintage"
         },
         {
@@ -282,6 +994,90 @@
           "tier": "ayer"
         },
         {
+          "label": "Pimientos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cebollas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ajos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Zanahorias",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calabacines",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pepinos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Berenjenas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Judías",
+          "tier": "ayer"
+        },
+        {
+          "label": "Guisantes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Maíz",
+          "tier": "ayer"
+        },
+        {
+          "label": "Perejil",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hierbabuena",
+          "tier": "ayer"
+        },
+        {
+          "label": "Naranjo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Manzano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pino",
+          "tier": "ayer"
+        },
+        {
+          "label": "Palmera",
+          "tier": "ayer"
+        },
+        {
+          "label": "Geranios",
+          "tier": "ayer"
+        },
+        {
+          "label": "Margaritas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tulipanes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Huerto",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jardín",
+          "tier": "ayer"
+        },
+        {
           "label": "Bambú",
           "tier": "retro"
         },
@@ -302,6 +1098,170 @@
           "tier": "retro"
         },
         {
+          "label": "Lavanda",
+          "tier": "retro"
+        },
+        {
+          "label": "Tomillo",
+          "tier": "retro"
+        },
+        {
+          "label": "Orégano",
+          "tier": "retro"
+        },
+        {
+          "label": "Cilantro",
+          "tier": "retro"
+        },
+        {
+          "label": "Rúcula",
+          "tier": "retro"
+        },
+        {
+          "label": "Espinacas",
+          "tier": "retro"
+        },
+        {
+          "label": "Acelgas",
+          "tier": "retro"
+        },
+        {
+          "label": "Brócoli",
+          "tier": "retro"
+        },
+        {
+          "label": "Coliflor",
+          "tier": "retro"
+        },
+        {
+          "label": "Puerros",
+          "tier": "retro"
+        },
+        {
+          "label": "Calabazas",
+          "tier": "retro"
+        },
+        {
+          "label": "Melones",
+          "tier": "retro"
+        },
+        {
+          "label": "Sandías",
+          "tier": "retro"
+        },
+        {
+          "label": "Frambuesas",
+          "tier": "retro"
+        },
+        {
+          "label": "Aloe vera",
+          "tier": "retro"
+        },
+        {
+          "label": "Suculentas",
+          "tier": "retro"
+        },
+        {
+          "label": "Orquídeas",
+          "tier": "retro"
+        },
+        {
+          "label": "Claveles",
+          "tier": "retro"
+        },
+        {
+          "label": "Petunias",
+          "tier": "retro"
+        },
+        {
+          "label": "Hortensias",
+          "tier": "retro"
+        },
+        {
+          "label": "Jazmín",
+          "tier": "retro"
+        },
+        {
+          "label": "Buganvilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Lirios",
+          "tier": "retro"
+        },
+        {
+          "label": "Almendro",
+          "tier": "retro"
+        },
+        {
+          "label": "Cerezo",
+          "tier": "retro"
+        },
+        {
+          "label": "Higuera",
+          "tier": "retro"
+        },
+        {
+          "label": "Peral",
+          "tier": "retro"
+        },
+        {
+          "label": "Melocotonero",
+          "tier": "retro"
+        },
+        {
+          "label": "Encina",
+          "tier": "retro"
+        },
+        {
+          "label": "Roble",
+          "tier": "retro"
+        },
+        {
+          "label": "Castaño",
+          "tier": "retro"
+        },
+        {
+          "label": "Ciprés",
+          "tier": "retro"
+        },
+        {
+          "label": "Abeto",
+          "tier": "retro"
+        },
+        {
+          "label": "Sauce",
+          "tier": "retro"
+        },
+        {
+          "label": "Chopo",
+          "tier": "retro"
+        },
+        {
+          "label": "Trigo",
+          "tier": "retro"
+        },
+        {
+          "label": "Arroz",
+          "tier": "retro"
+        },
+        {
+          "label": "Algodón",
+          "tier": "retro"
+        },
+        {
+          "label": "Plantas de interior",
+          "tier": "retro"
+        },
+        {
+          "label": "Potos",
+          "tier": "retro"
+        },
+        {
+          "label": "Ficus",
+          "tier": "retro"
+        },
+        {
           "label": "Esqueje",
           "tier": "vintage"
         },
@@ -319,6 +1279,102 @@
         },
         {
           "label": "Plantón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kiwi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Aguacate",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mango",
+          "tier": "vintage"
+        },
+        {
+          "label": "Papaya",
+          "tier": "vintage"
+        },
+        {
+          "label": "Café",
+          "tier": "vintage"
+        },
+        {
+          "label": "Té",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cacao",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tabaco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lúpulo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cebada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Colza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lino",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caña de azúcar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Remolacha",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alcachofas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Espárragos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Setas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Champiñones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Jacaranda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Magnolio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Baobab",
+          "tier": "vintage"
+        },
+        {
+          "label": "Secuoya",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bandera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Novio",
           "tier": "vintage"
         },
         {

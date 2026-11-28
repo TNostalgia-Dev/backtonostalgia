@@ -40,6 +40,26 @@
           "tier": "siempre"
         },
         {
+          "label": "Vaso",
+          "tier": "siempre"
+        },
+        {
+          "label": "Plato",
+          "tier": "siempre"
+        },
+        {
+          "label": "Mesa",
+          "tier": "siempre"
+        },
+        {
+          "label": "Taza",
+          "tier": "siempre"
+        },
+        {
+          "label": "Grifo",
+          "tier": "siempre"
+        },
+        {
           "label": "Tostadora",
           "tier": "ayer"
         },
@@ -64,6 +84,86 @@
           "tier": "ayer"
         },
         {
+          "label": "Silla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Armario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vitrocerámica",
+          "tier": "ayer"
+        },
+        {
+          "label": "Campana extractora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cazo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cazuela",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cucharón",
+          "tier": "ayer"
+        },
+        {
+          "label": "Servilleta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cubo de basura",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lavadora",
+          "tier": "ayer"
+        },
+        {
+          "label": "Trapo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Estropajo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Jarra",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bol",
+          "tier": "ayer"
+        },
+        {
+          "label": "Papel de cocina",
+          "tier": "ayer"
+        },
+        {
+          "label": "Abrelatas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sacacorchos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Salero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Aceite",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sal",
+          "tier": "ayer"
+        },
+        {
           "label": "Rallador",
           "tier": "retro"
         },
@@ -84,6 +184,130 @@
           "tier": "retro"
         },
         {
+          "label": "Espumadera",
+          "tier": "retro"
+        },
+        {
+          "label": "Pinzas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pelador",
+          "tier": "retro"
+        },
+        {
+          "label": "Abrebotellas",
+          "tier": "retro"
+        },
+        {
+          "label": "Hervidor",
+          "tier": "retro"
+        },
+        {
+          "label": "Freidora",
+          "tier": "retro"
+        },
+        {
+          "label": "Thermomix",
+          "tier": "retro"
+        },
+        {
+          "label": "Bandeja de horno",
+          "tier": "retro"
+        },
+        {
+          "label": "Molde",
+          "tier": "retro"
+        },
+        {
+          "label": "Báscula",
+          "tier": "retro"
+        },
+        {
+          "label": "Temporizador",
+          "tier": "retro"
+        },
+        {
+          "label": "Imán de nevera",
+          "tier": "retro"
+        },
+        {
+          "label": "Mantel",
+          "tier": "retro"
+        },
+        {
+          "label": "Aceitera",
+          "tier": "retro"
+        },
+        {
+          "label": "Vinagrera",
+          "tier": "retro"
+        },
+        {
+          "label": "Azucarero",
+          "tier": "retro"
+        },
+        {
+          "label": "Panera",
+          "tier": "retro"
+        },
+        {
+          "label": "Frutero",
+          "tier": "retro"
+        },
+        {
+          "label": "Servilletero",
+          "tier": "retro"
+        },
+        {
+          "label": "Encimera",
+          "tier": "retro"
+        },
+        {
+          "label": "Azulejos",
+          "tier": "retro"
+        },
+        {
+          "label": "Despensa",
+          "tier": "retro"
+        },
+        {
+          "label": "Jamonero",
+          "tier": "retro"
+        },
+        {
+          "label": "Congelador",
+          "tier": "retro"
+        },
+        {
+          "label": "Fiambrera",
+          "tier": "retro"
+        },
+        {
+          "label": "Táper",
+          "tier": "retro"
+        },
+        {
+          "label": "Papel de aluminio",
+          "tier": "retro"
+        },
+        {
+          "label": "Papel film",
+          "tier": "retro"
+        },
+        {
+          "label": "Espátula",
+          "tier": "retro"
+        },
+        {
+          "label": "Plancha",
+          "tier": "retro"
+        },
+        {
+          "label": "Parrilla",
+          "tier": "retro"
+        },
+        {
           "label": "Mortero",
           "tier": "vintage"
         },
@@ -101,6 +325,102 @@
         },
         {
           "label": "Olla exprés",
+          "tier": "vintage"
+        },
+        {
+          "label": "Molinillo de café",
+          "tier": "vintage"
+        },
+        {
+          "label": "Picadora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Yogurtera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sifón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fresquera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alacena",
+          "tier": "vintage"
+        },
+        {
+          "label": "Barreño",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hule",
+          "tier": "vintage"
+        },
+        {
+          "label": "Puchero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Wok",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mandolina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tamiz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Manga pastelera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Varillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chaira",
+          "tier": "vintage"
+        },
+        {
+          "label": "Porrón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Quesera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mantequera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Huevera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Salvamanteles",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cascanueces",
+          "tier": "vintage"
+        },
+        {
+          "label": "Prensaajos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gofrera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sandwichera",
           "tier": "vintage"
         },
         {
@@ -173,6 +493,38 @@
           "tier": "ayer"
         },
         {
+          "label": "Melrose Place",
+          "tier": "ayer"
+        },
+        {
+          "label": "Salvados por la campana",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sabrina",
+          "tier": "ayer"
+        },
+        {
+          "label": "Buffy cazavampiros",
+          "tier": "ayer"
+        },
+        {
+          "label": "Embrujadas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cosas de casa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Walker Texas Ranger",
+          "tier": "ayer"
+        },
+        {
+          "label": "Sexo en Nueva York",
+          "tier": "ayer"
+        },
+        {
           "label": "Quién da la vez",
           "tier": "retro"
         },
@@ -193,6 +545,78 @@
           "tier": "retro"
         },
         {
+          "label": "Xena",
+          "tier": "retro"
+        },
+        {
+          "label": "Dawson crece",
+          "tier": "retro"
+        },
+        {
+          "label": "Ally McBeal",
+          "tier": "retro"
+        },
+        {
+          "label": "Frasier",
+          "tier": "retro"
+        },
+        {
+          "label": "Matrimonio con hijos",
+          "tier": "retro"
+        },
+        {
+          "label": "Padres forzosos",
+          "tier": "retro"
+        },
+        {
+          "label": "El comisario",
+          "tier": "retro"
+        },
+        {
+          "label": "Manos a la obra",
+          "tier": "retro"
+        },
+        {
+          "label": "La casa de los líos",
+          "tier": "retro"
+        },
+        {
+          "label": "Doctor en Alaska",
+          "tier": "retro"
+        },
+        {
+          "label": "Twin Peaks",
+          "tier": "retro"
+        },
+        {
+          "label": "South Park",
+          "tier": "retro"
+        },
+        {
+          "label": "Se ha escrito un crimen",
+          "tier": "retro"
+        },
+        {
+          "label": "Doctora Quinn",
+          "tier": "retro"
+        },
+        {
+          "label": "Lois y Clark",
+          "tier": "retro"
+        },
+        {
+          "label": "Los Soprano",
+          "tier": "retro"
+        },
+        {
+          "label": "Los problemas crecen",
+          "tier": "retro"
+        },
+        {
+          "label": "Hércules",
+          "tier": "retro"
+        },
+        {
           "label": "Lleno por favor",
           "tier": "vintage"
         },
@@ -210,6 +634,66 @@
         },
         {
           "label": "Este es mi barrio",
+          "tier": "vintage"
+        },
+        {
+          "label": "Querido maestro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Makinavaja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mediterráneo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Nada es para siempre",
+          "tier": "vintage"
+        },
+        {
+          "label": "Más que amigos",
+          "tier": "vintage"
+        },
+        {
+          "label": "El súper",
+          "tier": "vintage"
+        },
+        {
+          "label": "Calle nueva",
+          "tier": "vintage"
+        },
+        {
+          "label": "Petra Delicado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ellas son así",
+          "tier": "vintage"
+        },
+        {
+          "label": "Babylon 5",
+          "tier": "vintage"
+        },
+        {
+          "label": "Futurama",
+          "tier": "vintage"
+        },
+        {
+          "label": "Padre de familia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Paso a paso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Blossom",
+          "tier": "vintage"
+        },
+        {
+          "label": "Loco por ti",
           "tier": "vintage"
         },
         {
@@ -282,6 +766,22 @@
           "tier": "ayer"
         },
         {
+          "label": "Yegua",
+          "tier": "ayer"
+        },
+        {
+          "label": "Potro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Buey",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cabrito",
+          "tier": "ayer"
+        },
+        {
           "label": "Oca",
           "tier": "retro"
         },
@@ -302,6 +802,62 @@
           "tier": "retro"
         },
         {
+          "label": "Lechón",
+          "tier": "retro"
+        },
+        {
+          "label": "Poni",
+          "tier": "retro"
+        },
+        {
+          "label": "Abeja",
+          "tier": "retro"
+        },
+        {
+          "label": "Gusano",
+          "tier": "retro"
+        },
+        {
+          "label": "Mosca",
+          "tier": "retro"
+        },
+        {
+          "label": "Rata",
+          "tier": "retro"
+        },
+        {
+          "label": "Golondrina",
+          "tier": "retro"
+        },
+        {
+          "label": "Ganso",
+          "tier": "retro"
+        },
+        {
+          "label": "Paloma",
+          "tier": "retro"
+        },
+        {
+          "label": "Pavo real",
+          "tier": "retro"
+        },
+        {
+          "label": "Gorrión",
+          "tier": "retro"
+        },
+        {
+          "label": "Hormiga",
+          "tier": "retro"
+        },
+        {
+          "label": "Lagartija",
+          "tier": "retro"
+        },
+        {
+          "label": "Araña",
+          "tier": "retro"
+        },
+        {
           "label": "Codorniz",
           "tier": "vintage"
         },
@@ -319,6 +875,66 @@
         },
         {
           "label": "Avestruz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Asno",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carnero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Borrego",
+          "tier": "vintage"
+        },
+        {
+          "label": "Becerro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Novillo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vaquilla",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lombriz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caracol",
+          "tier": "vintage"
+        },
+        {
+          "label": "Lechuza",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cigüeña",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Perdiz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tórtola",
+          "tier": "vintage"
+        },
+        {
+          "label": "Urraca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ánade",
           "tier": "vintage"
         },
         {

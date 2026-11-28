@@ -1,7 +1,9 @@
 // pnpm content:check — valida content/days/*.json y falla si algo no cumple.
-import { formatIssue, loadContent } from './load.ts';
+import { formatIssue, loadContent, printWarnings } from './load.ts';
 
-const { issues, days } = await loadContent();
+const { issues, warnings, days } = await loadContent();
+
+printWarnings(warnings);
 
 if (issues.length > 0) {
   console.error(`Contenido no válido (${String(issues.length)} problemas):`);

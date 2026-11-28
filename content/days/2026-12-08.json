@@ -64,6 +64,22 @@
           "tier": "ayer"
         },
         {
+          "label": "Cebra",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hiena",
+          "tier": "ayer"
+        },
+        {
+          "label": "Guepardo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Rana",
+          "tier": "ayer"
+        },
+        {
           "label": "Chimpancé",
           "tier": "retro"
         },
@@ -84,6 +100,94 @@
           "tier": "retro"
         },
         {
+          "label": "Puma",
+          "tier": "retro"
+        },
+        {
+          "label": "Araña",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarántula",
+          "tier": "retro"
+        },
+        {
+          "label": "Mariposa",
+          "tier": "retro"
+        },
+        {
+          "label": "Murciélago",
+          "tier": "retro"
+        },
+        {
+          "label": "Iguana",
+          "tier": "retro"
+        },
+        {
+          "label": "Camaleón",
+          "tier": "retro"
+        },
+        {
+          "label": "Caimán",
+          "tier": "retro"
+        },
+        {
+          "label": "Piraña",
+          "tier": "retro"
+        },
+        {
+          "label": "Pitón",
+          "tier": "retro"
+        },
+        {
+          "label": "Cobra",
+          "tier": "retro"
+        },
+        {
+          "label": "Lémur",
+          "tier": "retro"
+        },
+        {
+          "label": "Antílope",
+          "tier": "retro"
+        },
+        {
+          "label": "Gacela",
+          "tier": "retro"
+        },
+        {
+          "label": "Ñu",
+          "tier": "retro"
+        },
+        {
+          "label": "Búfalo",
+          "tier": "retro"
+        },
+        {
+          "label": "Avestruz",
+          "tier": "retro"
+        },
+        {
+          "label": "Mosquito",
+          "tier": "retro"
+        },
+        {
+          "label": "Colibrí",
+          "tier": "retro"
+        },
+        {
+          "label": "Cacatúa",
+          "tier": "retro"
+        },
+        {
+          "label": "Oso hormiguero",
+          "tier": "retro"
+        },
+        {
+          "label": "Armadillo",
+          "tier": "retro"
+        },
+        {
           "label": "Perezoso",
           "tier": "vintage"
         },
@@ -101,6 +205,74 @@
         },
         {
           "label": "Guacamayo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mamba",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mandril",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gibón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tití",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mono araña",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mono aullador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bonobo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Macaco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Facóquero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Suricato",
+          "tier": "vintage"
+        },
+        {
+          "label": "Quetzal",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ave del paraíso",
+          "tier": "vintage"
+        },
+        {
+          "label": "Águila arpía",
+          "tier": "vintage"
+        },
+        {
+          "label": "Coatí",
+          "tier": "vintage"
+        },
+        {
+          "label": "Kinkajú",
+          "tier": "vintage"
+        },
+        {
+          "label": "Dragón de Komodo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Sapo",
           "tier": "vintage"
         },
         {
@@ -173,6 +345,66 @@
           "tier": "ayer"
         },
         {
+          "label": "Enciclopedia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Diccionario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Game Boy",
+          "tier": "ayer"
+        },
+        {
+          "label": "Casete",
+          "tier": "ayer"
+        },
+        {
+          "label": "VHS",
+          "tier": "ayer"
+        },
+        {
+          "label": "Videoclub",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cámara de vídeo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Libreta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Postales",
+          "tier": "ayer"
+        },
+        {
+          "label": "Calendario",
+          "tier": "ayer"
+        },
+        {
+          "label": "Periódico",
+          "tier": "ayer"
+        },
+        {
+          "label": "MP3",
+          "tier": "ayer"
+        },
+        {
+          "label": "iPod",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ordenador",
+          "tier": "ayer"
+        },
+        {
+          "label": "Messenger",
+          "tier": "ayer"
+        },
+        {
           "label": "Carrete de fotos",
           "tier": "retro"
         },
@@ -193,6 +425,74 @@
           "tier": "retro"
         },
         {
+          "label": "Atlas",
+          "tier": "retro"
+        },
+        {
+          "label": "Walkie-talkie",
+          "tier": "retro"
+        },
+        {
+          "label": "Tamagotchi",
+          "tier": "retro"
+        },
+        {
+          "label": "Radiocasete",
+          "tier": "retro"
+        },
+        {
+          "label": "Sellos",
+          "tier": "retro"
+        },
+        {
+          "label": "Buzón",
+          "tier": "retro"
+        },
+        {
+          "label": "Monedas",
+          "tier": "retro"
+        },
+        {
+          "label": "Páginas Amarillas",
+          "tier": "retro"
+        },
+        {
+          "label": "GPS",
+          "tier": "retro"
+        },
+        {
+          "label": "Cronómetro",
+          "tier": "retro"
+        },
+        {
+          "label": "Revistas",
+          "tier": "retro"
+        },
+        {
+          "label": "Álbum de fotos",
+          "tier": "retro"
+        },
+        {
+          "label": "Cámara desechable",
+          "tier": "retro"
+        },
+        {
+          "label": "Correo electrónico",
+          "tier": "retro"
+        },
+        {
+          "label": "Disquete",
+          "tier": "retro"
+        },
+        {
+          "label": "Locutorio",
+          "tier": "retro"
+        },
+        {
+          "label": "Lista de la compra",
+          "tier": "retro"
+        },
+        {
           "label": "Telegrama",
           "tier": "vintage"
         },
@@ -210,6 +510,42 @@
         },
         {
           "label": "Contestador automático",
+          "tier": "vintage"
+        },
+        {
+          "label": "Minidisc",
+          "tier": "vintage"
+        },
+        {
+          "label": "Brújula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Módem",
+          "tier": "vintage"
+        },
+        {
+          "label": "PDA",
+          "tier": "vintage"
+        },
+        {
+          "label": "Agenda electrónica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pósit",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cobro revertido",
+          "tier": "vintage"
+        },
+        {
+          "label": "Reloj calculadora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fotomatón",
           "tier": "vintage"
         },
         {
@@ -282,6 +618,26 @@
           "tier": "ayer"
         },
         {
+          "label": "Niños",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pájaros",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bicicletas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Lago",
+          "tier": "ayer"
+        },
+        {
+          "label": "Hojas",
+          "tier": "ayer"
+        },
+        {
           "label": "Patos",
           "tier": "retro"
         },
@@ -302,6 +658,138 @@
           "tier": "retro"
         },
         {
+          "label": "Ardillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Patinetes",
+          "tier": "retro"
+        },
+        {
+          "label": "Corredores",
+          "tier": "retro"
+        },
+        {
+          "label": "Barcas",
+          "tier": "retro"
+        },
+        {
+          "label": "Hierba",
+          "tier": "retro"
+        },
+        {
+          "label": "Arbustos",
+          "tier": "retro"
+        },
+        {
+          "label": "Setos",
+          "tier": "retro"
+        },
+        {
+          "label": "Puente",
+          "tier": "retro"
+        },
+        {
+          "label": "Globos",
+          "tier": "retro"
+        },
+        {
+          "label": "Merendero",
+          "tier": "retro"
+        },
+        {
+          "label": "Mesas",
+          "tier": "retro"
+        },
+        {
+          "label": "Baños",
+          "tier": "retro"
+        },
+        {
+          "label": "Aparatos de gimnasia",
+          "tier": "retro"
+        },
+        {
+          "label": "Canchas",
+          "tier": "retro"
+        },
+        {
+          "label": "Tirolina",
+          "tier": "retro"
+        },
+        {
+          "label": "Cometas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pelotas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pipicán",
+          "tier": "retro"
+        },
+        {
+          "label": "Cacas de perro",
+          "tier": "retro"
+        },
+        {
+          "label": "Jardineros",
+          "tier": "retro"
+        },
+        {
+          "label": "Abuelos",
+          "tier": "retro"
+        },
+        {
+          "label": "Parejas",
+          "tier": "retro"
+        },
+        {
+          "label": "Hormigas",
+          "tier": "retro"
+        },
+        {
+          "label": "Mariposas",
+          "tier": "retro"
+        },
+        {
+          "label": "Gorriones",
+          "tier": "retro"
+        },
+        {
+          "label": "Monumento",
+          "tier": "retro"
+        },
+        {
+          "label": "Vallas",
+          "tier": "retro"
+        },
+        {
+          "label": "Aspersores",
+          "tier": "retro"
+        },
+        {
+          "label": "Charcos",
+          "tier": "retro"
+        },
+        {
+          "label": "Barro",
+          "tier": "retro"
+        },
+        {
+          "label": "Piedras",
+          "tier": "retro"
+        },
+        {
+          "label": "Ramas",
+          "tier": "retro"
+        },
+        {
+          "label": "Piñas",
+          "tier": "retro"
+        },
+        {
           "label": "Glorieta",
           "tier": "vintage"
         },
@@ -319,6 +807,114 @@
         },
         {
           "label": "Laberinto",
+          "tier": "vintage"
+        },
+        {
+          "label": "Rosales",
+          "tier": "vintage"
+        },
+        {
+          "label": "Barquillero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Organillero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Títeres",
+          "tier": "vintage"
+        },
+        {
+          "label": "Porterías",
+          "tier": "vintage"
+        },
+        {
+          "label": "Skatepark",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caballitos de muelle",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tiovivo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Guarda del parque",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cisnes",
+          "tier": "vintage"
+        },
+        {
+          "label": "Peces",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tortugas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ranas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mosquitos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Abejas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cotorras",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cascada",
+          "tier": "vintage"
+        },
+        {
+          "label": "Invernadero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pérgola",
+          "tier": "vintage"
+        },
+        {
+          "label": "Verja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mangueras",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bellotas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Castañas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tréboles",
+          "tier": "vintage"
+        },
+        {
+          "label": "Setas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caracoles",
+          "tier": "vintage"
+        },
+        {
+          "label": "Conejos",
           "tier": "vintage"
         },
         {

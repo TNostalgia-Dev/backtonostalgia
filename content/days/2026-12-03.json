@@ -64,6 +64,38 @@
           "tier": "ayer"
         },
         {
+          "label": "Rusia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ucrania",
+          "tier": "ayer"
+        },
+        {
+          "label": "República Checa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Islandia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Andorra",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mónaco",
+          "tier": "ayer"
+        },
+        {
+          "label": "Luxemburgo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Inglaterra",
+          "tier": "ayer"
+        },
+        {
           "label": "Dinamarca",
           "tier": "retro"
         },
@@ -84,6 +116,46 @@
           "tier": "retro"
         },
         {
+          "label": "Turquía",
+          "tier": "retro"
+        },
+        {
+          "label": "Malta",
+          "tier": "retro"
+        },
+        {
+          "label": "Chipre",
+          "tier": "retro"
+        },
+        {
+          "label": "Serbia",
+          "tier": "retro"
+        },
+        {
+          "label": "Bulgaria",
+          "tier": "retro"
+        },
+        {
+          "label": "Eslovaquia",
+          "tier": "retro"
+        },
+        {
+          "label": "Albania",
+          "tier": "retro"
+        },
+        {
+          "label": "Bielorrusia",
+          "tier": "retro"
+        },
+        {
+          "label": "Escocia",
+          "tier": "retro"
+        },
+        {
+          "label": "Países Bajos",
+          "tier": "retro"
+        },
+        {
           "label": "Eslovenia",
           "tier": "vintage"
         },
@@ -101,6 +173,34 @@
         },
         {
           "label": "Moldavia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bosnia y Herzegovina",
+          "tier": "vintage"
+        },
+        {
+          "label": "Macedonia",
+          "tier": "vintage"
+        },
+        {
+          "label": "Montenegro",
+          "tier": "vintage"
+        },
+        {
+          "label": "San Marino",
+          "tier": "vintage"
+        },
+        {
+          "label": "Vaticano",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gales",
+          "tier": "vintage"
+        },
+        {
+          "label": "Chequia",
           "tier": "vintage"
         },
         {
@@ -173,6 +273,18 @@
           "tier": "ayer"
         },
         {
+          "label": "Jugar al baloncesto",
+          "tier": "ayer"
+        },
+        {
+          "label": "Ir al baño",
+          "tier": "ayer"
+        },
+        {
+          "label": "El pañuelo",
+          "tier": "ayer"
+        },
+        {
           "label": "Polis y cacos",
           "tier": "retro"
         },
@@ -193,6 +305,90 @@
           "tier": "retro"
         },
         {
+          "label": "Piedra papel o tijera",
+          "tier": "retro"
+        },
+        {
+          "label": "Palmas",
+          "tier": "retro"
+        },
+        {
+          "label": "Rescate",
+          "tier": "retro"
+        },
+        {
+          "label": "Tres en raya",
+          "tier": "retro"
+        },
+        {
+          "label": "Papás y mamás",
+          "tier": "retro"
+        },
+        {
+          "label": "Muñecas",
+          "tier": "retro"
+        },
+        {
+          "label": "Tobogán",
+          "tier": "retro"
+        },
+        {
+          "label": "Estar castigado",
+          "tier": "retro"
+        },
+        {
+          "label": "Comprar chuches",
+          "tier": "retro"
+        },
+        {
+          "label": "Comer pipas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pelearse",
+          "tier": "retro"
+        },
+        {
+          "label": "Hacer los deberes",
+          "tier": "retro"
+        },
+        {
+          "label": "Ligar",
+          "tier": "retro"
+        },
+        {
+          "label": "Cantar canciones",
+          "tier": "retro"
+        },
+        {
+          "label": "Contar chistes",
+          "tier": "retro"
+        },
+        {
+          "label": "Cotillear",
+          "tier": "retro"
+        },
+        {
+          "label": "Hacer el pino",
+          "tier": "retro"
+        },
+        {
+          "label": "Volteretas",
+          "tier": "retro"
+        },
+        {
+          "label": "Bailar",
+          "tier": "retro"
+        },
+        {
+          "label": "Beber en la fuente",
+          "tier": "retro"
+        },
+        {
+          "label": "Jugar a los coches",
+          "tier": "retro"
+        },
+        {
           "label": "Tabas",
           "tier": "vintage"
         },
@@ -210,6 +406,66 @@
         },
         {
           "label": "Teléfono escacharrado",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pichi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bote bote",
+          "tier": "vintage"
+        },
+        {
+          "label": "Las chinas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Las casitas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Game Boy",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tamagotchi",
+          "tier": "vintage"
+        },
+        {
+          "label": "Arenero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Trepar a los árboles",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ir a la biblioteca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Estudiar",
+          "tier": "vintage"
+        },
+        {
+          "label": "Leer",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pies quietos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Buscar bichos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hacer la fila",
           "tier": "vintage"
         },
         {
@@ -282,6 +538,34 @@
           "tier": "ayer"
         },
         {
+          "label": "Ambulancia",
+          "tier": "ayer"
+        },
+        {
+          "label": "Metro",
+          "tier": "ayer"
+        },
+        {
+          "label": "Autocar",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mochila con ruedas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Contenedor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Coche teledirigido",
+          "tier": "ayer"
+        },
+        {
+          "label": "Excavadora",
+          "tier": "ayer"
+        },
+        {
           "label": "Avión",
           "tier": "retro"
         },
@@ -302,6 +586,102 @@
           "tier": "retro"
         },
         {
+          "label": "Autocaravana",
+          "tier": "retro"
+        },
+        {
+          "label": "Caravana",
+          "tier": "retro"
+        },
+        {
+          "label": "Remolque",
+          "tier": "retro"
+        },
+        {
+          "label": "Quad",
+          "tier": "retro"
+        },
+        {
+          "label": "Kart",
+          "tier": "retro"
+        },
+        {
+          "label": "Limusina",
+          "tier": "retro"
+        },
+        {
+          "label": "Locomotora",
+          "tier": "retro"
+        },
+        {
+          "label": "Vagón",
+          "tier": "retro"
+        },
+        {
+          "label": "Carroza",
+          "tier": "retro"
+        },
+        {
+          "label": "Carruaje",
+          "tier": "retro"
+        },
+        {
+          "label": "Tanque",
+          "tier": "retro"
+        },
+        {
+          "label": "Avioneta",
+          "tier": "retro"
+        },
+        {
+          "label": "Camilla",
+          "tier": "retro"
+        },
+        {
+          "label": "Cortacésped",
+          "tier": "retro"
+        },
+        {
+          "label": "Aspiradora",
+          "tier": "retro"
+        },
+        {
+          "label": "Noria",
+          "tier": "retro"
+        },
+        {
+          "label": "Vespa",
+          "tier": "retro"
+        },
+        {
+          "label": "Ciclomotor",
+          "tier": "retro"
+        },
+        {
+          "label": "Fórmula 1",
+          "tier": "retro"
+        },
+        {
+          "label": "Todoterreno",
+          "tier": "retro"
+        },
+        {
+          "label": "Tráiler",
+          "tier": "retro"
+        },
+        {
+          "label": "Cosechadora",
+          "tier": "retro"
+        },
+        {
+          "label": "Hormigonera",
+          "tier": "retro"
+        },
+        {
+          "label": "Apisonadora",
+          "tier": "retro"
+        },
+        {
           "label": "Silla de oficina",
           "tier": "vintage"
         },
@@ -319,6 +699,62 @@
         },
         {
           "label": "Grúa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Calesa",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tartana",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carromato",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cuadriga",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cañón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carrito de golf",
+          "tier": "vintage"
+        },
+        {
+          "label": "Molino",
+          "tier": "vintage"
+        },
+        {
+          "label": "Torno de alfarero",
+          "tier": "vintage"
+        },
+        {
+          "label": "Correpasillos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Andador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tándem",
+          "tier": "vintage"
+        },
+        {
+          "label": "Monociclo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Hoverboard",
+          "tier": "vintage"
+        },
+        {
+          "label": "Segway",
           "tier": "vintage"
         },
         {

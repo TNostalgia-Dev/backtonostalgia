@@ -64,6 +64,74 @@
           "tier": "ayer"
         },
         {
+          "label": "Camisetas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pantalones",
+          "tier": "ayer"
+        },
+        {
+          "label": "Chanclas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Zapatillas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bikini",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pasta de dientes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Champú",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gel",
+          "tier": "ayer"
+        },
+        {
+          "label": "Desodorante",
+          "tier": "ayer"
+        },
+        {
+          "label": "Peine",
+          "tier": "ayer"
+        },
+        {
+          "label": "Maquillaje",
+          "tier": "ayer"
+        },
+        {
+          "label": "Medicinas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Gafas",
+          "tier": "ayer"
+        },
+        {
+          "label": "DNI",
+          "tier": "ayer"
+        },
+        {
+          "label": "Billetes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Dinero",
+          "tier": "ayer"
+        },
+        {
+          "label": "Auriculares",
+          "tier": "ayer"
+        },
+        {
           "label": "Adaptador de enchufe",
           "tier": "retro"
         },
@@ -84,6 +152,134 @@
           "tier": "retro"
         },
         {
+          "label": "Vestidos",
+          "tier": "retro"
+        },
+        {
+          "label": "Faldas",
+          "tier": "retro"
+        },
+        {
+          "label": "Jerséis",
+          "tier": "retro"
+        },
+        {
+          "label": "Sudadera",
+          "tier": "retro"
+        },
+        {
+          "label": "Abrigo",
+          "tier": "retro"
+        },
+        {
+          "label": "Sandalias",
+          "tier": "retro"
+        },
+        {
+          "label": "Gorra",
+          "tier": "retro"
+        },
+        {
+          "label": "Sombrero",
+          "tier": "retro"
+        },
+        {
+          "label": "Cepillo del pelo",
+          "tier": "retro"
+        },
+        {
+          "label": "Colonia",
+          "tier": "retro"
+        },
+        {
+          "label": "Perfume",
+          "tier": "retro"
+        },
+        {
+          "label": "Maquinilla de afeitar",
+          "tier": "retro"
+        },
+        {
+          "label": "Compresas",
+          "tier": "retro"
+        },
+        {
+          "label": "Lentillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Tarjeta de embarque",
+          "tier": "retro"
+        },
+        {
+          "label": "Portátil",
+          "tier": "retro"
+        },
+        {
+          "label": "Tableta",
+          "tier": "retro"
+        },
+        {
+          "label": "Batería externa",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolsa para la ropa sucia",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolsas de plástico",
+          "tier": "retro"
+        },
+        {
+          "label": "Toallitas",
+          "tier": "retro"
+        },
+        {
+          "label": "Pañuelos",
+          "tier": "retro"
+        },
+        {
+          "label": "Repelente de mosquitos",
+          "tier": "retro"
+        },
+        {
+          "label": "Tapones para los oídos",
+          "tier": "retro"
+        },
+        {
+          "label": "Botella de agua",
+          "tier": "retro"
+        },
+        {
+          "label": "Mapa",
+          "tier": "retro"
+        },
+        {
+          "label": "Regalos",
+          "tier": "retro"
+        },
+        {
+          "label": "Recuerdos",
+          "tier": "retro"
+        },
+        {
+          "label": "Baraja de cartas",
+          "tier": "retro"
+        },
+        {
+          "label": "Mochila",
+          "tier": "retro"
+        },
+        {
+          "label": "Plancha del pelo",
+          "tier": "retro"
+        },
+        {
+          "label": "Chubasquero",
+          "tier": "retro"
+        },
+        {
           "label": "Plancha de viaje",
           "tier": "vintage"
         },
@@ -101,6 +297,70 @@
         },
         {
           "label": "Diario",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pareo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tiritas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Revistas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Ladrón",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alargador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Perchas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Protector labial",
+          "tier": "vintage"
+        },
+        {
+          "label": "Antifaz",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bocadillo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Termo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Diccionario",
+          "tier": "vintage"
+        },
+        {
+          "label": "Prismáticos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Linterna",
+          "tier": "vintage"
+        },
+        {
+          "label": "Navaja",
+          "tier": "vintage"
+        },
+        {
+          "label": "Riñonera",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gafas de buceo",
           "tier": "vintage"
         },
         {
@@ -173,6 +433,62 @@
           "tier": "ayer"
         },
         {
+          "label": "Leche",
+          "tier": "ayer"
+        },
+        {
+          "label": "Pan con chocolate",
+          "tier": "ayer"
+        },
+        {
+          "label": "Cruasán",
+          "tier": "ayer"
+        },
+        {
+          "label": "Churros",
+          "tier": "ayer"
+        },
+        {
+          "label": "Oreo",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mermelada",
+          "tier": "ayer"
+        },
+        {
+          "label": "Mantequilla",
+          "tier": "ayer"
+        },
+        {
+          "label": "Petit Suisse",
+          "tier": "ayer"
+        },
+        {
+          "label": "Danonino",
+          "tier": "ayer"
+        },
+        {
+          "label": "Yogur",
+          "tier": "ayer"
+        },
+        {
+          "label": "Fruta",
+          "tier": "ayer"
+        },
+        {
+          "label": "Plátano",
+          "tier": "ayer"
+        },
+        {
+          "label": "Batido",
+          "tier": "ayer"
+        },
+        {
+          "label": "Bizcocho",
+          "tier": "ayer"
+        },
+        {
           "label": "Frosties",
           "tier": "retro"
         },
@@ -193,6 +509,66 @@
           "tier": "retro"
         },
         {
+          "label": "Chiquilín",
+          "tier": "retro"
+        },
+        {
+          "label": "Smacks",
+          "tier": "retro"
+        },
+        {
+          "label": "Special K",
+          "tier": "retro"
+        },
+        {
+          "label": "Natillas",
+          "tier": "retro"
+        },
+        {
+          "label": "Flan",
+          "tier": "retro"
+        },
+        {
+          "label": "Pan con tomate",
+          "tier": "retro"
+        },
+        {
+          "label": "Sándwich mixto",
+          "tier": "retro"
+        },
+        {
+          "label": "Cacaolat",
+          "tier": "retro"
+        },
+        {
+          "label": "Bucaneros",
+          "tier": "retro"
+        },
+        {
+          "label": "Bony",
+          "tier": "retro"
+        },
+        {
+          "label": "Palmeras de chocolate",
+          "tier": "retro"
+        },
+        {
+          "label": "Napolitanas",
+          "tier": "retro"
+        },
+        {
+          "label": "Digestive",
+          "tier": "retro"
+        },
+        {
+          "label": "Chocolate con churros",
+          "tier": "retro"
+        },
+        {
+          "label": "La vaca que ríe",
+          "tier": "retro"
+        },
+        {
           "label": "Pan con aceite",
           "tier": "vintage"
         },
@@ -210,6 +586,70 @@
         },
         {
           "label": "Miel",
+          "tier": "vintage"
+        },
+        {
+          "label": "Golden Grahams",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cheerios",
+          "tier": "vintage"
+        },
+        {
+          "label": "Muesli",
+          "tier": "vintage"
+        },
+        {
+          "label": "Copos de avena",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tortitas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Caracolas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Suizos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Filipinos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Fontaneda",
+          "tier": "vintage"
+        },
+        {
+          "label": "Cuétara",
+          "tier": "vintage"
+        },
+        {
+          "label": "Artiach",
+          "tier": "vintage"
+        },
+        {
+          "label": "Paté",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tranchetes",
+          "tier": "vintage"
+        },
+        {
+          "label": "El Caserío",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bocadillo de chorizo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Mortadela",
           "tier": "vintage"
         },
         {
@@ -282,6 +722,38 @@
           "tier": "ayer"
         },
         {
+          "label": "Tornillos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Tuercas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Piezas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Frenos",
+          "tier": "ayer"
+        },
+        {
+          "label": "Motor",
+          "tier": "ayer"
+        },
+        {
+          "label": "Caja de herramientas",
+          "tier": "ayer"
+        },
+        {
+          "label": "Guantes",
+          "tier": "ayer"
+        },
+        {
+          "label": "Grúa",
+          "tier": "ayer"
+        },
+        {
           "label": "Calendario",
           "tier": "retro"
         },
@@ -302,6 +774,90 @@
           "tier": "retro"
         },
         {
+          "label": "Repuestos",
+          "tier": "retro"
+        },
+        {
+          "label": "Filtro de aceite",
+          "tier": "retro"
+        },
+        {
+          "label": "Pastillas de freno",
+          "tier": "retro"
+        },
+        {
+          "label": "Amortiguadores",
+          "tier": "retro"
+        },
+        {
+          "label": "Tubo de escape",
+          "tier": "retro"
+        },
+        {
+          "label": "Radiador",
+          "tier": "retro"
+        },
+        {
+          "label": "Anticongelante",
+          "tier": "retro"
+        },
+        {
+          "label": "Llantas",
+          "tier": "retro"
+        },
+        {
+          "label": "Parabrisas",
+          "tier": "retro"
+        },
+        {
+          "label": "Limpiaparabrisas",
+          "tier": "retro"
+        },
+        {
+          "label": "Faros",
+          "tier": "retro"
+        },
+        {
+          "label": "Pistola neumática",
+          "tier": "retro"
+        },
+        {
+          "label": "Taladro",
+          "tier": "retro"
+        },
+        {
+          "label": "Radial",
+          "tier": "retro"
+        },
+        {
+          "label": "Embudo",
+          "tier": "retro"
+        },
+        {
+          "label": "Ordenador",
+          "tier": "retro"
+        },
+        {
+          "label": "Factura",
+          "tier": "retro"
+        },
+        {
+          "label": "Presupuesto",
+          "tier": "retro"
+        },
+        {
+          "label": "Clientes",
+          "tier": "retro"
+        },
+        {
+          "label": "Motos",
+          "tier": "retro"
+        },
+        {
+          "label": "Manchas de aceite",
+          "tier": "retro"
+        },
+        {
           "label": "Bujías",
           "tier": "vintage"
         },
@@ -319,6 +875,86 @@
         },
         {
           "label": "Banco de trabajo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Embrague",
+          "tier": "vintage"
+        },
+        {
+          "label": "Discos de freno",
+          "tier": "vintage"
+        },
+        {
+          "label": "Líquido de frenos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Correa de distribución",
+          "tier": "vintage"
+        },
+        {
+          "label": "Alternador",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pistones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tapacubos",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bombillas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Llave dinamométrica",
+          "tier": "vintage"
+        },
+        {
+          "label": "Carraca",
+          "tier": "vintage"
+        },
+        {
+          "label": "Equilibradora",
+          "tier": "vintage"
+        },
+        {
+          "label": "Tornillo de banco",
+          "tier": "vintage"
+        },
+        {
+          "label": "Borriquetas",
+          "tier": "vintage"
+        },
+        {
+          "label": "Máquina de diagnosis",
+          "tier": "vintage"
+        },
+        {
+          "label": "Multímetro",
+          "tier": "vintage"
+        },
+        {
+          "label": "Bidones",
+          "tier": "vintage"
+        },
+        {
+          "label": "Botas de seguridad",
+          "tier": "vintage"
+        },
+        {
+          "label": "Gafas de protección",
+          "tier": "vintage"
+        },
+        {
+          "label": "Máquina de café",
+          "tier": "vintage"
+        },
+        {
+          "label": "Serrín",
           "tier": "vintage"
         },
         {
