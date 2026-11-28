@@ -13,7 +13,7 @@ import { execSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '../../src/api/database.types.ts';
-import { DAYS_DIR, formatIssue, loadContent } from './load.ts';
+import { DAYS_DIR, formatIssue, loadContent, printWarnings } from './load.ts';
 
 const PROJECTS = {
   dev: 'smoujflatfseziqygvex',
@@ -75,13 +75,15 @@ if (env === 'prod' && !values['confirm-prod']) {
   fail('Para cargar en producción añade --confirm-prod');
 }
 
-const { issues, days } = await loadContent(values.dir);
+const { issues, warnings, days } = await loadContent(values.dir);
 if (issues.length > 0) {
   for (const issue of issues) {
     console.error(`  ✗ ${formatIssue(issue)}`);
   }
   fail(`Contenido no válido (${String(issues.length)} problemas). No se ha cargado nada.`);
 }
+
+printWarnings(warnings);
 
 const { url, key } = credentials(env);
 const supabase = createClient<Database>(url, key, {
