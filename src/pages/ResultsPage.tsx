@@ -29,7 +29,7 @@ function NextChallenge({ at, offset }: { at: number; offset: number }) {
     return (
       <div className="flex flex-col gap-3">
         <p>¡Ya hay un reto nuevo!</p>
-        <ButtonLink to="/jugar" className="self-start">
+        <ButtonLink to="/" className="self-start">
           Jugar
         </ButtonLink>
       </div>
@@ -89,6 +89,7 @@ function Results({
     <Page
       title={results.number === null ? 'Tu viaje' : `Reto #${String(results.number)}`}
       documentTitle="Resultados"
+      hideTitle
     >
       <CrtFrame className="flex flex-col items-center gap-3 text-center">
         <p className="font-display text-muted text-sm font-semibold tracking-widest uppercase">
@@ -259,7 +260,8 @@ export function ResultsPage() {
             ? 'Todavía no has jugado el reto de hoy.'
             : 'Termina las tres preguntas para viajar en el tiempo.'}
         </p>
-        <ButtonLink to="/jugar" className="self-start">
+        {/* Sin empezar, a la portada (reglas); a medias, se retoma directamente. */}
+        <ButtonLink to={results === null ? '/' : '/jugar'} className="self-start">
           {results === null ? 'Jugar' : 'Seguir jugando'}
         </ButtonLink>
       </Page>

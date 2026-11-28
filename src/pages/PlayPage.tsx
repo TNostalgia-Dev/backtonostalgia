@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router';
+import { Navigate, useLocation, useNavigate } from 'react-router';
 import { useAudio } from '../audio/audioContext';
 import { revealEffect } from '../audio/effects';
 import { useAuth } from '../auth/authContext';
@@ -103,7 +103,13 @@ function useRevealSound(reveal: Reveal | null, position: number | null) {
 export function PlayPage() {
   const auth = useAuth();
   const api = useGameApi();
-  const { view, offset, challengeDate, actions } = useGameMachine(api, auth.status === 'ready');
+  // Solo el botón "Jugar" de la portada arranca el reloj (spec daily-challenge).
+  const autostart = (useLocation().state as { autostart?: boolean } | null)?.autostart === true;
+  const { view, offset, challengeDate, actions } = useGameMachine(
+    api,
+    auth.status === 'ready',
+    autostart,
+  );
   const navigate = useNavigate();
   useRevealSound(
     view.phase === 'reveal' ? view.revealed.reveal : null,
@@ -123,11 +129,14 @@ export function PlayPage() {
     );
   }
 
+  if (view.phase === 'ready' && !autostart) return <Navigate to="/" replace />;
+
   switch (view.phase) {
     case 'loading':
+    case 'ready': // con autostart: la pregunta 1 ya se está pidiendo
     case 'starting':
       return (
-        <Page title="Jugar">
+        <Page title="Jugar" hideTitle>
           <p role="status">Cargando…</p>
         </Page>
       );
@@ -179,31 +188,16 @@ export function PlayPage() {
         </Page>
       );
 
-    case 'ready':
-      return (
-        <Page
-          title={view.number === null ? 'Reto de hoy' : `Reto #${String(view.number)}`}
-          documentTitle="Jugar"
-        >
-          <CrtFrame className="flex flex-col gap-4">
-            <p>Tendrás 3 segundos para leer cada pregunta y 60 para responder. ¿Preparado?</p>
-            <Button className="self-start" onClick={() => void actions.start(1)}>
-              Empezar
-            </Button>
-          </CrtFrame>
-        </Page>
-      );
-
     case 'question':
       return (
-        <Page title="Jugar">
+        <Page title="Jugar" hideTitle>
           <QuestionScreen question={view.question} offset={offset} actions={actions} />
         </Page>
       );
 
     case 'reveal':
       return (
-        <Page title="Jugar">
+        <Page title="Jugar" hideTitle>
           <CrtFrame className="flex flex-col gap-5">
             <QuestionReveal
               position={view.revealed.position}

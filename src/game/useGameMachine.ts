@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { serverOffset } from './clock';
 import { GameFailure } from './gameApi';
-import { gameReducer, initialView, type GameView } from './machine';
+import { gameReducer, initialView, viewFromToday, type GameView } from './machine';
 import type { GameApi, SubmitResult } from './types';
 
 export interface GameActions {
@@ -21,10 +21,14 @@ function message(reason: unknown): string {
     : 'No se ha podido conectar con el juego. Inténtalo de nuevo.';
 }
 
-/** Estado de la partida, desfase con el reloj del servidor y acciones. Se activa cuando enabled es true (hay sesión). */
+/**
+ * Estado de la partida, desfase con el reloj del servidor y acciones. Se activa cuando enabled es true (hay sesión).
+ * Con autostart, si el día está sin empezar, inicia la pregunta 1 nada más cargar.
+ */
 export function useGameMachine(
   api: GameApi,
   enabled = true,
+  autostart = false,
 ): { view: GameView; offset: number; challengeDate: string | null; actions: GameActions } {
   const [view, dispatch] = useReducer(gameReducer, initialView);
   const [offset, setOffset] = useState(0);
@@ -35,25 +39,6 @@ export function useGameMachine(
   useLayoutEffect(() => {
     viewRef.current = view;
   }, [view]);
-
-  useEffect(() => {
-    if (!enabled) return;
-    let active = true;
-    api.getToday().then(
-      (today) => {
-        if (!active) return;
-        setOffset(serverOffset(today.server_now));
-        setChallengeDate(today.challenge_date);
-        dispatch({ type: 'loaded', today });
-      },
-      (reason: unknown) => {
-        if (active) dispatch({ type: 'failed', message: message(reason) });
-      },
-    );
-    return () => {
-      active = false;
-    };
-  }, [api, enabled, loadCount]);
 
   const start = useCallback(
     async (position: number) => {
@@ -68,6 +53,28 @@ export function useGameMachine(
     },
     [api],
   );
+
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    api.getToday().then(
+      (today) => {
+        if (!active) return;
+        setOffset(serverOffset(today.server_now));
+        setChallengeDate(today.challenge_date);
+        dispatch({ type: 'loaded', today });
+        // Aquí y no en un efecto aparte: active ya evita el doble arranque de
+        // StrictMode, y "Reintentar" vuelve a pasar por esta carga.
+        if (autostart && viewFromToday(today).phase === 'ready') void start(1);
+      },
+      (reason: unknown) => {
+        if (active) dispatch({ type: 'failed', message: message(reason) });
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [api, enabled, autostart, start, loadCount]);
 
   const finish = useCallback(async () => {
     const current = viewRef.current;
