@@ -35,16 +35,6 @@ jobs:
       - name: Tests de la base de datos (pgTAP)
         run: pnpm db:test
 
-      - name: Variables de la app (.env.local)
-        run: |
-          pnpm exec supabase status --output json | node -e "
-            let s = '';
-            process.stdin.on('data', (d) => (s += d)).on('end', () => {
-              const j = JSON.parse(s.slice(s.indexOf('{')));
-              process.stdout.write('VITE_SUPABASE_URL=' + j.API_URL + '\nVITE_SUPABASE_ANON_KEY=' + j.PUBLISHABLE_KEY + '\n');
-            });
-          " > .env.local
-
       - name: Instalar Chromium
         run: pnpm exec playwright install --with-deps chromium
 

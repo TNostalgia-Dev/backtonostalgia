@@ -15,8 +15,9 @@ La especificación completa está en [`openspec/changes/mvp-back-to-nostalgia/`]
 
 - Node.js 24 o superior
 - pnpm 12, a través de Corepack: `corepack pnpm <comando>`. Si tienes permisos de administrador, `corepack enable pnpm` te deja usar `pnpm` directamente.
-- Docker Desktop, para SonarQube y para Supabase en local
-- Un fichero `.env.local` con la URL y la clave pública de Supabase: copia `.env.example` y rellénalo con los valores de `pnpm exec supabase status` (con `pnpm db:start` arrancado). En local, los emails (enlaces para vincular o entrar) llegan a Mailpit: http://127.0.0.1:54324
+- La CLI de Supabase con sesión iniciada: `pnpm exec supabase login`
+- Un fichero `.env.local` con la URL y la clave pública de Supabase dev: copia `.env.example` y rellena la clave con la _publishable_ de `pnpm exec supabase projects api-keys --project-ref smoujflatfseziqygvex`
+- Docker Desktop es **opcional**. Solo hace falta para SonarQube en local (`sonar:up`) y para Supabase en local (`db:start`), por ejemplo para depurar un e2e o un test pgTAP que falla en CI. Ver [Trabajar en local](#trabajar-en-local).
 
 ## Comandos
 
@@ -30,10 +31,11 @@ La especificación completa está en [`openspec/changes/mvp-back-to-nostalgia/`]
 | `pnpm format` / `format:check` | Formatea o comprueba con Prettier                     |
 | `pnpm test`                    | Tests unitarios y de componentes                      |
 | `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/` |
+| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)    |
 | `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)    |
 | `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones   |
-| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/`                      |
-| `pnpm db:types`                | Regenera `src/api/database.types.ts`                  |
+| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)    |
+| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev        |
 | `pnpm content:check`           | Valida `content/days/*.json`                          |
 | `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`)          |
 | `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000     |
@@ -57,6 +59,28 @@ El quality gate exige:
 Los resultados se ven en http://localhost:9000.
 
 > En Windows, `bash` puede apuntar a WSL. Ejecuta el escaneo desde Git Bash, o desde WSL con la integración de Docker Desktop activada.
+
+## Trabajar en local
+
+Por defecto, en local se trabaja contra **Supabase dev** (`backtonostalgia-dev`), que solo usamos nosotros para probar. No hace falta Docker.
+
+1. `pnpm exec supabase login` y `pnpm exec supabase link --project-ref smoujflatfseziqygvex`. Enlaza siempre con **dev**, nunca con prod: `db push` actúa sobre el proyecto enlazado.
+2. `.env.local` a partir de `.env.example` (ver [Requisitos](#requisitos)) y `pnpm dev`.
+3. Contenido: `pnpm content:push --env dev`.
+4. Migraciones:
+   - `pnpm exec supabase migration new <nombre>` y escribes el SQL a mano. `supabase db diff` necesita Docker.
+   - `pnpm exec supabase db push` las aplica a dev y luego `pnpm db:types` regenera los tipos. Primero el `db push`: los tipos salen de lo que hay en dev.
+   - Una migración rota en dev se corrige con otra migración. La CI comprueba las migraciones desde cero en cada PR.
+5. Emails (vincular cuenta o entrar):
+   - Dev usa el SMTP por defecto de Supabase, limitado a **2 emails por hora** y, en principio, solo a direcciones del equipo de la organización.
+   - Los enlaces vuelven a `http://localhost:5173`, que está en las _Redirect URLs_ de dev.
+   - Si el límite molesta, configura un SMTP propio en el panel de dev (Authentication → Emails), o usa Supabase local, donde los emails llegan a Mailpit: http://127.0.0.1:54324
+
+### Lo que necesita Docker
+
+- **Tests e2e** (`pnpm test:e2e`): solo contra Supabase local (`pnpm db:start`). Cargan su propio reto del día con `content_upsert_day`, así que se niegan a ejecutarse contra otro Supabase. Arrancan su propio Vite en el puerto 5174 con la URL y la clave de `supabase status`, sin leer `.env.local`, así que puedes tener `pnpm dev` abierto contra dev a la vez. La CI los ejecuta en cada PR.
+- **Tests pgTAP** (`pnpm db:test`): `supabase test db` ejecuta `pg_prove` en un contenedor, también contra una base de datos remota. La CI los ejecuta en cada PR.
+- **SonarQube** (`pnpm sonar:up`): solo para revisar en local un fallo del quality gate. La CI lo ejecuta en cada PR.
 
 ## Entornos de Supabase
 
