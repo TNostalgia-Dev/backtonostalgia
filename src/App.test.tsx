@@ -62,6 +62,13 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'El reto de hoy' })).toBeInTheDocument();
   });
 
+  it('el letrero de la cabecera no es una imagen', () => {
+    renderAt('/');
+    const sign = screen.getByRole('link', { name: 'Back to Nostalgia: inicio' });
+    expect(sign.querySelector('img')).toBeNull();
+    expect(sign).toHaveTextContent('BacktoNostalgia');
+  });
+
   it('una ruta desconocida muestra la página 404', () => {
     renderAt('/no-existe');
     expect(

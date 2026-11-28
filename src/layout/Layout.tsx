@@ -1,8 +1,8 @@
 import { Link, NavLink, Outlet } from 'react-router';
 import { AudioControls } from '../audio/AudioControls';
+import { NeonSign } from '../components/NeonSign';
 import { NeonRoad } from './NeonRoad';
 import { Starfield } from './Starfield';
-import logo from '../assets/logo.webp';
 
 const FOOTER_LINKS = [
   { to: '/estadisticas', label: 'Estadísticas' },
@@ -22,17 +22,9 @@ export function Layout() {
         <Link
           to="/"
           aria-label="Back to Nostalgia: inicio"
-          className="mx-auto block w-full max-w-xl px-6 pt-6 pb-1 sm:pt-9 sm:pb-2"
+          className="neon-link mx-auto block w-fit px-6 pt-6 pb-1 sm:pt-9 sm:pb-2"
         >
-          {/* El recorte (object-cover) quita el margen transparente alrededor del rótulo. */}
-          <img
-            src={logo}
-            alt=""
-            width={960}
-            height={150}
-            fetchPriority="high"
-            className="logo-glow aspect-[960/150] w-full object-cover"
-          />
+          <NeonSign />
         </Link>
       </header>
 

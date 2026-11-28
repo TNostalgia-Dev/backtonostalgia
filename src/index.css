@@ -392,18 +392,110 @@
     inset 0 1px 0 rgb(255 255 255 / 0.28);
 }
 
-/* Rótulo de la cabecera: brilla como un letrero de neón sobre el cielo. */
-.logo-glow {
-  filter: drop-shadow(0 0 18px rgb(255 47 185 / 0.45)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.6));
-  transition: filter 300ms ease-out;
+/*
+ * Letrero de neón de la cabecera (NeonSign.tsx): letras perfiladas que brillan
+ * en el color del texto, que sale del tema. En las épocas claras (--decor: 0)
+ * el halo se apaga y el trazo engorda para leerse sobre fondo claro.
+ */
+.neon-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 13vw, 3.5rem);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+/* Móvil: "BACK" con la flecha en la primera fila, "TO NOSTALGIA" en la segunda. */
+.neon-sign-row {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+}
+
+.neon-arrow {
+  width: 2.4em;
+  height: 0.6em;
+  overflow: visible;
+}
+
+.neon-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(2px + 1px * (1 - var(--decor)));
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.neon-word.neon-to {
+  font-size: 0.42em;
+  -webkit-text-stroke-width: calc(1.5px + 1px * (1 - var(--decor)));
+}
+
+/* Escritorio: una sola línea con la flecha entre las palabras y "TO" debajo. */
+@media (width >= 40rem) {
+  .neon-sign {
+    display: grid;
+    grid-template-areas:
+      'back arrow nostalgia'
+      'back to nostalgia';
+    align-items: center;
+    column-gap: 0.15em;
+  }
+
+  .neon-sign-row {
+    display: contents;
+  }
+
+  .neon-back {
+    grid-area: back;
+  }
+
+  .neon-nostalgia {
+    grid-area: nostalgia;
+  }
+
+  .neon-arrow {
+    grid-area: arrow;
+    align-self: end;
+    width: 2.1em;
+    height: 0.52em;
+  }
+
+  .neon-to {
+    grid-area: to;
+    align-self: start;
+    justify-self: center;
+  }
+}
+
+.neon-word {
+  /* El relleno es transparente, pero color sigue siendo el del trazo y el halo. */
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(2px + 1px * (1 - var(--decor))) currentColor;
+  /* La cursiva se sale por la derecha. */
+  padding-right: 0.08em;
+  filter: drop-shadow(0 0 calc(4px * var(--decor)) currentColor)
+    drop-shadow(0 0 calc(14px * var(--decor)) currentColor);
 }
 
 /* Al pasar por encima (o con foco) el letrero se enciende del todo. */
-a:hover > .logo-glow,
-a:focus-visible > .logo-glow {
-  filter: brightness(1.15) drop-shadow(0 0 10px rgb(255 225 74 / 0.45))
-    drop-shadow(0 0 28px rgb(255 47 185 / 0.85)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.6));
+.neon-link:hover .neon-word,
+.neon-link:focus-visible .neon-word {
+  filter: brightness(calc(1 + 0.25 * var(--decor)))
+    drop-shadow(0 0 calc(6px * var(--decor)) currentColor)
+    drop-shadow(0 0 calc(26px * var(--decor)) currentColor);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .neon-word {
+    transition: filter 300ms ease-out;
+  }
+}
+
 /* Cielo animado (Starfield.tsx): estrellas que titilan y estrellas fugaces. */
 .starfield {
   position: fixed;
