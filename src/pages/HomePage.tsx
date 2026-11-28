@@ -10,8 +10,8 @@ export function HomePage() {
     <Page title="El reto de hoy" documentTitle="Inicio" hideTitle>
       <CrtFrame className="flex flex-col gap-5">
         <p className="text-2xl">
-          3 preguntas. 1 minuto cada una. Escribe todas las respuestas que se te ocurran: cuanto más
-          raras, más puntos.
+          3 preguntas. 3 segundos para leer cada una y 1 minuto para responder. Escribe todas las
+          respuestas que se te ocurran: cuanto más raras, más puntos.
         </p>
         <p className="text-2xl">
           Cada punto te lleva <strong className="text-accent-2">un año atrás</strong> en el tiempo.
@@ -31,7 +31,7 @@ export function HomePage() {
             </li>
           ))}
         </ul>
-        <ButtonLink to="/jugar" className="self-start">
+        <ButtonLink to="/jugar" state={{ autostart: true }} className="self-start">
           Jugar
         </ButtonLink>
       </CrtFrame>

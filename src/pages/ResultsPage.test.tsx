@@ -164,7 +164,7 @@ describe('ResultsPage', () => {
   it('sin partida, invita a jugar', async () => {
     renderResults(null);
     expect(await screen.findByText('Todavía no has jugado el reto de hoy.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Jugar' })).toHaveAttribute('href', '/jugar');
+    expect(screen.getByRole('link', { name: 'Jugar' })).toHaveAttribute('href', '/');
   });
 
   it('con la partida a medias, invita a terminarla', async () => {

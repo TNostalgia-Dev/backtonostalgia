@@ -39,9 +39,8 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   expect(challengeYear).toBeGreaterThan(2000);
 
   await page.goto('/');
+  // "Jugar" empieza la pregunta 1 directamente, sin pantalla intermedia.
   await page.getByRole('link', { name: 'Jugar' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Reto #1' })).toBeVisible();
-  await page.getByRole('button', { name: 'Empezar' }).click();
 
   // Pregunta 1: Móvil (1) + Dedal (Reliquia, 10) = 11
   await playQuestion(page, 'Cosas que puedes llevar en el bolsillo', [
