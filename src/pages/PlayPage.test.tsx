@@ -25,7 +25,7 @@ const timer = () => screen.getByRole('timer');
 /** Como el jugador: desde la portada, pulsando "Jugar". */
 async function playFromHome(game = fakeGameApi(), auth = fakeAuthApi()) {
   renderApp('/', auth, game);
-  await user.click(screen.getByRole('link', { name: 'Jugar' }));
+  await user.click(await screen.findByRole('link', { name: 'Jugar' }));
 }
 
 async function startGame() {
@@ -186,9 +186,9 @@ describe('PlayPage', () => {
     expect(screen.getByRole('button', { name: 'Siguiente' })).toBeInTheDocument();
   });
 
-  it('si ya jugó hoy, no le deja jugar otra vez', async () => {
+  it('si ya jugó hoy, /jugar vuelve a la portada, que ofrece ver los resultados', async () => {
     const game = fakeGameApi();
-    game.getToday.mockResolvedValueOnce({
+    game.getToday.mockResolvedValue({
       ...(await fakeGameApi().getToday()),
       play: {
         started_at: '2030-03-12T09:00:00Z',
@@ -197,22 +197,27 @@ describe('PlayPage', () => {
       },
     });
     renderApp('/jugar', fakeAuthApi(), game);
-    expect(await screen.findByText(/Ya has jugado el reto de hoy/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ver tus resultados' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Ver tus resultados' })).toHaveAttribute(
       'href',
       '/resultados',
     );
+    expect(screen.getByRole('heading', { level: 1, name: 'El reto de hoy' })).toBeInTheDocument();
+    expect(screen.queryByText(/Ya has jugado el reto de hoy/)).not.toBeInTheDocument();
+    expect(game.startQuestion).not.toHaveBeenCalled();
   });
 
-  it('sin reto hoy, dice cuándo empieza el siguiente', async () => {
+  it('sin reto hoy, /jugar vuelve a la portada, que dice cuándo empieza el siguiente', async () => {
     renderApp('/jugar', fakeAuthApi(), fakeGameApi({ available: false }));
     expect(await screen.findByText(/Hoy no hay reto/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'El reto de hoy' })).toBeInTheDocument();
   });
 
-  it('si falla la conexión, permite reintentar', async () => {
+  it('si falla la conexión al entrar desde la portada, permite reintentar', async () => {
     const game = fakeGameApi();
+    renderApp('/', fakeAuthApi(), game);
+    const play = await screen.findByRole('link', { name: 'Jugar' });
     game.getToday.mockRejectedValueOnce(new Error('red'));
-    await playFromHome(game);
+    await user.click(play);
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'No se ha podido conectar con el juego',
     );
@@ -229,17 +234,19 @@ describe('PlayPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Ya has jugado el reto de hoy.');
   });
 
-  it('si no hay sesión, no pide el reto y permite reintentar', async () => {
+  it('si no hay sesión en /jugar, no pide el reto y permite reintentar', async () => {
     const auth = fakeAuthApi();
     auth.ensurePlayer.mockRejectedValueOnce(new Error('sin red'));
     const game = fakeGameApi();
-    await playFromHome(game, auth);
+    renderApp('/jugar', auth, game);
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'No se ha podido conectar con el juego.',
     );
     expect(game.getToday).not.toHaveBeenCalled();
 
+    // Con sesión y sin haber pulsado "Jugar", vuelve a la portada sin arrancar el reloj.
     await user.click(screen.getByRole('button', { name: 'Reintentar' }));
-    expect(await screen.findByRole('heading', { level: 2, name: 'Frutas' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Jugar' })).toBeInTheDocument();
+    expect(game.startQuestion).not.toHaveBeenCalled();
   });
 });

@@ -3,7 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router';
 import { useAudio } from '../audio/audioContext';
 import { revealEffect } from '../audio/effects';
 import { useAuth } from '../auth/authContext';
-import { Button, ButtonLink } from '../components/Button';
+import { Button } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
@@ -146,7 +146,14 @@ export function PlayPage() {
     );
   }
 
-  if (view.phase === 'ready' && !autostart) return <Navigate to="/" replace />;
+  // Sin nada que jugar (o sin pulsar "Jugar"), la portada dice qué hacer.
+  if (
+    (view.phase === 'ready' && !autostart) ||
+    view.phase === 'done' ||
+    view.phase === 'unavailable'
+  ) {
+    return <Navigate to="/" replace />;
+  }
 
   switch (view.phase) {
     case 'loading':
@@ -178,30 +185,6 @@ export function PlayPage() {
           <Button className="self-start" onClick={actions.retry}>
             Reintentar
           </Button>
-        </Page>
-      );
-
-    case 'unavailable':
-      return (
-        <Page title="Jugar">
-          <p>
-            Hoy no hay reto. El siguiente empieza el{' '}
-            {new Date(view.nextChallengeAt).toLocaleString('es-ES', {
-              dateStyle: 'long',
-              timeStyle: 'short',
-            })}
-            .
-          </p>
-        </Page>
-      );
-
-    case 'done':
-      return (
-        <Page title="Jugar">
-          <p>Ya has jugado el reto de hoy. Vuelve mañana a las 09:00 para el siguiente.</p>
-          <ButtonLink to="/resultados" className="self-start">
-            Ver tus resultados
-          </ButtonLink>
         </Page>
       );
 

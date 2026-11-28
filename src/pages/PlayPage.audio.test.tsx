@@ -31,7 +31,7 @@ const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
 async function startGame() {
   const audio = fakeAudioEngine();
   renderApp('/', fakeAuthApi(), fakeGameApi(), audio);
-  await user.click(screen.getByRole('link', { name: 'Jugar' }));
+  await user.click(await screen.findByRole('link', { name: 'Jugar' }));
   await screen.findByRole('heading', { level: 2, name: 'Frutas' });
   await wait(3000);
   return audio;

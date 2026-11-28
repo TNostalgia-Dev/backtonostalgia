@@ -55,7 +55,7 @@ describe('AudioProvider y controles', () => {
     renderApp('/', fakeAuthApi(), fakeGameApi(), engine);
     expect(engine.startMusic).toHaveBeenCalled();
 
-    await userEvent.click(screen.getByRole('link', { name: 'Jugar' }));
+    await userEvent.click(await screen.findByRole('link', { name: 'Jugar' }));
     expect(engine.stopMusic).toHaveBeenCalled();
   });
 });
