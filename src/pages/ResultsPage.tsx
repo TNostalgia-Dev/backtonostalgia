@@ -208,10 +208,7 @@ export function ResultsPage() {
   // la de ayer, y sin ella se consultaría ya el día nuevo.
   const state: unknown = useLocation().state;
   const date =
-    typeof state === 'object' &&
-    state !== null &&
-    'date' in state &&
-    typeof state.date === 'string'
+    typeof state === 'object' && state !== null && 'date' in state && typeof state.date === 'string'
       ? state.date
       : undefined;
 
