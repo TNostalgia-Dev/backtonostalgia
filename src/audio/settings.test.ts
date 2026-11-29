@@ -11,14 +11,21 @@ afterEach(() => {
 });
 
 describe('ajustes de audio', () => {
-  it('por defecto, efectos y música activados', () => {
-    expect(loadAudioSettings()).toEqual({ effects: true, music: true });
+  it('por defecto, el sonido está activado', () => {
+    expect(loadAudioSettings()).toEqual({ effects: true });
   });
 
   it('se recuerdan en el navegador', () => {
-    saveAudioSettings({ effects: true, music: false });
-    expect(localStorage.getItem(AUDIO_SETTINGS_KEY)).toBe('{"effects":true,"music":false}');
-    expect(loadAudioSettings()).toEqual({ effects: true, music: false });
+    saveAudioSettings({ effects: false });
+    expect(localStorage.getItem(AUDIO_SETTINGS_KEY)).toBe('{"effects":false}');
+    expect(loadAudioSettings()).toEqual({ effects: false });
+  });
+
+  it('ignora el ajuste de música guardado antes de quitarla', () => {
+    localStorage.setItem(AUDIO_SETTINGS_KEY, '{"effects":true,"music":false}');
+    expect(loadAudioSettings()).toEqual({ effects: true });
+    localStorage.setItem(AUDIO_SETTINGS_KEY, '{"effects":false,"music":true}');
+    expect(loadAudioSettings()).toEqual({ effects: false });
   });
 
   it('usa la clave de la app (se borra con "Borrar mis datos")', () => {
@@ -28,14 +35,14 @@ describe('ajustes de audio', () => {
   it('ignora datos estropeados', () => {
     localStorage.setItem(AUDIO_SETTINGS_KEY, '{no es json');
     expect(loadAudioSettings()).toEqual(DEFAULT_AUDIO_SETTINGS);
-    localStorage.setItem(AUDIO_SETTINGS_KEY, '{"music":"no"}');
+    localStorage.setItem(AUDIO_SETTINGS_KEY, '{"effects":"no"}');
     expect(loadAudioSettings()).toEqual(DEFAULT_AUDIO_SETTINGS);
   });
 
   it('funciona sin almacenamiento disponible', () => {
     expect(loadAudioSettings(null)).toEqual(DEFAULT_AUDIO_SETTINGS);
     expect(() => {
-      saveAudioSettings({ effects: false, music: false }, null);
+      saveAudioSettings({ effects: false }, null);
     }).not.toThrow();
   });
 
@@ -46,7 +53,7 @@ describe('ajustes de audio', () => {
       },
     } as unknown as Storage;
     expect(() => {
-      saveAudioSettings({ effects: false, music: false }, full);
+      saveAudioSettings({ effects: false }, full);
     }).not.toThrow();
   });
 });

@@ -250,7 +250,7 @@ Llamativos y con empuje: parecen letreros encendidos.
 ### Navigation
 
 - **Header:** el rótulo es el enlace a inicio: centrado, 36rem de ancho como máximo, recortado a su contenido (`object-cover`, proporción 960/150) y con un resplandor magenta (`drop-shadow(0 0 18px)`) que lo hace brillar como un letrero sobre el cielo; al pasar por encima o con foco se enciende del todo: más brillo (`brightness(1.15)`), un halo amarillo cercano y el resplandor magenta a 28px.
-- **Sonido:** una píldora de cristal (Midnight Violet al 60%, borde Grid Purple, desenfoque) con dos botones circulares de 28px en móvil y 36px desde 640px e iconos de trazo de 1.75px (altavoz y nota). Encendidos, en Volt Blue con fondo y resplandor azul; apagados, en Faded Lavender cruzados por una barra. El nombre accesible es "Efectos" y "Música", con `aria-pressed`.
+- **Sonido:** una píldora de cristal (Midnight Violet al 60%, borde Grid Purple, desenfoque) con un solo botón circular de 28px en móvil y 36px desde 640px y el icono de trazo de 1.75px de un altavoz. Encendido, en Volt Blue con fondo y resplandor azul; apagado, en Faded Lavender cruzado por una barra. El nombre accesible es "Sonido", con `aria-pressed`.
 - **Footer:** separado por una línea de 1px con el degradado del rótulo. Los enlaces son texto subrayado (1px): Faded Lavender en reposo, Neon Lilac Ink al pasar por encima y magenta en la página activa.
 
 ### Countdown

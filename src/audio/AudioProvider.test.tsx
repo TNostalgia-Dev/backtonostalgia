@@ -24,38 +24,40 @@ describe('AudioProvider y controles', () => {
     expect(engine.unlock).toHaveBeenCalledOnce();
   });
 
-  it('efectos y música se activan y desactivan por separado', async () => {
+  it('hay un único interruptor, Sonido, que activa y silencia los efectos', async () => {
     const engine = fakeEngine();
     renderApp('/', fakeAuthApi(), fakeGameApi(), engine);
-    expect(toggle('Efectos')).toHaveAttribute('aria-pressed', 'true');
-    expect(toggle('Música')).toHaveAttribute('aria-pressed', 'true');
+    expect(toggle('Sonido')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('button', { name: 'Música' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Efectos' })).not.toBeInTheDocument();
 
-    await userEvent.click(toggle('Música'));
-    expect(toggle('Música')).toHaveAttribute('aria-pressed', 'false');
-    expect(toggle('Efectos')).toHaveAttribute('aria-pressed', 'true');
-    expect(engine.setSettings).toHaveBeenLastCalledWith({ effects: true, music: false });
+    await userEvent.click(toggle('Sonido'));
+    expect(toggle('Sonido')).toHaveAttribute('aria-pressed', 'false');
+    expect(engine.setSettings).toHaveBeenLastCalledWith({ effects: false });
+
+    await userEvent.click(toggle('Sonido'));
+    expect(toggle('Sonido')).toHaveAttribute('aria-pressed', 'true');
+    expect(engine.setSettings).toHaveBeenLastCalledWith({ effects: true });
   });
 
   it('recuerda la elección al volver otro día', async () => {
     renderApp('/', fakeAuthApi(), fakeGameApi(), fakeEngine());
-    await userEvent.click(toggle('Música'));
-    expect(localStorage.getItem(AUDIO_SETTINGS_KEY)).toBe('{"effects":true,"music":false}');
+    await userEvent.click(toggle('Sonido'));
+    expect(localStorage.getItem(AUDIO_SETTINGS_KEY)).toBe('{"effects":false}');
 
     // "Otro día": la app se monta de nuevo.
     cleanup();
     const engine = fakeEngine();
     renderApp('/', fakeAuthApi(), fakeGameApi(), engine);
-    expect(toggle('Música')).toHaveAttribute('aria-pressed', 'false');
-    expect(toggle('Efectos')).toHaveAttribute('aria-pressed', 'true');
-    expect(engine.setSettings).toHaveBeenCalledWith({ effects: true, music: false });
+    expect(toggle('Sonido')).toHaveAttribute('aria-pressed', 'false');
+    expect(engine.setSettings).toHaveBeenCalledWith({ effects: false });
   });
 
-  it('la portada pide música y al empezar a jugar se detiene', async () => {
+  it('con la música silenciada de antes, el sonido sigue activado', () => {
+    localStorage.setItem(AUDIO_SETTINGS_KEY, '{"effects":true,"music":false}');
     const engine = fakeEngine();
     renderApp('/', fakeAuthApi(), fakeGameApi(), engine);
-    expect(engine.startMusic).toHaveBeenCalled();
-
-    await userEvent.click(await screen.findByRole('link', { name: 'Jugar' }));
-    expect(engine.stopMusic).toHaveBeenCalled();
+    expect(toggle('Sonido')).toHaveAttribute('aria-pressed', 'true');
+    expect(engine.setSettings).toHaveBeenCalledWith({ effects: true });
   });
 });

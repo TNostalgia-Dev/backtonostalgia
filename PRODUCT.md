@@ -34,7 +34,7 @@ Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, 
 - **Viaje:** año de destino = año del reto − puntos, con un límite inferior provisional de 1850. Hay temas visuales por época (de 1850 a los 2020).
 - **Identidad:** anónima y automática. Se puede vincular un email con enlace mágico, y el jugador puede borrar sus datos.
 - **Progreso:** rachas, estadísticas personales y % de jugadores que dieron cada respuesta.
-- **Audio:** efectos y música sintetizados con Web Audio API, con interruptores separados para cada cosa.
+- **Audio:** solo efectos de sonido, sintetizados con Web Audio API, con un único interruptor "Sonido" para activarlos o silenciarlos.
 - **Seguridad:** las listas de respuestas y sus rarezas nunca llegan al cliente. Toda la validación y la puntuación ocurren en la base de datos (Supabase).
 - **Contenido:** el contenido de cada día vive en `content/days/*.json`. El repositorio debe ser privado.
 - **Fuera de alcance por ahora:** archivo de días anteriores, ranking global y grupos, panel de administración, multijugador, otros idiomas.
