@@ -482,18 +482,20 @@
     drop-shadow(0 0 calc(14px * var(--decor)) currentColor);
 }
 
-/* Al pasar por encima (o con foco) el letrero se enciende del todo. */
-.neon-link:hover .neon-word,
-.neon-link:focus-visible .neon-word {
-  filter: brightness(calc(1 + 0.25 * var(--decor)))
-    drop-shadow(0 0 calc(6px * var(--decor)) currentColor)
-    drop-shadow(0 0 calc(26px * var(--decor)) currentColor);
+/*
+ * Parpadeo (useNeonFlicker.ts): cada letra es un <span> propio y solo se anima su
+ * opacidad; el halo de la palabra se va con ella. La letra fundida se queda con
+ * el tubo apagado (OFF_OPACITY en neonFlicker.ts) hasta que la pulsan tres veces.
+ * touch-action va en el letrero entero porque no se aplica a elementos en línea:
+ * así los toques seguidos sobre la letra no hacen zoom.
+ */
+.neon-sign {
+  touch-action: manipulation;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .neon-word {
-    transition: filter 300ms ease-out;
-  }
+.neon-letter.is-fused {
+  opacity: 0.22;
+  cursor: pointer;
 }
 
 /* Cielo animado (Starfield.tsx): estrellas que titilan y estrellas fugaces. */

@@ -262,6 +262,13 @@ describe('PlayPage', () => {
     game.startQuestion.mockRejectedValueOnce(new GameFailure('Ya has jugado el reto de hoy.'));
     await playFromHome(game);
     expect(await screen.findByRole('alert')).toHaveTextContent('Ya has jugado el reto de hoy.');
+    expect(screen.getByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
+
+    // Sin botón de inicio en la cabecera de /jugar, el error ofrece la salida.
+    await user.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'El reto de hoy' }),
+    ).toBeInTheDocument();
   });
 
   it('si no hay sesión en /jugar, no pide el reto y permite reintentar', async () => {
@@ -273,6 +280,7 @@ describe('PlayPage', () => {
       'No se ha podido conectar con el juego.',
     );
     expect(game.getToday).not.toHaveBeenCalled();
+    expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/');
 
     // Con sesión y sin haber pulsado "Jugar", vuelve a la portada sin arrancar el reloj.
     await user.click(screen.getByRole('button', { name: 'Reintentar' }));
