@@ -2,7 +2,6 @@
 // época, curiosidades de ese año, desglose de la partida, aviso del límite de
 // 1850 y cuenta atrás hasta el siguiente reto.
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { useMusic } from '../audio/audioContext';
 import { useAuth } from '../auth/authContext';
 import { Navigate, useLocation } from 'react-router';
 import { Button } from '../components/Button';
@@ -52,7 +51,6 @@ function Results({
   const travel = travelInTime(challengeYear, points);
   const era = eraForYear(travel.year);
   useEraTheme(era);
-  useMusic();
   const curiosities = curiositiesFor(travel.year);
   const publicUrl = import.meta.env.VITE_PUBLIC_URL;
   const share = shareText({

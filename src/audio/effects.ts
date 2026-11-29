@@ -2,7 +2,16 @@
 // lista de notas de osciladores square/triangle con una envolvente sencilla.
 import type { Tier } from '../domain/tiers';
 
-export type EffectName = 'accepted' | 'rejected' | 'tick' | 'close' | `reveal-${Tier}` | 'travel';
+export type EffectName =
+  | 'accepted'
+  | 'rejected'
+  | 'tick'
+  | 'close'
+  | `reveal-${Tier}`
+  | 'travel'
+  | 'spark-1'
+  | 'spark-2'
+  | 'ignite';
 
 export interface Note {
   /** Frecuencia inicial (Hz). */
@@ -63,6 +72,18 @@ export const EFFECTS: Readonly<Record<EffectName, readonly Note[]>> = {
   travel: [
     { ...n(C6, 0, 1.2, 'square', 0.15), slideTo: E4 },
     { ...n(G5, 0.1, 1.1, 'triangle', 0.15), slideTo: A4 / 2 },
+  ],
+  // Letra fundida del letrero (spec brand-header): zumbido eléctrico grave que
+  // intenta arrancar, más largo en el segundo intento, y "bzzt-ting" al encenderse.
+  'spark-1': [{ ...n(140, 0, 0.08, 'sawtooth', 0.12), slideTo: 90 }],
+  'spark-2': [
+    { ...n(120, 0, 0.1, 'sawtooth', 0.12), slideTo: 150 },
+    { ...n(150, 0.12, 0.14, 'sawtooth', 0.12), slideTo: 80 },
+  ],
+  ignite: [
+    { ...n(110, 0, 0.1, 'sawtooth', 0.12), slideTo: 160 },
+    { ...n(160, 0.1, 0.12, 'sawtooth', 0.1), slideTo: 120 },
+    n(C6 * 2, 0.24, 0.3, 'triangle', 0.12),
   ],
 };
 

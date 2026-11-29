@@ -5,7 +5,7 @@ import type { AudioSettings } from './engine';
 
 export const AUDIO_SETTINGS_KEY = `${APP_STORAGE_PREFIX}audio`;
 
-export const DEFAULT_AUDIO_SETTINGS: AudioSettings = { effects: true, music: true };
+export const DEFAULT_AUDIO_SETTINGS: AudioSettings = { effects: true };
 
 function storage(): Storage | null {
   try {
@@ -20,11 +20,11 @@ export function loadAudioSettings(store: Storage | null = storage()): AudioSetti
   try {
     const raw = store?.getItem(AUDIO_SETTINGS_KEY);
     if (raw == null) return DEFAULT_AUDIO_SETTINGS;
+    // Solo cuenta "effects": un "music" guardado de antes se ignora.
     const parsed = JSON.parse(raw) as Partial<AudioSettings>;
     return {
       effects:
         typeof parsed.effects === 'boolean' ? parsed.effects : DEFAULT_AUDIO_SETTINGS.effects,
-      music: typeof parsed.music === 'boolean' ? parsed.music : DEFAULT_AUDIO_SETTINGS.music,
     };
   } catch {
     return DEFAULT_AUDIO_SETTINGS;

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useMusic } from '../audio/audioContext';
 import { useAuth } from '../auth/authContext';
 import { Button, ButtonLink } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
@@ -68,7 +67,6 @@ function LoadError({ message, onRetry }: { message: string; onRetry: () => void 
 }
 
 export function HomePage() {
-  useMusic();
   const auth = useAuth();
   const api = useGameApi();
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });

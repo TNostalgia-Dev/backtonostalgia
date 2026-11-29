@@ -113,7 +113,7 @@ describe('AccountPage', () => {
     });
 
     it('vuelve al estado de primera visita: identidad nueva, datos locales borrados y portada', async () => {
-      localStorage.setItem('bn:audio', '{"music":0.5}');
+      localStorage.setItem('bn:audio', '{"effects":false}');
       localStorage.setItem('otra-app', 'se queda');
       const api = renderApp('/cuenta', fakeAuthApi(anonymousPlayer('anon-1')));
 

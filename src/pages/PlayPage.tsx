@@ -3,7 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router';
 import { useAudio } from '../audio/audioContext';
 import { revealEffect } from '../audio/effects';
 import { useAuth } from '../auth/authContext';
-import { Button } from '../components/Button';
+import { Button, ButtonLink } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
@@ -117,6 +117,18 @@ function useRevealSound(reveal: Reveal | null, position: number | null) {
   }, [reveal, position, playEffect]);
 }
 
+/** En los errores del reto, reintentar o salir: la cabecera no tiene botón de inicio en /jugar. */
+function ErrorActions({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button onClick={onRetry}>Reintentar</Button>
+      <ButtonLink to="/" variant="secondary">
+        Volver al inicio
+      </ButtonLink>
+    </div>
+  );
+}
+
 export function PlayPage() {
   const auth = useAuth();
   const api = useGameApi();
@@ -139,9 +151,7 @@ export function PlayPage() {
         <p role="alert" className="text-danger">
           {auth.error}
         </p>
-        <Button className="self-start" onClick={auth.retry}>
-          Reintentar
-        </Button>
+        <ErrorActions onRetry={auth.retry} />
       </Page>
     );
   }
@@ -188,9 +198,7 @@ export function PlayPage() {
           <p role="alert" className="text-danger">
             {view.message}
           </p>
-          <Button className="self-start" onClick={actions.retry}>
-            Reintentar
-          </Button>
+          <ErrorActions onRetry={actions.retry} />
         </Page>
       );
 

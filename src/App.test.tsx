@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { renderApp } from './test/renderApp';
@@ -56,17 +56,23 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: 'Empezar' })).not.toBeInTheDocument();
   });
 
-  it('el logo vuelve al inicio', async () => {
+  it('el letrero no es un enlace: pulsarlo no cambia de pantalla', async () => {
     renderAt('/cuenta');
-    await userEvent.click(screen.getByRole('link', { name: 'Back to Nostalgia: inicio' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'El reto de hoy' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Back to Nostalgia/ })).not.toBeInTheDocument();
+    const sign = screen.getByText('Back to Nostalgia').parentElement;
+    if (sign === null) throw new Error('falta el letrero');
+    await userEvent.click(sign);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Tu cuenta' })).toBeInTheDocument();
   });
 
   it('el letrero de la cabecera no es una imagen', () => {
     renderAt('/');
-    const sign = screen.getByRole('link', { name: 'Back to Nostalgia: inicio' });
-    expect(sign.querySelector('img')).toBeNull();
-    expect(sign).toHaveTextContent('BacktoNostalgia');
+    const header = screen.getByRole('banner');
+    expect(header.querySelector('img')).toBeNull();
+    expect(header).toHaveTextContent('Back to Nostalgia');
+    expect(screen.getByText('Back to Nostalgia').parentElement).toHaveTextContent(
+      'Back to NostalgiaBacktoNostalgia',
+    );
   });
 
   it('una ruta desconocida muestra la página 404', () => {
@@ -78,8 +84,37 @@ describe('App', () => {
 
   it('desde la 404 se puede volver al inicio', async () => {
     renderAt('/no-existe');
-    await userEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+    await userEvent.click(
+      within(screen.getByRole('main')).getByRole('link', { name: 'Volver al inicio' }),
+    );
     expect(screen.getByRole('heading', { level: 1, name: 'El reto de hoy' })).toBeInTheDocument();
+  });
+
+  it('el botón Inicio de la cabecera lleva a la portada', async () => {
+    renderAt('/cuenta');
+    const home = within(screen.getByRole('banner')).getByRole('link', {
+      name: 'Volver al inicio',
+    });
+    expect(home).toHaveTextContent('Inicio');
+    await userEvent.click(home);
+    expect(screen.getByRole('heading', { level: 1, name: 'El reto de hoy' })).toBeInTheDocument();
+  });
+
+  it.each(['/estadisticas', '/privacidad', '/no-existe'])(
+    '%s muestra el botón Inicio en la cabecera',
+    (path) => {
+      renderAt(path);
+      expect(
+        within(screen.getByRole('banner')).getByRole('link', { name: 'Volver al inicio' }),
+      ).toBeInTheDocument();
+    },
+  );
+
+  it.each(['/', '/jugar'])('%s no muestra el botón Inicio en la cabecera', (path) => {
+    renderAt(path);
+    expect(
+      within(screen.getByRole('banner')).queryByRole('link', { name: 'Volver al inicio' }),
+    ).not.toBeInTheDocument();
   });
 
   it('la portada explica las rarezas y sus puntos', () => {
