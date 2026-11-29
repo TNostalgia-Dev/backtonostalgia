@@ -64,15 +64,11 @@
           "tier": "ayer"
         },
         {
-          "label": "Frontenis",
-          "tier": "ayer"
-        },
-        {
-          "label": "Softball",
-          "tier": "ayer"
-        },
-        {
           "label": "Tenis de mesa",
+          "tier": "ayer"
+        },
+        {
+          "label": "Vóley playa",
           "tier": "ayer"
         },
         {
@@ -96,10 +92,6 @@
           "tier": "retro"
         },
         {
-          "label": "Pickleball",
-          "tier": "retro"
-        },
-        {
           "label": "Minigolf",
           "tier": "retro"
         },
@@ -112,7 +104,11 @@
           "tier": "retro"
         },
         {
-          "label": "Vóley playa",
+          "label": "Frontenis",
+          "tier": "retro"
+        },
+        {
+          "label": "Softball",
           "tier": "retro"
         },
         {
@@ -197,6 +193,10 @@
         },
         {
           "label": "Kin-ball",
+          "tier": "vintage"
+        },
+        {
+          "label": "Pickleball",
           "tier": "vintage"
         },
         {
@@ -285,10 +285,6 @@
           "tier": "ayer"
         },
         {
-          "label": "Archivador",
-          "tier": "ayer"
-        },
-        {
           "label": "Fluorescentes",
           "tier": "ayer"
         },
@@ -306,10 +302,6 @@
         },
         {
           "label": "Cromos",
-          "tier": "ayer"
-        },
-        {
-          "label": "Botella de agua",
           "tier": "ayer"
         },
         {
@@ -450,6 +442,14 @@
         },
         {
           "label": "Cartera",
+          "tier": "retro"
+        },
+        {
+          "label": "Archivador",
+          "tier": "retro"
+        },
+        {
+          "label": "Botella de agua",
           "tier": "retro"
         },
         {
@@ -730,14 +730,6 @@
           "tier": "ayer"
         },
         {
-          "label": "Salmón",
-          "tier": "ayer"
-        },
-        {
-          "label": "Caqui",
-          "tier": "ayer"
-        },
-        {
           "label": "Granate",
           "tier": "retro"
         },
@@ -791,6 +783,14 @@
         },
         {
           "label": "Verde botella",
+          "tier": "retro"
+        },
+        {
+          "label": "Salmón",
+          "tier": "retro"
+        },
+        {
+          "label": "Caqui",
           "tier": "retro"
         },
         {

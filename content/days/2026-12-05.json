@@ -108,10 +108,6 @@
           "tier": "ayer"
         },
         {
-          "label": "Lavadora",
-          "tier": "ayer"
-        },
-        {
           "label": "Persiana",
           "tier": "retro"
         },
@@ -245,6 +241,10 @@
         },
         {
           "label": "Aplicación",
+          "tier": "retro"
+        },
+        {
+          "label": "Lavadora",
           "tier": "retro"
         },
         {

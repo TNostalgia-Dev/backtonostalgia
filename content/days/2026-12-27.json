@@ -220,10 +220,6 @@
           "tier": "retro"
         },
         {
-          "label": "Salto de esquí",
-          "tier": "retro"
-        },
-        {
           "label": "Día de los Inocentes",
           "tier": "retro"
         },
@@ -304,7 +300,7 @@
           "tier": "vintage"
         },
         {
-          "label": "Pijama nuevo",
+          "label": "Salto de esquí",
           "tier": "vintage"
         },
         {
@@ -470,10 +466,6 @@
         },
         {
           "label": "Joystick",
-          "tier": "retro"
-        },
-        {
-          "label": "Tetris",
           "tier": "retro"
         },
         {
@@ -714,18 +706,6 @@
           "tier": "ayer"
         },
         {
-          "label": "Coche nuevo",
-          "tier": "ayer"
-        },
-        {
-          "label": "Zapatos",
-          "tier": "ayer"
-        },
-        {
-          "label": "Charco",
-          "tier": "ayer"
-        },
-        {
           "label": "Bola de discoteca",
           "tier": "retro"
         },
@@ -899,6 +879,18 @@
         },
         {
           "label": "Gafas de sol",
+          "tier": "retro"
+        },
+        {
+          "label": "Zapatos",
+          "tier": "retro"
+        },
+        {
+          "label": "Charco",
+          "tier": "retro"
+        },
+        {
+          "label": "Coche nuevo",
           "tier": "retro"
         },
         {

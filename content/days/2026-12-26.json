@@ -621,19 +621,7 @@
           "tier": "ayer"
         },
         {
-          "label": "Ping pong",
-          "tier": "ayer"
-        },
-        {
           "label": "Super Mario Bros",
-          "tier": "ayer"
-        },
-        {
-          "label": "Bolos",
-          "tier": "ayer"
-        },
-        {
-          "label": "Cabinas de fotos",
           "tier": "ayer"
         },
         {
@@ -702,10 +690,6 @@
         },
         {
           "label": "Snow Bros",
-          "tier": "retro"
-        },
-        {
-          "label": "Golden Tee",
           "tier": "retro"
         },
         {
@@ -790,6 +774,18 @@
         },
         {
           "label": "Continuar",
+          "tier": "retro"
+        },
+        {
+          "label": "Cabinas de fotos",
+          "tier": "retro"
+        },
+        {
+          "label": "Bolos",
+          "tier": "retro"
+        },
+        {
+          "label": "Ping pong",
           "tier": "retro"
         },
         {
@@ -922,6 +918,10 @@
         },
         {
           "label": "Neo Geo",
+          "tier": "vintage"
+        },
+        {
+          "label": "Golden Tee",
           "tier": "vintage"
         },
         {
@@ -1343,14 +1343,6 @@
         },
         {
           "label": "Espárragos",
-          "tier": "vintage"
-        },
-        {
-          "label": "Setas",
-          "tier": "vintage"
-        },
-        {
-          "label": "Champiñones",
           "tier": "vintage"
         },
         {

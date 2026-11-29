@@ -429,6 +429,10 @@
           "tier": "ayer"
         },
         {
+          "label": "Lápiz",
+          "tier": "ayer"
+        },
+        {
           "label": "Cinta de cromo",
           "tier": "retro"
         },
@@ -510,10 +514,6 @@
         },
         {
           "label": "Contestador",
-          "tier": "vintage"
-        },
-        {
-          "label": "Lápiz",
           "tier": "vintage"
         },
         {

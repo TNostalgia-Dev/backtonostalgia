@@ -4,7 +4,8 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useMusic } from '../audio/audioContext';
 import { useAuth } from '../auth/authContext';
-import { Button, ButtonLink } from '../components/Button';
+import { Navigate, useLocation } from 'react-router';
+import { Button } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
@@ -13,9 +14,10 @@ import { eraForYear, eraName } from '../domain/eras';
 import { shareText } from '../domain/shareText';
 import { TIER_INFO } from '../domain/tiers';
 import { MIN_YEAR, travelInTime } from '../domain/yearTravel';
-import { formatDuration, serverOffset, useServerNow } from '../game/clock';
+import { serverOffset } from '../game/clock';
 import { GameFailure } from '../game/gameApi';
 import { useGameApi } from '../game/gameContext';
+import { NextChallenge } from '../game/NextChallenge';
 import { ShareButton } from '../game/ShareButton';
 import type { DayResults } from '../game/types';
 
@@ -23,31 +25,6 @@ type Loaded =
   | { status: 'loading' }
   | { status: 'error'; message: string }
   | { status: 'ready'; results: DayResults | null; nextChallengeAt: number; offset: number };
-
-function NextChallenge({ at, offset }: { at: number; offset: number }) {
-  const now = useServerNow(offset, 1000);
-  if (now >= at) {
-    return (
-      <div className="flex flex-col gap-3">
-        <p>¡Ya hay un reto nuevo!</p>
-        <ButtonLink to="/" className="self-start">
-          Jugar
-        </ButtonLink>
-      </div>
-    );
-  }
-  return (
-    <p>
-      El próximo reto empieza en{' '}
-      <span
-        role="timer"
-        className="font-display text-accent-2 neon-text text-xl font-extrabold italic tabular-nums"
-      >
-        {formatDuration(at - now)}
-      </span>
-    </p>
-  );
-}
 
 /** Aplica el tema de la época a toda la página mientras se muestra (antes de pintar, sin parpadeo). */
 function useEraTheme(era: string | null) {
@@ -227,11 +204,18 @@ export function ResultsPage() {
   const api = useGameApi();
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  // Tras el viaje llega la fecha del reto jugado: en la gracia de las 09:00 es
+  // la de ayer, y sin ella se consultaría ya el día nuevo.
+  const state: unknown = useLocation().state;
+  const date =
+    typeof state === 'object' && state !== null && 'date' in state && typeof state.date === 'string'
+      ? state.date
+      : undefined;
 
   useEffect(() => {
     if (auth.status !== 'ready') return;
     let active = true;
-    Promise.all([api.getDayResults(), api.getToday()]).then(
+    Promise.all([api.getDayResults(date), api.getToday()]).then(
       ([results, today]) => {
         if (!active) return;
         setLoaded({
@@ -255,7 +239,7 @@ export function ResultsPage() {
     return () => {
       active = false;
     };
-  }, [api, auth.status, attempt]);
+  }, [api, auth.status, attempt, date]);
 
   if (loaded.status === 'loading') {
     return (
@@ -285,20 +269,9 @@ export function ResultsPage() {
   }
 
   const { results } = loaded;
+  // Sin el reto completado no hay viaje que enseñar: la portada dice qué hacer.
   if (results?.completed_at == null) {
-    return (
-      <Page title="Resultados">
-        <p>
-          {results === null
-            ? 'Todavía no has jugado el reto de hoy.'
-            : 'Termina las tres preguntas para viajar en el tiempo.'}
-        </p>
-        {/* Sin empezar, a la portada (reglas); a medias, se retoma directamente. */}
-        <ButtonLink to={results === null ? '/' : '/jugar'} className="self-start">
-          {results === null ? 'Jugar' : 'Seguir jugando'}
-        </ButtonLink>
-      </Page>
-    );
+    return <Navigate to="/" replace />;
   }
 
   return (

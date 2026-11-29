@@ -750,6 +750,10 @@
           "tier": "retro"
         },
         {
+          "label": "Interfono",
+          "tier": "retro"
+        },
+        {
           "label": "Clavicordio",
           "tier": "vintage"
         },
@@ -786,18 +790,6 @@
           "tier": "vintage"
         },
         {
-          "label": "Clarinete",
-          "tier": "vintage"
-        },
-        {
-          "label": "Saxofón",
-          "tier": "vintage"
-        },
-        {
-          "label": "Flauta travesera",
-          "tier": "vintage"
-        },
-        {
           "label": "Bandoneón",
           "tier": "vintage"
         },
@@ -827,6 +819,14 @@
         },
         {
           "label": "Cerradura de código",
+          "tier": "vintage"
+        },
+        {
+          "label": "Báscula",
+          "tier": "vintage"
+        },
+        {
+          "label": "Máquina Perkins",
           "tier": "vintage"
         },
         {

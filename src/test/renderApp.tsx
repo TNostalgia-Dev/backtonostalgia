@@ -8,9 +8,12 @@ import { GameApiContext } from '../game/gameContext';
 import { fakeAuthApi, type FakeAuthApi } from './fakeAuthApi';
 import { fakeGameApi, type FakeGameApi } from './fakeGameApi';
 
-/** Renderiza la app completa en una ruta, con APIs falsas que devuelve para inspeccionarlas. */
+/**
+ * Renderiza la app completa en una ruta (o una entrada con `state`), con APIs
+ * falsas que devuelve para inspeccionarlas.
+ */
 export function renderApp(
-  path: string,
+  path: string | { pathname: string; state?: unknown },
   api: FakeAuthApi = fakeAuthApi(),
   game: FakeGameApi = fakeGameApi(),
   audio?: AudioEngine,

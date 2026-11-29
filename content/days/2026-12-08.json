@@ -397,10 +397,6 @@
           "tier": "ayer"
         },
         {
-          "label": "Ordenador",
-          "tier": "ayer"
-        },
-        {
           "label": "Messenger",
           "tier": "ayer"
         },
@@ -477,14 +473,6 @@
           "tier": "retro"
         },
         {
-          "label": "Correo electrónico",
-          "tier": "retro"
-        },
-        {
-          "label": "Disquete",
-          "tier": "retro"
-        },
-        {
           "label": "Locutorio",
           "tier": "retro"
         },
@@ -518,10 +506,6 @@
         },
         {
           "label": "Brújula",
-          "tier": "vintage"
-        },
-        {
-          "label": "Módem",
           "tier": "vintage"
         },
         {
@@ -627,10 +611,6 @@
         },
         {
           "label": "Bicicletas",
-          "tier": "ayer"
-        },
-        {
-          "label": "Lago",
           "tier": "ayer"
         },
         {
@@ -787,6 +767,10 @@
         },
         {
           "label": "Piñas",
+          "tier": "retro"
+        },
+        {
+          "label": "Lago",
           "tier": "retro"
         },
         {

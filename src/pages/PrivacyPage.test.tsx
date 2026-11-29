@@ -35,8 +35,9 @@ describe('PrivacyPage', () => {
     expect(screen.getByText(/aepd\.es/)).toBeInTheDocument();
   });
 
-  // Sin '/jugar': sin pasar por la portada redirige a '/', que ya está en la lista.
-  it.each(['/', '/resultados', '/estadisticas', '/cuenta', '/no-existe'])(
+  // Sin '/jugar' ni '/resultados': sin partida (o sin pasar por la portada)
+  // redirigen a '/', que ya está en la lista.
+  it.each(['/', '/estadisticas', '/cuenta', '/no-existe'])(
     'se llega desde el pie de %s',
     async (path) => {
       renderApp(path);

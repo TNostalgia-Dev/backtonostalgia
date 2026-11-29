@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Button, ButtonLink } from './Button';
 import { CrtFrame } from './CrtFrame';
 import { LOGO_PIXELS } from './logoPixels';
+import { Page } from './Page';
 import { LoadingStatus, SkeletonBlock } from './Skeleton';
 import { TextInput } from './TextInput';
 
@@ -71,6 +72,34 @@ describe('CrtFrame', () => {
   it('muestra su contenido', () => {
     render(<CrtFrame>Hola</CrtFrame>);
     expect(screen.getByText('Hola')).toHaveClass('crt');
+  });
+});
+
+describe('Page', () => {
+  it('muestra el título solo, en su propia tarjeta, antes del contenido', () => {
+    render(
+      <Page title="Privacidad">
+        <p>contenido</p>
+      </Page>,
+    );
+    const heading = screen.getByRole('heading', { level: 1, name: 'Privacidad' });
+    const card = heading.parentElement;
+    expect(card).toHaveClass('crt');
+    expect(card?.children).toHaveLength(1);
+    expect(card).not.toHaveTextContent('contenido');
+    expect(card?.nextElementSibling).toBe(screen.getByText('contenido'));
+  });
+
+  it('con hideTitle no pinta la tarjeta y deja el título para lectores de pantalla', () => {
+    const { container } = render(
+      <Page title="El reto de hoy" hideTitle>
+        <p>contenido</p>
+      </Page>,
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'El reto de hoy' })).toHaveClass(
+      'sr-only',
+    );
+    expect(container.querySelector('.crt')).toBeNull();
   });
 });
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useMusic } from '../audio/audioContext';
 import { useAuth } from '../auth/authContext';
 import { Button, ButtonLink } from '../components/Button';
@@ -6,14 +6,16 @@ import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
 import { TIER_INFO, TIERS } from '../domain/tiers';
+import { serverOffset } from '../game/clock';
 import { GameFailure } from '../game/gameApi';
 import { useGameApi } from '../game/gameContext';
 import { viewFromToday, type GameView } from '../game/machine';
+import { NextChallenge } from '../game/NextChallenge';
 
 type Loaded =
   | { status: 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'ready'; view: GameView };
+  | { status: 'ready'; view: GameView; nextChallengeAt: number; offset: number };
 
 /** Acción principal según el estado del día (spec daily-challenge). */
 function DayAction({ view }: { view: GameView }) {
@@ -77,7 +79,13 @@ export function HomePage() {
     let active = true;
     api.getToday().then(
       (today) => {
-        if (active) setLoaded({ status: 'ready', view: viewFromToday(today) });
+        if (!active) return;
+        setLoaded({
+          status: 'ready',
+          view: viewFromToday(today),
+          nextChallengeAt: Date.parse(today.next_challenge_at),
+          offset: serverOffset(today.server_now),
+        });
       },
       (reason: unknown) => {
         if (!active) return;
@@ -95,19 +103,17 @@ export function HomePage() {
     };
   }, [api, auth.status, attempt]);
 
+  // Vuelve a consultar el día (Reintentar y al llegar la hora del siguiente reto).
+  const reload = useCallback(() => {
+    setLoaded({ status: 'loading' });
+    setAttempt((n) => n + 1);
+  }, []);
+
   let action;
   if (auth.status === 'error') {
     action = <LoadError message={auth.error ?? ''} onRetry={auth.retry} />;
   } else if (loaded.status === 'error') {
-    action = (
-      <LoadError
-        message={loaded.message}
-        onRetry={() => {
-          setLoaded({ status: 'loading' });
-          setAttempt((n) => n + 1);
-        }}
-      />
-    );
+    action = <LoadError message={loaded.message} onRetry={reload} />;
   } else if (loaded.status === 'ready') {
     action = <DayAction view={loaded.view} />;
   } else {
@@ -145,6 +151,12 @@ export function HomePage() {
         </ul>
         {action}
       </CrtFrame>
+      {loaded.status === 'ready' && loaded.view.phase === 'done' && (
+        <CrtFrame>
+          {/* Al llegar a 0, se vuelve a pedir el día para ofrecer el reto nuevo. */}
+          <NextChallenge at={loaded.nextChallengeAt} offset={loaded.offset} onReached={reload} />
+        </CrtFrame>
+      )}
     </Page>
   );
 }

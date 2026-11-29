@@ -167,11 +167,17 @@ export function PlayPage() {
 
     case 'travel':
       return (
-        <Page title="Viaje en el tiempo" documentTitle="Jugar">
+        <Page title="Viaje en el tiempo" documentTitle="Jugar" hideTitle>
           <TravelAnimation
             fromYear={Number((challengeDate ?? new Date().toISOString()).slice(0, 4))}
             points={view.totalPoints}
-            onDone={() => void navigate('/resultados')}
+            // Con la fecha del reto jugado, para que Resultados no consulte el día nuevo.
+            onDone={() =>
+              void navigate(
+                '/resultados',
+                challengeDate === null ? undefined : { state: { date: challengeDate } },
+              )
+            }
           />
         </Page>
       );

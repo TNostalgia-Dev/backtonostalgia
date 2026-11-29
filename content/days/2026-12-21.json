@@ -566,14 +566,6 @@
           "tier": "ayer"
         },
         {
-          "label": "Marciano",
-          "tier": "ayer"
-        },
-        {
-          "label": "Mesa de billar",
-          "tier": "ayer"
-        },
-        {
           "label": "Campo de fútbol",
           "tier": "ayer"
         },
@@ -747,6 +739,14 @@
         },
         {
           "label": "Betis",
+          "tier": "retro"
+        },
+        {
+          "label": "Mesa de billar",
+          "tier": "retro"
+        },
+        {
+          "label": "Marciano",
           "tier": "retro"
         },
         {
