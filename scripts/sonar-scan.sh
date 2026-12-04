@@ -51,7 +51,7 @@ docker run --rm \
   -e SONAR_HOST_URL="${SCANNER_HOST_URL:-http://host.docker.internal:9000}" \
   -e SONAR_TOKEN="$TOKEN" \
   -v "${SRC_DIR}:/usr/src" \
-  sonarsource/sonar-scanner-cli \
+  sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0 \
   -Dsonar.working.directory=/usr/src/.scannerwork \
   -Dsonar.qualitygate.wait=true \
   -Dsonar.qualitygate.timeout=300 || status=$?

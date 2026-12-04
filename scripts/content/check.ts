@@ -1,7 +1,28 @@
-// pnpm content:check — valida content/days/*.json y falla si algo no cumple.
-import { formatIssue, loadContent, printWarnings } from './load.ts';
+// pnpm content:check [--dir <carpeta>] — valida los días del contenido y falla
+// si algo no cumple. La carpeta sale de --dir, de BN_CONTENT_DIR o, por
+// defecto, del repositorio privado clonado junto a este (load.ts).
+import { parseArgs } from 'node:util';
+import {
+  ContentDirMissing,
+  formatIssue,
+  loadContent,
+  printWarnings,
+  resolveContentDir,
+} from './load.ts';
 
-const { issues, warnings, days } = await loadContent();
+const { values } = parseArgs({ options: { dir: { type: 'string' } } });
+
+let loaded;
+try {
+  loaded = await loadContent(resolveContentDir(values.dir));
+} catch (error) {
+  if (error instanceof ContentDirMissing) {
+    console.error(`✗ ${error.message}`);
+    process.exit(1);
+  }
+  throw error;
+}
+const { issues, warnings, days } = loaded;
 
 printWarnings(warnings);
 

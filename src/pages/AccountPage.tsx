@@ -84,9 +84,10 @@ function DeleteData() {
     setDeleting(true);
     setError(null);
     try {
-      const fresh = await api.deleteAccount();
+      await api.deleteAccount();
       clearAppData();
-      setPlayer(fresh);
+      // Vuelve al estado de primera visita: sin identidad hasta que juegue.
+      setPlayer(null);
       void navigate('/');
     } catch (reason) {
       setError(errorMessage(reason));
@@ -163,7 +164,7 @@ function AccountSkeleton() {
 }
 
 export function AccountPage() {
-  const { status, player, error, api, setPlayer, retry } = useAuth();
+  const { status, player, error, api, ensurePlayer, setPlayer, retry } = useAuth();
 
   if (status === 'loading') {
     return (
@@ -173,7 +174,7 @@ export function AccountPage() {
     );
   }
 
-  if (status === 'error' || player === null) {
+  if (status === 'error') {
     return (
       <Page title="Tu cuenta">
         <p role="alert" className="text-danger">
@@ -192,7 +193,9 @@ export function AccountPage() {
         <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
           Tu identidad
         </h2>
-        {player.email === null ? (
+        {player === null ? (
+          <p>Aún no has jugado en este navegador.</p>
+        ) : player.email === null ? (
           <p>Juegas sin cuenta: tu progreso se guarda solo en este navegador.</p>
         ) : (
           <p>
@@ -200,7 +203,7 @@ export function AccountPage() {
             Puedes entrar con ese email desde cualquier dispositivo.
           </p>
         )}
-        {player.pendingEmail !== null && (
+        {player?.pendingEmail != null && (
           <p className="text-muted">
             Falta confirmar <strong>{player.pendingEmail}</strong>: abre el enlace que te hemos
             enviado.
@@ -208,7 +211,7 @@ export function AccountPage() {
         )}
       </CrtFrame>
 
-      {player.email === null && (
+      {(player?.email ?? null) === null && (
         <>
           <CrtFrame className="flex flex-col gap-4">
             <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
@@ -222,8 +225,10 @@ export function AccountPage() {
               label="Tu email"
               submitLabel="Vincular email"
               onSubmit={async (email) => {
+                // Sin identidad, se crea la anónima a la que vincular el email.
+                await ensurePlayer();
                 setPlayer(await api.linkEmail(email));
-                return `Te hemos enviado un enlace a ${email}. Ábrelo para terminar de vincularlo.`;
+                return `Te hemos enviado un enlace a ${email}. Ábrelo en este mismo navegador para terminar de vincularlo.`;
               }}
             />
           </CrtFrame>
@@ -244,22 +249,24 @@ export function AccountPage() {
               submitLabel="Entrar con tu email"
               onSubmit={async (email) => {
                 await api.signInWithEmail(email);
-                return `Te hemos enviado un enlace a ${email}. Ábrelo en este dispositivo para entrar.`;
+                return `Te hemos enviado un enlace a ${email}. Ábrelo en este mismo navegador para entrar.`;
               }}
             />
           </CrtFrame>
         </>
       )}
 
-      <CrtFrame className="flex flex-col gap-4">
-        <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
-          Borrar mis datos
-        </h2>
-        <p>
-          Elimina tu identidad y todo tu progreso. El juego volverá a empezar como la primera vez.
-        </p>
-        <DeleteData />
-      </CrtFrame>
+      {player !== null && (
+        <CrtFrame className="flex flex-col gap-4">
+          <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+            Borrar mis datos
+          </h2>
+          <p>
+            Elimina tu identidad y todo tu progreso. El juego volverá a empezar como la primera vez.
+          </p>
+          <DeleteData />
+        </CrtFrame>
+      )}
     </Page>
   );
 }

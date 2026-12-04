@@ -42,9 +42,11 @@ select set_config('bn.now', '2026-03-12 08:30 Europe/Madrid', true);
 select is(public.current_challenge_date(), date '2026-03-11',
           'current_challenge_date usa la hora del servidor');
 
+-- Es una función auxiliar: los jugadores ven el día por get_today (spec
+-- platform-security).
 set local role authenticated;
-select is(public.current_challenge_date(), date '2026-03-11',
-          'los jugadores pueden consultar el día de juego');
+select throws_ok('select public.current_challenge_date()', '42501', null,
+                 'los jugadores no pueden llamar a current_challenge_date directamente');
 
 select * from finish();
 rollback;

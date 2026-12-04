@@ -47,3 +47,6 @@ playwright-report
 .impeccable/hook.cache.json
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Contenido del juego: vive en el repositorio privado backtonostalgia-contenido
+/content/

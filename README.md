@@ -17,6 +17,7 @@ La especificación está en [`openspec/specs/`](openspec/specs/). Los cambios ya
 - pnpm 12, a través de Corepack: `corepack pnpm <comando>`. Si tienes permisos de administrador, `corepack enable pnpm` te deja usar `pnpm` directamente.
 - La CLI de Supabase con sesión iniciada: `pnpm exec supabase login`
 - Un fichero `.env.local` con la URL y la clave pública de Supabase dev: copia `.env.example` y rellena la clave con la _publishable_ de `pnpm exec supabase projects api-keys --project-ref smoujflatfseziqygvex`
+- Para validar o cargar el contenido, el repositorio privado `TNostalgia-Dev/backtonostalgia-contenido` clonado junto a este (`../backtonostalgia-contenido`). Si lo clonas en otro sitio, indica su carpeta `days/` con la variable de entorno `BN_CONTENT_DIR` (por ejemplo, `BN_CONTENT_DIR=../contenido/days pnpm content:check`) o con `--dir`. No se lee de `.env.local`.
 - Docker Desktop es **opcional**. Solo hace falta para SonarQube en local (`sonar:up`) y para Supabase en local (`db:start`), por ejemplo para depurar un e2e o un test pgTAP que falla en CI. Ver [Trabajar en local](#trabajar-en-local).
 
 ## Comandos
@@ -36,7 +37,7 @@ La especificación está en [`openspec/specs/`](openspec/specs/). Los cambios ya
 | `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones   |
 | `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)    |
 | `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev        |
-| `pnpm content:check`           | Valida `content/days/*.json`                          |
+| `pnpm content:check`           | Valida los días del repositorio de contenido          |
 | `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`)          |
 | `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000     |
 | `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate       |
@@ -74,7 +75,7 @@ Por defecto, en local se trabaja contra **Supabase dev** (`backtonostalgia-dev`)
 
 1. `pnpm exec supabase login` y `pnpm exec supabase link --project-ref smoujflatfseziqygvex`. Enlaza siempre con **dev**, nunca con prod: `db push` actúa sobre el proyecto enlazado.
 2. `.env.local` a partir de `.env.example` (ver [Requisitos](#requisitos)) y `pnpm dev`.
-3. Contenido: `pnpm content:push --env dev`.
+3. Contenido: `pnpm content:push --env dev`, con el repositorio de contenido clonado (ver [Requisitos](#requisitos)).
 4. Migraciones:
    - `pnpm exec supabase migration new <nombre>` y escribes el SQL a mano. `supabase db diff` necesita Docker.
    - `pnpm exec supabase db push` las aplica a dev y luego `pnpm db:types` regenera los tipos. Primero el `db push`: los tipos salen de lo que hay en dev.
@@ -142,4 +143,4 @@ Además de OpenSpec se usan CodeGraph (navegación del código; ejecuta `codegra
 
 ## Repositorio
 
-El repositorio **debe ser privado**: `content/` contendrá las respuestas y sus rarezas.
+Este repositorio es **público** y no debe contener el contenido del juego. Las preguntas, las respuestas y sus rarezas viven en el repositorio privado `TNostalgia-Dev/backtonostalgia-contenido`. `content/` está en `.gitignore` para que no se suba por error.

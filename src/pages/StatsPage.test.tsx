@@ -92,6 +92,18 @@ describe('StatsPage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Estadísticas' })).toHaveClass('sr-only');
   });
 
+  it('sin identidad en este navegador, muestra la tarjeta sin pedir estadísticas', async () => {
+    const auth = fakeAuthApi(null);
+    const game = fakeGameApi();
+    renderApp('/estadisticas', auth, game);
+
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Aún no hay estadísticas' }),
+    ).toBeInTheDocument();
+    expect(game.getMyStats).not.toHaveBeenCalled();
+    expect(auth.ensurePlayer).not.toHaveBeenCalled();
+  });
+
   it('muestra guiones si faltan datos', async () => {
     renderStats(stats({ average_points: null, best_points: null, furthest_year: null }));
     await screen.findByText('Puntuación media');

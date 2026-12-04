@@ -5,7 +5,11 @@ export type GameClient = SupabaseClient<Database>;
 
 let client: GameClient | undefined;
 
-/** Cliente de Supabase con la clave pública (VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY). */
+/**
+ * Cliente de Supabase con la clave pública (VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY).
+ * Los enlaces de email usan PKCE: solo los canjea el navegador que los pidió,
+ * que guarda el verificador (spec player-account).
+ */
 export function getSupabase(): GameClient {
   if (client === undefined) {
     const url = import.meta.env.VITE_SUPABASE_URL;
@@ -15,7 +19,7 @@ export function getSupabase(): GameClient {
         'Faltan VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY (copia .env.example a .env.local)',
       );
     }
-    client = createClient<Database>(url, key);
+    client = createClient<Database>(url, key, { auth: { flowType: 'pkce' } });
   }
   return client;
 }

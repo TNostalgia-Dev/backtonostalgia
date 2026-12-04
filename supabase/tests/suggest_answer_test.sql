@@ -2,7 +2,7 @@
 -- excluir las ya dadas, una sola sugerencia y límite de frecuencia.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(21);
+select plan(24);
 \ir helpers/game.psql
 
 select pg_temp.login('ana');
@@ -21,6 +21,19 @@ select pg_temp.at('2030-03-12 10:00:05 Europe/Madrid');
 
 -- Erratas (spec answer-input)
 select is(public.suggest_answer(:a1, 'carteta'), 'Cartera', 'sugiere "Cartera" para "carteta"');
+
+-- Límite de 200 caracteres en bruto antes de normalizar (spec platform-security)
+select is(public.suggest_answer(:a1, rpad('carteta', 200, ' ')), 'Cartera',
+          'un texto de 200 caracteres se procesa');
+select pg_temp.as_admin();
+select suggestions as s_before from public.question_attempts where id = :a1 \gset
+select pg_temp.login('ana');
+select is(public.suggest_answer(:a1, rpad('carteta', 201, ' ')), null,
+          'un texto de más de 200 caracteres no devuelve sugerencia');
+select pg_temp.as_admin();
+select is((select suggestions from public.question_attempts where id = :a1), :s_before,
+          'y no cuenta para el límite de consultas');
+select pg_temp.login('ana');
 select is(public.suggest_answer(:a1, 'xyz'), null, 'sin sugerencia para un texto muy diferente');
 select is(public.suggest_answer(:a1, 'ca'), null, 'sin sugerencia con menos de 3 caracteres');
 select is(public.suggest_answer(:a1, 'mobil'), 'Móvil', 'con 5 caracteres admite distancia 1');

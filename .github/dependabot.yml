@@ -1,0 +1,20 @@
+# Actualizaciones de dependencias (spec platform-security; cambio
+# endurecer-seguridad, design.md, decisión 8). Las acciones están fijadas por
+# SHA: Dependabot actualiza el SHA y la versión del comentario.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      menores-y-parches:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      menores-y-parches:
+        update-types: [minor, patch]

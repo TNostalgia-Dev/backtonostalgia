@@ -34,7 +34,7 @@ export function PrivacyPage() {
         <Section title="Qué datos tratamos">
           <ul className="list-disc pl-6">
             <li>
-              Un <strong>identificador anónimo</strong> que se crea al abrir el juego por primera
+              Un <strong>identificador anónimo</strong> que se crea al empezar a jugar por primera
               vez. No te pedimos nombre ni ningún otro dato para jugar.
             </li>
             <li>
@@ -76,10 +76,14 @@ export function PrivacyPage() {
 
         <Section title="Cuánto tiempo los guardamos">
           <p>
-            Mientras mantengas tu cuenta. Puedes borrarla cuando quieras desde «Tu cuenta», con el
-            botón «Borrar mis datos»: se eliminan al momento tu identificador, tu email, tus
-            partidas y tus estadísticas. Los registros técnicos de los proveedores se conservan
-            durante el tiempo limitado que fija cada uno.
+            Si juegas sin email, tus datos se borran automáticamente cuando pasan 365 días sin que
+            juegues. Si has vinculado un email, se conservan mientras mantengas tu cuenta.
+          </p>
+          <p>
+            En los dos casos puedes borrarlos cuando quieras desde «Tu cuenta», con el botón «Borrar
+            mis datos»: se eliminan al momento tu identificador, tu email, tus partidas y tus
+            estadísticas. Los registros técnicos de los proveedores se conservan durante el tiempo
+            limitado que fija cada uno.
           </p>
         </Section>
 

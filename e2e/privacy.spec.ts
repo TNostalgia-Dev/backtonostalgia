@@ -41,8 +41,15 @@ function externalRequests(urls: string[], allowed: Set<string>): string[] {
 }
 
 test('todas las peticiones van al dominio del juego o a Supabase', async ({ page, baseURL }) => {
+  // Recorre todas las pantallas esperando a que la red quede en reposo.
+  test.slow();
   const allowed = allowedHosts(baseURL);
   const urls = recordRequests(page);
+
+  // La identidad se crea al jugar: sin ella las pantallas no consultan Supabase.
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Jugar' }).click();
+  await expect(page.getByRole('textbox', { name: 'Tu respuesta' })).toBeVisible();
 
   for (const route of ROUTES) {
     await page.goto(route);

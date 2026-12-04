@@ -25,6 +25,30 @@ describe('AccountPage', () => {
     expect(screen.queryByRole('button', { name: 'Entrar con tu email' })).not.toBeInTheDocument();
   });
 
+  describe('sin identidad en este navegador', () => {
+    it('dice que aún no ha jugado aquí y no ofrece borrar datos', async () => {
+      const api = renderApp('/cuenta', fakeAuthApi(null));
+      expect(await screen.findByText('Aún no has jugado en este navegador.')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Borrar mis datos' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Vincular email' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Entrar con tu email' })).toBeInTheDocument();
+      expect(api.ensurePlayer).not.toHaveBeenCalled();
+    });
+
+    it('vincular un email crea antes la identidad anónima', async () => {
+      const api = renderApp('/cuenta', fakeAuthApi(null));
+      await userEvent.type(await screen.findByLabelText('Tu email'), 'ana@example.com');
+      await userEvent.click(screen.getByRole('button', { name: 'Vincular email' }));
+
+      expect(await screen.findByRole('status')).toHaveTextContent('ana@example.com');
+      expect(api.ensurePlayer).toHaveBeenCalledOnce();
+      expect(api.ensurePlayer.mock.invocationCallOrder[0]).toBeLessThan(
+        api.linkEmail.mock.invocationCallOrder[0] ?? 0,
+      );
+      expect(screen.getByRole('button', { name: 'Borrar mis datos' })).toBeInTheDocument();
+    });
+  });
+
   describe('vincular email', () => {
     it('envía el enlace y muestra el email pendiente de confirmar', async () => {
       const api = renderApp('/cuenta');
@@ -33,9 +57,27 @@ describe('AccountPage', () => {
 
       expect(api.linkEmail).toHaveBeenCalledWith('ana@example.com');
       expect(await screen.findByRole('status')).toHaveTextContent(
-        'Te hemos enviado un enlace a ana@example.com',
+        'Te hemos enviado un enlace a ana@example.com. Ábrelo en este mismo navegador',
       );
       expect(screen.getByText(/Falta confirmar/)).toHaveTextContent('ana@example.com');
+    });
+
+    it('si el servidor aún no puede enviar emails, lo dice sin bloquear el juego', async () => {
+      const api = fakeAuthApi();
+      api.linkEmail.mockRejectedValueOnce(
+        new AuthFailure(
+          'Vincular el email aún no está disponible. Puedes seguir jugando sin cuenta.',
+        ),
+      );
+      renderApp('/cuenta', api);
+      await userEvent.type(await screen.findByLabelText('Tu email'), 'ana@example.com');
+      await userEvent.click(screen.getByRole('button', { name: 'Vincular email' }));
+
+      expect(
+        await screen.findByText(
+          'Vincular el email aún no está disponible. Puedes seguir jugando sin cuenta.',
+        ),
+      ).toBeInTheDocument();
     });
 
     it('rechaza un email no válido sin llamar al servidor', async () => {
@@ -93,7 +135,7 @@ describe('AccountPage', () => {
 
       expect(api.signInWithEmail).toHaveBeenCalledWith('ana@example.com');
       expect(await screen.findByRole('status')).toHaveTextContent(
-        'Ábrelo en este dispositivo para entrar',
+        'Ábrelo en este mismo navegador para entrar',
       );
     });
   });
@@ -112,7 +154,7 @@ describe('AccountPage', () => {
       expect(api.deleteAccount).not.toHaveBeenCalled();
     });
 
-    it('vuelve al estado de primera visita: identidad nueva, datos locales borrados y portada', async () => {
+    it('vuelve al estado de primera visita: sin identidad, datos locales borrados y portada', async () => {
       localStorage.setItem('bn:audio', '{"effects":false}');
       localStorage.setItem('otra-app', 'se queda');
       const api = renderApp('/cuenta', fakeAuthApi(anonymousPlayer('anon-1')));
@@ -126,10 +168,9 @@ describe('AccountPage', () => {
       ).toBeInTheDocument();
       expect(localStorage.getItem('bn:audio')).toBeNull();
       expect(localStorage.getItem('otra-app')).toBe('se queda');
-      await expect(api.deleteAccount.mock.results[0]?.value).resolves.toMatchObject({
-        id: 'anon-2',
-        isAnonymous: true,
-      });
+      expect(api.ensurePlayer).not.toHaveBeenCalled();
+      // Sin identidad, la portada vuelve a ofrecer "Jugar" sin consultar el día.
+      expect(screen.getByRole('link', { name: 'Jugar' })).toBeInTheDocument();
     });
 
     it('si falla, lo dice y deja volver a intentarlo', async () => {
@@ -152,14 +193,14 @@ describe('AccountPage', () => {
   describe('estado de la sesión', () => {
     it('muestra "Cargando…" mientras recupera la sesión', () => {
       const api = fakeAuthApi();
-      api.ensurePlayer.mockReturnValueOnce(new Promise(() => undefined));
+      api.restorePlayer.mockReturnValueOnce(new Promise(() => undefined));
       renderApp('/cuenta', api);
       expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
     });
 
     it('si no puede conectar, permite reintentar', async () => {
       const api = fakeAuthApi();
-      api.ensurePlayer.mockRejectedValueOnce(new Error('sin red'));
+      api.restorePlayer.mockRejectedValueOnce(new Error('sin red'));
       renderApp('/cuenta', api);
 
       expect(await screen.findByRole('alert')).toHaveTextContent(
@@ -167,12 +208,12 @@ describe('AccountPage', () => {
       );
       await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
       expect(await screen.findByText(/Juegas sin cuenta/)).toBeInTheDocument();
-      expect(api.ensurePlayer).toHaveBeenCalledTimes(2);
+      expect(api.restorePlayer).toHaveBeenCalledTimes(2);
     });
 
     it('muestra el mensaje de un fallo de autenticación conocido', async () => {
       const api = fakeAuthApi();
-      api.ensurePlayer.mockRejectedValueOnce(
+      api.restorePlayer.mockRejectedValueOnce(
         new AuthFailure('Has hecho demasiados intentos. Espera un poco y vuelve a probar.'),
       );
       renderApp('/cuenta', api);

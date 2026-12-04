@@ -2,7 +2,7 @@
 -- normalizada, repetidos y sin devolver nunca la rareza.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(17);
+select plan(19);
 \ir helpers/game.psql
 
 select pg_temp.login('ana');
@@ -36,6 +36,11 @@ select is(public.submit_answer(:a1, 'nevera'), '{"status": "invalid"}'::jsonb,
           'una respuesta que no está en la lista se rechaza');
 select is(public.submit_answer(:a1, '   ') ->> 'status', 'invalid', 'una respuesta vacía se rechaza');
 select is(public.submit_answer(:a1, null) ->> 'status', 'invalid', 'una respuesta nula se rechaza');
+-- Límite de 200 caracteres en bruto antes de normalizar (spec platform-security)
+select is(public.submit_answer(:a1, rpad('Móvil', 200, ' ')) ->> 'status', 'duplicate',
+          'un texto de 200 caracteres se procesa');
+select is(public.submit_answer(:a1, rpad('Móvil', 201, ' ')), '{"status": "invalid"}'::jsonb,
+          'un texto de más de 200 caracteres se descarta como no válido');
 select is(public.submit_answer(:a1, 'llaves') ->> 'status', 'invalid', 'un plural no listado no coincide');
 select is((public.submit_answer(:a1, 'Teléfono') ->> 'accepted_count')::integer, 2,
           'los sinónimos cuentan como respuestas distintas');

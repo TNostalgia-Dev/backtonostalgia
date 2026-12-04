@@ -36,6 +36,60 @@ async function startGame() {
 }
 
 describe('PlayPage', () => {
+  describe('sin identidad en este navegador', () => {
+    it('"Jugar" crea la identidad anónima y empieza la pregunta 1', async () => {
+      const auth = fakeAuthApi(null);
+      const game = fakeGameApi();
+      renderApp('/', auth, game);
+      const play = await screen.findByRole('link', { name: 'Jugar' });
+      expect(auth.ensurePlayer).not.toHaveBeenCalled();
+
+      await user.click(play);
+      expect(await screen.findByRole('heading', { level: 2, name: 'Frutas' })).toBeInTheDocument();
+      expect(auth.ensurePlayer).toHaveBeenCalledOnce();
+      expect(game.startQuestion).toHaveBeenCalledExactlyOnceWith(1);
+    });
+
+    it('si no se puede crear la identidad, permite reintentar o volver al inicio', async () => {
+      const auth = fakeAuthApi(null);
+      auth.ensurePlayer.mockRejectedValueOnce(new Error('sin red'));
+      const game = fakeGameApi();
+      await playFromHome(game, auth);
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'No se ha podido conectar con el juego.',
+      );
+      expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/');
+      expect(game.startQuestion).not.toHaveBeenCalled();
+
+      await user.click(screen.getByRole('button', { name: 'Reintentar' }));
+      expect(await screen.findByRole('heading', { level: 2, name: 'Frutas' })).toBeInTheDocument();
+      expect(auth.ensurePlayer).toHaveBeenCalledTimes(2);
+    });
+
+    it('sin pulsar "Jugar", /jugar vuelve a la portada sin crear la identidad', async () => {
+      const auth = fakeAuthApi(null);
+      const game = fakeGameApi();
+      renderApp('/jugar', auth, game);
+
+      expect(
+        await screen.findByRole('heading', { level: 1, name: 'El reto de hoy' }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Jugar' })).toBeInTheDocument();
+      expect(auth.ensurePlayer).not.toHaveBeenCalled();
+      expect(game.getToday).not.toHaveBeenCalled();
+    });
+
+    it('sin reto hoy, tras crear la identidad vuelve a la portada y ve el aviso', async () => {
+      const auth = fakeAuthApi(null);
+      await playFromHome(fakeGameApi({ available: false }), auth);
+
+      expect(await screen.findByText(/Hoy no hay reto/)).toBeInTheDocument();
+      expect(auth.ensurePlayer).toHaveBeenCalledOnce();
+      expect(screen.queryByRole('link', { name: 'Jugar' })).not.toBeInTheDocument();
+    });
+  });
+
   it('mientras llega la primera pregunta, muestra el skeleton y anuncia «Cargando…»', async () => {
     const game = fakeGameApi();
     game.startQuestion.mockReturnValue(new Promise(() => undefined));
@@ -273,7 +327,7 @@ describe('PlayPage', () => {
 
   it('si no hay sesión en /jugar, no pide el reto y permite reintentar', async () => {
     const auth = fakeAuthApi();
-    auth.ensurePlayer.mockRejectedValueOnce(new Error('sin red'));
+    auth.restorePlayer.mockRejectedValueOnce(new Error('sin red'));
     const game = fakeGameApi();
     renderApp('/jugar', auth, game);
     expect(await screen.findByRole('alert')).toHaveTextContent(

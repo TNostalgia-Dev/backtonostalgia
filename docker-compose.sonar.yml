@@ -2,7 +2,7 @@
 # Arrancar: pnpm sonar:up   ·   Analizar: pnpm sonar:scan   ·   Parar: pnpm sonar:down
 services:
   sonarqube:
-    image: sonarqube:community
+    image: sonarqube:26.12.0.136340-community
     container_name: backtonostalgia-sonarqube
     ports:
       - '9000:9000'

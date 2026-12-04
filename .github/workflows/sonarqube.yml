@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0 # historial completo para el blame de SonarQube
 
@@ -30,7 +30,7 @@ jobs:
         run: |
           docker run -d --name sonarqube -p 9000:9000 \
             -e SONAR_SEARCH_JAVAADDITIONALOPTS="-Dnode.store.allow_mmap=false" \
-            sonarqube:community
+            sonarqube:26.12.0.136340-community
 
       - uses: ./.github/actions/setup
 

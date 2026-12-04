@@ -1,6 +1,6 @@
-// pnpm content:push --env local|dev|prod
+// pnpm content:push --env local|dev|prod [--dir <carpeta>]
 //
-// Valida content/days/*.json y carga cada día con public.content_upsert_day
+// Valida los días del contenido (repositorio privado; ver load.ts) y carga cada día con public.content_upsert_day
 // (una transacción por día). Es idempotente: volver a ejecutarlo deja los
 // mismos datos. Solo se ejecuta desde la máquina de un desarrollador, nunca en
 // CI (design.md, decisión 8).
@@ -13,7 +13,13 @@ import { execSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '../../src/api/database.types.ts';
-import { DAYS_DIR, formatIssue, loadContent, printWarnings } from './load.ts';
+import {
+  ContentDirMissing,
+  formatIssue,
+  loadContent,
+  printWarnings,
+  resolveContentDir,
+} from './load.ts';
 
 const PROJECTS = {
   dev: 'smoujflatfseziqygvex',
@@ -62,7 +68,7 @@ function credentials(env: Env): { url: string; key: string } {
 const { values } = parseArgs({
   options: {
     env: { type: 'string' },
-    dir: { type: 'string', default: DAYS_DIR },
+    dir: { type: 'string' },
     'confirm-prod': { type: 'boolean', default: false },
   },
 });
@@ -75,7 +81,16 @@ if (env === 'prod' && !values['confirm-prod']) {
   fail('Para cargar en producción añade --confirm-prod');
 }
 
-const { issues, warnings, days } = await loadContent(values.dir);
+let loaded;
+try {
+  loaded = await loadContent(resolveContentDir(values.dir));
+} catch (error) {
+  if (error instanceof ContentDirMissing) {
+    fail(error.message);
+  }
+  throw error;
+}
+const { issues, warnings, days } = loaded;
 if (issues.length > 0) {
   for (const issue of issues) {
     console.error(`  ✗ ${formatIssue(issue)}`);

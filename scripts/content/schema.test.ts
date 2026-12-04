@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   dateFromFileName,
+  MAX_LABEL_LENGTH,
   MIN_ANSWERS,
   MIN_ANSWERS_LEGACY,
   validateContent,
@@ -181,8 +182,10 @@ describe('validateContent', () => {
     const distinct = question({
       answers: [
         ...['Móvil', 'Llaves', 'Cartera', 'Pañuelo'].map((label) => ({ label, tier: 'siempre' })),
+        // Una letra distinta repetida 3 o 7 veces: cualquier par está a 3 o más
+        // ediciones, y ninguna pasa del máximo de caracteres.
         ...Array.from({ length: MIN_ANSWERS - 5 }, (_, i) => ({
-          label: `Objeto número ${'x'.repeat(3 * (i + 1))}`,
+          label: `Objeto ${String.fromCodePoint(97 + (i % 26)).repeat(i < 26 ? 3 : 7)}`,
           tier: 'vintage',
         })),
         { label: 'Dedal', tier: 'reliquia' },
@@ -247,6 +250,26 @@ describe('validateContent', () => {
     expect(
       messages([day('2030-03-11.json', { questions: [bad, question(), question()] })]),
     ).toContain(message);
+  });
+
+  it('acepta respuestas de hasta 100 caracteres y rechaza las más largas', () => {
+    const withLabel = (label: string) => {
+      const answers = question().answers;
+      answers[0] = { label, tier: 'siempre' };
+      return day('2030-03-11.json', {
+        questions: [question({ answers }), question(), question()],
+      });
+    };
+    expect(MAX_LABEL_LENGTH).toBe(100);
+    expect(messages([withLabel('a'.repeat(100))])).toEqual([]);
+    const { issues } = validateContent([withLabel('a'.repeat(101))]);
+    expect(issues).toEqual([
+      {
+        file: '2030-03-11.json',
+        path: 'questions.0.answers.0.label',
+        message: 'La respuesta tiene más de 100 caracteres',
+      },
+    ]);
   });
 
   it('rechaza un enunciado vacío', () => {
