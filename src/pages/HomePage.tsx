@@ -16,6 +16,15 @@ type Loaded =
   | { status: 'error'; message: string }
   | { status: 'ready'; view: GameView; nextChallengeAt: number; offset: number };
 
+/** Solo el botón "Jugar" de la portada arranca el reloj (spec daily-challenge). */
+function PlayLink() {
+  return (
+    <ButtonLink to="/jugar" state={{ autostart: true }} className="self-start">
+      Jugar
+    </ButtonLink>
+  );
+}
+
 /** Acción principal según el estado del día (spec daily-challenge). */
 function DayAction({ view }: { view: GameView }) {
   switch (view.phase) {
@@ -44,12 +53,7 @@ function DayAction({ view }: { view: GameView }) {
         </p>
       );
     default:
-      // Solo el botón "Jugar" de la portada arranca el reloj.
-      return (
-        <ButtonLink to="/jugar" state={{ autostart: true }} className="self-start">
-          Jugar
-        </ButtonLink>
-      );
+      return <PlayLink />;
   }
 }
 
@@ -71,9 +75,12 @@ export function HomePage() {
   const api = useGameApi();
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  // Sin identidad guardada no hay nada que consultar: la identidad se crea al
+  // pulsar "Jugar" (spec player-account).
+  const newVisitor = auth.status === 'ready' && auth.player === null;
 
   useEffect(() => {
-    if (auth.status !== 'ready') return;
+    if (auth.status !== 'ready' || newVisitor) return;
     let active = true;
     api.getToday().then(
       (today) => {
@@ -99,7 +106,7 @@ export function HomePage() {
     return () => {
       active = false;
     };
-  }, [api, auth.status, attempt]);
+  }, [api, auth.status, newVisitor, attempt]);
 
   // Vuelve a consultar el día (Reintentar y al llegar la hora del siguiente reto).
   const reload = useCallback(() => {
@@ -110,6 +117,8 @@ export function HomePage() {
   let action;
   if (auth.status === 'error') {
     action = <LoadError message={auth.error ?? ''} onRetry={auth.retry} />;
+  } else if (newVisitor) {
+    action = <PlayLink />;
   } else if (loaded.status === 'error') {
     action = <LoadError message={loaded.message} onRetry={reload} />;
   } else if (loaded.status === 'ready') {

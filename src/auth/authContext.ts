@@ -4,11 +4,16 @@ import type { AuthApi, Player } from './authApi';
 export type AuthStatus = 'loading' | 'ready' | 'error';
 
 export interface AuthState {
+  /** 'ready' con player null: no hay identidad guardada en este navegador. */
   status: AuthStatus;
   player: Player | null;
   error: string | null;
   api: AuthApi;
-  setPlayer: (player: Player) => void;
+  /** Devuelve la identidad, creando una anónima si no hay (al jugar o vincular un email). */
+  ensurePlayer: () => Promise<Player>;
+  /** Fija la identidad actual; null tras borrar los datos. */
+  setPlayer: (player: Player | null) => void;
+  /** Repite la carga de la sesión y, si se había pedido, la creación de la identidad. */
   retry: () => void;
 }
 

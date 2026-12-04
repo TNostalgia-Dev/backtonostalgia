@@ -134,11 +134,20 @@ export function PlayPage() {
   const api = useGameApi();
   // Solo el botón "Jugar" de la portada arranca el reloj (spec daily-challenge).
   const autostart = (useLocation().state as { autostart?: boolean } | null)?.autostart === true;
+  const newVisitor = auth.status === 'ready' && auth.player === null;
   const { view, offset, challengeDate, actions } = useGameMachine(
     api,
-    auth.status === 'ready',
+    auth.status === 'ready' && auth.player !== null,
     autostart,
   );
+  // La identidad anónima se crea al pulsar "Jugar" en la portada (spec
+  // player-account). Si falla, auth.status pasa a 'error' y se muestra abajo.
+  const { ensurePlayer } = auth;
+  useEffect(() => {
+    if (newVisitor && autostart) {
+      ensurePlayer().catch(() => undefined);
+    }
+  }, [newVisitor, autostart, ensurePlayer]);
   const navigate = useNavigate();
   useRevealSound(
     view.phase === 'reveal' ? view.revealed.reveal : null,
@@ -158,6 +167,7 @@ export function PlayPage() {
 
   // Sin nada que jugar (o sin pulsar "Jugar"), la portada dice qué hacer.
   if (
+    (newVisitor && !autostart) ||
     (view.phase === 'ready' && !autostart) ||
     view.phase === 'done' ||
     view.phase === 'unavailable'

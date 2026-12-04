@@ -41,9 +41,16 @@ function nearDistance(a: string, b: string): number {
 const LABEL_PATTERN = /^[0-9A-Za-zÁÀÂÄáàâäÉÈÊËéèêëÍÌÎÏíìîïÓÒÔÖóòôöÚÙÛÜúùûüÑñ' .,&-]+$/;
 const FILE_PATTERN = /^(\d{4}-\d{2}-\d{2})\.json$/;
 
+/**
+ * Longitud máxima de una respuesta: la misma que acepta submit_answer y el
+ * campo de respuesta. Una más larga no se podría acertar nunca.
+ */
+export const MAX_LABEL_LENGTH = 100;
+
 const AnswerSchema = z.strictObject({
   label: z
     .string()
+    .max(MAX_LABEL_LENGTH, `La respuesta tiene más de ${String(MAX_LABEL_LENGTH)} caracteres`)
     .refine((label) => normalize(label) !== '', 'La respuesta está vacía')
     .refine((label) => LABEL_PATTERN.test(label), 'La respuesta tiene caracteres no permitidos')
     .refine((label) => label === label.trim(), 'La respuesta tiene espacios al inicio o al final'),

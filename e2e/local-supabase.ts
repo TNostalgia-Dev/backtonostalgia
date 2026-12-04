@@ -8,6 +8,8 @@ export interface LocalSupabase {
   url: string;
   publishableKey: string;
   secretKey: string;
+  /** Mailpit, donde Supabase local deja los emails (e2e/auth-links.spec.ts). */
+  mailpitUrl: string;
 }
 
 export function localSupabase(): LocalSupabase {
@@ -26,11 +28,13 @@ export function localSupabase(): LocalSupabase {
     API_URL: string;
     PUBLISHABLE_KEY: string;
     SECRET_KEY: string;
+    MAILPIT_URL?: string;
   };
   return {
     url: status.API_URL,
     publishableKey: status.PUBLISHABLE_KEY,
     secretKey: status.SECRET_KEY,
+    mailpitUrl: status.MAILPIT_URL ?? '',
   };
 }
 

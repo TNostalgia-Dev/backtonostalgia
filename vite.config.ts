@@ -2,11 +2,16 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { appHeaders } from './scripts/security-headers.ts';
 
 const BACKGROUND = '#0b0418';
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Las mismas cabeceras que en Vercel (vercel.json), para probar la CSP con
+  // `pnpm build && pnpm preview`. No se aplican a `vite dev`: el preámbulo de
+  // React Refresh es un script en línea.
+  preview: { headers: appHeaders() },
   plugins: [
     react(),
     tailwindcss(),

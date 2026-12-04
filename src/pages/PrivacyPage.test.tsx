@@ -29,6 +29,19 @@ describe('PrivacyPage', () => {
     expect(screen.getByText(/Unión Europea/)).toBeInTheDocument();
   });
 
+  it('dice cuánto tiempo se guardan los datos con y sin email', () => {
+    renderApp('/privacidad');
+    expect(
+      screen.getByText(
+        /Si juegas sin email, tus datos se borran automáticamente cuando pasan 365 días/,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Si has vinculado un email, se conservan mientras mantengas tu cuenta/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Los registros técnicos de los proveedores/)).toBeInTheDocument();
+  });
+
   it('explica cómo borrar los datos y dónde reclamar', () => {
     renderApp('/privacidad');
     expect(screen.getAllByText(/Borrar mis datos/).length).toBeGreaterThan(0);

@@ -32,9 +32,37 @@ async function playQuestion(page: Page, prompt: string, answers: [typed: string,
 
 const total = (page: Page) => page.getByLabel(/^Total de la pregunta:/);
 
+/** Claves de sesión de supabase-js en localStorage (sb-<ref>-auth-token). */
+const sessionKeys = (page: Page) =>
+  page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('sb-')));
+
+test('la primera visita no crea identidad hasta pulsar "Jugar"', async ({ page }) => {
+  const signups: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/auth/v1/signup')) signups.push(request.url());
+  });
+
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Jugar' })).toBeVisible();
+  // Sin "Jugar", /jugar vuelve a la portada sin arrancar nada.
+  await page.goto('/jugar');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('link', { name: 'Jugar' })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  expect(signups).toEqual([]);
+  expect(await sessionKeys(page)).toEqual([]);
+
+  await page.getByRole('link', { name: 'Jugar' }).click();
+  await expect(answerBox(page)).toBeVisible();
+  expect(signups).toHaveLength(1);
+  expect(await sessionKeys(page)).toHaveLength(1);
+});
+
 test('un día completo: tres preguntas, revelados, viaje, compartir y volver a ver los resultados', async ({
   page,
 }) => {
+  // Tres preguntas con sus esperas de lectura, el viaje y una recarga.
+  test.slow();
   const challengeYear = Number((process.env.E2E_CHALLENGE_DATE ?? '').slice(0, 4));
   expect(challengeYear).toBeGreaterThan(2000);
 

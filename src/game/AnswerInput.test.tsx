@@ -57,6 +57,14 @@ const acceptedList = () => screen.getByRole('list', { name: 'Respuestas aceptada
  */
 const settle = () => act(() => vi.advanceTimersByTimeAsync(50));
 
+describe('AnswerInput: longitud máxima', () => {
+  it('no deja escribir más de 100 caracteres', async () => {
+    render(<Harness />);
+    await user.type(input(), 'a'.repeat(120));
+    expect(input()).toHaveValue('a'.repeat(100));
+  });
+});
+
 describe('AnswerInput: envío (7.3)', () => {
   it('envía con Enter y añade la respuesta aceptada a la lista, sin rareza', async () => {
     render(<Harness />);

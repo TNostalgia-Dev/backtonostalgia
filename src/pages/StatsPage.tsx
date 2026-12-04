@@ -116,9 +116,11 @@ export function StatsPage() {
   const api = useGameApi();
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  // Sin identidad en este navegador aún no hay nada que contar.
+  const newVisitor = auth.status === 'ready' && auth.player === null;
 
   useEffect(() => {
-    if (auth.status !== 'ready') return;
+    if (auth.status !== 'ready' || newVisitor) return;
     let active = true;
     api.getMyStats().then(
       (stats) => {
@@ -139,14 +141,14 @@ export function StatsPage() {
     return () => {
       active = false;
     };
-  }, [api, auth.status, attempt]);
+  }, [api, auth.status, newVisitor, attempt]);
 
   // Sin retos terminados solo se ve la tarjeta; el título queda para lectores de pantalla.
-  const empty = loaded.status === 'ready' && loaded.stats.days_played === 0;
+  const empty = newVisitor || (loaded.status === 'ready' && loaded.stats.days_played === 0);
 
   return (
     <Page title="Estadísticas" hideTitle={empty}>
-      {loaded.status === 'loading' && <StatsSkeleton />}
+      {loaded.status === 'loading' && !newVisitor && <StatsSkeleton />}
       {loaded.status === 'error' && (
         <>
           <p role="alert" className="text-danger">
@@ -174,7 +176,7 @@ export function StatsPage() {
           </ButtonLink>
         </CrtFrame>
       )}
-      {loaded.status === 'ready' && loaded.stats.days_played > 0 && (
+      {!newVisitor && loaded.status === 'ready' && loaded.stats.days_played > 0 && (
         <StatsView stats={loaded.stats} />
       )}
     </Page>

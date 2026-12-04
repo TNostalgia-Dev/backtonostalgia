@@ -5,20 +5,28 @@ export function anonymousPlayer(id = 'anon-1'): Player {
   return { id, email: null, pendingEmail: null, isAnonymous: true };
 }
 
-/** AuthApi en memoria para tests de componentes. */
-export function fakeAuthApi(initial: Player = anonymousPlayer()) {
+/**
+ * AuthApi en memoria para tests de componentes. Con `null`, el navegador no
+ * tiene identidad guardada: ensurePlayer y linkEmail crean una anónima.
+ */
+export function fakeAuthApi(initial: Player | null = anonymousPlayer()) {
   let current = initial;
-  let next = 2;
+  let next = 1;
+  function ensure(): Player {
+    current ??= anonymousPlayer(`anon-new-${String(next++)}`);
+    return current;
+  }
   return {
-    ensurePlayer: vi.fn<AuthApi['ensurePlayer']>(() => Promise.resolve(current)),
+    restorePlayer: vi.fn<AuthApi['restorePlayer']>(() => Promise.resolve(current)),
+    ensurePlayer: vi.fn<AuthApi['ensurePlayer']>(() => Promise.resolve(ensure())),
     linkEmail: vi.fn<AuthApi['linkEmail']>((email) => {
-      current = { ...current, pendingEmail: email };
+      current = { ...ensure(), pendingEmail: email };
       return Promise.resolve(current);
     }),
     signInWithEmail: vi.fn<AuthApi['signInWithEmail']>(() => Promise.resolve()),
     deleteAccount: vi.fn<AuthApi['deleteAccount']>(() => {
-      current = anonymousPlayer(`anon-${String(next++)}`);
-      return Promise.resolve(current);
+      current = null;
+      return Promise.resolve();
     }),
     onPlayerChange: vi.fn<AuthApi['onPlayerChange']>(() => () => undefined),
   } satisfies AuthApi;

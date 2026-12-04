@@ -24,6 +24,16 @@ function homeWith(overrides: Parameters<typeof today>[0]) {
 }
 
 describe('HomePage', () => {
+  it('en la primera visita, ofrece "Jugar" sin crear identidad ni consultar el día', async () => {
+    const auth = fakeAuthApi(null);
+    const game = fakeGameApi();
+    renderApp('/', auth, game);
+
+    expect(await screen.findByRole('link', { name: 'Jugar' })).toHaveAttribute('href', '/jugar');
+    expect(auth.ensurePlayer).not.toHaveBeenCalled();
+    expect(game.getToday).not.toHaveBeenCalled();
+  });
+
   it('sin empezar el reto, ofrece "Jugar"', async () => {
     renderApp('/');
     expect(await screen.findByRole('link', { name: 'Jugar' })).toHaveAttribute('href', '/jugar');
@@ -107,7 +117,7 @@ describe('HomePage', () => {
 
   it('si no hay sesión, no pide el día y permite reintentar', async () => {
     const auth = fakeAuthApi();
-    auth.ensurePlayer.mockRejectedValueOnce(new Error('sin red'));
+    auth.restorePlayer.mockRejectedValueOnce(new Error('sin red'));
     const game = fakeGameApi();
     renderApp('/', auth, game);
     expect(await screen.findByRole('alert')).toHaveTextContent(

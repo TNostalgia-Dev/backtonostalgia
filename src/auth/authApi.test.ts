@@ -121,7 +121,25 @@ function load(server: ReturnType<typeof fakeServer>, storage: ReturnType<typeof 
 }
 
 describe('createAuthApi', () => {
-  it('la primera visita crea una identidad anónima', async () => {
+  it('restorePlayer sin sesión guardada devuelve null sin crear ninguna identidad', async () => {
+    const server = fakeServer();
+    const storage = memoryStorage();
+
+    expect(await load(server, storage).restorePlayer()).toBeNull();
+    expect(server.calls.some((call) => call.startsWith('POST /auth/v1/signup'))).toBe(false);
+    expect(server.calls).toEqual([]);
+  });
+
+  it('restorePlayer devuelve la identidad guardada', async () => {
+    const server = fakeServer();
+    const storage = memoryStorage();
+    const created = await load(server, storage).ensurePlayer();
+
+    expect(await load(server, storage).restorePlayer()).toEqual(created);
+    expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
+  });
+
+  it('ensurePlayer crea una identidad anónima si no hay ninguna', async () => {
     const server = fakeServer();
     const player = await load(server, memoryStorage()).ensurePlayer();
 
@@ -145,6 +163,14 @@ describe('createAuthApi', () => {
     const [a, b] = await Promise.all([api.ensurePlayer(), api.ensurePlayer()]);
 
     expect(a.id).toBe(b.id);
+    expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
+  });
+
+  it('vincular email sin identidad crea primero la anónima', async () => {
+    const server = fakeServer();
+    const after = await load(server, memoryStorage()).linkEmail('ana@example.com');
+
+    expect(after).toMatchObject({ id: 'anon-1', pendingEmail: 'ana@example.com' });
     expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
   });
 
@@ -174,19 +200,18 @@ describe('createAuthApi', () => {
     expect(body).toMatchObject({ email: 'ana@example.com', create_user: false });
   });
 
-  it('borrar la cuenta deja una identidad anónima nueva', async () => {
+  it('borrar la cuenta cierra la sesión sin crear otra identidad', async () => {
     const server = fakeServer();
     const storage = memoryStorage();
     const api = load(server, storage);
-    const before = await api.ensurePlayer();
-    const after = await api.deleteAccount();
+    await api.ensurePlayer();
+    await api.deleteAccount();
 
-    expect(after.id).not.toBe(before.id);
-    expect(after.isAnonymous).toBe(true);
     expect(
       server.calls.some((call) => call.startsWith('POST /rest/v1/rpc/delete_my_account')),
     ).toBe(true);
-    expect((await load(server, storage).ensurePlayer()).id).toBe(after.id);
+    expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
+    expect(await load(server, storage).restorePlayer()).toBeNull();
   });
 
   it('si no se puede borrar, no cierra la sesión', async () => {
@@ -254,6 +279,7 @@ describe('authErrorMessage', () => {
     [{ code: 'user_not_found', message: '' }, 'No hay ninguna cuenta'],
     [{ message: 'Signups not allowed for otp' }, 'No hay ninguna cuenta'],
     [{ code: 'email_exists', message: '' }, 'ya está vinculado'],
+    [{ code: 'email_address_not_authorized', message: '' }, 'aún no está disponible'],
     [{ code: 'email_address_invalid', message: '' }, 'no es válido'],
     [{ code: 'validation_failed', message: '' }, 'no es válido'],
     [{ message: 'otra cosa' }, 'No se ha podido completar'],

@@ -146,6 +146,8 @@ export function AnswerInput({
             setText(event.target.value);
           }}
           disabled={disabled}
+          // Ninguna respuesta pasa de 100 caracteres (spec answer-input).
+          maxLength={100}
           autoComplete="off"
           autoCapitalize="off"
           autoCorrect="off"

@@ -210,8 +210,11 @@ export function ResultsPage() {
       ? state.date
       : undefined;
 
+  // Sin identidad en este navegador no hay resultados: la portada dice qué hacer.
+  const newVisitor = auth.status === 'ready' && auth.player === null;
+
   useEffect(() => {
-    if (auth.status !== 'ready') return;
+    if (auth.status !== 'ready' || newVisitor) return;
     let active = true;
     Promise.all([api.getDayResults(date), api.getToday()]).then(
       ([results, today]) => {
@@ -237,7 +240,11 @@ export function ResultsPage() {
     return () => {
       active = false;
     };
-  }, [api, auth.status, attempt, date]);
+  }, [api, auth.status, newVisitor, attempt, date]);
+
+  if (newVisitor) {
+    return <Navigate to="/" replace />;
+  }
 
   if (loaded.status === 'loading') {
     return (

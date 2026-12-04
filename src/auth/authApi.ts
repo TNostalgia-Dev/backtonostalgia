@@ -1,10 +1,11 @@
 // Identidad del jugador con Supabase Auth (spec player-account; design.md,
 // decisión 9):
-//   * sin sesión, se crea una cuenta anónima (signInAnonymously); supabase-js
-//     guarda la sesión en localStorage, así que el navegador la recuerda;
+//   * la cuenta anónima se crea al empezar a jugar o al vincular un email
+//     (signInAnonymously), no al abrir el juego; supabase-js guarda la sesión
+//     en localStorage, así que el navegador la recuerda;
 //   * vincular email con updateUser({ email }) mantiene el mismo user_id;
 //   * otro dispositivo: enlace mágico sin crear usuarios nuevos;
-//   * borrar: delete_my_account y cerrar la sesión local.
+//   * borrar: delete_my_account y cerrar la sesión local, sin crear otra.
 import type { User } from '@supabase/supabase-js';
 import type { GameClient } from '../api/supabase';
 
@@ -18,14 +19,16 @@ export interface Player {
 }
 
 export interface AuthApi {
+  /** Devuelve el jugador de la sesión guardada, o null, sin crear ninguno. */
+  restorePlayer(): Promise<Player | null>;
   /** Devuelve el jugador de la sesión guardada o crea uno anónimo. */
   ensurePlayer(): Promise<Player>;
-  /** Envía el enlace para vincular un email a la cuenta actual. */
+  /** Envía el enlace para vincular un email a la cuenta actual (la crea si no hay). */
   linkEmail(email: string): Promise<Player>;
   /** Envía un enlace mágico para entrar con una cuenta ya vinculada. */
   signInWithEmail(email: string): Promise<void>;
-  /** Borra la cuenta y sus datos y empieza con una identidad anónima nueva. */
-  deleteAccount(): Promise<Player>;
+  /** Borra la cuenta y sus datos y cierra la sesión, sin crear otra identidad. */
+  deleteAccount(): Promise<void>;
   /** Avisa cuando cambia la sesión (por ejemplo, al volver de un enlace del email). */
   onPlayerChange(listener: (player: Player | null) => void): () => void;
 }
@@ -69,6 +72,10 @@ export function authErrorMessage(error: AuthErrorLike): string {
   if (error.code === 'email_exists') {
     return 'Ese email ya está vinculado a otra cuenta. Usa "Entrar con tu email".';
   }
+  if (error.code === 'email_address_not_authorized') {
+    // El SMTP por defecto de Supabase solo envía a los miembros del equipo.
+    return 'Vincular el email aún no está disponible. Puedes seguir jugando sin cuenta.';
+  }
   if (error.code === 'email_address_invalid' || error.code === 'validation_failed') {
     return 'Ese email no es válido.';
   }
@@ -82,10 +89,15 @@ function fail(error: AuthErrorLike): never {
 export function createAuthApi(client: GameClient, redirectTo: string): AuthApi {
   let pending: Promise<Player> | null = null;
 
-  async function signInOrRestore(): Promise<Player> {
+  async function restorePlayer(): Promise<Player | null> {
     const { data } = await client.auth.getSession();
-    if (data.session !== null) {
-      return toPlayer(data.session.user);
+    return data.session === null ? null : toPlayer(data.session.user);
+  }
+
+  async function signInOrRestore(): Promise<Player> {
+    const restored = await restorePlayer();
+    if (restored !== null) {
+      return restored;
     }
     const { data: signIn, error } = await client.auth.signInAnonymously();
     if (error !== null || signIn.user === null) {
@@ -103,9 +115,11 @@ export function createAuthApi(client: GameClient, redirectTo: string): AuthApi {
   }
 
   return {
+    restorePlayer,
     ensurePlayer,
 
     async linkEmail(email) {
+      await ensurePlayer();
       const { data, error } = await client.auth.updateUser(
         { email },
         { emailRedirectTo: redirectTo },
@@ -132,7 +146,6 @@ export function createAuthApi(client: GameClient, redirectTo: string): AuthApi {
         throw new AuthFailure('No se han podido borrar tus datos. Inténtalo de nuevo.');
       }
       await client.auth.signOut({ scope: 'local' });
-      return ensurePlayer();
     },
 
     onPlayerChange(listener) {

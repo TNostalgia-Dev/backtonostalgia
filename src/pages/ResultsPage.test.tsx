@@ -177,6 +177,18 @@ describe('ResultsPage', () => {
     expect(screen.queryByRole('heading', { name: 'Resultados' })).not.toBeInTheDocument();
   });
 
+  it('sin identidad en este navegador, vuelve a la portada sin pedir resultados', async () => {
+    const auth = fakeAuthApi(null);
+    const game = fakeGameApi();
+    renderApp('/resultados', auth, game);
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'El reto de hoy' }),
+    ).toBeInTheDocument();
+    expect(game.getDayResults).not.toHaveBeenCalled();
+    expect(auth.ensurePlayer).not.toHaveBeenCalled();
+  });
+
   it('con la partida a medias, vuelve a la portada', async () => {
     renderResults(results({ completed_at: null, total_points: null }));
     expect(

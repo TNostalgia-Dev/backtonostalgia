@@ -16,17 +16,18 @@ export type Database = {
           question_id: number;
           tier: Database['public']['Enums']['tier'];
         };
+        ComputedFields: never;
         Insert: {
           id?: never;
           label: string;
-          normalized?: string | null;
+          normalized?: never;
           question_id: number;
           tier: Database['public']['Enums']['tier'];
         };
         Update: {
           id?: never;
           label?: string;
-          normalized?: string | null;
+          normalized?: never;
           question_id?: number;
           tier?: Database['public']['Enums']['tier'];
         };
@@ -45,6 +46,7 @@ export type Database = {
           challenge_date: string;
           number: number;
         };
+        ComputedFields: never;
         Insert: {
           challenge_date: string;
           number: number;
@@ -64,6 +66,7 @@ export type Database = {
           total_points: number | null;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           challenge_date: string;
           completed_at?: string | null;
@@ -101,6 +104,7 @@ export type Database = {
           reading_ends_at: string;
           suggestions: number;
         };
+        ComputedFields: never;
         Insert: {
           closed_at?: string | null;
           ends_at: string;
@@ -145,6 +149,7 @@ export type Database = {
           position: number;
           prompt: string;
         };
+        ComputedFields: never;
         Insert: {
           challenge_date: string;
           id?: never;
@@ -173,6 +178,7 @@ export type Database = {
           attempt_id: number;
           created_at: string;
         };
+        ComputedFields: never;
         Insert: {
           answer_id: number;
           attempt_id: number;
@@ -212,12 +218,18 @@ export type Database = {
         Args: { p_date: string; p_number: number; p_questions: Json };
         Returns: string;
       };
-      current_challenge_date: { Args: never; Returns: string };
-      delete_my_account: { Args: never; Returns: undefined };
+      current_challenge_date: {
+        Args: Record<PropertyKey, never>;
+        Returns: string;
+      };
+      delete_my_account: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
       finish_question: { Args: { p_attempt_id: number }; Returns: Json };
       get_day_results: { Args: { p_date?: string }; Returns: Json };
-      get_my_stats: { Args: never; Returns: Json };
-      get_today: { Args: never; Returns: Json };
+      get_my_stats: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_today: { Args: Record<PropertyKey, never>; Returns: Json };
       start_question: { Args: { p_position: number }; Returns: Json };
       submit_answer: {
         Args: { p_attempt_id: number; p_text: string };
