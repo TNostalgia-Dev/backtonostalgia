@@ -1,4 +1,4 @@
-import { act, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { formatDuration } from '../game/clock';
@@ -7,6 +7,7 @@ import type { DayResults } from '../game/types';
 import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { renderApp } from '../test/renderApp';
+import { skipTime } from '../test/time';
 
 function results(overrides: Partial<DayResults> = {}): DayResults {
   return {
@@ -165,7 +166,7 @@ describe('ResultsPage', () => {
   it('cuando llega la hora, ofrece jugar el reto nuevo', async () => {
     renderResults(results());
     await screen.findByRole('timer');
-    await act(() => vi.advanceTimersByTimeAsync(23 * 3600 * 1000 + 1000));
+    await skipTime(23 * 3600 * 1000);
     expect(screen.getByText('¡Ya hay un reto nuevo!')).toBeInTheDocument();
   });
 

@@ -6,6 +6,7 @@ import { fakeAudioEngine } from '../test/fakeAudioEngine';
 import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { renderApp } from '../test/renderApp';
+import { waitForReading } from '../test/time';
 
 let user: ReturnType<typeof userEvent.setup>;
 
@@ -33,7 +34,7 @@ async function startGame() {
   renderApp('/', fakeAuthApi(), fakeGameApi(), audio);
   await user.click(await screen.findByRole('link', { name: 'Jugar' }));
   await screen.findByRole('heading', { level: 2, name: 'Frutas' });
-  await wait(3000);
+  await waitForReading();
   return audio;
 }
 
@@ -100,7 +101,7 @@ describe('efectos de sonido en la partida', () => {
     for (const position of [1, 2, 3]) {
       if (position > 1) {
         await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-        await wait(3000);
+        await waitForReading();
       }
       await user.click(await screen.findByRole('button', { name: 'Terminar' }));
     }
