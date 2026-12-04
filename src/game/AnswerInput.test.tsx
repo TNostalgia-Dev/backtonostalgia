@@ -51,6 +51,11 @@ afterEach(() => {
 
 const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
 const acceptedList = () => screen.getByRole('list', { name: 'Respuestas aceptadas' });
+/**
+ * Una respuesta no válida encadena el envío, la consulta de sugerencia y el
+ * repintado de React: avanzar el reloj deja que todo termine antes de comprobar.
+ */
+const settle = () => act(() => vi.advanceTimersByTimeAsync(50));
 
 describe('AnswerInput: envío (7.3)', () => {
   it('envía con Enter y añade la respuesta aceptada a la lista, sin rareza', async () => {
@@ -81,10 +86,8 @@ describe('AnswerInput: envío (7.3)', () => {
     render(<Harness submit={() => new Promise((r) => (resolve = r))} />);
     await user.type(input(), 'nevera{Enter}');
     await user.type(input(), 'lla');
-    await act(async () => {
-      resolve({ status: 'invalid' });
-      await Promise.resolve();
-    });
+    resolve({ status: 'invalid' });
+    await settle();
     expect(input()).toHaveValue('lla');
     expect(screen.getByRole('status')).toHaveTextContent('No está en la lista');
   });
@@ -102,6 +105,7 @@ describe('AnswerInput: envío (7.3)', () => {
   it('una respuesta inválida avisa, no se añade y el texto sigue editable', async () => {
     render(<Harness />);
     await user.type(input(), 'nevera{Enter}');
+    await settle();
 
     expect(screen.getByRole('status')).toHaveTextContent('No está en la lista');
     expect(input()).toHaveValue('nevera');
@@ -112,6 +116,7 @@ describe('AnswerInput: envío (7.3)', () => {
   it('el aviso es breve', async () => {
     render(<Harness />);
     await user.type(input(), 'nevera{Enter}');
+    await settle();
     expect(screen.getByRole('status')).toHaveTextContent('No está en la lista');
     await act(() => vi.advanceTimersByTimeAsync(2000));
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
@@ -181,6 +186,7 @@ describe('AnswerInput: sugerencias al enviar', () => {
     const onSuggest = suggestCartera();
     render(<Harness onSuggest={onSuggest} />);
     await user.type(input(), 'cartet{Enter}');
+    await settle();
 
     expect(onSuggest).toHaveBeenCalledWith('cartet', expect.any(AbortSignal));
     expect(input()).toHaveValue('Cartera');
@@ -197,6 +203,7 @@ describe('AnswerInput: sugerencias al enviar', () => {
   it('al tocar la sugerencia se envía', async () => {
     render(<Harness onSuggest={suggestCartera()} />);
     await user.type(input(), 'cartet{Enter}');
+    await settle();
     await user.click(screen.getByRole('button', { name: /¿Querías decir Cartera\?/ }));
 
     expect(acceptedList()).toHaveTextContent('Cartera');
@@ -224,6 +231,7 @@ describe('AnswerInput: sugerencias al enviar', () => {
   it('si la sugerencia falla, avisa como una no válida y conserva el texto', async () => {
     render(<Harness onSuggest={() => Promise.reject(new Error('red'))} />);
     await user.type(input(), 'cartet{Enter}');
+    await settle();
     expect(screen.getByRole('status')).toHaveTextContent('No está en la lista');
     expect(input()).toHaveValue('cartet');
     expect(chip()).not.toBeInTheDocument();
@@ -233,11 +241,10 @@ describe('AnswerInput: sugerencias al enviar', () => {
     let resolve: (label: string | null) => void = () => undefined;
     render(<Harness onSuggest={() => new Promise((r) => (resolve = r))} />);
     await user.type(input(), 'cartet{Enter}');
+    await settle();
     await user.type(input(), 'lla');
-    await act(async () => {
-      resolve('Cartera');
-      await Promise.resolve();
-    });
+    resolve('Cartera');
+    await settle();
     expect(input()).toHaveValue('lla');
     expect(chip()).not.toBeInTheDocument();
   });
@@ -245,6 +252,7 @@ describe('AnswerInput: sugerencias al enviar', () => {
   it('al editar el texto sugerido desaparece el chip', async () => {
     render(<Harness onSuggest={suggestCartera()} />);
     await user.type(input(), 'cartet{Enter}');
+    await settle();
     expect(chip()).toBeInTheDocument();
     await user.type(input(), 's');
     expect(chip()).not.toBeInTheDocument();
@@ -253,6 +261,7 @@ describe('AnswerInput: sugerencias al enviar', () => {
   it('con el chip visible, Tab mueve el foco y no envía nada', async () => {
     render(<Harness onSuggest={suggestCartera()} />);
     await user.type(input(), 'cartet{Enter}');
+    await settle();
     expect(chip()).toBeInTheDocument();
     await user.keyboard('{Tab}');
     expect(input()).not.toHaveFocus();
