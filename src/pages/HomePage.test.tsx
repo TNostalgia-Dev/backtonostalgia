@@ -1,5 +1,5 @@
 // Acción de la portada según el estado del día (spec daily-challenge).
-import { act, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameFailure } from '../game/gameApi';
@@ -7,6 +7,7 @@ import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { attempt, reveal, today } from '../test/gameData';
 import { renderApp } from '../test/renderApp';
+import { advance, skipTime } from '../test/time';
 
 const DONE = {
   play: {
@@ -183,7 +184,7 @@ describe('HomePage: cuenta atrás hasta el siguiente reto', () => {
     renderApp('/', fakeAuthApi(), game);
     await screen.findByRole('timer');
 
-    await act(() => vi.advanceTimersByTimeAsync(UNTIL_NEXT + 1000));
+    await skipTime(UNTIL_NEXT);
     expect(await screen.findByRole('link', { name: 'Jugar' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Ver tus resultados' })).not.toBeInTheDocument();
     expect(screen.queryByRole('timer')).not.toBeInTheDocument();
@@ -198,8 +199,8 @@ describe('HomePage: cuenta atrás hasta el siguiente reto', () => {
     renderApp('/', fakeAuthApi(), game);
     await screen.findByRole('timer');
 
-    await act(() => vi.advanceTimersByTimeAsync(UNTIL_NEXT + 1000));
-    await act(() => vi.advanceTimersByTimeAsync(60_000));
+    await skipTime(UNTIL_NEXT);
+    await advance(60_000);
     expect(game.getToday).toHaveBeenCalledTimes(2);
     expect(screen.getByRole('link', { name: 'Ver tus resultados' })).toBeInTheDocument();
     expect(screen.getByRole('timer')).toHaveTextContent('0 min 00 s');

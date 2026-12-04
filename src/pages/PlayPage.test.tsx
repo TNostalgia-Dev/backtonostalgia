@@ -5,6 +5,7 @@ import { GameFailure } from '../game/gameApi';
 import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { renderApp } from '../test/renderApp';
+import { waitForReading } from '../test/time';
 
 let user: ReturnType<typeof userEvent.setup>;
 
@@ -118,7 +119,7 @@ describe('PlayPage', () => {
     expect(input()).toBeDisabled();
     expect(timer()).toHaveAccessibleName(/^Lectura: [23] segundos$/);
 
-    await wait(3000);
+    await waitForReading();
     expect(input()).toBeEnabled();
     expect(timer()).toHaveAccessibleName(/^Tiempo para responder: (59|60) segundos$/);
   });
@@ -152,7 +153,7 @@ describe('PlayPage', () => {
 
   it('partida completa: responder, terminar, revelar, siguiente y viajar', async () => {
     const game = await startGame();
-    await wait(3000);
+    await waitForReading();
     await user.type(input(), 'kiwi{Enter}');
     await user.type(input(), 'azufaifa{Enter}');
     expect(screen.getByRole('list', { name: 'Respuestas aceptadas' })).toHaveTextContent(
@@ -170,13 +171,13 @@ describe('PlayPage', () => {
     expect(game.startQuestion).toHaveBeenCalledTimes(1);
     await user.click(screen.getByRole('button', { name: 'Siguiente' }));
     expect(await screen.findByRole('heading', { level: 2, name: 'Colores' })).toBeInTheDocument();
-    await wait(3000);
+    await waitForReading();
     await user.click(screen.getByRole('button', { name: 'Terminar' }));
     expect(await screen.findByLabelText('Total de la pregunta: 0 puntos')).toBeInTheDocument();
     expect(screen.getByText(/La Reliquia era/)).toHaveTextContent('Bermellón');
 
     await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-    await wait(3000);
+    await waitForReading();
     await user.type(input(), 'juez{Enter}');
     await user.click(screen.getByRole('button', { name: 'Terminar' }));
     expect(await screen.findByLabelText('Total de la pregunta: 5 puntos')).toBeInTheDocument();
@@ -211,7 +212,7 @@ describe('PlayPage', () => {
     await playFromHome(game);
     for (const button of ['Siguiente', 'Siguiente', 'Viajar']) {
       await screen.findByRole('heading', { level: 2 });
-      await wait(3000);
+      await waitForReading();
       await user.click(screen.getByRole('button', { name: 'Terminar' }));
       await user.click(await screen.findByRole('button', { name: button }));
     }
@@ -222,7 +223,7 @@ describe('PlayPage', () => {
 
   it('al acabarse el tiempo, la pregunta se cierra sola', async () => {
     const game = await startGame();
-    await wait(3000);
+    await waitForReading();
     await user.type(input(), 'manzana{Enter}');
     await wait(60_000);
     expect(game.finishQuestion).toHaveBeenCalledOnce();
@@ -231,7 +232,7 @@ describe('PlayPage', () => {
 
   it('si una respuesta llega tarde, la pregunta se cierra', async () => {
     const game = await startGame();
-    await wait(3000);
+    await waitForReading();
     game.submitAnswer.mockResolvedValueOnce({ status: 'closed' });
     await user.type(input(), 'kiwi{Enter}');
     expect(await screen.findByRole('button', { name: 'Siguiente' })).toBeInTheDocument();
@@ -258,7 +259,7 @@ describe('PlayPage', () => {
 
   it('al volver con la pregunta caducada, muestra su revelado', async () => {
     const game = await startGame();
-    await wait(3000);
+    await waitForReading();
     await user.type(input(), 'higo{Enter}');
 
     cleanup();
