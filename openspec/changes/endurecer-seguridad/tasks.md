@@ -31,7 +31,7 @@
   - `service_role` puede ejecutar `current_challenge_date` y `content_upsert_day`.
 
   Verificar que `pnpm db:test` pasa entero, con Supabase local si hay Docker o, si no, en el workflow E2E del PR
-- [ ] 2.5 Aplicar la migración a dev con `pnpm exec supabase db push` y regenerar los tipos con `pnpm db:types`. Verificar sin sesión, con la clave publicable de dev:
+- [x] 2.5 Aplicar la migración a dev con `pnpm exec supabase db push` y regenerar los tipos con `pnpm db:types`. Verificar sin sesión, con la clave publicable de dev:
   - `curl -X POST .../rest/v1/rpc/bn_normalize -d '{"input":"x"}'` devuelve un error de permiso;
   - `.../rest/v1/rpc/current_challenge_date` también devuelve un error de permiso;
   - `git diff src/api/database.types.ts` no cambia firmas
@@ -123,7 +123,7 @@
 ## 10. Despliegue e integración
 
 - [x] 10.1 Con confirmación del usuario y Claude in Chrome, en el dashboard de Supabase dev (Authentication → URL Configuration), cambiar `https://*-tnostalgia-dev.vercel.app/**` por `https://backtonostalgia-*-tnostalgia-dev.vercel.app/**`. Verificar que la lista muestra la URL nueva y conserva `http://localhost:5173/**`
-- [ ] 10.2 Con la rama en un PR (con confirmación del usuario), verificar que pasan todos los workflows (Build, Lint, Format, Test, E2E y SonarQube). En la URL del preview que comenta el workflow Deploy, comprobar con `curl -sI` que están las cabeceras y, con playwright-cli, que la portada carga sin violaciones de la CSP en la consola
+- [x] 10.2 Con la rama en un PR (con confirmación del usuario), verificar que pasan todos los workflows (Build, Lint, Format, Test, E2E y SonarQube). En la URL del preview que comenta el workflow Deploy, comprobar con `curl -sI` que están las cabeceras y, con playwright-cli, que la portada carga sin violaciones de la CSP en la consola
 - [ ] 10.3 Con confirmación del usuario, aplicar la migración a prod: `supabase link --project-ref rpgbezszwcavivasyhui`, `supabase db push` y volver a enlazar con dev (`smoujflatfseziqygvex`). Verificar con la clave publicable de prod que `rpc/bn_normalize` y `rpc/current_challenge_date` sin sesión devuelven un error de permiso y que `select jobname from cron.job` incluye `purge-inactive-anonymous-users`
 - [ ] 10.4 Tras fusionar, en `https://backtonostalgia.vercel.app`: `curl -sI` muestra las cabeceras nuevas y, con playwright-cli en un contexto limpio, la portada muestra "Jugar" sin crear sesión y sin violaciones de la CSP en la consola
 
