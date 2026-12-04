@@ -288,11 +288,7 @@ describe('AnswerInput: foco tras enviar', () => {
   });
 
   it('al tocar la sugerencia, el campo queda con el foco', async () => {
-    render(
-      <Harness
-        onSuggest={(text) => Promise.resolve(text === 'cartet' ? 'Cartera' : null)}
-      />,
-    );
+    render(<Harness onSuggest={(text) => Promise.resolve(text === 'cartet' ? 'Cartera' : null)} />);
     await user.type(input(), 'cartet{Enter}');
     await settle();
     await user.click(screen.getByRole('button', { name: /¿Querías decir Cartera\?/ }));
