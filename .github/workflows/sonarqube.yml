@@ -24,19 +24,20 @@ jobs:
         with:
           fetch-depth: 0 # historial completo para el blame de SonarQube
 
-      # SonarQube Community es gratuito: se levanta un servidor efímero en el propio runner.
-      # Se arranca primero para que inicie mientras se instalan dependencias y se ejecutan los tests.
-      - name: Arrancar SonarQube Community
-        run: |
-          docker run -d --name sonarqube -p 9000:9000 \
-            -e SONAR_SEARCH_JAVAADDITIONALOPTS="-Dnode.store.allow_mmap=false" \
-            sonarqube:26.12.0.136340-community
-
       - uses: ./.github/actions/setup
 
       # Workflow independiente: genera su propia cobertura en lugar de depender del workflow Test.
       - name: Tests con cobertura
         run: pnpm test:coverage
+
+      # SonarQube Community es gratuito: se levanta un servidor efímero en el propio runner.
+      # Se arranca después de los tests: su arranque (Java + Elasticsearch) carga la CPU y
+      # hacía fallar los tests con reloj falso. sonar-scan.sh espera a que esté UP.
+      - name: Arrancar SonarQube Community
+        run: |
+          docker run -d --name sonarqube -p 9000:9000 \
+            -e SONAR_SEARCH_JAVAADDITIONALOPTS="-Dnode.store.allow_mmap=false" \
+            sonarqube:26.12.0.136340-community
 
       - name: Analizar y comprobar quality gate
         env:
