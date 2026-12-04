@@ -1,0 +1,96 @@
+# platform-security Specification
+
+## Purpose
+
+Define las garantías de seguridad de la plataforma: qué contenido nunca se publica, qué puede hacer un cliente con la API, qué cabeceras protegen la web y cómo se acotan los secretos y las dependencias del despliegue.
+
+## Requirements
+
+### Requirement: Contenido de los días fuera del repositorio público
+El contenido del juego (preguntas, respuestas, rarezas y Reliquias) MUST NOT guardarse en el repositorio público del código. SHALL vivir en un repositorio privado, y las herramientas de validación y carga SHALL leerlo desde allí.
+
+#### Scenario: Repositorio público sin contenido
+- **WHEN** se revisan los ficheros del repositorio público en `main`
+- **THEN** no hay ningún fichero con las respuestas o la rareza de un día de juego, aparte del reto de prueba de los tests E2E
+
+#### Scenario: Validar el contenido desde el repositorio privado
+- **WHEN** el desarrollador ejecuta `pnpm content:check` con el repositorio privado clonado en la ubicación configurada
+- **THEN** se validan todos sus días con la numeración de siempre (el primer día es el #1)
+
+#### Scenario: Repositorio privado no disponible
+- **WHEN** el desarrollador ejecuta `pnpm content:check` o `pnpm content:push` y no encuentra la carpeta del contenido
+- **THEN** el comando falla con un mensaje que indica dónde esperaba la carpeta y cómo configurarla
+
+### Requirement: Sin acceso a la API sin sesión
+Un cliente sin sesión (rol `anon`) MUST NOT poder leer ni modificar ninguna tabla ni ejecutar ninguna función de la API de la base de datos.
+
+#### Scenario: Función auxiliar sin sesión
+- **WHEN** un cliente sin sesión llama a `bn_normalize`, `tier_points`, `challenge_date_at`, `challenge_day_start` o `current_challenge_date`
+- **THEN** recibe un error de permiso y la función no se ejecuta
+
+#### Scenario: Función del juego sin sesión
+- **WHEN** un cliente sin sesión llama a cualquier función del juego
+- **THEN** recibe un error de permiso
+
+### Requirement: Funciones permitidas con sesión
+Un jugador con sesión (rol `authenticated`) SHALL poder ejecutar solo las funciones del juego que usa la app: `get_today`, `start_question`, `submit_answer`, `suggest_answer`, `finish_question`, `get_day_results`, `get_my_stats` y `delete_my_account`. MUST NOT poder ejecutar ninguna otra ni leer o modificar tablas directamente.
+
+#### Scenario: Función auxiliar con sesión
+- **WHEN** un jugador con sesión llama a `bn_normalize` o `current_challenge_date`
+- **THEN** recibe un error de permiso
+
+#### Scenario: Carga de contenido con sesión
+- **WHEN** un jugador con sesión llama a `content_upsert_day`
+- **THEN** recibe un error de permiso y no cambia ningún contenido
+
+### Requirement: Objetos nuevos cerrados por defecto
+Una tabla o función nueva del esquema público MUST NOT quedar accesible para `anon` ni `authenticated` hasta que una migración lo conceda expresamente, y toda tabla del esquema público SHALL tener RLS activado.
+
+#### Scenario: Tabla nueva sin permisos
+- **WHEN** una migración crea una tabla nueva en el esquema público sin conceder permisos
+- **THEN** `anon` y `authenticated` no tienen ningún privilegio sobre ella, y los tests de la base de datos fallan si alguna tabla del esquema público concede privilegios a esos roles o no tiene RLS
+
+#### Scenario: Función nueva sin permisos
+- **WHEN** una migración crea una función nueva en el esquema público sin concederla
+- **THEN** ni `anon` ni `authenticated` pueden ejecutarla, y los tests de la base de datos fallan si alguno de esos roles puede ejecutar una función fuera de la lista permitida
+
+### Requirement: Límite de tamaño de las respuestas
+El servidor SHALL descartar sin procesar cualquier texto de respuesta o de sugerencia de más de 200 caracteres. Una respuesta descartada SHALL tratarse como no válida, sin penalización, y una sugerencia descartada no devuelve nada.
+
+#### Scenario: Respuesta demasiado larga
+- **WHEN** un jugador envía una respuesta de 201 caracteres o más durante el periodo de respuesta
+- **THEN** el servidor la trata como no válida sin normalizarla ni buscarla en la lista
+
+#### Scenario: Sugerencia con texto demasiado largo
+- **WHEN** el cliente pide una sugerencia con un texto de 201 caracteres o más
+- **THEN** el servidor no devuelve ninguna sugerencia
+
+### Requirement: Cabeceras de seguridad HTTP
+Todas las respuestas de la web SHALL incluir una Content-Security-Policy que solo permita cargar scripts, estilos, fuentes e imágenes del propio dominio y conectar solo con el propio dominio y los proyectos de Supabase del juego. La web MUST NOT poder incrustarse en un marco de otro sitio.
+
+#### Scenario: Cabeceras en cualquier ruta
+- **WHEN** se pide cualquier ruta de la web desplegada
+- **THEN** la respuesta incluye `Content-Security-Policy` con `frame-ancestors 'none'`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `X-Content-Type-Options: nosniff` y `Referrer-Policy`
+
+#### Scenario: Jugar con la CSP activa
+- **WHEN** un jugador juega un reto completo en la web compilada con la CSP
+- **THEN** la consola del navegador no muestra ninguna violación de la Content-Security-Policy
+
+#### Scenario: Incrustar la web
+- **WHEN** otra web intenta cargar el juego en un iframe
+- **THEN** el navegador no muestra el juego
+
+### Requirement: Secretos del despliegue acotados
+Los secretos del CI SHALL estar disponibles solo en los pasos que los usan. Las acciones de GitHub SHALL fijarse por SHA de commit, y las herramientas que el CI descarga en cada ejecución SHALL fijarse en una versión exacta. Las dependencias de npm y de GitHub Actions SHALL tener actualizaciones automáticas de seguridad.
+
+#### Scenario: Instalación de dependencias sin secretos
+- **WHEN** el workflow de despliegue ejecuta `pnpm install`
+- **THEN** ese paso no tiene acceso a `VERCEL_TOKEN`
+
+#### Scenario: Versiones fijadas
+- **WHEN** se revisan los workflows y la acción compartida
+- **THEN** cada `uses:` de una acción externa apunta a un SHA de commit, y la CLI de Vercel y la imagen de SonarQube tienen una versión exacta
+
+#### Scenario: Actualizaciones de seguridad
+- **WHEN** se publica una versión que corrige una vulnerabilidad de una dependencia de npm o de una acción usada
+- **THEN** Dependabot abre un pull request para actualizarla
