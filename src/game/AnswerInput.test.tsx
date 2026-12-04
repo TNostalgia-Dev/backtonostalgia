@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { normalize } from '../domain/normalize';
-import { AnswerInput, SUGGEST_DEBOUNCE_MS } from './AnswerInput';
+import { AnswerInput } from './AnswerInput';
 import type { SubmitResult } from './types';
 
 const LIST = ['Cartera', 'Móvil', 'Llave'];
@@ -51,6 +51,11 @@ afterEach(() => {
 
 const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
 const acceptedList = () => screen.getByRole('list', { name: 'Respuestas aceptadas' });
+/**
+ * Una respuesta no válida encadena el envío, la consulta de sugerencia y el
+ * repintado de React: avanzar el reloj deja que todo termine antes de comprobar.
+ */
+const settle = () => act(() => vi.advanceTimersByTimeAsync(50));
 
 describe('AnswerInput: envío (7.3)', () => {
   it('envía con Enter y añade la respuesta aceptada a la lista, sin rareza', async () => {
@@ -81,10 +86,8 @@ describe('AnswerInput: envío (7.3)', () => {
     render(<Harness submit={() => new Promise((r) => (resolve = r))} />);
     await user.type(input(), 'nevera{Enter}');
     await user.type(input(), 'lla');
-    await act(async () => {
-      resolve({ status: 'invalid' });
-      await Promise.resolve();
-    });
+    resolve({ status: 'invalid' });
+    await settle();
     expect(input()).toHaveValue('lla');
     expect(screen.getByRole('status')).toHaveTextContent('No está en la lista');
   });
@@ -102,6 +105,7 @@ describe('AnswerInput: envío (7.3)', () => {
   it('una respuesta inválida avisa, no se añade y el texto sigue editable', async () => {
     render(<Harness />);
     await user.type(input(), 'nevera{Enter}');
+    await settle();
 
     expect(screen.getByRole('status')).toHaveTextContent('No está en la lista');
     expect(input()).toHaveValue('nevera');
@@ -112,6 +116,7 @@ describe('AnswerInput: envío (7.3)', () => {
   it('el aviso es breve', async () => {
     render(<Harness />);
     await user.type(input(), 'nevera{Enter}');
+    await settle();
     expect(screen.getByRole('status')).toHaveTextContent('No está en la lista');
     await act(() => vi.advanceTimersByTimeAsync(2000));
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
@@ -172,97 +177,94 @@ describe('AnswerInput: envío (7.3)', () => {
   });
 });
 
-describe('AnswerInput: sugerencias (7.4)', () => {
-  it('pide la sugerencia cuando deja de escribir 200 ms y la muestra', async () => {
-    const onSuggest = vi.fn((text: string) =>
-      Promise.resolve(text === 'cartet' ? 'Cartera' : null),
-    );
-    render(<Harness onSuggest={onSuggest} />);
-    await user.type(input(), 'cartet');
+describe('AnswerInput: sugerencias al enviar', () => {
+  const suggestCartera = () =>
+    vi.fn((text: string) => Promise.resolve(text === 'cartet' ? 'Cartera' : null));
+  const chip = () => screen.queryByRole('button', { name: /¿Querías decir/ });
 
-    expect(onSuggest).not.toHaveBeenCalled();
-    await act(() => vi.advanceTimersByTimeAsync(SUGGEST_DEBOUNCE_MS));
-    expect(onSuggest).toHaveBeenCalledOnce();
+  it('con sugerencia, el campo la contiene y se ve el chip sin aviso de error', async () => {
+    const onSuggest = suggestCartera();
+    render(<Harness onSuggest={onSuggest} />);
+    await user.type(input(), 'cartet{Enter}');
+    await settle();
+
     expect(onSuggest).toHaveBeenCalledWith('cartet', expect.any(AbortSignal));
-    expect(screen.getByRole('button', { name: /¿Querías decir Cartera\?/ })).toBeInTheDocument();
-  });
+    expect(input()).toHaveValue('Cartera');
+    expect(chip()).toHaveTextContent('¿Querías decir Cartera?');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(input()).not.toHaveAttribute('aria-invalid');
 
-  it('no pide sugerencias con menos de 3 caracteres', async () => {
-    const onSuggest = vi.fn(() => Promise.resolve('Cartera'));
-    render(<Harness onSuggest={onSuggest} />);
-    await user.type(input(), 'ca');
-    await act(() => vi.advanceTimersByTimeAsync(500));
-    expect(onSuggest).not.toHaveBeenCalled();
-  });
-
-  it('cancela la consulta anterior al seguir escribiendo', async () => {
-    const signals: AbortSignal[] = [];
-    const resolvers: ((value: string | null) => void)[] = [];
-    const onSuggest = vi.fn((_text: string, signal: AbortSignal) => {
-      signals.push(signal);
-      return new Promise<string | null>((resolve) => resolvers.push(resolve));
-    });
-    render(<Harness onSuggest={onSuggest} />);
-
-    await user.type(input(), 'car');
-    await act(() => vi.advanceTimersByTimeAsync(SUGGEST_DEBOUNCE_MS));
-    await user.type(input(), 't');
-    expect(signals[0]?.aborted).toBe(true);
-
-    // La respuesta tardía de la consulta cancelada no se muestra.
-    await act(async () => {
-      resolvers[0]?.('Carta');
-      await Promise.resolve();
-    });
-    expect(screen.queryByRole('button', { name: /¿Querías decir/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Enviar' }));
+    expect(acceptedList()).toHaveTextContent('Cartera');
+    expect(input()).toHaveValue('');
+    expect(chip()).not.toBeInTheDocument();
   });
 
   it('al tocar la sugerencia se envía', async () => {
-    render(<Harness onSuggest={() => Promise.resolve('Cartera')} />);
-    await user.type(input(), 'cartet');
-    await act(() => vi.advanceTimersByTimeAsync(SUGGEST_DEBOUNCE_MS));
+    render(<Harness onSuggest={suggestCartera()} />);
+    await user.type(input(), 'cartet{Enter}');
+    await settle();
     await user.click(screen.getByRole('button', { name: /¿Querías decir Cartera\?/ }));
 
     expect(acceptedList()).toHaveTextContent('Cartera');
     expect(input()).toHaveValue('');
   });
 
-  it('con Tab se acepta la sugerencia y se envía', async () => {
-    render(<Harness onSuggest={() => Promise.resolve('Cartera')} />);
+  it('mientras escribe no pide sugerencias', async () => {
+    const onSuggest = suggestCartera();
+    render(<Harness onSuggest={onSuggest} />);
     await user.type(input(), 'cartet');
-    await act(() => vi.advanceTimersByTimeAsync(SUGGEST_DEBOUNCE_MS));
-    await user.keyboard('{Tab}');
-
-    expect(acceptedList()).toHaveTextContent('Cartera');
-    expect(input()).toHaveFocus();
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(onSuggest).not.toHaveBeenCalled();
+    expect(chip()).not.toBeInTheDocument();
   });
 
-  it('sin sugerencia, Tab mueve el foco como siempre', async () => {
-    render(<Harness />);
-    await user.type(input(), 'xyz');
-    await user.keyboard('{Tab}');
-    expect(input()).not.toHaveFocus();
-  });
-
-  it('no pide sugerencias para una respuesta que ya tiene', async () => {
-    const onSuggest = vi.fn(() => Promise.resolve(null));
-    render(
-      <AnswerInput
-        disabled={false}
-        accepted={['Cartera']}
-        onSubmit={vi.fn()}
-        onSuggest={onSuggest}
-      />,
-    );
-    await user.type(input(), 'cartera');
-    await act(() => vi.advanceTimersByTimeAsync(500));
+  it('una respuesta aceptada o repetida no pide sugerencia', async () => {
+    const onSuggest = suggestCartera();
+    render(<Harness onSuggest={onSuggest} />);
+    await user.type(input(), 'cartera{Enter}');
+    await user.type(input(), 'cartera{Enter}');
+    expect(screen.getByRole('status')).toHaveTextContent('Ya la tienes');
     expect(onSuggest).not.toHaveBeenCalled();
   });
 
-  it('una sugerencia que falla no se muestra', async () => {
+  it('si la sugerencia falla, avisa como una no válida y conserva el texto', async () => {
     render(<Harness onSuggest={() => Promise.reject(new Error('red'))} />);
-    await user.type(input(), 'cartet');
-    await act(() => vi.advanceTimersByTimeAsync(SUGGEST_DEBOUNCE_MS));
-    expect(screen.queryByRole('button', { name: /¿Querías decir/ })).not.toBeInTheDocument();
+    await user.type(input(), 'cartet{Enter}');
+    await settle();
+    expect(screen.getByRole('status')).toHaveTextContent('No está en la lista');
+    expect(input()).toHaveValue('cartet');
+    expect(chip()).not.toBeInTheDocument();
+  });
+
+  it('si ya escribe otra antes de llegar la sugerencia, no le pisa el texto', async () => {
+    let resolve: (label: string | null) => void = () => undefined;
+    render(<Harness onSuggest={() => new Promise((r) => (resolve = r))} />);
+    await user.type(input(), 'cartet{Enter}');
+    await settle();
+    await user.type(input(), 'lla');
+    resolve('Cartera');
+    await settle();
+    expect(input()).toHaveValue('lla');
+    expect(chip()).not.toBeInTheDocument();
+  });
+
+  it('al editar el texto sugerido desaparece el chip', async () => {
+    render(<Harness onSuggest={suggestCartera()} />);
+    await user.type(input(), 'cartet{Enter}');
+    await settle();
+    expect(chip()).toBeInTheDocument();
+    await user.type(input(), 's');
+    expect(chip()).not.toBeInTheDocument();
+  });
+
+  it('con el chip visible, Tab mueve el foco y no envía nada', async () => {
+    render(<Harness onSuggest={suggestCartera()} />);
+    await user.type(input(), 'cartet{Enter}');
+    await settle();
+    expect(chip()).toBeInTheDocument();
+    await user.keyboard('{Tab}');
+    expect(input()).not.toHaveFocus();
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
   });
 });

@@ -2,16 +2,15 @@
 //   * Enter envía; las inválidas avisan y mantienen el texto para corregirlo;
 //   * las repetidas dicen "Ya la tienes" (se detectan al instante en local);
 //   * debajo, la lista de aceptadas, sin rareza;
-//   * sugerencia de autocompletado con debounce de 200 ms y cancelación de la
-//     consulta anterior; se acepta con un toque o con Tab y se envía.
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+//   * si no es válida, se pide una sugerencia: si la hay, el campo pasa a
+//     contenerla y se muestra "¿Querías decir X?" (se envía con Enviar o con un
+//     toque), sin aviso de error.
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { buttonClasses } from '../components/buttonStyles';
 import { normalize } from '../domain/normalize';
 import type { SubmitResult } from './types';
 
-export const SUGGEST_DEBOUNCE_MS = 200;
 const FEEDBACK_MS = 1500;
-const MIN_SUGGEST_LENGTH = 3;
 
 type Feedback = { kind: 'accepted'; label: string } | { kind: 'duplicate' } | { kind: 'invalid' };
 
@@ -65,25 +64,17 @@ export function AnswerInput({
     };
   }, [feedback]);
 
-  // Sugerencia: espera a que deje de escribir y cancela la consulta anterior.
+  // Consulta de sugerencia en curso: la cancela un nuevo envío o desmontar.
+  const suggestRef = useRef<AbortController | null>(null);
+  useEffect(
+    () => () => {
+      suggestRef.current?.abort();
+    },
+    [],
+  );
+
   const normalizedText = normalize(text);
   const alreadyGiven = acceptedKeys.has(normalizedText);
-  useEffect(() => {
-    if (disabled || normalizedText.length < MIN_SUGGEST_LENGTH || alreadyGiven) return;
-    const controller = new AbortController();
-    const id = window.setTimeout(() => {
-      onSuggest(normalizedText, controller.signal).then(
-        (label) => {
-          if (!controller.signal.aborted) setSuggested({ forText: normalizedText, label });
-        },
-        () => undefined,
-      );
-    }, SUGGEST_DEBOUNCE_MS);
-    return () => {
-      window.clearTimeout(id);
-      controller.abort();
-    };
-  }, [normalizedText, alreadyGiven, disabled, onSuggest]);
 
   /**
    * Envía answer. typed es lo que había en el campo: se vacía al momento para
@@ -109,23 +100,27 @@ export function AnswerInput({
       setFeedback({ kind: 'duplicate' });
       onFeedback?.('duplicate');
     } else if (result.status === 'invalid') {
-      setFeedback({ kind: 'invalid' });
-      onFeedback?.('invalid');
-      setText((current) => (current === '' ? typed : current));
+      suggestRef.current?.abort();
+      const controller = new AbortController();
+      suggestRef.current = controller;
+      const label = await onSuggest(normalize(answer), controller.signal).catch(() => null);
+      if (controller.signal.aborted) return;
+      if (label === null) {
+        setFeedback({ kind: 'invalid' });
+        onFeedback?.('invalid');
+        setText((current) => (current === '' ? typed : current));
+      } else {
+        // Con sugerencia no hay aviso de error: el chip ya lo explica.
+        setFeedback(null);
+        setText((current) => (current === '' ? label : current));
+        setSuggested({ forText: normalize(label), label });
+      }
     }
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void send(text);
-  }
-
-  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === 'Tab' && !event.shiftKey && suggestion !== null) {
-      event.preventDefault();
-      setSuggested(null);
-      void send(suggestion, text);
-    }
   }
 
   return (
@@ -141,7 +136,6 @@ export function AnswerInput({
           onChange={(event) => {
             setText(event.target.value);
           }}
-          onKeyDown={handleKeyDown}
           disabled={disabled}
           autoComplete="off"
           autoCapitalize="off"
@@ -171,7 +165,7 @@ export function AnswerInput({
             }}
             className="border-accent-2 text-accent-2 rounded-sm border border-dashed px-3 py-1 text-xl"
           >
-            ¿Querías decir <strong>{suggestion}</strong>? <span className="text-muted">(Tab)</span>
+            ¿Querías decir <strong>{suggestion}</strong>?
           </button>
         )}
       </div>
