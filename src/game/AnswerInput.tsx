@@ -4,13 +4,20 @@
 //   * debajo, la lista de aceptadas, sin rareza;
 //   * si no es válida, se pide una sugerencia: si la hay, el campo pasa a
 //     contenerla y se muestra "¿Querías decir X?" (se envía con Enviar o con un
-//     toque), sin aviso de error.
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+//     toque), sin aviso de error;
+//   * tras enviar (botón, Enter o sugerencia), el foco vuelve al campo para
+//     escribir la siguiente sin tocarlo; en el móvil el teclado no se cierra.
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { buttonClasses } from '../components/buttonStyles';
 import { normalize } from '../domain/normalize';
 import type { SubmitResult } from './types';
 
 const FEEDBACK_MS = 1500;
+
+/** Al tocar un botón, el campo no pierde el foco: en el móvil no se cierra el teclado. */
+function keepInputFocus(event: MouseEvent) {
+  event.preventDefault();
+}
 
 type Feedback = { kind: 'accepted'; label: string } | { kind: 'duplicate' } | { kind: 'invalid' };
 
@@ -120,6 +127,8 @@ export function AnswerInput({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Síncrono, dentro del gesto: iOS solo abre el teclado así.
+    inputRef.current?.focus();
     void send(text);
   }
 
@@ -150,7 +159,12 @@ export function AnswerInput({
               : 'border-line focus:border-accent'
           }`}
         />
-        <button type="submit" disabled={disabled} className={buttonClasses('primary', 'px-4')}>
+        <button
+          type="submit"
+          disabled={disabled}
+          onMouseDown={keepInputFocus}
+          className={buttonClasses('primary', 'px-4')}
+        >
           Enviar
         </button>
       </form>
@@ -159,7 +173,9 @@ export function AnswerInput({
         {suggestion !== null && (
           <button
             type="button"
+            onMouseDown={keepInputFocus}
             onClick={() => {
+              inputRef.current?.focus();
               setSuggested(null);
               void send(suggestion, text);
             }}

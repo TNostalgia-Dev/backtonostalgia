@@ -80,6 +80,29 @@ Al enviar una respuesta que no coincide con ninguna de la lista, si el texto (a 
 - **WHEN** se muestra la sugerencia y el jugador pulsa Tab
 - **THEN** el foco pasa al siguiente elemento y no se envía nada
 
+### Requirement: Foco tras enviar
+Tras enviar una respuesta, el campo de respuesta SHALL tener el foco para que el jugador pueda escribir la siguiente sin volver a tocarlo, tanto si la respuesta se acepta, se repite o no es válida. El sistema MUST NOT impedir que el jugador mueva el foco a otro elemento mientras no envía.
+
+#### Scenario: Enviar con el botón
+- **WHEN** el jugador escribe "cartera" y pulsa el botón Enviar
+- **THEN** el campo queda vacío y con el foco
+
+#### Scenario: Enviar con Enter
+- **WHEN** el jugador escribe "cartera" y pulsa Enter
+- **THEN** el campo queda vacío y con el foco
+
+#### Scenario: Tocar la sugerencia
+- **WHEN** aparece la sugerencia "Cartera" y el jugador la toca
+- **THEN** se envía "Cartera" y el campo queda con el foco
+
+#### Scenario: Respuesta no válida
+- **WHEN** el jugador envía "xyz" con el botón Enviar
+- **THEN** el campo conserva "xyz" y tiene el foco para corregirlo
+
+#### Scenario: Mover el foco sin enviar
+- **WHEN** el campo tiene el foco y el jugador pulsa Tab
+- **THEN** el foco pasa al siguiente elemento y no vuelve al campo
+
 ### Requirement: Secreto de la lista de respuestas
 El cliente MUST NOT recibir la lista completa de respuestas válidas ni la rareza de ninguna respuesta antes del cierre de la pregunta. Las sugerencias SHALL devolver como máximo una respuesta por consulta y nunca su rareza.
 

@@ -268,3 +268,44 @@ describe('AnswerInput: sugerencias al enviar', () => {
     expect(screen.queryAllByRole('listitem')).toHaveLength(0);
   });
 });
+
+describe('AnswerInput: foco tras enviar', () => {
+  const enviar = () => screen.getByRole('button', { name: 'Enviar' });
+
+  it('con el botón Enviar, el campo queda vacío y con el foco', async () => {
+    render(<Harness />);
+    await user.type(input(), 'cartera');
+    await user.click(enviar());
+    expect(input()).toHaveValue('');
+    expect(input()).toHaveFocus();
+  });
+
+  it('con Enter, el campo queda vacío y con el foco', async () => {
+    render(<Harness />);
+    await user.type(input(), 'cartera{Enter}');
+    expect(input()).toHaveValue('');
+    expect(input()).toHaveFocus();
+  });
+
+  it('al tocar la sugerencia, el campo queda con el foco', async () => {
+    render(
+      <Harness
+        onSuggest={(text) => Promise.resolve(text === 'cartet' ? 'Cartera' : null)}
+      />,
+    );
+    await user.type(input(), 'cartet{Enter}');
+    await settle();
+    await user.click(screen.getByRole('button', { name: /¿Querías decir Cartera\?/ }));
+    expect(acceptedList()).toHaveTextContent('Cartera');
+    expect(input()).toHaveFocus();
+  });
+
+  it('una no válida enviada con el botón conserva el texto y el foco', async () => {
+    render(<Harness />);
+    await user.type(input(), 'xyz');
+    await user.click(enviar());
+    await settle();
+    expect(input()).toHaveValue('xyz');
+    expect(input()).toHaveFocus();
+  });
+});
