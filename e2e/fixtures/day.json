@@ -3,7 +3,7 @@
     {
       "prompt": "Cosas que puedes llevar en el bolsillo",
       "answers": [
-        { "label": "Móvil", "tier": "siempre" },
+        { "label": "Móvil", "tier": "siempre", "aliases": ["Teléfono móvil"] },
         { "label": "Llaves", "tier": "siempre" },
         { "label": "Cartera", "tier": "ayer" },
         { "label": "Mechero", "tier": "retro" },

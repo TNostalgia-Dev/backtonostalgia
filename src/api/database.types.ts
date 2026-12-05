@@ -8,6 +8,46 @@ export type Database = {
   };
   public: {
     Tables: {
+      answer_aliases: {
+        Row: {
+          answer_id: number;
+          id: number;
+          label: string;
+          normalized: string | null;
+          question_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          answer_id: number;
+          id?: never;
+          label: string;
+          normalized?: never;
+          question_id: number;
+        };
+        Update: {
+          answer_id?: number;
+          id?: never;
+          label?: string;
+          normalized?: never;
+          question_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'answer_aliases_answer_id_fkey';
+            columns: ['answer_id'];
+            isOneToOne: false;
+            referencedRelation: 'answers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'answer_aliases_question_id_fkey';
+            columns: ['question_id'];
+            isOneToOne: false;
+            referencedRelation: 'questions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       answers: {
         Row: {
           id: number;

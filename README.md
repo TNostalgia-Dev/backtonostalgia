@@ -22,25 +22,25 @@ La especificación está en [`openspec/specs/`](openspec/specs/). Los cambios ya
 
 ## Comandos
 
-| Comando                        | Qué hace                                              |
-| ------------------------------ | ----------------------------------------------------- |
-| `pnpm install`                 | Instala las dependencias                              |
-| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173       |
-| `pnpm build`                   | Comprueba los tipos y compila a `dist/`               |
-| `pnpm typecheck`               | Comprueba los tipos de TypeScript                     |
-| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                        |
-| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                     |
-| `pnpm test`                    | Tests unitarios y de componentes                      |
-| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/` |
-| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)    |
-| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)    |
-| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones   |
-| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)    |
-| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev        |
-| `pnpm content:check`           | Valida los días del repositorio de contenido          |
-| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`)          |
-| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000     |
-| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate       |
+| Comando                        | Qué hace                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `pnpm install`                 | Instala las dependencias                                                                   |
+| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173                                            |
+| `pnpm build`                   | Comprueba los tipos y compila a `dist/`                                                    |
+| `pnpm typecheck`               | Comprueba los tipos de TypeScript                                                          |
+| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                                                             |
+| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                                                          |
+| `pnpm test`                    | Tests unitarios y de componentes                                                           |
+| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/`                                      |
+| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)                                         |
+| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)                                         |
+| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones                                        |
+| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)                                         |
+| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev                                             |
+| `pnpm content:check`           | Valida los días del repositorio de contenido                                               |
+| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día |
+| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000                                          |
+| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate                                            |
 
 ### SonarQube en local
 
@@ -144,3 +144,28 @@ Además de OpenSpec se usan CodeGraph (navegación del código; ejecuta `codegra
 ## Repositorio
 
 Este repositorio es **público** y no debe contener el contenido del juego. Las preguntas, las respuestas y sus rarezas viven en el repositorio privado `TNostalgia-Dev/backtonostalgia-contenido`. `content/` está en `.gitignore` para que no se suba por error.
+
+### Formato del contenido
+
+Cada día es un fichero `days/AAAA-MM-DD.json` del repositorio de contenido. Desde el 2026-12-05, cada pregunta declara su tipo (`kind`) y cada respuesta puede tener alias:
+
+```json
+{
+  "questions": [
+    {
+      "kind": "categoria",
+      "prompt": "…",
+      "answers": [{ "label": "Nevera", "tier": "siempre", "aliases": ["Frigorífico", "Frigo"] }]
+    },
+    { "kind": "cerrada", "prompt": "…", "answers": ["…"] },
+    { "kind": "propiedad", "prompt": "…", "answers": ["…"] }
+  ]
+}
+```
+
+- **Tipos**, en este orden cada día: `categoria` (todos los miembros que existen, sin mínimo), `cerrada` (el 100 % de un conjunto acotado, sin mínimo) y `propiedad` (al menos 300 respuestas).
+- **Alias**: otras formas de escribir la misma respuesta (sinónimos, plurales, nombres en otras lenguas). Puntúa una sola vez. Al enviar un alias, el juego sugiere la forma principal y hay que enviarla.
+- Cada forma (principal o alias), tras normalizar, es única en su pregunta, y el singular y el plural de una respuesta no pueden ser dos respuestas: uno es alias del otro.
+- Los días anteriores conservan sus reglas: al menos 25 respuestas antes del 2026-11-29 y 50 desde entonces, sin tipos ni alias.
+
+`pnpm content:check` valida todo esto y avisa, sin fallar, de las formas casi iguales de respuestas distintas y de los plurales en -ces sin su singular como alias.

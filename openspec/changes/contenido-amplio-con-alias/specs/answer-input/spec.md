@@ -1,0 +1,222 @@
+## ADDED Requirements
+
+### Requirement: Alias de una respuesta
+Cada respuesta de la lista SHALL poder tener alias: otras formas de escribir la misma respuesta (sinónimos, plurales, nombres en otras lenguas, abreviaturas). Un alias MUST NOT aceptarse por sí solo: al enviarlo, el sistema SHALL ofrecer la forma principal de su respuesta como sugerencia. La respuesta aceptada SHALL mostrarse siempre con su forma principal y SHALL puntuar una sola vez, se llegue a ella por la forma principal o por un alias.
+
+#### Scenario: Enviar un alias
+- **WHEN** la lista contiene "Nevera" con el alias "Frigorífico" y el jugador envía "frigorifico"
+- **THEN** la respuesta no se registra todavía, el campo pasa a contener "Nevera", aparece "¿Querías decir Nevera?" y no se muestra "No está en la lista"
+
+#### Scenario: Confirmar la forma principal
+- **WHEN** tras enviar el alias "frigorifico" el campo contiene "Nevera" y el jugador pulsa enviar
+- **THEN** se acepta "Nevera" y su lista muestra "Nevera", no "Frigorífico"
+
+#### Scenario: Puntúa una sola vez
+- **WHEN** la lista contiene "Coche" con los alias "Auto" y "Automóvil", y el jugador ya tiene "Coche"
+- **THEN** ni "auto" ni "automovil" añaden otra respuesta ni suman puntos
+
+### Requirement: Formas únicas dentro de una pregunta
+Dentro de una pregunta, cada forma (la principal y cada alias de cada respuesta), una vez normalizada, MUST ser única. Si una forma se repite en la misma respuesta o en dos respuestas distintas, la carga del contenido MUST fallar e indicar el día, la pregunta y las respuestas afectadas, sin publicar nada.
+
+#### Scenario: Alias que repite otra respuesta
+- **WHEN** una pregunta contiene la respuesta "Nevera" con el alias "Frigorífico" y también la respuesta "Frigorífico"
+- **THEN** la carga del contenido falla e indica las dos respuestas
+
+#### Scenario: Alias repetido en dos respuestas
+- **WHEN** dos respuestas distintas de una pregunta tienen el alias "Bici"
+- **THEN** la carga del contenido falla e indica las dos respuestas
+
+#### Scenario: Alias igual a su forma principal
+- **WHEN** la respuesta "Móvil" tiene el alias "movil"
+- **THEN** la carga del contenido falla porque el alias repite la forma principal tras normalizar
+
+### Requirement: Prioridad del alias exacto en la sugerencia
+Si el texto enviado coincide exactamente con un alias de una respuesta que el jugador aún no ha dado, la sugerencia SHALL ser la forma principal de esa respuesta, sea cual sea la longitud del texto y aunque otra respuesta se le parezca más.
+
+#### Scenario: Alias corto
+- **WHEN** la lista contiene "Televisión" con el alias "TV" y el jugador envía "tv"
+- **THEN** el campo pasa a contener "Televisión" y aparece "¿Querías decir Televisión?", aunque el texto tenga menos de 3 caracteres
+
+#### Scenario: El alias exacto gana a una respuesta parecida
+- **WHEN** la lista contiene "Mina" y también "Minino" con el alias "Mino", y el jugador envía "mino"
+- **THEN** se sugiere "Minino", no "Mina"
+
+## MODIFIED Requirements
+
+### Requirement: Normalización de mayúsculas y tildes
+La comparación con la lista SHALL ignorar mayúsculas, minúsculas, tildes y diéresis, y los espacios al inicio, al final y repetidos. No SHALL aplicarse otra normalización (plurales, sinónimos): esas variantes solo se reconocen cuando el contenido las declara como alias.
+
+#### Scenario: Variantes de escritura
+- **WHEN** la lista contiene "Móvil" y el jugador escribe "  MOVIL "
+- **THEN** la respuesta se acepta como "Móvil"
+
+#### Scenario: Plural no listado
+- **WHEN** la lista contiene "Llave" pero no "Llaves", ni como respuesta ni como alias, y el jugador envía "llaves"
+- **THEN** la respuesta no coincide exactamente, no se registra, y el campo pasa a contener "Llave" con la sugerencia de autocompletado
+
+#### Scenario: Plural declarado como alias
+- **WHEN** la lista contiene "Llave" con el alias "Llaves" y el jugador envía "llaves"
+- **THEN** la respuesta no se registra todavía y el campo pasa a contener "Llave" con la sugerencia de autocompletado
+
+### Requirement: Rechazo de respuestas repetidas
+Una respuesta que el jugador ya ha dado en la misma pregunta SHALL rechazarse sin penalización, indicando que ya está en su lista. Enviar un alias de una respuesta que el jugador ya ha dado SHALL tratarse igual.
+
+#### Scenario: Repetir respuesta
+- **WHEN** el jugador ya envió "Móvil" y escribe "movil"
+- **THEN** el sistema indica "Ya la tienes" y no la añade de nuevo
+
+#### Scenario: Alias de una respuesta ya dada
+- **WHEN** la lista contiene "Nevera" con el alias "Frigo", el jugador ya tiene "Nevera" y envía "frigo"
+- **THEN** el sistema indica "Ya la tienes", no la añade de nuevo y no muestra ninguna sugerencia
+
+### Requirement: Sugerencia de autocompletado
+Al enviar una respuesta que no coincide con ninguna forma principal de la lista, si el texto coincide con un alias o (a partir de 3 caracteres) se parece mucho a una forma de una respuesta que el jugador aún no ha dado, el sistema SHALL sustituir el texto del campo por la forma principal de esa respuesta y mostrarla como sugerencia, sin aviso de error. El jugador SHALL poder enviarla con el botón de enviar o tocándola. El sistema MUST NOT pedir sugerencias mientras el jugador escribe.
+
+#### Scenario: Errata
+- **WHEN** el jugador envía "carteta" y la lista contiene "Cartera"
+- **THEN** el campo pasa a contener "Cartera", aparece la sugerencia "¿Querías decir Cartera?" y no se muestra "No está en la lista"; al pulsar enviar se acepta "Cartera"
+
+#### Scenario: Tocar la sugerencia
+- **WHEN** aparece la sugerencia "Cartera" y el jugador la toca
+- **THEN** se envía "Cartera" y queda aceptada
+
+#### Scenario: Mientras escribe
+- **WHEN** el jugador escribe "carteta" y no la envía
+- **THEN** no se consulta ninguna sugerencia ni aparece ninguna
+
+#### Scenario: Texto muy diferente
+- **WHEN** el jugador envía "xyz"
+- **THEN** no aparece ninguna sugerencia, se muestra "No está en la lista" y el campo conserva "xyz"
+
+#### Scenario: Sugerencia ya dada
+- **WHEN** el texto enviado se parece a una respuesta que el jugador ya tiene en su lista
+- **THEN** no se sugiere esa respuesta
+
+#### Scenario: Ya escribe otra respuesta
+- **WHEN** el jugador envía "carteta" y, antes de recibir la sugerencia, empieza a escribir "lla"
+- **THEN** el campo conserva "lla" y no se muestra la sugerencia
+
+#### Scenario: Respuesta aceptada o repetida
+- **WHEN** el jugador envía una respuesta que se acepta o que ya tenía
+- **THEN** no se consulta ninguna sugerencia
+
+#### Scenario: Tab con sugerencia visible
+- **WHEN** se muestra la sugerencia y el jugador pulsa Tab
+- **THEN** el foco pasa al siguiente elemento y no se envía nada
+
+#### Scenario: Errata en un alias
+- **WHEN** la lista contiene "Nevera" con el alias "Frigorífico" y el jugador envía "frigorifco"
+- **THEN** el campo pasa a contener "Nevera" y aparece "¿Querías decir Nevera?"
+
+### Requirement: Secreto de la lista de respuestas
+El cliente MUST NOT recibir la lista completa de respuestas válidas, ni sus alias, ni la rareza de ninguna respuesta antes del cierre de la pregunta. Las sugerencias SHALL devolver como máximo una respuesta por consulta, siempre por su forma principal y nunca con su rareza ni sus alias.
+
+#### Scenario: Inspección del tráfico
+- **WHEN** un jugador inspecciona las respuestas de red durante una pregunta abierta
+- **THEN** solo encuentra el enunciado, sus propias respuestas aceptadas y, como mucho, una sugerencia por consulta, sin rarezas ni alias
+
+#### Scenario: Sugerencia a partir de un alias
+- **WHEN** el jugador envía el alias "frigo" de la respuesta "Nevera"
+- **THEN** la sugerencia que recibe es "Nevera" y ninguna respuesta de red contiene otros alias de "Nevera"
+
+### Requirement: Tamaño mínimo de la lista de respuestas
+Cada pregunta de un día desde el 5 de diciembre de 2026 SHALL declarar su tipo: `categoria`, `cerrada` o `propiedad`. Una pregunta `propiedad` SHALL tener al menos 300 respuestas; `categoria` y `cerrada` no tienen mínimo. Los días entre la fecha de ampliación y el 4 de diciembre SHALL tener al menos 50, y los anteriores, al menos 25. Si falta el tipo o no se llega al mínimo, la carga MUST fallar y no se publica nada.
+
+#### Scenario: Pregunta de propiedad con pocas respuestas
+- **WHEN** se carga una pregunta `propiedad` del 5 de diciembre de 2026 o posterior con 299 respuestas
+- **THEN** la carga del contenido falla e indica que la pregunta necesita al menos 300 respuestas
+
+#### Scenario: Pregunta cerrada pequeña
+- **WHEN** se carga una pregunta `cerrada` del 5 de diciembre de 2026 o posterior con 19 respuestas
+- **THEN** la pregunta es válida
+
+#### Scenario: Pregunta sin tipo
+- **WHEN** se carga una pregunta del 5 de diciembre de 2026 o posterior sin tipo
+- **THEN** la carga del contenido falla e indica que falta el tipo
+
+#### Scenario: Día ampliado con pocas respuestas
+- **WHEN** se carga una pregunta de un día entre la fecha de ampliación y el 4 de diciembre de 2026 con 49 respuestas
+- **THEN** la carga del contenido falla e indica que la pregunta necesita al menos 50 respuestas
+
+#### Scenario: Día anterior a la ampliación
+- **WHEN** se carga una pregunta de un día anterior a la fecha de ampliación con 26 respuestas
+- **THEN** la pregunta es válida
+
+### Requirement: Una sola forma singular o plural por respuesta
+Dentro de una pregunta, una misma respuesta MUST NOT aparecer en singular y en plural como dos respuestas distintas: la segunda forma SHALL declararse como alias de la primera. Dos formas forman pareja cuando, tras normalizarlas, tienen las mismas palabras salvo alguna que en una está en singular y en la otra en plural (añadiendo -s o -es, o cambiando la -z final por -ces). Si dos respuestas distintas tienen formas que forman pareja, la carga del contenido MUST fallar.
+
+#### Scenario: Pareja de una palabra
+- **WHEN** una pregunta contiene "Moneda" y "Monedas" como respuestas distintas
+- **THEN** la carga del contenido falla, indica las dos entradas y sugiere declarar una como alias de la otra
+
+#### Scenario: Pareja de varias palabras
+- **WHEN** una pregunta contiene "Gafa de sol" y "Gafas de sol" como respuestas distintas
+- **THEN** la carga del contenido falla e indica las dos entradas
+
+#### Scenario: Plural en -ces
+- **WHEN** una pregunta contiene "Lápiz" y "Lápices" como respuestas distintas
+- **THEN** la carga del contenido falla e indica las dos entradas
+
+#### Scenario: Palabras distintas parecidas
+- **WHEN** una pregunta contiene "Gato" y "Pato"
+- **THEN** no forman pareja y la carga no falla por este motivo
+
+#### Scenario: Plural como alias
+- **WHEN** una pregunta contiene la respuesta "Gafas de sol" con el alias "Gafa de sol"
+- **THEN** la carga no falla por este motivo
+
+#### Scenario: Pareja a través de un alias
+- **WHEN** una pregunta contiene la respuesta "Nevera" con el alias "Frigorífico" y otra respuesta "Frigoríficos"
+- **THEN** la carga del contenido falla e indica las dos respuestas
+
+### Requirement: Avisos de revisión del contenido
+La validación del contenido SHALL avisar, sin fallar, de dos casos dentro de una pregunta: formas casi iguales de respuestas distintas y respuestas en plural terminadas en -ces sin su singular como alias. Dos formas son casi iguales si, tras normalizar, su distancia de edición es 1 cuando la más corta tiene hasta 5 caracteres, o 1 o 2 si tiene más (el umbral de la sugerencia). Cada aviso SHALL indicar el día, la pregunta y las respuestas.
+
+#### Scenario: Respuestas cortas casi iguales
+- **WHEN** una pregunta contiene "Gato" y "Pato"
+- **THEN** la validación pasa, las dos respuestas siguen siendo válidas y se muestra un aviso con ambas
+
+#### Scenario: Respuestas cortas con distancia 2
+- **WHEN** una pregunta contiene "Vaca" y "Oca"
+- **THEN** la validación pasa sin aviso para ese par
+
+#### Scenario: Respuestas largas con distancia 2
+- **WHEN** una pregunta contiene "Carnero" y "Cordero"
+- **THEN** la validación pasa y muestra un aviso con las dos respuestas
+
+#### Scenario: Plural en -ces
+- **WHEN** una pregunta contiene "Peces" sin el alias "Pez"
+- **THEN** la validación pasa y muestra un aviso para revisar si el jugador escribiría antes "pez"
+
+#### Scenario: Plural en -ces con su singular como alias
+- **WHEN** una pregunta contiene "Peces" con el alias "Pez"
+- **THEN** la validación pasa sin aviso para esa respuesta
+
+#### Scenario: Alias casi igual a otra respuesta
+- **WHEN** una pregunta contiene "Nevera" con el alias "Frigo" y otra respuesta "Trigo"
+- **THEN** la validación pasa y muestra un aviso con las dos respuestas
+
+#### Scenario: Formas casi iguales de la misma respuesta
+- **WHEN** una respuesta tiene la forma principal "Whisky" y el alias "Wiski"
+- **THEN** la validación no avisa de ese par
+
+### Requirement: Longitud máxima de las respuestas
+El campo de respuesta MUST NOT admitir más de 100 caracteres. Una respuesta del contenido, o uno de sus alias, de más de 100 caracteres MUST hacer fallar la carga del contenido, sin publicar nada.
+
+#### Scenario: Escribir más de 100 caracteres
+- **WHEN** el jugador intenta escribir o pegar un texto de más de 100 caracteres en el campo de respuesta
+- **THEN** el campo conserva solo los primeros 100 caracteres
+
+#### Scenario: Respuesta del contenido demasiado larga
+- **WHEN** un día del contenido tiene una respuesta de 101 caracteres
+- **THEN** `pnpm content:check` y `pnpm content:push` fallan indicando el día, la pregunta y la respuesta
+
+#### Scenario: Alias demasiado largo
+- **WHEN** un día del contenido tiene un alias de 101 caracteres
+- **THEN** `pnpm content:check` y `pnpm content:push` fallan indicando el día, la pregunta y la respuesta
+
+## REMOVED Requirements
+
+### Requirement: Sinónimos como respuestas independientes
+**Reason**: Con listas de cientos o miles de respuestas y varias respuestas por pregunta, que cada sinónimo puntúe aparte regala puntos (ya pasaba con "Nevera" y "Frigorífico", o "Coche" y "Carro"). Los sinónimos pasan a ser alias de una misma respuesta, que puntúa una vez.
+**Migration**: Desde el 5 de diciembre de 2026, los sinónimos se declaran en el campo `aliases` de la respuesta principal. Los días ya jugados no cambian: en ellos, los sinónimos que eran respuestas distintas lo siguen siendo.

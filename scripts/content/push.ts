@@ -1,8 +1,9 @@
-// pnpm content:push --env local|dev|prod [--dir <carpeta>]
+// pnpm content:push --env local|dev|prod [--dir <carpeta>] [--from AAAA-MM-DD]
 //
 // Valida los días del contenido (repositorio privado; ver load.ts) y carga cada día con public.content_upsert_day
 // (una transacción por día). Es idempotente: volver a ejecutarlo deja los
-// mismos datos. Solo se ejecuta desde la máquina de un desarrollador, nunca en
+// mismos datos. Con --from solo se cargan los días desde esa fecha (los
+// anteriores se validan igual, para numerar). Solo se ejecuta desde la máquina de un desarrollador, nunca en
 // CI (design.md, decisión 8).
 //
 // La clave secreta no se guarda en ningún fichero: se pide al Supabase CLI
@@ -13,6 +14,7 @@ import { execSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '../../src/api/database.types.ts';
+import { dateFromFileName } from './schema.ts';
 import {
   ContentDirMissing,
   formatIssue,
@@ -70,6 +72,7 @@ const { values } = parseArgs({
     env: { type: 'string' },
     dir: { type: 'string' },
     'confirm-prod': { type: 'boolean', default: false },
+    from: { type: 'string' },
   },
 });
 
@@ -79,6 +82,11 @@ if (env !== 'local' && env !== 'dev' && env !== 'prod') {
 }
 if (env === 'prod' && !values['confirm-prod']) {
   fail('Para cargar en producción añade --confirm-prod');
+}
+
+const from = values.from;
+if (from !== undefined && dateFromFileName(`${from}.json`) === null) {
+  fail('--from debe ser una fecha AAAA-MM-DD');
 }
 
 let loaded;
@@ -106,7 +114,8 @@ const supabase = createClient<Database>(url, key, {
 });
 
 const summary: Record<string, number> = {};
-for (const day of days) {
+const selected = from === undefined ? days : days.filter((day) => day.date >= from);
+for (const day of selected) {
   const { data, error } = await supabase.rpc('content_upsert_day', {
     p_date: day.date,
     p_number: day.number,
@@ -123,5 +132,5 @@ const totals = Object.entries(summary)
   .map(([status, count]) => `${String(count)} ${status}`)
   .join(', ');
 console.log(
-  `✓ ${env}: ${String(days.length)} días (${totals === '' ? 'nada que cargar' : totals})`,
+  `✓ ${env}: ${String(selected.length)} días (${totals === '' ? 'nada que cargar' : totals})`,
 );

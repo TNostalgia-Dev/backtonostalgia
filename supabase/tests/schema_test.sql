@@ -2,12 +2,15 @@
 -- Ejecutar con: pnpm db:test
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(31);
+select plan(33);
 
 -- Tablas y tipos ------------------------------------------------------------
 select has_table('public', 'days', 'existe days');
 select has_table('public', 'questions', 'existe questions');
 select has_table('public', 'answers', 'existe answers');
+select has_table('public', 'answer_aliases', 'existe answer_aliases');
+select ok((select relrowsecurity from pg_class where oid = 'public.answer_aliases'::regclass),
+          'answer_aliases tiene la RLS activada');
 select has_table('public', 'plays', 'existe plays');
 select has_table('public', 'question_attempts', 'existe question_attempts');
 select has_table('public', 'submissions', 'existe submissions');

@@ -3,7 +3,7 @@
 -- Ejecutar con: pnpm db:test
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(18);
+select plan(20);
 
 -- RLS activado en todas las tablas del juego --------------------------------
 select is(
@@ -32,6 +32,7 @@ values ('11111111-1111-1111-1111-111111111111', 'jugador@example.com');
 set local role anon;
 
 select throws_ok($$select * from public.answers$$, '42501', null, 'anon no puede leer answers');
+select throws_ok($$select * from public.answer_aliases$$, '42501', null, 'anon no puede leer answer_aliases');
 select throws_ok(
   $$select prompt from public.questions where challenge_date > current_date$$,
   '42501', null,
@@ -51,6 +52,8 @@ set local role authenticated;
 set local request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
 
 select throws_ok($$select * from public.answers$$, '42501', null, 'authenticated no puede leer answers');
+select throws_ok($$select * from public.answer_aliases$$, '42501', null,
+                 'authenticated no puede leer answer_aliases');
 select throws_ok(
   $$select prompt from public.questions where challenge_date > current_date$$,
   '42501', null,

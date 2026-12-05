@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { editDistance, endsInCes, isSingularPluralPair } from './similarity.ts';
+import {
+  editDistance,
+  endsInCes,
+  isSingularPluralPair,
+  nearDistance,
+  nearPairs,
+  singularPluralPairs,
+} from './similarity.ts';
 
 describe('isSingularPluralPair', () => {
   it.each([
@@ -45,5 +52,55 @@ describe('endsInCes', () => {
     expect(endsInCes('luces de navidad')).toBe(false);
     expect(endsInCes('arbol de luces')).toBe(true);
     expect(endsInCes('ces')).toBe(false);
+  });
+});
+
+describe('nearPairs', () => {
+  it('encuentra los mismos pares que comparar todos con todos', () => {
+    const keys = [
+      'gato',
+      'pato',
+      'vaca',
+      'oca',
+      'carnero',
+      'cordero',
+      'mesa',
+      'misa',
+      'elefante',
+      'elefantes',
+    ];
+    const brute: [number, number][] = [];
+    keys.forEach((a, i) => {
+      keys.forEach((b, j) => {
+        const distance = editDistance(a, b);
+        if (i < j && distance > 0 && distance <= nearDistance(a, b)) brute.push([i, j]);
+      });
+    });
+    expect(nearPairs(keys)).toEqual(brute);
+    expect(nearPairs(keys)).toContainEqual([4, 5]);
+    expect(nearPairs(keys)).not.toContainEqual([2, 3]);
+  });
+});
+
+describe('singularPluralPairs', () => {
+  it('encuentra las parejas de singular y plural', () => {
+    const keys = [
+      'moneda',
+      'monedas',
+      'mes',
+      'meses',
+      'luz',
+      'luces',
+      'gafa de sol',
+      'gafas de sol',
+      'gato',
+      'pato',
+    ];
+    expect(singularPluralPairs(keys)).toEqual([
+      [0, 1],
+      [2, 3],
+      [4, 5],
+      [6, 7],
+    ]);
   });
 });

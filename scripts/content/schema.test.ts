@@ -4,8 +4,10 @@ import {
   MAX_LABEL_LENGTH,
   MIN_ANSWERS,
   MIN_ANSWERS_LEGACY,
+  MIN_ANSWERS_PROPIEDAD,
   validateContent,
   type ContentFile,
+  type ValidateOptions,
 } from './schema.ts';
 
 /** Respuesta sin validar: el nivel puede ser cualquier texto. */
@@ -31,13 +33,20 @@ function day(
   return { name, data };
 }
 
+/** Los casos de antes de los tipos y los alias: sin día de corte a la vista. */
+const BEFORE_REWORK = { reworkedFrom: '9999-12-31' };
+
+function validate(files: ContentFile[], options: ValidateOptions = {}) {
+  return validateContent(files, { ...BEFORE_REWORK, ...options });
+}
+
 function messages(files: ContentFile[]): string[] {
-  return validateContent(files).issues.map((issue) => issue.message);
+  return validate(files).issues.map((issue) => issue.message);
 }
 
 describe('validateContent', () => {
   it('acepta días válidos y los numera desde el primero', () => {
-    const result = validateContent([day('2030-03-12.json'), day('2030-03-11.json')]);
+    const result = validate([day('2030-03-12.json'), day('2030-03-11.json')]);
     expect(result.issues).toEqual([]);
     expect(result.days.map((d) => [d.date, d.number])).toEqual([
       ['2030-03-11', 1],
@@ -84,20 +93,19 @@ describe('validateContent', () => {
     const options = { expandedFrom: '2030-03-12' };
 
     expect(
-      validateContent(
+      validate(
         [day('2030-03-11.json', { questions: [legacy, legacy, legacy] }), day('2030-03-12.json')],
         options,
       ).issues,
     ).toEqual([]);
     expect(
-      validateContent(
+      validate(
         [day('2030-03-11.json', { questions: [short, legacy, legacy] })],
         options,
       ).issues.map((issue) => issue.message),
     ).toEqual(['Cada pregunta necesita al menos 25 respuestas']);
     expect(
-      validateContent([day('2030-03-12.json', { questions: [legacy, legacy, legacy] })], options)
-        .issues,
+      validate([day('2030-03-12.json', { questions: [legacy, legacy, legacy] })], options).issues,
     ).toHaveLength(3);
   });
 
@@ -112,7 +120,7 @@ describe('validateContent', () => {
       { label: first, tier: 'siempre' },
       { label: second, tier: 'retro' },
     ];
-    const result = validateContent([
+    const result = validate([
       day('2030-03-11.json', { questions: [pair, question(), question()] }),
     ]);
     expect(result.issues).toEqual([
@@ -131,7 +139,7 @@ describe('validateContent', () => {
       { label: 'Gato', tier: 'siempre' },
       { label: 'Pato', tier: 'retro' },
     ];
-    const result = validateContent([
+    const result = validate([
       day('2030-03-11.json', { questions: [similar, question(), question()] }),
     ]);
     expect(result.issues).toEqual([]);
@@ -151,7 +159,7 @@ describe('validateContent', () => {
       { label: 'Carnero', tier: 'vintage' },
       { label: 'Cordero', tier: 'retro' },
     ];
-    const result = validateContent([
+    const result = validate([
       day('2030-03-11.json', { questions: [pairs, question(), question()] }),
     ]);
     const messages = result.warnings.map((warning) => warning.message);
@@ -167,9 +175,7 @@ describe('validateContent', () => {
   it('avisa de los plurales en -ces', () => {
     const ces = question();
     ces.answers = [...ces.answers, { label: 'Peces', tier: 'ayer' }];
-    const result = validateContent([
-      day('2030-03-11.json', { questions: [ces, question(), question()] }),
-    ]);
+    const result = validate([day('2030-03-11.json', { questions: [ces, question(), question()] })]);
     expect(result.issues).toEqual([]);
     expect(result.warnings).toContainEqual({
       file: '2030-03-11.json',
@@ -191,7 +197,7 @@ describe('validateContent', () => {
         { label: 'Dedal', tier: 'reliquia' },
       ],
     });
-    const result = validateContent([
+    const result = validate([
       day('2030-03-11.json', { questions: [distinct, distinct, distinct] }),
     ]);
     expect(result.issues).toEqual([]);
@@ -219,7 +225,7 @@ describe('validateContent', () => {
       { label: 'Móvil', tier: 'siempre' },
       { label: 'MOVIL', tier: 'ayer' },
     ];
-    const result = validateContent([
+    const result = validate([
       day('2030-03-11.json', { questions: [repeated, question(), question()] }),
     ]);
     expect(result.issues).toEqual([
@@ -234,7 +240,7 @@ describe('validateContent', () => {
   it('rechaza un nivel de rareza desconocido', () => {
     const unknown = question();
     unknown.answers = [...unknown.answers, { label: 'Llave', tier: 'legendaria' }];
-    const result = validateContent([
+    const result = validate([
       day('2030-03-11.json', { questions: [unknown, question(), question()] }),
     ]);
     expect(result.issues.map((issue) => issue.path)).toEqual(['questions.0.answers.50.tier']);
@@ -262,7 +268,7 @@ describe('validateContent', () => {
     };
     expect(MAX_LABEL_LENGTH).toBe(100);
     expect(messages([withLabel('a'.repeat(100))])).toEqual([]);
-    const { issues } = validateContent([withLabel('a'.repeat(101))]);
+    const { issues } = validate([withLabel('a'.repeat(101))]);
     expect(issues).toEqual([
       {
         file: '2030-03-11.json',
@@ -282,14 +288,14 @@ describe('validateContent', () => {
 
   it('rechaza campos desconocidos', () => {
     expect(
-      validateContent([
+      validate([
         day('2030-03-11.json', { questions: [question(), question(), question()], extra: 1 }),
       ]).issues,
     ).toHaveLength(1);
   });
 
   it('no devuelve días si hay algún problema', () => {
-    expect(validateContent([day('2030-03-11.json'), day('dia.json')]).days).toEqual([]);
+    expect(validate([day('2030-03-11.json'), day('dia.json')]).days).toEqual([]);
   });
 });
 
@@ -301,5 +307,192 @@ describe('dateFromFileName', () => {
   it('devuelve null si no es una fecha', () => {
     expect(dateFromFileName('2030-13-01.json')).toBeNull();
     expect(dateFromFileName('notas.md')).toBeNull();
+  });
+});
+
+describe('validateContent desde REWORKED_FROM (tipos y alias)', () => {
+  interface ReworkedAnswer {
+    label: string;
+    tier: string;
+    aliases?: string[];
+  }
+
+  /** Respuestas de relleno sin pares casi iguales: "Cosa aaa", "Cosa aab"... */
+  function filler(count: number): ReworkedAnswer[] {
+    return Array.from({ length: count }, (_, i) => ({
+      label: `Cosa ${String.fromCodePoint(97 + (i % 26)).repeat(3)} ${String.fromCodePoint(97 + Math.floor(i / 26)).repeat(3)}`,
+      tier: 'vintage',
+    }));
+  }
+
+  function reworked(kind: string, answers: ReworkedAnswer[], extra: ReworkedAnswer[] = []) {
+    return {
+      kind,
+      prompt: `Pregunta ${kind}`,
+      answers: [...answers, ...extra, { label: 'Dedal', tier: 'reliquia' }],
+    };
+  }
+
+  function reworkedDay(
+    overrides: { categoria?: unknown; cerrada?: unknown; propiedad?: unknown } = {},
+  ): unknown {
+    return {
+      questions: [
+        overrides.categoria ?? reworked('categoria', filler(10)),
+        overrides.cerrada ?? reworked('cerrada', filler(18)),
+        overrides.propiedad ?? reworked('propiedad', filler(299)),
+      ],
+    };
+  }
+
+  function check(data: unknown) {
+    return validateContent([{ name: '2026-12-05.json', data }]);
+  }
+
+  it('acepta un día con los tres tipos en orden, cerradas pequeñas y 300 en la propiedad', () => {
+    const result = check(reworkedDay());
+    expect(result.issues).toEqual([]);
+    expect(result.warnings).toEqual([]);
+  });
+
+  it('exige 300 respuestas en una pregunta de propiedad', () => {
+    const short = reworked('propiedad', filler(298));
+    expect(short.answers).toHaveLength(MIN_ANSWERS_PROPIEDAD - 1);
+    expect(check(reworkedDay({ propiedad: short })).issues.map((i) => i.message)).toEqual([
+      'Cada pregunta de propiedad necesita al menos 300 respuestas',
+    ]);
+  });
+
+  it('exige el tipo en cada pregunta', () => {
+    const withoutKind: Partial<ReturnType<typeof reworked>> = reworked('categoria', filler(10));
+    delete withoutKind.kind;
+    expect(check(reworkedDay({ categoria: withoutKind })).issues).toContainEqual({
+      file: '2026-12-05.json',
+      path: 'questions.0.kind',
+      message: 'Falta el tipo de la pregunta: categoria, cerrada o propiedad',
+    });
+  });
+
+  it('exige el orden categoria, cerrada, propiedad', () => {
+    const result = check({
+      questions: [
+        reworked('cerrada', filler(18)),
+        reworked('categoria', filler(10)),
+        reworked('propiedad', filler(299)),
+      ],
+    });
+    expect(result.issues.map((i) => i.message)).toEqual([
+      'Las preguntas del día deben ir en este orden de tipos: categoria, cerrada, propiedad',
+    ]);
+  });
+
+  it('mantiene las reglas de antes el día anterior al corte', () => {
+    expect(
+      validateContent([
+        { name: '2026-12-04.json', data: { questions: [question(), question(), question()] } },
+      ]).issues,
+    ).toEqual([]);
+  });
+
+  it('acepta alias y avisa solo entre formas de respuestas distintas', () => {
+    const result = check(
+      reworkedDay({
+        categoria: reworked('categoria', filler(10), [
+          { label: 'Nevera', tier: 'siempre', aliases: ['Frigorífico', 'Frigo'] },
+          { label: 'Whisky', tier: 'retro', aliases: ['Wiski'] },
+          { label: 'Trigo', tier: 'retro' },
+        ]),
+      }),
+    );
+    expect(result.issues).toEqual([]);
+    expect(result.warnings.map((w) => w.message)).toEqual([
+      '"Trigo" se parece mucho a "Frigo" (alias de "Nevera"): comprueba que son respuestas distintas',
+    ]);
+  });
+
+  it.each([
+    [
+      'un alias igual a otra respuesta',
+      [
+        { label: 'Nevera', tier: 'siempre', aliases: ['Frigorífico'] },
+        { label: 'Frigorifico', tier: 'ayer' },
+      ],
+      '"Frigorifico" repite "Frigorífico" (alias de "Nevera") tras normalizar: son dos respuestas con la misma forma',
+    ],
+    [
+      'un alias repetido en dos respuestas',
+      [
+        { label: 'Bicicleta', tier: 'siempre', aliases: ['Bici'] },
+        { label: 'Bicicleta eléctrica', tier: 'ayer', aliases: ['Bici'] },
+      ],
+      '"Bici" (alias de "Bicicleta eléctrica") repite "Bici" (alias de "Bicicleta") tras normalizar: son dos respuestas con la misma forma',
+    ],
+    [
+      'un alias igual a su forma principal',
+      [{ label: 'Móvil', tier: 'siempre', aliases: ['movil'] }],
+      '"movil" (alias de "Móvil") repite "Móvil" tras normalizar',
+    ],
+  ])('rechaza %s', (_name, extra, message) => {
+    const result = check(reworkedDay({ categoria: reworked('categoria', filler(10), extra) }));
+    expect(result.issues.map((i) => i.message)).toEqual([message]);
+  });
+
+  it('rechaza el singular y el plural como respuestas distintas, también a través de un alias', () => {
+    const result = check(
+      reworkedDay({
+        categoria: reworked('categoria', filler(10), [
+          { label: 'Moneda', tier: 'siempre' },
+          { label: 'Monedas', tier: 'ayer' },
+          { label: 'Nevera', tier: 'siempre', aliases: ['Frigorífico'] },
+          { label: 'Frigoríficos', tier: 'retro' },
+        ]),
+      }),
+    );
+    expect(result.issues.map((i) => i.message)).toEqual([
+      '"Monedas" y "Moneda" son la misma respuesta en singular y en plural: declara una como alias de la otra',
+      '"Frigoríficos" y "Frigorífico" (alias de "Nevera") son la misma respuesta en singular y en plural: declara una como alias de la otra',
+    ]);
+  });
+
+  it('acepta el plural como alias', () => {
+    const result = check(
+      reworkedDay({
+        categoria: reworked('categoria', filler(10), [
+          { label: 'Gafas de sol', tier: 'siempre', aliases: ['Gafa de sol'] },
+        ]),
+      }),
+    );
+    expect(result.issues).toEqual([]);
+  });
+
+  it('no avisa del plural en -ces si su singular es alias', () => {
+    const result = check(
+      reworkedDay({
+        categoria: reworked('categoria', filler(10), [
+          { label: 'Peces', tier: 'ayer', aliases: ['Pez'] },
+          { label: 'Luces', tier: 'ayer' },
+        ]),
+      }),
+    );
+    expect(result.warnings.map((w) => w.message)).toEqual([
+      '"Luces" es un plural en -ces: la sugerencia no ayuda a quien escriba el singular',
+    ]);
+  });
+
+  it('rechaza un alias de más de 100 caracteres', () => {
+    const result = check(
+      reworkedDay({
+        categoria: reworked('categoria', filler(10), [
+          { label: 'Nevera', tier: 'siempre', aliases: ['a'.repeat(MAX_LABEL_LENGTH + 1)] },
+        ]),
+      }),
+    );
+    expect(result.issues).toEqual([
+      {
+        file: '2026-12-05.json',
+        path: 'questions.0.answers.10.aliases.0',
+        message: 'El alias tiene más de 100 caracteres',
+      },
+    ]);
   });
 });

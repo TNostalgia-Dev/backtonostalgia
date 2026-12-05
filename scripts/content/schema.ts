@@ -1,42 +1,49 @@
-// Esquema y reglas del contenido diario (design.md, decisión 8).
+// Esquema y reglas del contenido diario (design.md, decisión 8; cambio
+// contenido-amplio-con-alias, design.md, decisión 5).
 //
-// content/days/AAAA-MM-DD.json:
-//   { "questions": [ { "prompt": "...", "answers": [ { "label": "...", "tier": "siempre" }, ... ] }, x3 ] }
+// content/days/AAAA-MM-DD.json, desde REWORKED_FROM:
+//   { "questions": [
+//       { "kind": "categoria", "prompt": "...",
+//         "answers": [ { "label": "...", "tier": "siempre", "aliases": ["...", ...] }, ... ] },
+//       { "kind": "cerrada", ... }, { "kind": "propiedad", ... } ] }
+// Los días anteriores no llevan "kind" ni "aliases".
 //
 // Reglas:
 //   * el nombre del fichero es una fecha válida y los días son consecutivos
 //     (el número del reto es la posición: el primer fichero es el #1);
-//   * exactamente 3 preguntas, cada una con al menos 50 respuestas desde
-//     EXPANDED_FROM (los días anteriores, ya jugados y congelados, al menos 25);
-//   * exactamente una Reliquia por pregunta;
-//   * sin respuestas repetidas en una pregunta tras normalizar, ni la misma
-//     respuesta en singular y en plural;
-//   * las etiquetas solo usan letras del español, dígitos, espacios y - ' . , &
-//     para que la normalización del cliente y la del servidor coincidan.
+//   * exactamente 3 preguntas y exactamente una Reliquia por pregunta;
+//   * mínimo de respuestas: 25 antes de EXPANDED_FROM, 50 hasta el día anterior
+//     a REWORKED_FROM y, desde entonces, 300 en las preguntas "propiedad" y sin
+//     mínimo en "categoria" y "cerrada";
+//   * desde REWORKED_FROM, "kind" es obligatorio y el día sigue el orden
+//     categoria, cerrada, propiedad (spec daily-content);
+//   * cada forma (la principal y los alias), tras normalizar, es única en su
+//     pregunta, y dos respuestas distintas no pueden ser la misma en singular
+//     y en plural (el plural se declara como alias);
+//   * las etiquetas y los alias solo usan letras del español, dígitos,
+//     espacios y - ' . , & para que la normalización del cliente y la del
+//     servidor coincidan.
 //
-// Avisos (no impiden cargar): respuestas casi iguales y plurales en -ces, para
-// revisarlos a mano.
+// Avisos (no impiden cargar): formas casi iguales de respuestas distintas y
+// plurales en -ces sin su singular como alias, para revisarlos a mano.
 import { z } from 'zod';
 import { normalize } from '../../src/domain/normalize.ts';
 import { TIERS } from '../../src/domain/tiers.ts';
-import { editDistance, endsInCes, isSingularPluralPair } from './similarity.ts';
+import { endsInCes, isSingularPluralPair, nearPairs, singularPluralPairs } from './similarity.ts';
 
 /** Mínimo de respuestas por pregunta en los días anteriores a EXPANDED_FROM. */
 export const MIN_ANSWERS_LEGACY = 25;
-/** Mínimo de respuestas por pregunta desde EXPANDED_FROM. */
+/** Mínimo de respuestas por pregunta desde EXPANDED_FROM hasta REWORKED_FROM. */
 export const MIN_ANSWERS = 50;
+/** Mínimo de respuestas de una pregunta "propiedad" desde REWORKED_FROM. */
+export const MIN_ANSWERS_PROPIEDAD = 300;
 /** Primer día con listas ampliadas: el siguiente al último jugado en dev y prod. */
 export const EXPANDED_FROM = '2026-11-29';
+/** Primer día con tipos de pregunta y alias (cambio contenido-amplio-con-alias). */
+export const REWORKED_FROM = '2026-12-05';
 export const QUESTIONS_PER_DAY = 3;
-
-/**
- * Distancia de edición máxima para avisar de dos respuestas casi iguales: la
- * misma que usa suggest_answer (≤1 hasta 5 caracteres, ≤2 a partir de ahí),
- * para señalar justo los pares en que la sugerencia podría confundirse.
- */
-function nearDistance(a: string, b: string): number {
-  return Math.min([...a].length, [...b].length) <= 5 ? 1 : 2;
-}
+/** Tipos de pregunta, en el orden en que se juegan cada día. */
+export const KINDS = ['categoria', 'cerrada', 'propiedad'] as const;
 
 const LABEL_PATTERN = /^[0-9A-Za-zÁÀÂÄáàâäÉÈÊËéèêëÍÌÎÏíìîïÓÒÔÖóòôöÚÙÛÜúùûüÑñ' .,&-]+$/;
 const FILE_PATTERN = /^(\d{4}-\d{2}-\d{2})\.json$/;
@@ -47,37 +54,53 @@ const FILE_PATTERN = /^(\d{4}-\d{2}-\d{2})\.json$/;
  */
 export const MAX_LABEL_LENGTH = 100;
 
-const AnswerSchema = z.strictObject({
-  label: z
+function labelSchema(what: string) {
+  return z
     .string()
-    .max(MAX_LABEL_LENGTH, `La respuesta tiene más de ${String(MAX_LABEL_LENGTH)} caracteres`)
-    .refine((label) => normalize(label) !== '', 'La respuesta está vacía')
-    .refine((label) => LABEL_PATTERN.test(label), 'La respuesta tiene caracteres no permitidos')
-    .refine((label) => label === label.trim(), 'La respuesta tiene espacios al inicio o al final'),
+    .max(MAX_LABEL_LENGTH, `${what} tiene más de ${String(MAX_LABEL_LENGTH)} caracteres`)
+    .refine((label) => normalize(label) !== '', `${what} está vacía`)
+    .refine((label) => LABEL_PATTERN.test(label), `${what} tiene caracteres no permitidos`)
+    .refine((label) => label === label.trim(), `${what} tiene espacios al inicio o al final`);
+}
+
+const AnswerSchema = z.strictObject({
+  label: labelSchema('La respuesta'),
   tier: z.enum(TIERS),
 });
+
+const ReworkedAnswerSchema = z.strictObject({
+  label: labelSchema('La respuesta'),
+  tier: z.enum(TIERS),
+  aliases: z.array(labelSchema('El alias')).optional(),
+});
+
+const PromptSchema = z
+  .string()
+  .trim()
+  .min(1, 'El enunciado está vacío')
+  .max(120, 'El enunciado es demasiado largo');
+
+function checkOneReliquia(answers: readonly { tier: string }[], ctx: z.RefinementCtx): void {
+  const reliquias = answers.filter((answer) => answer.tier === 'reliquia').length;
+  if (reliquias !== 1) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['answers'],
+      message: `Cada pregunta necesita exactamente una Reliquia y tiene ${String(reliquias)}`,
+    });
+  }
+}
 
 function questionSchema(minAnswers: number) {
   return z
     .strictObject({
-      prompt: z
-        .string()
-        .trim()
-        .min(1, 'El enunciado está vacío')
-        .max(120, 'El enunciado es demasiado largo'),
+      prompt: PromptSchema,
       answers: z
         .array(AnswerSchema)
         .min(minAnswers, `Cada pregunta necesita al menos ${String(minAnswers)} respuestas`),
     })
     .superRefine((question, ctx) => {
-      const reliquias = question.answers.filter((answer) => answer.tier === 'reliquia').length;
-      if (reliquias !== 1) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['answers'],
-          message: `Cada pregunta necesita exactamente una Reliquia y tiene ${String(reliquias)}`,
-        });
-      }
+      checkOneReliquia(question.answers, ctx);
 
       const seen = new Map<string, string>();
       question.answers.forEach((answer, index) => {
@@ -105,6 +128,95 @@ function questionSchema(minAnswers: number) {
     });
 }
 
+/** Una forma de una respuesta: la principal (alias === -1) o uno de sus alias. */
+interface Form {
+  key: string;
+  text: string;
+  answer: number;
+  alias: number;
+  main: string;
+}
+
+function formsOf(answers: readonly { label: string; aliases?: readonly string[] }[]): Form[] {
+  return answers.flatMap((answer, index) => [
+    {
+      key: normalize(answer.label),
+      text: answer.label,
+      answer: index,
+      alias: -1,
+      main: answer.label,
+    },
+    ...(answer.aliases ?? []).map((alias, k) => ({
+      key: normalize(alias),
+      text: alias,
+      answer: index,
+      alias: k,
+      main: answer.label,
+    })),
+  ]);
+}
+
+function formName(form: Form): string {
+  return form.alias === -1 ? `"${form.text}"` : `"${form.text}" (alias de "${form.main}")`;
+}
+
+function formPath(form: Form): (string | number)[] {
+  return form.alias === -1
+    ? ['answers', form.answer, 'label']
+    : ['answers', form.answer, 'aliases', form.alias];
+}
+
+const ReworkedQuestionSchema = z
+  .strictObject({
+    kind: z.enum(KINDS, { error: 'Falta el tipo de la pregunta: categoria, cerrada o propiedad' }),
+    prompt: PromptSchema,
+    answers: z.array(ReworkedAnswerSchema).min(1, 'La pregunta no tiene respuestas'),
+  })
+  .superRefine((question, ctx) => {
+    checkOneReliquia(question.answers, ctx);
+
+    if (question.kind === 'propiedad' && question.answers.length < MIN_ANSWERS_PROPIEDAD) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['answers'],
+        message: `Cada pregunta de propiedad necesita al menos ${String(MIN_ANSWERS_PROPIEDAD)} respuestas`,
+      });
+    }
+
+    const forms = formsOf(question.answers);
+    const owner = new Map<string, Form>();
+    const unique: Form[] = [];
+    for (const form of forms) {
+      const previous = owner.get(form.key);
+      if (previous === undefined) {
+        owner.set(form.key, form);
+        unique.push(form);
+        continue;
+      }
+      ctx.addIssue({
+        code: 'custom',
+        path: formPath(form),
+        message:
+          previous.answer === form.answer
+            ? `${formName(form)} repite ${formName(previous)} tras normalizar`
+            : `${formName(form)} repite ${formName(previous)} tras normalizar: son dos respuestas con la misma forma`,
+      });
+    }
+
+    for (const [i, j] of singularPluralPairs(unique.map((form) => form.key))) {
+      const first = unique[i];
+      const second = unique[j];
+      if (first === undefined || second === undefined || first.answer === second.answer) {
+        continue;
+      }
+      ctx.addIssue({
+        code: 'custom',
+        path: formPath(second),
+        message: `${formName(second)} y ${formName(first)} son la misma respuesta en singular y en plural: declara una como alias de la otra`,
+      });
+    }
+  });
+
 function dayContentSchema(minAnswers: number) {
   return z.strictObject({
     questions: z
@@ -116,10 +228,31 @@ function dayContentSchema(minAnswers: number) {
   });
 }
 
+const ReworkedDayContentSchema = z
+  .strictObject({
+    questions: z
+      .array(ReworkedQuestionSchema)
+      .length(
+        QUESTIONS_PER_DAY,
+        `Cada día tiene exactamente ${String(QUESTIONS_PER_DAY)} preguntas`,
+      ),
+  })
+  .superRefine((day, ctx) => {
+    const kinds = day.questions.map((question) => question.kind);
+    if (kinds.some((kind, i) => kind !== KINDS[i])) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['questions'],
+        message: `Las preguntas del día deben ir en este orden de tipos: ${KINDS.join(', ')}`,
+      });
+    }
+  });
+
 export const DayContentSchema = dayContentSchema(MIN_ANSWERS);
 const LegacyDayContentSchema = dayContentSchema(MIN_ANSWERS_LEGACY);
 
-export type DayContent = z.infer<typeof DayContentSchema>;
+export type DayContent =
+  z.infer<typeof DayContentSchema> | z.infer<typeof ReworkedDayContentSchema>;
 
 export interface ContentFile {
   name: string;
@@ -141,6 +274,8 @@ export interface ValidDay {
 export interface ValidateOptions {
   /** Primer día que exige MIN_ANSWERS (por defecto EXPANDED_FROM). */
   expandedFrom?: string;
+  /** Primer día con tipos de pregunta y alias (por defecto REWORKED_FROM). */
+  reworkedFrom?: string;
 }
 
 /** Fecha del fichero (AAAA-MM-DD) si el nombre es válido. */
@@ -159,32 +294,52 @@ function addDays(date: string, days: number): string {
   return next.toISOString().slice(0, 10);
 }
 
-/** Avisos de revisión de un día válido: casi iguales y plurales en -ces. */
+/**
+ * Avisos de revisión de un día válido: formas casi iguales de respuestas
+ * distintas (sin contar las parejas singular/plural, que ya son un error) y
+ * plurales en -ces sin su singular como alias.
+ */
 function reviewWarnings(file: string, content: DayContent): ContentIssue[] {
   const warnings: ContentIssue[] = [];
   content.questions.forEach((question, q) => {
-    const keys = question.answers.map((answer) => normalize(answer.label));
-    question.answers.forEach((answer, i) => {
-      const key = keys[i] ?? '';
-      for (let j = i + 1; j < keys.length; j++) {
-        const other = keys[j] ?? '';
-        if (isSingularPluralPair(key, other)) {
-          continue;
-        }
-        const distance = editDistance(key, other);
-        if (distance > 0 && distance <= nearDistance(key, other)) {
-          warnings.push({
-            file,
-            path: `questions.${String(q)}.answers.${String(j)}.label`,
-            message: `"${question.answers[j]?.label ?? ''}" se parece mucho a "${answer.label}": comprueba que son respuestas distintas`,
-          });
-        }
+    const answers: readonly { label: string; aliases?: readonly string[] }[] = question.answers;
+    const forms = formsOf(answers);
+    const keys = forms.map((form) => form.key);
+    const path = (form: Form) => `questions.${String(q)}.${formPath(form).join('.')}`;
+
+    for (const [i, j] of nearPairs(keys)) {
+      const first = forms[i];
+      const second = forms[j];
+      if (
+        first === undefined ||
+        second === undefined ||
+        first.answer === second.answer ||
+        isSingularPluralPair(first.key, second.key)
+      ) {
+        continue;
       }
-      if (endsInCes(key)) {
+      warnings.push({
+        file,
+        path: path(second),
+        message: `${formName(second)} se parece mucho a ${formName(first)}: comprueba que son respuestas distintas`,
+      });
+    }
+
+    forms.forEach((form) => {
+      if (form.alias !== -1 || !endsInCes(form.key)) {
+        return;
+      }
+      const hasSingular = forms.some(
+        (other) =>
+          other.answer === form.answer &&
+          other.alias !== -1 &&
+          isSingularPluralPair(other.key, form.key),
+      );
+      if (!hasSingular) {
         warnings.push({
           file,
-          path: `questions.${String(q)}.answers.${String(i)}.label`,
-          message: `"${answer.label}" es un plural en -ces: la sugerencia no ayuda a quien escriba el singular`,
+          path: path(form),
+          message: `"${form.text}" es un plural en -ces: la sugerencia no ayuda a quien escriba el singular`,
         });
       }
     });
@@ -198,7 +353,7 @@ function reviewWarnings(file: string, content: DayContent): ContentIssue[] {
  */
 export function validateContent(
   files: readonly ContentFile[],
-  { expandedFrom = EXPANDED_FROM }: ValidateOptions = {},
+  { expandedFrom = EXPANDED_FROM, reworkedFrom = REWORKED_FROM }: ValidateOptions = {},
 ): {
   issues: ContentIssue[];
   warnings: ContentIssue[];
@@ -221,7 +376,12 @@ export function validateContent(
       });
       continue;
     }
-    const schema = file.date >= expandedFrom ? DayContentSchema : LegacyDayContentSchema;
+    const schema =
+      file.date >= reworkedFrom
+        ? ReworkedDayContentSchema
+        : file.date >= expandedFrom
+          ? DayContentSchema
+          : LegacyDayContentSchema;
     const result = schema.safeParse(file.data);
     if (!result.success) {
       for (const issue of result.error.issues) {
