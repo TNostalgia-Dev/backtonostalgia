@@ -58,6 +58,38 @@ test('la primera visita no crea identidad hasta pulsar "Jugar"', async ({ page }
   expect(await sessionKeys(page)).toHaveLength(1);
 });
 
+test('un alias sugiere su forma principal, se acepta al enviarla y luego es repetida', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Jugar' }).click();
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Cosas que puedes llevar en el bolsillo' }),
+  ).toBeVisible();
+  await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
+
+  // El alias no se acepta solo: el campo pasa a la forma principal con la sugerencia.
+  await answerBox(page).fill('telefono movil');
+  await answerBox(page).press('Enter');
+  await expect(answerBox(page)).toHaveValue('Móvil');
+  await expect(page.getByRole('button', { name: '¿Querías decir Móvil?' })).toBeVisible();
+  await expect(page.getByText('No está en la lista')).toHaveCount(0);
+  await expect(page.getByRole('list', { name: 'Respuestas aceptadas' })).not.toContainText('Móvil');
+
+  // Al enviar la forma principal, se acepta con ese nombre.
+  await answerBox(page).press('Enter');
+  await expect(page.getByRole('list', { name: 'Respuestas aceptadas' })).toContainText('Móvil');
+
+  // El alias de una respuesta ya dada es repetida.
+  await answerBox(page).fill('telefono movil');
+  await answerBox(page).press('Enter');
+  await expect(page.getByRole('status').filter({ hasText: 'Ya la tienes' })).toBeVisible();
+
+  // Puntúa una sola vez: Móvil (1).
+  await page.getByRole('button', { name: 'Terminar' }).click();
+  await expect(total(page)).toHaveText('+1 punto');
+});
+
 test('un día completo: tres preguntas, revelados, viaje, compartir y volver a ver los resultados', async ({
   page,
 }) => {
