@@ -1,7 +1,8 @@
--- Alias de respuestas (cambio contenido-amplio-con-alias; spec answer-input):
--- un alias no se acepta solo, lleva a la sugerencia de su forma principal,
--- cuenta como repetida si su respuesta ya está dada, puntúa una vez y se
--- carga con content_upsert_day.
+-- Alias de respuestas (cambios contenido-amplio-con-alias y
+-- alias-a-la-primera-y-respuestas-obvias; spec answer-input): un alias se
+-- acepta a la primera como su respuesta, cuenta como repetida si su respuesta
+-- ya está dada, puntúa una vez, no lleva a sugerencias y se carga con
+-- content_upsert_day.
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(22);
@@ -25,30 +26,33 @@ select (public.start_question(1) ->> 'attempt_id')::bigint as a1 \gset
 select pg_temp.at('2030-03-12 10:00:05 Europe/Madrid');
 
 -- submit_answer con un alias
-select is(public.submit_answer(:a1, 'celular') ->> 'status', 'invalid', 'un alias no se acepta directamente');
+select is(public.submit_answer(:a1, 'celular') - 'accepted_count', '{"status": "accepted", "label": "Móvil"}'::jsonb,
+          'un alias se acepta a la primera, con su forma principal');
 select pg_temp.as_admin();
-select is((select count(*)::integer from public.submissions where attempt_id = :a1), 0, 'y no registra nada');
+select is((select count(*)::integer from public.submissions s join public.answers a on a.id = s.answer_id
+            where s.attempt_id = :a1 and a.label = 'Móvil'), 1,
+          'y registra su respuesta');
 select pg_temp.login('ana');
+select is(public.submit_answer(:a1, 'celular'), '{"status": "duplicate", "label": "Móvil"}'::jsonb,
+          'el alias de una respuesta ya dada es repetida, con la forma principal');
+select is(public.submit_answer(:a1, 'MOVIL'), '{"status": "duplicate", "label": "Móvil"}'::jsonb,
+          'la forma principal de una respuesta dada por su alias es repetida');
+select is(public.submit_answer(:a1, 'tv') ->> 'label', 'Televisión', 'un alias de 2 letras también se acepta');
 
 -- suggest_answer
-select is(public.suggest_answer(:a1, 'celular'), 'Móvil', 'el alias sugiere su forma principal');
-select is(public.suggest_answer(:a1, 'tv'), 'Televisión', 'un alias exacto de 2 letras también sugiere');
-select is(public.suggest_answer(:a1, 'mino'), 'Minino', 'el alias exacto gana a una respuesta a distancia 1');
+select is(public.suggest_answer(:a1, 'billetera'), null, 'un alias exacto no lleva a ninguna sugerencia');
+select is(public.suggest_answer(:a1, 'mino'), null,
+          'tampoco cuando hay una respuesta a distancia 1: el envío ya lo acepta');
 select is(public.suggest_answer(:a1, 'billetra'), 'Cartera', 'una errata en un alias sugiere la forma principal');
 select is(public.suggest_answer(:a1, 'billet'), 'Cartera', 'un prefijo de un alias sugiere la forma principal');
 select is(public.suggest_answer(:a1, 'mina'), null, 'sin sugerencia si el texto ya es una forma principal');
-
--- Después de dar la respuesta
-select is(public.submit_answer(:a1, 'Móvil') ->> 'status', 'accepted', 'la forma principal se acepta');
-select is(public.submit_answer(:a1, 'celular'), '{"status": "duplicate", "label": "Móvil"}'::jsonb,
-          'el alias de una respuesta ya dada es repetida, con la forma principal');
-select is(public.suggest_answer(:a1, 'celular'), null, 'y ya no se sugiere');
-select is(public.submit_answer(:a1, 'MOVIL') ->> 'status', 'duplicate', 'la forma principal sigue siendo repetida');
+select is(public.suggest_answer(:a1, 'celulr'), null, 'ni con una errata del alias de una respuesta ya dada');
+select is(public.submit_answer(:a1, 'mino') ->> 'label', 'Minino', 'el alias que no se sugiere se acepta al enviarlo');
 
 select public.finish_question(:a1);
 select pg_temp.as_admin();
-select is((select points from public.question_attempts where id = :a1), 1,
-          'Móvil puntúa una sola vez aunque se envíe también su alias');
+select is((select points from public.question_attempts where id = :a1), 11,
+          'Móvil (1), Televisión (5) y Minino (5): Móvil puntúa una sola vez aunque se envíe también su alias');
 
 -- content_upsert_day con alias
 create function pg_temp.content(p_aliases jsonb) returns jsonb
