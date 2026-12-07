@@ -3,7 +3,7 @@
 -- en el esquema public. Los objetos de extensiones no cuentan.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(7);
+select plan(9);
 
 create temporary view own_relations as
 select c.oid, c.relname::text as name, c.relkind
@@ -64,6 +64,14 @@ select ok(
 select ok(
   has_function_privilege('service_role', 'public.content_upsert_day(date, integer, jsonb)', 'EXECUTE'),
   'service_role puede ejecutar content_upsert_day (content:push)'
+);
+select ok(
+  has_function_privilege('service_role', 'public.content_upsert_year_facts(smallint, jsonb)', 'EXECUTE'),
+  'service_role puede ejecutar content_upsert_year_facts (content:facts:push)'
+);
+select ok(
+  has_function_privilege('service_role', 'public.content_image_credits(smallint)', 'EXECUTE'),
+  'service_role puede ejecutar content_image_credits (content:facts:push)'
 );
 
 -- Una tabla nueva sin grants explícitos nace cerrada (privilegios por defecto).
