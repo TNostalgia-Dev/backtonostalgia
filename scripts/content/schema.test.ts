@@ -136,8 +136,8 @@ describe('validateContent', () => {
     const similar = question();
     similar.answers = [
       ...similar.answers,
-      { label: 'Gato', tier: 'siempre' },
-      { label: 'Pato', tier: 'retro' },
+      { label: 'Pato', tier: 'siempre' },
+      { label: 'Plato', tier: 'retro' },
     ];
     const result = validate([
       day('2030-03-11.json', { questions: [similar, question(), question()] }),
@@ -146,7 +146,7 @@ describe('validateContent', () => {
     expect(result.warnings).toContainEqual({
       file: '2030-03-11.json',
       path: 'questions.0.answers.51.label',
-      message: '"Pato" se parece mucho a "Gato": comprueba que son respuestas distintas',
+      message: '"Plato" se parece mucho a "Pato": comprueba que son respuestas distintas',
     });
   });
 
@@ -158,6 +158,10 @@ describe('validateContent', () => {
       { label: 'Oca', tier: 'retro' },
       { label: 'Carnero', tier: 'vintage' },
       { label: 'Cordero', tier: 'retro' },
+      { label: 'Gato', tier: 'siempre' },
+      { label: 'Rato', tier: 'retro' },
+      { label: 'Lavadora', tier: 'siempre' },
+      { label: 'Lavadero', tier: 'retro' },
     ];
     const result = validate([
       day('2030-03-11.json', { questions: [pairs, question(), question()] }),
@@ -167,8 +171,14 @@ describe('validateContent', () => {
     expect(messages).not.toContain(
       '"Oca" se parece mucho a "Vaca": comprueba que son respuestas distintas',
     );
-    expect(messages).toContain(
+    expect(messages).not.toContain(
       '"Cordero" se parece mucho a "Carnero": comprueba que son respuestas distintas',
+    );
+    expect(messages).not.toContain(
+      '"Rato" se parece mucho a "Gato": comprueba que son respuestas distintas',
+    );
+    expect(messages).toContain(
+      '"Lavadero" se parece mucho a "Lavadora": comprueba que son respuestas distintas',
     );
   });
 
@@ -401,12 +411,14 @@ describe('validateContent desde REWORKED_FROM (tipos y alias)', () => {
           { label: 'Nevera', tier: 'siempre', aliases: ['Frigorífico', 'Frigo'] },
           { label: 'Whisky', tier: 'retro', aliases: ['Wiski'] },
           { label: 'Trigo', tier: 'retro' },
+          { label: 'Motocicleta', tier: 'ayer', aliases: ['Moto'] },
+          { label: 'Mono', tier: 'retro' },
         ]),
       }),
     );
     expect(result.issues).toEqual([]);
     expect(result.warnings.map((w) => w.message)).toEqual([
-      '"Trigo" se parece mucho a "Frigo" (alias de "Nevera"): comprueba que son respuestas distintas',
+      '"Mono" se parece mucho a "Moto" (alias de "Motocicleta"): comprueba que son respuestas distintas',
     ]);
   });
 

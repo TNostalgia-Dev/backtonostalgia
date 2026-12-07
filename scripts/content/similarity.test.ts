@@ -56,29 +56,65 @@ describe('endsInCes', () => {
 });
 
 describe('nearPairs', () => {
+  // Regla de la spec (Umbral de parecido de la sugerencia), escrita aparte
+  // para comparar: distancia 1 hasta 7 caracteres y 2 desde 8, con la longitud
+  // de la más corta, y la misma primera letra si la más corta tiene menos de 7.
+  const near = (a: string, b: string): boolean => {
+    const shortest = Math.min([...a].length, [...b].length);
+    const distance = editDistance(a, b);
+    if (distance === 0 || distance > (shortest <= 7 ? 1 : 2)) return false;
+    return shortest >= 7 || [...a][0] === [...b][0];
+  };
+  const keys = [
+    'gato',
+    'pato',
+    'plato',
+    'vaca',
+    'oca',
+    'carnero',
+    'cordero',
+    'mesa',
+    'misa',
+    'elefante',
+    'elefantes',
+    'lavadora',
+    'lavadero',
+    'escalera',
+    'rscalera',
+    'cartera',
+    'xartera',
+    'tienda',
+    'agenda',
+  ];
+  const index = (key: string): number => keys.indexOf(key);
+  const pair = (a: string, b: string): [number, number] => [index(a), index(b)];
+
   it('encuentra los mismos pares que comparar todos con todos', () => {
-    const keys = [
-      'gato',
-      'pato',
-      'vaca',
-      'oca',
-      'carnero',
-      'cordero',
-      'mesa',
-      'misa',
-      'elefante',
-      'elefantes',
-    ];
     const brute: [number, number][] = [];
     keys.forEach((a, i) => {
       keys.forEach((b, j) => {
-        const distance = editDistance(a, b);
-        if (i < j && distance > 0 && distance <= nearDistance(a, b)) brute.push([i, j]);
+        if (i < j && near(a, b)) brute.push([i, j]);
       });
     });
     expect(nearPairs(keys)).toEqual(brute);
-    expect(nearPairs(keys)).toContainEqual([4, 5]);
-    expect(nearPairs(keys)).not.toContainEqual([2, 3]);
+  });
+
+  it('aplica la primera letra y la distancia según la longitud', () => {
+    const pairs = nearPairs(keys);
+    expect(pairs).toContainEqual(pair('pato', 'plato'));
+    expect(pairs).toContainEqual(pair('mesa', 'misa'));
+    expect(pairs).toContainEqual(pair('lavadora', 'lavadero'));
+    expect(pairs).toContainEqual(pair('escalera', 'rscalera'));
+    expect(pairs).toContainEqual(pair('cartera', 'xartera'));
+    expect(pairs).not.toContainEqual(pair('gato', 'pato'));
+    expect(pairs).not.toContainEqual(pair('carnero', 'cordero'));
+    expect(pairs).not.toContainEqual(pair('vaca', 'oca'));
+    expect(pairs).not.toContainEqual(pair('tienda', 'agenda'));
+  });
+
+  it('nearDistance corta en 7 caracteres', () => {
+    expect(nearDistance('cartera', 'carteras')).toBe(1);
+    expect(nearDistance('lavadora', 'lavadero')).toBe(2);
   });
 });
 

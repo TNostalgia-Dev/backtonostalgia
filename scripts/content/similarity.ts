@@ -65,11 +65,27 @@ export function endsInCes(label: string): boolean {
 
 /**
  * Distancia de edición máxima para considerar dos formas casi iguales: la
- * misma que usa suggest_answer (≤1 hasta 5 caracteres, ≤2 a partir de ahí),
- * para señalar justo los pares en que la sugerencia podría confundirse.
+ * misma que usa suggest_answer (≤1 hasta 7 caracteres, ≤2 a partir de 8),
+ * con la longitud de la más corta, para señalar justo los pares en que la
+ * sugerencia podría confundirse (spec answer-input, Umbral de parecido de la
+ * sugerencia).
  */
 export function nearDistance(a: string, b: string): number {
-  return Math.min([...a].length, [...b].length) <= 5 ? 1 : 2;
+  return Math.min([...a].length, [...b].length) <= 7 ? 1 : 2;
+}
+
+/**
+ * true si dos formas distintas son casi iguales: distancia de edición dentro
+ * de nearDistance y, si la más corta tiene menos de 7 caracteres, la misma
+ * primera letra (la sugerencia no cruza la primera letra en textos cortos).
+ */
+export function isNearPair(a: string, b: string): boolean {
+  const shortest = Math.min([...a].length, [...b].length);
+  if (shortest < 7 && [...a][0] !== [...b][0]) {
+    return false;
+  }
+  const distance = editDistance(a, b);
+  return distance > 0 && distance <= nearDistance(a, b);
 }
 
 /** Cadenas que salen de borrar hasta `depth` caracteres de `text` (incluida ella). */
@@ -94,15 +110,14 @@ function deletionVariants(text: string, depth: number): Set<string> {
 }
 
 /**
- * Pares [i, j] (i < j) de claves distintas a distancia de edición 1 o 2 según
- * nearDistance. En lugar de comparar todos los pares (con miles de formas
+ * Pares [i, j] (i < j) de claves casi iguales según isNearPair. En lugar de comparar todos los pares (con miles de formas
  * serían decenas de millones), indexa las variantes con 1 o 2 borrados: dos
  * cadenas a distancia ≤ k comparten siempre una variante con ≤ k borrados.
  */
 export function nearPairs(keys: readonly string[]): [number, number][] {
   const index = new Map<string, number[]>();
   keys.forEach((key, i) => {
-    for (const variant of deletionVariants(key, [...key].length <= 5 ? 1 : 2)) {
+    for (const variant of deletionVariants(key, [...key].length <= 7 ? 1 : 2)) {
       const bucket = index.get(variant);
       if (bucket === undefined) {
         index.set(variant, [i]);
@@ -123,10 +138,7 @@ export function nearPairs(keys: readonly string[]): [number, number][] {
           continue;
         }
         seen.add(id);
-        const a = keys[i] ?? '';
-        const b = keys[j] ?? '';
-        const distance = editDistance(a, b);
-        if (distance > 0 && distance <= nearDistance(a, b)) {
+        if (isNearPair(keys[i] ?? '', keys[j] ?? '')) {
           pairs.push([i, j]);
         }
       }

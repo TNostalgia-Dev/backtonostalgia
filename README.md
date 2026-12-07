@@ -172,7 +172,7 @@ Cada día es un fichero `days/AAAA-MM-DD.json` del repositorio de contenido. Des
 - Cada forma (principal o alias), tras normalizar, es única en su pregunta, y el singular y el plural de una respuesta no pueden ser dos respuestas: uno es alias del otro.
 - Los días anteriores conservan sus reglas: al menos 25 respuestas antes del 2026-11-29 y 50 desde entonces, sin tipos ni alias.
 
-`pnpm content:check` valida todo esto y avisa, sin fallar, de las formas casi iguales de respuestas distintas y de los plurales en -ces sin su singular como alias. Desde el 2026-12-08 también avisa de las preguntas de propiedad de lugar ("Cosas que hay en…") que no aceptan alguna palabra general: personas, trabajadores, tienda, comida, bebida, seguridad, baño y luz (o formas equivalentes como gente, empleados, aseos o luces). Si la palabra no encaja en el lugar, el aviso se puede ignorar.
+`pnpm content:check` valida todo esto y avisa, sin fallar, de las formas casi iguales de respuestas distintas (las que la sugerencia podría confundir: una letra de diferencia hasta 7 caracteres y dos desde 8, con la misma primera letra si la más corta tiene menos de 7) y de los plurales en -ces sin su singular como alias. Desde el 2026-12-08 también avisa de las preguntas de propiedad de lugar ("Cosas que hay en…") que no aceptan alguna palabra general: personas, trabajadores, tienda, comida, bebida, seguridad, baño y luz (o formas equivalentes como gente, empleados, aseos o luces). Si la palabra no encaja en el lugar, el aviso se puede ignorar.
 
 ### Hechos del año
 
