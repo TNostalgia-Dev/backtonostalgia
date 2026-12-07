@@ -8,6 +8,7 @@ const FOOTER_LINKS = [
   { to: '/estadisticas', label: 'Estadísticas' },
   { to: '/cuenta', label: 'Tu cuenta' },
   { to: '/privacidad', label: 'Privacidad' },
+  { to: '/creditos', label: 'Créditos' },
 ];
 
 /** Vuelta a la portada, con la misma pastilla que los controles de audio. */

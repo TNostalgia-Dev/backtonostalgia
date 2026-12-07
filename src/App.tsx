@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router';
 import { Layout } from './layout/Layout';
 import { HomePage } from './pages/HomePage';
 import { AccountPage } from './pages/AccountPage';
+import { CreditsPage } from './pages/CreditsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlayPage } from './pages/PlayPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -20,6 +21,7 @@ export function App() {
         <Route path="estadisticas" element={<StatsPage />} />
         <Route path="cuenta" element={<AccountPage />} />
         <Route path="privacidad" element={<PrivacyPage />} />
+        <Route path="creditos" element={<CreditsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
