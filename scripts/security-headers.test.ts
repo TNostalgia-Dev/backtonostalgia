@@ -34,6 +34,11 @@ describe('cabeceras de seguridad de vercel.json', () => {
     const csp = cspDirectives(headers['Content-Security-Policy'] ?? '');
     expect(csp.get('connect-src')).toEqual(["'self'", SUPABASE_DEV, SUPABASE_PROD]);
   });
+
+  it('solo carga imágenes propias y de los buckets de Supabase de dev y de producción', () => {
+    const csp = cspDirectives(headers['Content-Security-Policy'] ?? '');
+    expect(csp.get('img-src')).toEqual(["'self'", 'data:', SUPABASE_DEV, SUPABASE_PROD]);
+  });
 });
 
 describe('cspDirectives', () => {

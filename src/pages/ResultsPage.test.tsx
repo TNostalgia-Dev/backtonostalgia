@@ -1,13 +1,27 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { formatDuration } from '../game/clock';
 import { GameFailure } from '../game/gameApi';
-import type { DayResults } from '../game/types';
+import type { DayResults, YearFact } from '../game/types';
 import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { renderApp } from '../test/renderApp';
 import { skipTime } from '../test/time';
+
+const FACT: YearFact = {
+  id: '1992-04',
+  year: 1992,
+  text: 'Barcelona acoge los Juegos Olímpicos de verano.',
+  category: 'deporte',
+  more_info: 'https://es.wikipedia.org/wiki/Juegos_Ol%C3%ADmpicos_de_Barcelona_1992',
+  image: {
+    path: '1992/1992-04-ab12cd34.webp',
+    width: 960,
+    height: 640,
+    alt: 'Atletas en el estadio olímpico',
+  },
+};
 
 function results(overrides: Partial<DayResults> = {}): DayResults {
   return {
@@ -16,6 +30,7 @@ function results(overrides: Partial<DayResults> = {}): DayResults {
     provisional: false,
     completed_at: '2026-03-12T09:05:00Z',
     total_points: 45,
+    fact: null,
     questions: [
       {
         position: 1,
@@ -88,15 +103,56 @@ describe('ResultsPage', () => {
     expect(document.documentElement.dataset.era).toBeUndefined();
   });
 
-  it('muestra curiosidades del año de destino con su fuente', async () => {
-    renderResults(results({ total_points: 34 }));
+  it('muestra el hecho del año de destino con su imagen y "Más información", sin autor ni licencia', async () => {
+    renderResults(results({ total_points: 34, fact: FACT }));
     const section = (await screen.findByRole('heading', { name: 'Qué pasaba en 1992' }))
       .parentElement!;
-    expect(section).toHaveTextContent('Barcelona');
-    expect(within(section).getAllByRole('link', { name: 'Fuente' })[0]).toHaveAttribute(
-      'href',
-      'https://es.wikipedia.org/wiki/1992',
+    expect(section).toHaveTextContent(FACT.text);
+    const image = within(section).getByRole('img', { name: 'Atletas en el estadio olímpico' });
+    expect(image).toHaveAttribute(
+      'src',
+      'https://supabase.test/storage/v1/object/public/year-facts/1992/1992-04-ab12cd34.webp',
     );
+    expect(image).toHaveAttribute('loading', 'lazy');
+    expect(within(section).getByRole('link', { name: 'Más información' })).toHaveAttribute(
+      'href',
+      FACT.more_info,
+    );
+    expect(within(section).getByRole('link', { name: 'Más información' })).toHaveAttribute(
+      'rel',
+      'noreferrer',
+    );
+    expect(section).not.toHaveTextContent(/CC BY|licencia|autor/i);
+  });
+
+  it('reserva el hueco de la imagen con su proporción para que la página no salte', async () => {
+    renderResults(results({ total_points: 34, fact: FACT }));
+    const image = await screen.findByRole('img', { name: 'Atletas en el estadio olímpico' });
+    expect(image.style.aspectRatio).toBe('960 / 640');
+    expect(image).toHaveAttribute('width', '960');
+    expect(image).toHaveAttribute('height', '640');
+  });
+
+  it('si la imagen no carga, muestra la ilustración de la categoría', async () => {
+    renderResults(results({ total_points: 34, fact: FACT }));
+    fireEvent.error(await screen.findByRole('img', { name: 'Atletas en el estadio olímpico' }));
+    expect(await screen.findByRole('img', { name: 'Ilustración: deporte' })).toBeInTheDocument();
+    expect(screen.getByText(FACT.text, { exact: false })).toBeInTheDocument();
+  });
+
+  it('un hecho sin imagen se muestra con la ilustración de su categoría', async () => {
+    renderResults(
+      results({ total_points: 34, fact: { ...FACT, image: null, category: 'musica' } }),
+    );
+    const section = (await screen.findByRole('heading', { name: 'Qué pasaba en 1992' }))
+      .parentElement!;
+    expect(within(section).getByRole('img', { name: 'Ilustración: música' })).toBeInTheDocument();
+  });
+
+  it('sin hecho para el año, no muestra el recuadro', async () => {
+    renderResults(results({ total_points: 34, fact: null }));
+    await screen.findByLabelText('Has viajado a 1992');
+    expect(screen.queryByRole('heading', { name: /Qué pasaba en/ })).not.toBeInTheDocument();
   });
 
   it('muestra el desglose por pregunta con la rareza de cada respuesta', async () => {
@@ -150,12 +206,13 @@ describe('ResultsPage', () => {
     expect(screen.getByText('Te has quedado en el presente.')).toBeInTheDocument();
   });
 
-  it('avisa al llegar al límite de 1850 y muestra los años reales', async () => {
-    renderResults(results({ total_points: 200 }));
-    expect(await screen.findByLabelText('Has viajado a 1850')).toBeInTheDocument();
-    expect(screen.getByText('Has retrocedido 200 años.')).toBeInTheDocument();
-    expect(screen.getByText(/Has llegado al límite del viaje/)).toHaveTextContent('1850');
-    expect(document.documentElement.dataset.era).toBe('1850-1899');
+  it('avisa al llegar al límite de 1800 y muestra los años reales', async () => {
+    renderResults(results({ total_points: 250 }));
+    expect(await screen.findByLabelText('Has viajado a 1800')).toBeInTheDocument();
+    expect(screen.getByText('Has retrocedido 250 años.')).toBeInTheDocument();
+    expect(screen.getByText(/Has llegado al límite del viaje/)).toHaveTextContent('1800');
+    expect(document.documentElement.dataset.era).toBe('1800-1899');
+    expect(screen.getByText('Siglo XIX')).toBeInTheDocument();
   });
 
   it('muestra la cuenta atrás hasta el siguiente reto', async () => {

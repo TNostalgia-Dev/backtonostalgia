@@ -130,7 +130,23 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   await expect(page.getByLabel(`Has viajado a ${String(year)}`)).toBeVisible();
   await expect(page.getByText('Has retrocedido 17 años.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Tu partida: 17 puntos' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: `Qué pasaba en ${String(year)}` })).toBeVisible();
+  // Hecho del año (e2e/fixtures/year-facts.json): uno de los dos, con su foto o
+  // con la ilustración de su categoría, y "Más información".
+  const factBox = page
+    .getByRole('heading', { name: `Qué pasaba en ${String(year)}` })
+    .locator('..');
+  await expect(factBox).toBeVisible();
+  await expect(
+    factBox.getByRole('img', {
+      name: /^(Péndulo colgado en el vestíbulo del museo|Ilustración: música)$/,
+    }),
+  ).toBeVisible();
+  await expect(factBox.getByRole('link', { name: 'Más información' })).toBeVisible();
+  const factText = (await factBox.locator('figcaption').innerText()).replace(
+    /\s*Más información$/,
+    '',
+  );
+  expect(factText).toMatch(/péndulo de Foucault|festival de música/);
 
   // Compartir: texto sin spoilers
   await page.getByRole('button', { name: 'Compartir' }).click();
@@ -155,4 +171,22 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
 
   await page.reload();
   await expect(page.getByLabel(`Has viajado a ${String(year)}`)).toBeVisible();
+  // El hecho es fijo para la partida: tras recargar sale el mismo.
+  await expect(page.locator('figcaption')).toContainText(factText);
+
+  // Créditos: solo el hecho con foto, con su autor y su licencia.
+  await page
+    .getByRole('navigation', { name: 'Pie de página' })
+    .getByRole('link', { name: 'Créditos' })
+    .click();
+  await expect(page).toHaveURL(/\/creditos$/);
+  const decade = Math.floor(year / 10) * 10;
+  await page.getByRole('combobox', { name: 'Década' }).selectOption(String(decade));
+  const credits = page.getByRole('list', {
+    name: `Fotos de ${String(decade)}–${String(decade + 9)}`,
+  });
+  await expect(credits).toContainText('péndulo de Foucault');
+  await expect(credits).toContainText('Fotógrafa de prueba');
+  await expect(credits.getByRole('link', { name: 'CC BY-SA 4.0' })).toBeVisible();
+  await expect(credits).not.toContainText('festival de música');
 });

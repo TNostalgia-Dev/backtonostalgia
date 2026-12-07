@@ -42,7 +42,7 @@
 [data-era='1950s'],
 [data-era='1910s'],
 [data-era='1900s'],
-[data-era='1850-1899'] {
+[data-era='1800-1899'] {
   --decor: 0;
 }
 
@@ -222,7 +222,7 @@
 }
 
 /* Daguerrotipo */
-[data-era='1850-1899'] {
+[data-era='1800-1899'] {
   --color-bg: #e9dcc0;
   --color-surface: #f4ead3;
   --color-ink: #2e2418;

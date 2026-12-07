@@ -14,6 +14,7 @@ const ROUTES = [
   ['/estadisticas', 'Estadísticas'],
   ['/cuenta', 'Tu cuenta'],
   ['/privacidad', 'Privacidad'],
+  ['/creditos', 'Créditos'],
 ];
 
 describe('App', () => {
@@ -22,10 +23,18 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
   });
 
-  it.each(ROUTES)('%s tiene el pie con el enlace a Privacidad', (path) => {
+  it.each(ROUTES)('%s tiene el pie con los enlaces a Privacidad y Créditos', (path) => {
     renderAt(path);
     const footer = screen.getByRole('navigation', { name: 'Pie de página' });
     expect(footer).toContainElement(screen.getByRole('link', { name: 'Privacidad' }));
+    expect(footer).toContainElement(screen.getByRole('link', { name: 'Créditos' }));
+  });
+
+  it('el pie lleva a los créditos de las fotos', async () => {
+    renderAt('/');
+    await userEvent.click(screen.getByRole('link', { name: 'Créditos' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Créditos' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Década' })).toBeInTheDocument();
   });
 
   it('el pie lleva a la política de privacidad', async () => {

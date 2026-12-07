@@ -16,6 +16,16 @@ function fakeClient(result: { data: unknown; error: { message: string } | null }
   return { client: { rpc } as unknown as GameClient, rpc, abortSignal };
 }
 
+const BUCKET_URL = 'https://x.supabase.co/storage/v1/object/public/year-facts';
+
+/** Cliente falso con Storage: getPublicUrl compone la URL como supabase-js. */
+function storageClient() {
+  const getPublicUrl = vi.fn((path: string) => ({ data: { publicUrl: `${BUCKET_URL}/${path}` } }));
+  const from = vi.fn(() => ({ getPublicUrl }));
+  const rpc = vi.fn();
+  return { client: { rpc, storage: { from } } as unknown as GameClient, from, rpc };
+}
+
 describe('createGameApi', () => {
   it('llama a cada RPC con sus parámetros', async () => {
     const { client, rpc } = fakeClient({ data: { ok: true }, error: null });
@@ -49,6 +59,53 @@ describe('createGameApi', () => {
     const { client, rpc } = fakeClient({ data: { days_played: 3 }, error: null });
     await expect(createGameApi(client).getMyStats()).resolves.toEqual({ days_played: 3 });
     expect(rpc).toHaveBeenCalledWith('get_my_stats');
+  });
+
+  it('construye la URL pública de la imagen de un hecho en el bucket year-facts', () => {
+    const { client, from } = storageClient();
+    expect(createGameApi(client).factImageUrl('1934/1934-03-ab12cd34.webp')).toBe(
+      `${BUCKET_URL}/1934/1934-03-ab12cd34.webp`,
+    );
+    expect(from).toHaveBeenCalledWith('year-facts');
+  });
+
+  it('lee los créditos de una década del fichero público credits/<década>.json, sin RPC', async () => {
+    const { client, rpc } = storageClient();
+    const credits = [
+      {
+        year: 1987,
+        text: 'x',
+        author: 'A',
+        license: 'CC0 1.0',
+        license_url: null,
+        page_url: 'https://c.org',
+      },
+    ];
+    const fetchImpl = vi.fn(() => Promise.resolve(Response.json(credits)));
+    await expect(createGameApi(client, fetchImpl).getImageCredits(1980)).resolves.toEqual(credits);
+    expect(fetchImpl).toHaveBeenCalledWith(`${BUCKET_URL}/credits/1980.json`);
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it.each([400, 404])(
+    'una década sin fichero de créditos (HTTP %i) no tiene créditos',
+    async (status) => {
+      const { client } = storageClient();
+      const fetchImpl = vi.fn(() => Promise.resolve(new Response('{}', { status })));
+      await expect(createGameApi(client, fetchImpl).getImageCredits(1800)).resolves.toEqual([]);
+    },
+  );
+
+  it('si los créditos no se pueden leer, falla con un mensaje para el jugador', async () => {
+    const { client } = storageClient();
+    const failing = vi.fn(() => Promise.resolve(new Response('', { status: 500 })));
+    await expect(createGameApi(client, failing).getImageCredits(1980)).rejects.toThrow(
+      'No se han podido cargar los créditos. Inténtalo de nuevo.',
+    );
+    const offline = vi.fn(() => Promise.reject(new TypeError('Failed to fetch')));
+    await expect(createGameApi(client, offline).getImageCredits(1980)).rejects.toBeInstanceOf(
+      GameFailure,
+    );
   });
 
   it('devuelve los datos de la RPC', async () => {
