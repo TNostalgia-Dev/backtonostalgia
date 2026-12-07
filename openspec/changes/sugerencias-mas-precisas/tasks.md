@@ -43,7 +43,7 @@ Va antes que `avisos-por-pareja-de-respuestas`, que parte del umbral de este cam
   - enviar el primer texto → se ve "No está en la lista" y no hay botón "¿Querías decir …?";
   - enviar la errata → el campo contiene la forma principal y se ve "¿Querías decir <forma>?";
   - sin errores en la consola.
-- [ ] 4.3 Con el visto bueno del usuario, aplicar la migración a prod (`migration list` antes y después). Verificar que `migration list` la muestra en prod.
+- [x] 4.3 Con el visto bueno del usuario, aplicar la migración a prod (`migration list` antes y después). Verificar que `migration list` la muestra en prod.
 
 ## 5. Entrega
 
