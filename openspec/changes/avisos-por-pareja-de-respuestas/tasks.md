@@ -24,4 +24,4 @@ Se aplica después de `sugerencias-mas-precisas`: las cifras esperadas usan su u
 ## 3. Documentación y entrega
 
 - [x] 3.1 Actualizar `README.md` en las secciones de `content:check` y `content:push`: avisos agrupados, días posteriores al día en curso y `--todos`. Verificar que `pnpm format:check` pasa.
-- [ ] 3.2 Verificar que `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check` y `pnpm build` pasan. Commit sin Co-Authored-By, push y PR contra `main`. Verificar que la CI pasa en verde. El usuario fusiona.
+- [x] 3.2 Verificar que `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check` y `pnpm build` pasan. Commit sin Co-Authored-By, push y PR contra `main`. Verificar que la CI pasa en verde. El usuario fusiona.
