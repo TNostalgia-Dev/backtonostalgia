@@ -30,7 +30,7 @@ Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, 
 ## Capabilities and Constraints
 
 - **Rarezas:** "Lo de siempre" (1), "De ayer" (2), "Retro" (3), "Vintage" (5) y "Reliquia" (10). Hay una sola Reliquia por pregunta y la rareza no se revela hasta cerrar la pregunta.
-- **Respuestas:** solo cuentan las de la lista cerrada de cada pregunta. Las no válidas y las repetidas se rechazan sin penalización. La comparación ignora mayúsculas y tildes. Una respuesta puede tener alias (sinónimos, plurales): al escribir uno, el juego sugiere la forma principal y puntúa una sola vez.
+- **Respuestas:** solo cuentan las de la lista cerrada de cada pregunta. Las no válidas y las repetidas se rechazan sin penalización. La comparación ignora mayúsculas y tildes. Una respuesta puede tener alias (sinónimos, plurales, formas coloquiales): al enviar uno, cuenta a la primera como su forma principal y puntúa una sola vez.
 - **Viaje:** año de destino = año del reto − puntos, con un límite inferior de 1800. Hay temas visuales por época: "Siglo XIX" para 1800–1899 y uno por década de los 1900 a los 2020.
 - **Identidad:** anónima y automática. Se puede vincular un email con enlace mágico, y el jugador puede borrar sus datos.
 - **Progreso:** rachas, estadísticas personales y % de jugadores que dieron cada respuesta.

@@ -1,12 +1,14 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   CONTENT_DIR_ENV,
   ContentDirMissing,
   DEFAULT_DAYS_DIR,
+  gameDayAt,
   loadContent,
+  printWarnings,
   resolveContentDir,
 } from './load.ts';
 
@@ -52,5 +54,67 @@ describe('loadContent', () => {
     const { issues } = await loadContent(dir);
     expect(issues).toHaveLength(1);
     expect(issues[0]?.file).toBe('2030-01-01.json');
+  });
+});
+
+describe('gameDayAt', () => {
+  it.each([
+    ['invierno, 08:59 en Madrid', '2026-12-09T07:59:00Z', '2026-12-08'],
+    ['invierno, 09:00 en Madrid', '2026-12-09T08:00:00Z', '2026-12-09'],
+    ['verano, 08:59 en Madrid', '2027-07-15T06:59:00Z', '2027-07-14'],
+    ['verano, 09:00 en Madrid', '2027-07-15T07:00:00Z', '2027-07-15'],
+    ['cambio a verano, 08:59 en Madrid', '2027-03-28T06:59:00Z', '2027-03-27'],
+    ['cambio a verano, 09:00 en Madrid', '2027-03-28T07:00:00Z', '2027-03-28'],
+    ['cambio a invierno, 08:59 en Madrid', '2026-10-25T07:59:00Z', '2026-10-24'],
+    ['cambio a invierno, 09:00 en Madrid', '2026-10-25T08:00:00Z', '2026-10-25'],
+  ])('%s', (_, instant, day) => {
+    expect(gameDayAt(new Date(instant))).toBe(day);
+  });
+});
+
+describe('printWarnings', () => {
+  const warning = (file: string, message: string) => ({ file, path: 'questions.0', message });
+  const warnings = [
+    warning('2026-12-07.json', 'a'),
+    warning('2026-12-09.json', 'b'),
+    warning('2026-12-08.json', 'c'),
+    warning('2026-12-09.json', 'd'),
+  ];
+  const printed = (since?: string | null) => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    printWarnings(warnings, since === undefined ? undefined : { since });
+    const lines = spy.mock.calls.map((call) => String(call[0]));
+    spy.mockRestore();
+    return lines;
+  };
+
+  it('con since, solo los días posteriores, con el resumen y lo omitido', () => {
+    expect(printed('2026-12-08')).toEqual([
+      '2 avisos de los días posteriores a 2026-12-08 para revisar a mano (no impiden cargar):',
+      '  2026-12-09: 2 avisos',
+      '  ! 2026-12-09.json (questions.0): b',
+      '  ! 2026-12-09.json (questions.0): d',
+      '2 avisos de días hasta 2026-12-08 no se muestran (ya no se pueden cambiar; --todos para verlos)',
+    ]);
+  });
+
+  it('sin since, todos los días', () => {
+    expect(printed(null)).toEqual([
+      '4 avisos para revisar a mano (no impiden cargar):',
+      '  2026-12-07: 1 aviso',
+      '  2026-12-08: 1 aviso',
+      '  2026-12-09: 2 avisos',
+      '  ! 2026-12-07.json (questions.0): a',
+      '  ! 2026-12-09.json (questions.0): b',
+      '  ! 2026-12-08.json (questions.0): c',
+      '  ! 2026-12-09.json (questions.0): d',
+    ]);
+    expect(printed()).toEqual(printed(null));
+  });
+
+  it('si todos son de días pasados, solo dice cuántos omite', () => {
+    expect(printed('2026-12-09')).toEqual([
+      '4 avisos de días hasta 2026-12-09 no se muestran (ya no se pueden cambiar; --todos para verlos)',
+    ]);
   });
 });

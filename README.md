@@ -22,29 +22,29 @@ La especificación está en [`openspec/specs/`](openspec/specs/). Los cambios ya
 
 ## Comandos
 
-| Comando                        | Qué hace                                                                                   |
-| ------------------------------ | ------------------------------------------------------------------------------------------ |
-| `pnpm install`                 | Instala las dependencias                                                                   |
-| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173                                            |
-| `pnpm build`                   | Comprueba los tipos y compila a `dist/`                                                    |
-| `pnpm typecheck`               | Comprueba los tipos de TypeScript                                                          |
-| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                                                             |
-| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                                                          |
-| `pnpm test`                    | Tests unitarios y de componentes                                                           |
-| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/`                                      |
-| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)                                         |
-| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)                                         |
-| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones                                        |
-| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)                                         |
-| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev                                             |
-| `pnpm content:check`           | Valida los días del repositorio de contenido                                               |
-| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día |
-| `pnpm content:facts:check`     | Valida los hechos del año (`--complete`: cada año de 1800 a 2026 con un hecho revisado)    |
-| `pnpm content:facts:images`    | Busca imagen en cascada para los hechos sin imagen (`--from AAAA --to AAAA`)               |
-| `pnpm content:facts:review`    | Hoja de revisión local en http://127.0.0.1:4177 (`--from AAAA --to AAAA`)                  |
-| `pnpm content:facts:push`      | Publica los hechos revisados y sus imágenes (`--env local                                  | dev | prod`, `--from`, `--to`) |
-| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000                                          |
-| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate                                            |
+| Comando                        | Qué hace                                                                                                             |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`                 | Instala las dependencias                                                                                             |
+| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173                                                                      |
+| `pnpm build`                   | Comprueba los tipos y compila a `dist/`                                                                              |
+| `pnpm typecheck`               | Comprueba los tipos de TypeScript                                                                                    |
+| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                                                                                       |
+| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                                                                                    |
+| `pnpm test`                    | Tests unitarios y de componentes                                                                                     |
+| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/`                                                                |
+| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)                                                                   |
+| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)                                                                   |
+| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones                                                                  |
+| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)                                                                   |
+| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev                                                                       |
+| `pnpm content:check`           | Valida los días del repositorio de contenido; `--todos` muestra los avisos de todos los días                         |
+| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día; también admite `--todos` |
+| `pnpm content:facts:check`     | Valida los hechos del año (`--complete`: cada año de 1800 a 2026 con un hecho revisado)                              |
+| `pnpm content:facts:images`    | Busca imagen en cascada para los hechos sin imagen (`--from AAAA --to AAAA`)                                         |
+| `pnpm content:facts:review`    | Hoja de revisión local en http://127.0.0.1:4177 (`--from AAAA --to AAAA`)                                            |
+| `pnpm content:facts:push`      | Publica los hechos revisados y sus imágenes (`--env local                                                            | dev | prod`, `--from`, `--to`) |
+| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000                                                                    |
+| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate                                                                      |
 
 ### SonarQube en local
 
@@ -168,11 +168,13 @@ Cada día es un fichero `days/AAAA-MM-DD.json` del repositorio de contenido. Des
 ```
 
 - **Tipos**, en este orden cada día: `categoria` (todos los miembros que existen, sin mínimo), `cerrada` (el 100 % de un conjunto acotado, sin mínimo) y `propiedad` (al menos 300 respuestas).
-- **Alias**: otras formas de escribir la misma respuesta (sinónimos, plurales, nombres en otras lenguas). Puntúa una sola vez. Al enviar un alias, el juego sugiere la forma principal y hay que enviarla.
+- **Alias**: otras formas de escribir la misma respuesta (sinónimos, plurales, nombres en otras lenguas). Al enviar un alias, se acepta a la primera como su forma principal, que es la que se muestra, y puntúa una sola vez.
 - Cada forma (principal o alias), tras normalizar, es única en su pregunta, y el singular y el plural de una respuesta no pueden ser dos respuestas: uno es alias del otro.
 - Los días anteriores conservan sus reglas: al menos 25 respuestas antes del 2026-11-29 y 50 desde entonces, sin tipos ni alias.
 
-`pnpm content:check` valida todo esto y avisa, sin fallar, de las formas casi iguales de respuestas distintas y de los plurales en -ces sin su singular como alias.
+`pnpm content:check` valida todo esto y avisa, sin fallar, de las formas casi iguales de respuestas distintas (las que la sugerencia podría confundir: una letra de diferencia hasta 7 caracteres y dos desde 8, con la misma primera letra si la más corta tiene menos de 7) y de los plurales en -ces sin su singular como alias. Desde el 2026-12-08 también avisa de las preguntas de propiedad de lugar ("Cosas que hay en…") que no aceptan alguna palabra general: personas, trabajadores, tienda, comida, bebida, seguridad, baño y luz (o formas equivalentes como gente, empleados, aseos o luces). Si la palabra no encaja en el lugar, el aviso se puede ignorar.
+
+Las formas casi iguales de dos respuestas dan un solo aviso, que cita la pareja de formas más parecida y dice cuántas más hay ("y 2 parejas de formas más"). Por defecto, `content:check` y `content:push` muestran solo los avisos de los días posteriores al día de juego en curso (el que empieza a las 09:00, hora de Madrid), que son los que aún se pueden cambiar, con un resumen del número de avisos de cada día. Con `--todos` muestran los de todos los días. Los errores se comprueban siempre en todos los días.
 
 ### Hechos del año
 
