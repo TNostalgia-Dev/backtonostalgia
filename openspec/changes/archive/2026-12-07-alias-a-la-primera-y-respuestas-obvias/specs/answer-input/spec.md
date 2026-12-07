@@ -85,3 +85,32 @@ El cliente MUST NOT recibir la lista completa de respuestas válidas, ni sus ali
 #### Scenario: Alias aceptado sin revelar otros alias
 - **WHEN** el jugador envía el alias "frigo" de la respuesta "Nevera"
 - **THEN** la respuesta de red indica que se ha aceptado "Nevera" y ninguna respuesta de red contiene otros alias de "Nevera"
+
+### Requirement: Alias de una respuesta
+Cada respuesta de la lista SHALL poder tener alias: otras formas de escribir la misma respuesta (sinónimos, plurales, nombres en otras lenguas, abreviaturas). Un alias SHALL aceptarse al primer envío como su respuesta, sea cual sea su longitud. La respuesta aceptada SHALL mostrarse siempre con su forma principal y SHALL puntuar una sola vez, se llegue a ella por la forma principal o por un alias.
+
+#### Scenario: Enviar un alias
+- **WHEN** la lista contiene "Nevera" con el alias "Frigorífico" y el jugador envía "frigorifico"
+- **THEN** se acepta "Nevera" al primer envío, su lista muestra "Nevera", no "Frigorífico", y no aparece ninguna sugerencia
+
+#### Scenario: Confirmar la forma principal
+- **WHEN** tras enviar la errata "frigorifco" el campo contiene la sugerencia "Nevera" y el jugador pulsa enviar
+- **THEN** se acepta "Nevera" y su lista muestra "Nevera", no "Frigorífico"
+
+#### Scenario: Alias corto
+- **WHEN** la lista contiene "Televisión" con el alias "TV" y el jugador envía "tv"
+- **THEN** se acepta "Televisión", aunque el texto tenga menos de 3 caracteres
+
+#### Scenario: El alias exacto gana a una respuesta parecida
+- **WHEN** la lista contiene "Mina" y también "Minino" con el alias "Mino", y el jugador envía "mino"
+- **THEN** se acepta "Minino", no se sugiere "Mina"
+
+#### Scenario: Puntúa una sola vez
+- **WHEN** la lista contiene "Coche" con los alias "Auto" y "Automóvil", y el jugador ya tiene "Coche"
+- **THEN** "auto" y "automovil" se indican como "Ya la tienes" y no añaden otra respuesta ni suman puntos
+
+## REMOVED Requirements
+
+### Requirement: Prioridad del alias exacto en la sugerencia
+**Reason**: un alias exacto ya no se sugiere: se acepta al primer envío (requisito "Alias de una respuesta"), así que no hay sugerencia que priorizar.
+**Migration**: los casos "tv" y "mino" pasan a ser escenarios de "Alias de una respuesta", con la respuesta aceptada en lugar de sugerida.
