@@ -2,7 +2,7 @@ import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { createHttpFetcher, FetchFailure } from './http.ts';
+import { createDownloader, createHttpFetcher, FetchFailure } from './http.ts';
 import { commonsLicense, openverseLicense, stripHtml } from './licenses.ts';
 
 describe('commonsLicense', () => {
@@ -172,5 +172,36 @@ describe('createHttpFetcher', () => {
       fetchImpl: () => Promise.resolve(new Response('', { status: 403 })),
     });
     await expect(fetcher.getJson('https://example.org/a')).rejects.toBeInstanceOf(FetchFailure);
+  });
+});
+
+describe('createDownloader', () => {
+  it('descarga la imagen y reintenta ante un 429', async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response('', { status: 429, headers: { 'Retry-After': '1' } }))
+      .mockResolvedValueOnce(new Response(new Uint8Array([1, 2, 3])));
+    const waits: number[] = [];
+    const download = createDownloader({
+      userAgent: 'Bot/1.0',
+      delayMs: 0,
+      fetchImpl,
+      sleep: (ms) => {
+        waits.push(ms);
+        return Promise.resolve();
+      },
+    });
+    expect([...(await download('https://upload.wikimedia.org/a.jpg'))]).toEqual([1, 2, 3]);
+    expect(waits).toEqual([1000]);
+    expect(fetchImpl.mock.calls[0]?.[1]?.headers).toMatchObject({ 'User-Agent': 'Bot/1.0' });
+  });
+
+  it('lanza si la descarga falla', async () => {
+    const download = createDownloader({
+      userAgent: 'Bot/1.0',
+      delayMs: 0,
+      fetchImpl: () => Promise.resolve(new Response('', { status: 404 })),
+    });
+    await expect(download('https://upload.wikimedia.org/a.jpg')).rejects.toThrow(FetchFailure);
   });
 });

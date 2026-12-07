@@ -39,16 +39,52 @@ export function retryDelayMs(retryAfter: string | null, attempt: number): number
   return Number.isFinite(seconds) && seconds >= 0 ? seconds * 1000 : 30_000 * attempt;
 }
 
-export function createHttpFetcher({
+/**
+ * Petición con la pausa mínima por servidor y los reintentos ante 429 o 503.
+ * Devuelve la última respuesta, sea cual sea su estado.
+ */
+function politeFetch({
   userAgent,
-  cacheDir,
   delayMs = 1000,
   fetchImpl = fetch,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   now = Date.now,
   retries = 4,
-}: HttpFetcherOptions): Fetcher {
+}: HttpFetcherOptions): (url: string, accept: string) => Promise<Response> {
   const lastByHost = new Map<string, number>();
+  return async (url, accept) => {
+    const host = new URL(url).host;
+    for (let attempt = 1; ; attempt++) {
+      const wait = (lastByHost.get(host) ?? -Infinity) + delayMs - now();
+      if (wait > 0) {
+        await sleep(wait);
+      }
+      lastByHost.set(host, now());
+      const response = await fetchImpl(url, {
+        headers: { 'User-Agent': userAgent, Accept: accept },
+      });
+      const busy = response.status === 429 || response.status === 503;
+      if (!busy || attempt > retries) return response;
+      await sleep(retryDelayMs(response.headers.get('Retry-After'), attempt));
+    }
+  };
+}
+
+/** Descarga de imágenes (content:facts:push) con la misma pausa y los mismos reintentos. */
+export function createDownloader(options: HttpFetcherOptions): (url: string) => Promise<Buffer> {
+  const request = politeFetch(options);
+  return async (url) => {
+    const response = await request(url, 'image/*');
+    if (!response.ok) {
+      throw new FetchFailure(`No se puede descargar ${url}: HTTP ${String(response.status)}`);
+    }
+    return Buffer.from(await response.arrayBuffer());
+  };
+}
+
+export function createHttpFetcher(options: HttpFetcherOptions): Fetcher {
+  const { cacheDir } = options;
+  const request = politeFetch(options);
 
   async function fromCache(file: string | null): Promise<unknown> {
     if (file === null) return undefined;
@@ -72,21 +108,7 @@ export function createHttpFetcher({
       if (cached !== undefined) {
         return cached;
       }
-      const host = new URL(url).host;
-      let response: Response;
-      for (let attempt = 1; ; attempt++) {
-        const wait = (lastByHost.get(host) ?? -Infinity) + delayMs - now();
-        if (wait > 0) {
-          await sleep(wait);
-        }
-        lastByHost.set(host, now());
-        response = await fetchImpl(url, {
-          headers: { 'User-Agent': userAgent, Accept: 'application/json' },
-        });
-        const busy = response.status === 429 || response.status === 503;
-        if (!busy || attempt > retries) break;
-        await sleep(retryDelayMs(response.headers.get('Retry-After'), attempt));
-      }
+      const response = await request(url, 'application/json');
       if (!response.ok) {
         throw new FetchFailure(`${url}: HTTP ${String(response.status)}`);
       }
