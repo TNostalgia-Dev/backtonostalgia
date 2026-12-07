@@ -1,5 +1,9 @@
-/** Año más antiguo al que se puede viajar. Provisional: se revisará con la media real. */
-export const MIN_YEAR = 1850;
+/**
+ * Año más antiguo al que se puede viajar. Provisional: se revisará con la media real.
+ * Si cambia, hay que cambiar también private.min_year() en SQL
+ * (supabase/migrations/*_hechos_del_ano.sql): los dos lados lo comprueban en sus tests.
+ */
+export const MIN_YEAR = 1800;
 
 export interface TravelResult {
   /** Año al que llega el jugador (nunca anterior a MIN_YEAR). */

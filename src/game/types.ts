@@ -79,6 +79,47 @@ export interface ResultQuestion {
   answers: ResultAnswer[];
 }
 
+export const FACT_CATEGORIES = [
+  'ciencia',
+  'tecnologia',
+  'arte',
+  'musica',
+  'cine',
+  'deporte',
+  'vida',
+] as const;
+
+export type FactCategory = (typeof FACT_CATEGORIES)[number];
+
+/** Imagen ya publicada de un hecho; la URL sale de GameApi.factImageUrl(path). */
+export interface FactImage {
+  path: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+/** Hecho del año de destino, fijo para la partida (spec time-travel-results). */
+export interface YearFact {
+  id: string;
+  year: number;
+  text: string;
+  category: FactCategory;
+  more_info: string;
+  /** null: se muestra la ilustración de la categoría. */
+  image: FactImage | null;
+}
+
+/** Crédito de una imagen publicada (credits/<década>.json, de content_image_credits). */
+export interface ImageCredit {
+  year: number;
+  text: string;
+  author: string | null;
+  license: string;
+  license_url: string | null;
+  page_url: string;
+}
+
 /** get_day_results: resumen de un día jugado (null si no lo jugó). */
 export interface DayResults {
   challenge_date: string;
@@ -87,6 +128,8 @@ export interface DayResults {
   provisional: boolean;
   completed_at: string | null;
   total_points: number | null;
+  /** null si la partida no está completada o su año no tiene hechos. */
+  fact: YearFact | null;
   questions: ResultQuestion[];
 }
 
@@ -113,4 +156,8 @@ export interface GameApi {
   /** Sin fecha, el día de juego actual. */
   getDayResults(date?: string): Promise<DayResults | null>;
   getMyStats(): Promise<MyStats>;
+  /** Créditos de las imágenes de una década (1980 → 1980-1989). */
+  getImageCredits(decade: number): Promise<ImageCredit[]>;
+  /** URL pública de la imagen de un hecho, sin ninguna petición. */
+  factImageUrl(path: string): string;
 }

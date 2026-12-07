@@ -8,7 +8,7 @@ export const PRIVACY_CONTROLLER = {
 } as const;
 
 /** Fecha de la última actualización de la política. */
-export const PRIVACY_UPDATED = '28 de noviembre de 2026';
+export const PRIVACY_UPDATED = '6 de diciembre de 2026';
 
 /** true mientras los datos del responsable sean marcadores o de ejemplo. */
 export function privacyHasPlaceholders(

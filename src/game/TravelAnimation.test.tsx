@@ -53,7 +53,7 @@ describe('TravelAnimation', () => {
     act(() => {
       vi.advanceTimersByTime(5000);
     });
-    expect(year()).toBe(1850);
+    expect(year()).toBe(1800);
   });
 
   it('con 0 puntos se queda en el año actual', () => {

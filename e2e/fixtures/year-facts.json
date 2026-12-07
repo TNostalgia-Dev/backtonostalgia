@@ -1,0 +1,27 @@
+{
+  "_comment": "Hechos del año al que llega la partida de day.spec.ts (año del reto − 17). global-setup.ts les pone el año y el id y genera la imagen.",
+  "facts": [
+    {
+      "text": "Se inaugura en la ciudad un gran museo de ciencia con un péndulo de Foucault.",
+      "category": "ciencia",
+      "scope": "espana",
+      "more_info": "https://es.wikipedia.org/wiki/P%C3%A9ndulo_de_Foucault",
+      "image": {
+        "source": "manual",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Prueba_e2e.jpg",
+        "download_url": "https://upload.wikimedia.org/prueba-e2e.jpg",
+        "author": "Fotógrafa de prueba",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "Péndulo colgado en el vestíbulo del museo"
+      }
+    },
+    {
+      "text": "Un festival de música llena el parque durante todo el fin de semana.",
+      "category": "musica",
+      "scope": "latinoamerica",
+      "more_info": "https://es.wikipedia.org/wiki/Festival_de_m%C3%BAsica",
+      "image": null
+    }
+  ]
+}

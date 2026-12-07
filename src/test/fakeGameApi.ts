@@ -224,6 +224,7 @@ export function fakeGameApi(options: { available?: boolean; number?: number } = 
         provisional: true,
         completed_at: completedAt === null ? null : iso(completedAt),
         total_points: completedAt === null ? null : total(),
+        fact: null,
         questions: attempts
           .filter((a) => a.closedAt !== null)
           .map((a) => {
@@ -252,6 +253,12 @@ export function fakeGameApi(options: { available?: boolean; number?: number } = 
         best_streak: completedAt === null ? 0 : 1,
         found_by_tier: { siempre: 0, ayer: 0, retro: 0, vintage: 0, reliquia: 0 },
       }),
+    ),
+
+    getImageCredits: vi.fn<GameApi['getImageCredits']>(() => Promise.resolve([])),
+
+    factImageUrl: vi.fn<GameApi['factImageUrl']>(
+      (path) => `https://supabase.test/storage/v1/object/public/year-facts/${path}`,
     ),
   } satisfies GameApi;
 

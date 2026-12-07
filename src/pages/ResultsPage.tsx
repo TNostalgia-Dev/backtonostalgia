@@ -1,6 +1,6 @@
 // Pantalla final (spec time-travel-results): año de destino con el tema de su
-// época, curiosidades de ese año, desglose de la partida, aviso del límite de
-// 1850 y cuenta atrás hasta el siguiente reto.
+// época, un hecho de ese año con su imagen, desglose de la partida, aviso del límite de
+// 1800 y cuenta atrás hasta el siguiente reto.
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useAuth } from '../auth/authContext';
 import { Navigate, useLocation } from 'react-router';
@@ -8,7 +8,6 @@ import { Button } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
-import { curiositiesFor } from '../content/years';
 import { eraForYear, eraName } from '../domain/eras';
 import { shareText } from '../domain/shareText';
 import { TIER_INFO } from '../domain/tiers';
@@ -19,6 +18,7 @@ import { useGameApi } from '../game/gameContext';
 import { NextChallenge } from '../game/NextChallenge';
 import { ShareButton } from '../game/ShareButton';
 import type { DayResults } from '../game/types';
+import { YearFact } from '../game/YearFact';
 
 type Loaded =
   | { status: 'loading' }
@@ -51,7 +51,6 @@ function Results({
   const travel = travelInTime(challengeYear, points);
   const era = eraForYear(travel.year);
   useEraTheme(era);
-  const curiosities = curiositiesFor(travel.year);
   const publicUrl = import.meta.env.VITE_PUBLIC_URL;
   const share = shareText({
     number: results.number,
@@ -90,28 +89,7 @@ function Results({
         <ShareButton text={share} />
       </CrtFrame>
 
-      {curiosities.length > 0 && (
-        <CrtFrame className="flex flex-col gap-3">
-          <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
-            Qué pasaba en {travel.year}
-          </h2>
-          <ul className="flex flex-col gap-2">
-            {curiosities.map((curiosity) => (
-              <li key={curiosity.text} className="text-xl">
-                {curiosity.text}{' '}
-                <a
-                  href={curiosity.source}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-muted underline"
-                >
-                  Fuente
-                </a>
-              </li>
-            ))}
-          </ul>
-        </CrtFrame>
-      )}
+      {results.fact !== null && <YearFact fact={results.fact} />}
 
       <CrtFrame className="flex flex-col gap-4">
         <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
