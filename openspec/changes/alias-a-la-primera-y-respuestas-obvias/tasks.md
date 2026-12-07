@@ -96,7 +96,7 @@ Plazo: la migración y el día 8 en prod antes de las 09:00 del 8 de diciembre d
 
 ## 8. Pull request
 
-- [ ] 8.1 En el worktree, verificar que `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check` y `pnpm build` pasan. Hacer commit, sin línea `Co-Authored-By`, empujar `fix/alias-a-la-primera` y abrir el PR contra `main`. Verificar que la CI (pgTAP, e2e, SonarQube) pasa. El merge lo hace el usuario.
+- [x] 8.1 En el worktree, verificar que `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check` y `pnpm build` pasan. Hacer commit, sin línea `Co-Authored-By`, empujar `fix/alias-a-la-primera` y abrir el PR contra `main`. Verificar que la CI (pgTAP, e2e, SonarQube) pasa. El merge lo hace el usuario.
 
 ## Workflow follow-up
 
