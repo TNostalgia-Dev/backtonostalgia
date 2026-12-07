@@ -31,7 +31,13 @@
 import { z } from 'zod';
 import { normalize } from '../../src/domain/normalize.ts';
 import { TIERS } from '../../src/domain/tiers.ts';
-import { endsInCes, isSingularPluralPair, nearPairs, singularPluralPairs } from './similarity.ts';
+import {
+  editDistance,
+  endsInCes,
+  isSingularPluralPair,
+  nearPairs,
+  singularPluralPairs,
+} from './similarity.ts';
 
 /** Mínimo de respuestas por pregunta en los días anteriores a EXPANDED_FROM. */
 export const MIN_ANSWERS_LEGACY = 25;
@@ -337,9 +343,18 @@ function generalWordWarnings(
   );
 }
 
+/** Texto de las parejas de formas que un aviso agrupado no cita. */
+function morePairs(count: number): string {
+  if (count === 0) {
+    return '';
+  }
+  return count === 1 ? ', y 1 pareja de formas más' : `, y ${String(count)} parejas de formas más`;
+}
+
 /**
  * Avisos de revisión de un día válido: formas casi iguales de respuestas
- * distintas (sin contar las parejas singular/plural, que ya son un error),
+ * distintas, uno por pareja de respuestas, que cita su pareja de formas más
+ * parecida (sin contar las parejas singular/plural, que ya son un error),
  * plurales en -ces sin su singular como alias y, si checkGeneralWords, las
  * palabras generales que faltan en las preguntas de lugar de tipo propiedad.
  */
@@ -358,6 +373,12 @@ function reviewWarnings(
     const keys = forms.map((form) => form.key);
     const path = (form: Form) => `questions.${String(q)}.${formPath(form).join('.')}`;
 
+    // Parejas de formas por pareja de respuestas, en orden de aparición: se
+    // cita la de menor distancia y, a igualdad, la primera.
+    const byAnswers = new Map<
+      string,
+      { first: Form; second: Form; distance: number; count: number }
+    >();
     for (const [i, j] of nearPairs(keys)) {
       const first = forms[i];
       const second = forms[j];
@@ -369,10 +390,23 @@ function reviewWarnings(
       ) {
         continue;
       }
+      const id = `${String(Math.min(first.answer, second.answer))}-${String(Math.max(first.answer, second.answer))}`;
+      const distance = editDistance(first.key, second.key);
+      const group = byAnswers.get(id);
+      if (group === undefined) {
+        byAnswers.set(id, { first, second, distance, count: 1 });
+      } else {
+        group.count++;
+        if (distance < group.distance) {
+          Object.assign(group, { first, second, distance });
+        }
+      }
+    }
+    for (const { first, second, count } of byAnswers.values()) {
       warnings.push({
         file,
         path: path(second),
-        message: `${formName(second)} se parece mucho a ${formName(first)}: comprueba que son respuestas distintas`,
+        message: `${formName(second)} se parece mucho a ${formName(first)}${morePairs(count - 1)}: comprueba que son respuestas distintas`,
       });
     }
 

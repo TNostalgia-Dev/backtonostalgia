@@ -1,9 +1,10 @@
-// pnpm content:push --env local|dev|prod [--dir <carpeta>] [--from AAAA-MM-DD]
+// pnpm content:push --env local|dev|prod [--dir <carpeta>] [--from AAAA-MM-DD] [--todos]
 //
 // Valida los días del contenido (repositorio privado; ver load.ts) y carga cada día con public.content_upsert_day
 // (una transacción por día). Es idempotente: volver a ejecutarlo deja los
 // mismos datos. Con --from solo se cargan los días desde esa fecha (los
-// anteriores se validan igual, para numerar). Solo se ejecuta desde la máquina de un desarrollador, nunca en
+// anteriores se validan igual, para numerar). Los avisos se muestran solo de los
+// días posteriores al día de juego en curso, salvo con --todos. Solo se ejecuta desde la máquina de un desarrollador, nunca en
 // CI (design.md, decisión 8).
 //
 // La clave secreta no se guarda en ningún fichero: se pide al Supabase CLI
@@ -18,6 +19,7 @@ import { dateFromFileName } from './schema.ts';
 import {
   ContentDirMissing,
   formatIssue,
+  gameDayAt,
   loadContent,
   printWarnings,
   resolveContentDir,
@@ -34,6 +36,7 @@ const { values } = parseArgs({
     dir: { type: 'string' },
     'confirm-prod': { type: 'boolean', default: false },
     from: { type: 'string' },
+    todos: { type: 'boolean', default: false },
   },
 });
 
@@ -67,7 +70,7 @@ if (issues.length > 0) {
   fail(`Contenido no válido (${String(issues.length)} problemas). No se ha cargado nada.`);
 }
 
-printWarnings(warnings);
+printWarnings(warnings, { since: values.todos ? null : gameDayAt(new Date()) });
 
 const { url, key } = credentials(env);
 const supabase = createClient<Database>(url, key, {

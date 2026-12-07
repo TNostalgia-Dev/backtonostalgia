@@ -422,6 +422,58 @@ describe('validateContent desde REWORKED_FROM (tipos y alias)', () => {
     ]);
   });
 
+  describe('un aviso por pareja de respuestas', () => {
+    const messages = (extra: ReworkedAnswer[]) => {
+      const result = check(reworkedDay({ categoria: reworked('categoria', filler(10), extra) }));
+      expect(result.issues).toEqual([]);
+      return result.warnings.map((w) => w.message);
+    };
+
+    it('agrupa las parejas de formas de dos respuestas y dice cuántas más hay', () => {
+      expect(
+        messages([
+          { label: 'Pato', tier: 'siempre', aliases: ['Patos'] },
+          { label: 'Plato', tier: 'retro', aliases: ['Platos'] },
+        ]),
+      ).toEqual([
+        '"Plato" se parece mucho a "Pato", y 1 pareja de formas más: comprueba que son respuestas distintas',
+      ]);
+    });
+
+    it('con una sola pareja de formas no menciona otras', () => {
+      expect(
+        messages([
+          { label: 'Pato', tier: 'siempre' },
+          { label: 'Plato', tier: 'retro' },
+        ]),
+      ).toEqual(['"Plato" se parece mucho a "Pato": comprueba que son respuestas distintas']);
+    });
+
+    it('con tres respuestas parecidas avisa de cada pareja casi igual una vez', () => {
+      expect(
+        messages([
+          { label: 'Pato', tier: 'siempre' },
+          { label: 'Plato', tier: 'retro' },
+          { label: 'Palto', tier: 'vintage' },
+        ]),
+      ).toEqual([
+        '"Plato" se parece mucho a "Pato": comprueba que son respuestas distintas',
+        '"Palto" se parece mucho a "Pato": comprueba que son respuestas distintas',
+      ]);
+    });
+
+    it('cita la pareja de formas más parecida', () => {
+      expect(
+        messages([
+          { label: 'Lavadora', tier: 'siempre', aliases: ['Lavadoras'] },
+          { label: 'Lavadero', tier: 'retro', aliases: ['Lavadoral'] },
+        ]),
+      ).toEqual([
+        '"Lavadoral" (alias de "Lavadero") se parece mucho a "Lavadora", y 2 parejas de formas más: comprueba que son respuestas distintas',
+      ]);
+    });
+  });
+
   it.each([
     [
       'un alias igual a otra respuesta',

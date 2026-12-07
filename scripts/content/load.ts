@@ -4,7 +4,7 @@
 // (cambio endurecer-seguridad, design.md, decisión 1).
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { validateContent, type ContentIssue, type ValidDay } from './schema.ts';
+import { dateFromFileName, validateContent, type ContentIssue, type ValidDay } from './schema.ts';
 
 /** Variable de entorno con la carpeta de los días, si no está en el sitio por defecto. */
 export const CONTENT_DIR_ENV = 'BN_CONTENT_DIR';
@@ -70,14 +70,72 @@ export async function loadContent(
     : { issues: [...parseIssues, ...result.issues], warnings: result.warnings, days: [] };
 }
 
-/** Muestra los avisos de revisión, que no impiden cargar el contenido. */
-export function printWarnings(warnings: readonly ContentIssue[]): void {
-  if (warnings.length === 0) {
-    return;
+const MADRID_PARTS = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Madrid',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  hourCycle: 'h23',
+});
+
+/**
+ * Día de juego (AAAA-MM-DD) al que pertenece un instante: la fecha de la hora
+ * de Madrid menos 9 horas, como public.challenge_date_at. Se resta a la hora
+ * local, no al instante, para que el día del cambio de hora empiece también a
+ * las 09:00.
+ */
+export function gameDayAt(instant: Date): string {
+  const parts = Object.fromEntries(
+    MADRID_PARTS.formatToParts(instant).map((part) => [part.type, part.value]),
+  );
+  const date = `${parts.year ?? ''}-${parts.month ?? ''}-${parts.day ?? ''}`;
+  if (Number(parts.hour) >= 9) {
+    return date;
   }
-  console.warn(`${String(warnings.length)} avisos para revisar a mano (no impiden cargar):`);
-  for (const warning of warnings) {
-    console.warn(`  ! ${formatIssue(warning)}`);
+  const previous = new Date(`${date}T00:00:00Z`);
+  previous.setUTCDate(previous.getUTCDate() - 1);
+  return previous.toISOString().slice(0, 10);
+}
+
+const plural = (count: number, one: string, many: string) =>
+  `${String(count)} ${count === 1 ? one : many}`;
+
+/**
+ * Muestra los avisos de revisión, que no impiden cargar el contenido. Con
+ * since, solo los de los días posteriores (los que aún se pueden cambiar) y,
+ * al final, cuántos se omiten; con since nulo, todos. Antes del detalle, el
+ * número de avisos de cada día.
+ */
+export function printWarnings(
+  warnings: readonly ContentIssue[],
+  { since = null }: { since?: string | null } = {},
+): void {
+  const shown = warnings.filter((warning) => {
+    const date = dateFromFileName(warning.file);
+    return since === null || date === null || date > since;
+  });
+  const hidden = warnings.length - shown.length;
+  if (shown.length > 0) {
+    const scope = since === null ? '' : ` de los días posteriores a ${since}`;
+    console.warn(
+      `${plural(shown.length, 'aviso', 'avisos')}${scope} para revisar a mano (no impiden cargar):`,
+    );
+    const perDay = new Map<string, number>();
+    for (const warning of shown) {
+      perDay.set(warning.file, (perDay.get(warning.file) ?? 0) + 1);
+    }
+    for (const [file, count] of [...perDay].sort(([a], [b]) => a.localeCompare(b))) {
+      console.warn(`  ${file.replace(/.json$/, '')}: ${plural(count, 'aviso', 'avisos')}`);
+    }
+    for (const warning of shown) {
+      console.warn(`  ! ${formatIssue(warning)}`);
+    }
+  }
+  if (hidden > 0) {
+    console.warn(
+      `${plural(hidden, 'aviso', 'avisos')} de días hasta ${since ?? ''} no se muestran (ya no se pueden cambiar; --todos para verlos)`,
+    );
   }
 }
 

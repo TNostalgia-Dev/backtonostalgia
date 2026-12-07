@@ -6,8 +6,8 @@
 Cuando dos respuestas distintas de una pregunta tienen más de una pareja de formas casi iguales (por ejemplo, la forma principal y su plural generado), la validación del contenido SHALL mostrar un solo aviso para esas dos respuestas. El aviso SHALL citar la pareja de formas más parecida e indicar cuántas parejas de formas más hay.
 
 #### Scenario: Pareja con sus plurales
-- **WHEN** una pregunta contiene "Temor" con el alias "Temores" y "Terror" con el alias "Terrores"
-- **THEN** la validación muestra un solo aviso, para "Temor" y "Terror", que indica 1 pareja de formas más
+- **WHEN** una pregunta contiene "Pato" con el alias "Patos" y "Plato" con el alias "Platos"
+- **THEN** la validación muestra un solo aviso, para "Pato" y "Plato", que indica 1 pareja de formas más
 
 #### Scenario: Pareja con una sola forma parecida
 - **WHEN** una pregunta contiene "Pato" y "Plato", sin alias
