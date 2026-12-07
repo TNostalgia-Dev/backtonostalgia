@@ -68,7 +68,7 @@ describe('StatsPage', () => {
   it('aplica el año mínimo al año más antiguo', async () => {
     renderStats(stats({ furthest_year: 1790 }));
     await screen.findByText('Año más antiguo');
-    expect(stat('Año más antiguo')).toHaveTextContent('1850');
+    expect(stat('Año más antiguo')).toHaveTextContent('1800');
   });
 
   it('sin retos terminados, muestra una tarjeta que lleva al reto de hoy', async () => {

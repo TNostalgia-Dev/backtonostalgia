@@ -101,6 +101,7 @@ export type Database = {
         Row: {
           challenge_date: string;
           completed_at: string | null;
+          fact_id: string | null;
           id: number;
           started_at: string;
           total_points: number | null;
@@ -110,6 +111,7 @@ export type Database = {
         Insert: {
           challenge_date: string;
           completed_at?: string | null;
+          fact_id?: string | null;
           id?: never;
           started_at?: string;
           total_points?: number | null;
@@ -118,6 +120,7 @@ export type Database = {
         Update: {
           challenge_date?: string;
           completed_at?: string | null;
+          fact_id?: string | null;
           id?: never;
           started_at?: string;
           total_points?: number | null;
@@ -130,6 +133,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'days';
             referencedColumns: ['challenge_date'];
+          },
+          {
+            foreignKeyName: 'plays_fact_id_fkey';
+            columns: ['fact_id'];
+            isOneToOne: false;
+            referencedRelation: 'year_facts';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -246,6 +256,58 @@ export type Database = {
           },
         ];
       };
+      year_facts: {
+        Row: {
+          category: string;
+          id: string;
+          image_alt: string | null;
+          image_author: string | null;
+          image_height: number | null;
+          image_license: string | null;
+          image_license_url: string | null;
+          image_page_url: string | null;
+          image_path: string | null;
+          image_width: number | null;
+          more_info: string;
+          scope: string;
+          text: string;
+          year: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          id: string;
+          image_alt?: string | null;
+          image_author?: string | null;
+          image_height?: number | null;
+          image_license?: string | null;
+          image_license_url?: string | null;
+          image_page_url?: string | null;
+          image_path?: string | null;
+          image_width?: number | null;
+          more_info: string;
+          scope: string;
+          text: string;
+          year: number;
+        };
+        Update: {
+          category?: string;
+          id?: string;
+          image_alt?: string | null;
+          image_author?: string | null;
+          image_height?: number | null;
+          image_license?: string | null;
+          image_license_url?: string | null;
+          image_page_url?: string | null;
+          image_path?: string | null;
+          image_width?: number | null;
+          more_info?: string;
+          scope?: string;
+          text?: string;
+          year?: number;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -254,9 +316,14 @@ export type Database = {
       bn_normalize: { Args: { input: string }; Returns: string };
       challenge_date_at: { Args: { ts: string }; Returns: string };
       challenge_day_start: { Args: { d: string }; Returns: string };
+      content_image_credits: { Args: { p_decade: number }; Returns: Json };
       content_upsert_day: {
         Args: { p_date: string; p_number: number; p_questions: Json };
         Returns: string;
+      };
+      content_upsert_year_facts: {
+        Args: { p_facts: Json; p_year: number };
+        Returns: Json;
       };
       current_challenge_date: {
         Args: Record<PropertyKey, never>;
