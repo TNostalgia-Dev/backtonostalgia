@@ -86,7 +86,7 @@ Plazo: la migración y el día 8 en prod antes de las 09:00 del 8 de diciembre d
   - verificar con `migration list` que prod tiene la migración nueva.
 
   Si a las 08:15 del 8 de diciembre no se ha llegado a este punto, parar y preguntar al usuario.
-- [ ] 6.2 Con el visto bueno del usuario, `pnpm content:push --env prod --confirm-prod --from 2026-12-08`. Verificar que el día 8 sale como `updated`, antes de las 09:00, y que ningún día jugado cambia.
+- [x] 6.2 Con el visto bueno del usuario, `pnpm content:push --env prod --confirm-prod --from 2026-12-08`. Verificar que el día 8 sale como `updated`, antes de las 09:00, y que ningún día jugado cambia.
 
 ## 7. Días 9 a 27
 
