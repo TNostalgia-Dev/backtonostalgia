@@ -25,6 +25,7 @@ import {
   yearsInRange,
 } from './load.ts';
 import { cachedPrepare, publishFacts } from './publish.ts';
+import { changedSinceReview } from './schema.ts';
 import { supabaseFactsStore } from './supabaseStore.ts';
 
 function fail(message: string): never {
@@ -93,6 +94,15 @@ async function download(url: string): Promise<Buffer> {
 }
 
 const selected = yearsInRange(loaded.years, range.from, range.to);
+// Un hecho aprobado y cambiado después vuelve a pendiente: si ya estaba
+// publicado, esta carga lo retira (y su imagen) hasta que se apruebe de nuevo.
+const changed = selected.flatMap((file) => file.facts.filter(changedSinceReview)).map((f) => f.id);
+if (changed.length > 0) {
+  console.warn(
+    `! ${String(changed.length)} hechos cambiados después de aprobarlos; si estaban publicados, ` +
+      `se retiran de ${env} hasta que vuelvas a aprobarlos: ${changed.join(', ')}`,
+  );
+}
 let summary;
 try {
   summary = await publishFacts(

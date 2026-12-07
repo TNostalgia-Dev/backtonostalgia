@@ -57,6 +57,10 @@ La pantalla final SHALL mostrar un solo hecho histórico del año de destino, el
 - **WHEN** el jugador pulsa "Más información"
 - **THEN** se abre el artículo del tema en una pestaña nueva y la pantalla final sigue abierta
 
+#### Scenario: Destino posterior al último año con hechos
+- **WHEN** el año de destino es posterior al último año con hechos publicados, por ejemplo 2027 cuando aún no hay hechos de 2027
+- **THEN** ve un hecho del último año con hechos publicados, con ese año en el título
+
 ### Requirement: Hecho fijo por partida
 El hecho elegido para una partida SHALL quedar asociado a ella. Cada vez que el jugador vuelva a abrir la pantalla final de esa partida SHALL ver el mismo hecho, aunque recargue la página o se publiquen hechos nuevos para ese año. Si el hecho asociado deja de estar publicado, SHALL elegirse otro del mismo año.
 

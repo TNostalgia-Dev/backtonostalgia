@@ -34,7 +34,7 @@ function Credit({ credit }: { credit: ImageCredit }) {
         <strong className="font-display text-accent italic">{credit.year}</strong> {credit.text}
       </p>
       <p className="text-muted">
-        {credit.author ?? 'Dominio público'} ·{' '}
+        {credit.author !== null && <>{credit.author} · </>}
         {credit.license_url === null ? (
           credit.license
         ) : (
@@ -144,8 +144,9 @@ export function CreditsPage() {
             </p>
           ) : (
             <ul aria-label={`Fotos de ${decadeLabel(decade)}`} className="flex flex-col gap-3">
-              {loaded.credits.map((credit) => (
-                <Credit key={`${String(credit.year)}-${credit.page_url}`} credit={credit} />
+              {loaded.credits.map((credit, index) => (
+                // Una misma imagen puede ilustrar dos hechos del mismo año.
+                <Credit key={`${String(credit.year)}-${String(index)}`} credit={credit} />
               ))}
             </ul>
           ))}

@@ -62,6 +62,7 @@ describe('CreditsPage', () => {
       CC_BY_SA.page_url,
     );
     expect(first).toHaveTextContent('Dominio público');
+    expect(first!.textContent.match(/Dominio público/g)).toHaveLength(1);
     expect(within(first!).queryByRole('link', { name: 'Dominio público' })).not.toBeInTheDocument();
   });
 

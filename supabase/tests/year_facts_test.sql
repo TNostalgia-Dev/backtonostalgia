@@ -3,7 +3,7 @@
 -- partida en get_day_results y créditos por década con content_image_credits.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(27);
+select plan(29);
 \ir helpers/game.psql
 
 select is(private.min_year(), 1800, 'el año mínimo del viaje es 1800 (igual que MIN_YEAR del cliente)');
@@ -124,6 +124,15 @@ select pg_temp.as_admin();
 update public.plays set total_points = 41 where user_id = pg_temp.uid('ana');
 select pg_temp.login('ana');
 select is(public.get_day_results('2030-03-11') -> 'fact', 'null'::jsonb, 'un año sin hechos devuelve fact null');
+
+-- Destino posterior al último año con hechos (1990 en estos datos): hecho de ese año.
+select pg_temp.as_admin();
+update public.plays set total_points = 0 where user_id = pg_temp.uid('ana');
+select pg_temp.login('ana');
+select is((public.get_day_results('2030-03-11') #>> '{fact,year}')::integer, 1990,
+          'con 0 puntos en 2030 el hecho es del último año con hechos');
+select has_index('public', 'plays', 'plays_fact_id_idx', array['fact_id'],
+                 'plays.fact_id tiene índice para el borrado de hechos');
 
 -- Créditos (solo la clave secreta; content:facts:push los publica en el bucket)
 select pg_temp.logout();

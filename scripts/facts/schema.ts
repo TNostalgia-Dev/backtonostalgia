@@ -204,15 +204,39 @@ export const YearFileSchema = z
 
 export type YearFile = z.infer<typeof YearFileSchema>;
 
+/**
+ * La imagen con sus campos en un orden fijo y sin espacios sobrantes, como la
+ * deja ImageSchema. Así la huella es la misma tanto si se calcula sobre el
+ * fichero tal cual (hoja de revisión) como sobre el hecho ya validado (carga).
+ */
+function canonicalImage(image: Fact['image']): unknown {
+  if (image === null) return null;
+  const trim = (value: string | null) => (typeof value === 'string' ? value.trim() : value);
+  return {
+    source: image.source,
+    page_url: image.page_url,
+    download_url: image.download_url,
+    author: trim(image.author),
+    license: image.license,
+    license_url: image.license_url,
+    alt: trim(image.alt),
+  };
+}
+
 /** Huella de lo que se revisa: texto, enlace e imagen. Si cambia, el hecho vuelve a pendiente. */
 export function reviewHash(fact: Pick<Fact, 'text' | 'more_info' | 'image'>): string {
   return createHash('sha256')
-    .update(JSON.stringify([fact.text, fact.more_info, fact.image]))
+    .update(JSON.stringify([fact.text, fact.more_info, canonicalImage(fact.image)]))
     .digest('hex');
 }
 
 export function isReviewed(fact: Fact): boolean {
   return fact.reviewed != null && fact.reviewed === reviewHash(fact);
+}
+
+/** Hecho que se aprobó y después se ha cambiado: la carga lo retira hasta que se apruebe de nuevo. */
+export function changedSinceReview(fact: Fact): boolean {
+  return fact.reviewed != null && !isReviewed(fact);
 }
 
 export interface FactsFile {

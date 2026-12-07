@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   compactYears,
   FIRST_YEAR,
+  changedSinceReview,
   isReviewed,
   LAST_YEAR,
   reviewHash,
@@ -274,6 +275,29 @@ describe('revisión', () => {
   it('cambiar la categoría no afecta a la revisión', () => {
     const f = reviewed(fact({ id: '1955-01' }));
     expect(isReviewed({ ...f, category: 'cine' })).toBe(true);
+  });
+
+  it('la huella no depende del orden de los campos de la imagen ni de los espacios que quita la validación', () => {
+    const f = reviewed(fact({ id: '1955-01' }));
+    const image = f.image!;
+    const reordered = {
+      alt: ` ${image.alt} `,
+      author: image.author === null ? null : `${image.author} `,
+      license_url: image.license_url,
+      license: image.license,
+      download_url: image.download_url,
+      page_url: image.page_url,
+      source: image.source,
+    };
+    expect(isReviewed({ ...f, image: reordered })).toBe(true);
+    expect(isReviewed({ ...f, image: { ...image, alt: 'Otra descripción' } })).toBe(false);
+  });
+
+  it('un hecho aprobado y cambiado después se distingue de uno nunca revisado', () => {
+    const f = reviewed(fact({ id: '1955-01' }));
+    expect(changedSinceReview({ ...f, text: 'Otro texto' })).toBe(true);
+    expect(changedSinceReview(f)).toBe(false);
+    expect(changedSinceReview(fact({ id: '1955-01' }))).toBe(false);
   });
 });
 
