@@ -88,7 +88,8 @@ const userAgent = process.env[USER_AGENT_ENV] ?? DEFAULT_USER_AGENT;
 async function download(url: string): Promise<Buffer> {
   const response = await fetch(url, { headers: { 'User-Agent': userAgent } });
   if (!response.ok) {
-    fail(`No se puede descargar ${url}: HTTP ${String(response.status)}`);
+    // Se lanza (no fail()) para que publishFacts actualice antes los créditos.
+    throw new Error(`No se puede descargar ${url}: HTTP ${String(response.status)}`);
   }
   return Buffer.from(await response.arrayBuffer());
 }

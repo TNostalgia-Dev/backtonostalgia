@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -179,6 +179,27 @@ describe('publishFacts', () => {
     expect(summary).toMatchObject({ deleted: 1, removed: 1 });
     expect([...store.bucket]).toEqual(['1955/1955-02-00000022.webp']);
   });
+
+  it('si falla a medias, actualiza los créditos de los años ya publicados y propaga el error', async () => {
+    const store = memoryStore();
+    const failing: Prepare = (f) =>
+      f.id.startsWith('1984') ? Promise.reject(new Error('HTTP 404')) : fakePrepare(f);
+    await expect(
+      publishFacts(
+        [
+          { year: 1981, facts: [fact('1981-01')] },
+          { year: 1984, facts: [fact('1984-01')] },
+          { year: 1991, facts: [fact('1991-01')] },
+        ],
+        store,
+        failing,
+      ),
+    ).rejects.toThrow('HTTP 404');
+    expect(JSON.parse(store.credits.get(1980) ?? '')).toEqual([
+      { year: 1981, text: 'Hecho 1981-01', author: 'Autora' },
+    ]);
+    expect(store.credits.has(1990)).toBe(false);
+  });
 });
 
 describe('cachedPrepare', () => {
@@ -205,5 +226,23 @@ describe('cachedPrepare', () => {
     expect([first.width, first.height]).toEqual([960, 480]);
     expect(second).toMatchObject({ path: first.path, width: 960, height: 480 });
     expect((await second.data()).equals(await first.data())).toBe(true);
+  });
+
+  it('si falta la imagen preparada en la caché, la prepara de nuevo', async () => {
+    const jpeg = await sharp({
+      create: { width: 100, height: 50, channels: 3, background: '#a52' },
+    })
+      .jpeg()
+      .toBuffer();
+    const download = vi.fn(() => Promise.resolve(jpeg));
+    const prepare = cachedPrepare(dir, download);
+    const f = fact('1987-04') as Fact & { image: NonNullable<Fact['image']> };
+    await prepare(f);
+    for (const name of await readdir(dir)) {
+      if (name.endsWith('.webp')) await rm(path.join(dir, name));
+    }
+    const again = await prepare(f);
+    expect(download).toHaveBeenCalledTimes(2);
+    expect((await again.data()).length).toBeGreaterThan(0);
   });
 });

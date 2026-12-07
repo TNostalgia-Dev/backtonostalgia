@@ -3,7 +3,7 @@
 -- partida en get_day_results y créditos por década con content_image_credits.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(29);
+select plan(31);
 \ir helpers/game.psql
 
 select is(private.min_year(), 1800, 'el año mínimo del viaje es 1800 (igual que MIN_YEAR del cliente)');
@@ -52,12 +52,20 @@ select throws_ok(
   '23514', null,
   'una imagen CC BY-SA sin autor no se carga'
 );
-select throws_ok(
+select throws_like(
   $$select public.content_upsert_year_facts(1990::smallint,
       jsonb_build_array(pg_temp.fact('1991-01', 'x', false)))$$,
-  '23514', null,
+  'content_invalid%',
   'el id de un hecho tiene que empezar por su año'
 );
+select throws_like(
+  $$select public.content_upsert_year_facts(1990::smallint,
+      jsonb_build_array(pg_temp.fact('1985-01', 'Reescrito', false)))$$,
+  'content_invalid%',
+  'no acepta el id de un hecho que ya existe en otro año'
+);
+select is((select text from public.year_facts where id = '1985-01'), 'Hecho de 1985',
+          'y el hecho del otro año no cambia');
 
 -- Hecho de la partida ----------------------------------------------------------------
 -- ana: 21 + 19 + 0 = 40 puntos el 2030-03-11 → destino 1990.

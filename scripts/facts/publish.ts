@@ -3,11 +3,13 @@
 // carga los hechos con content_upsert_year_facts y borra las imágenes del año
 // que ya no usa ningún hecho. Los hechos sin revisar no se publican. Después
 // publica los créditos de cada década tocada en credits/<década>.json, que la
-// página /creditos lee sin sesión (design.md, decisión 6).
+// página /creditos lee sin sesión (design.md, decisión 6). Si la carga falla a
+// medias, antes de propagar el error actualiza los créditos de las décadas de
+// los años que ya ha publicado.
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { prepareImage, type PreparedImage } from './image.ts';
+import { MAX_SIZE, prepareImage, WEBP_QUALITY, type PreparedImage } from './image.ts';
 import { isReviewed, type Fact, type YearFile } from './schema.ts';
 
 /** Hecho tal como lo recibe content_upsert_year_facts. */
@@ -75,7 +77,32 @@ export async function publishFacts(
     deleted: 0,
     credits: 0,
   };
-  for (const file of years) {
+  const decadeOf = (year: number) => Math.floor(year / 10) * 10;
+  async function refreshCredits(decades: Iterable<number>) {
+    for (const decade of decades) {
+      const json = `${JSON.stringify(await store.imageCredits(decade))}
+`;
+      if ((await store.readCredits(decade)) !== json) {
+        await store.writeCredits(decade, json);
+        summary.credits++;
+      }
+    }
+  }
+  // Décadas con algún año ya cargado en la base de datos.
+  const touched = new Set<number>();
+  try {
+    for (const file of years) {
+      await publishYear(file);
+      touched.add(decadeOf(file.year));
+    }
+  } catch (error) {
+    await refreshCredits(touched);
+    throw error;
+  }
+  await refreshCredits(new Set(years.map((file) => decadeOf(file.year))));
+  return summary;
+
+  async function publishYear(file: YearFile) {
     const existing = new Set(await store.listImages(file.year));
     const used = new Set<string>();
     const published: PublishedFact[] = [];
@@ -128,16 +155,6 @@ export async function publishFacts(
         `${String(result.deleted)} borrados, ${String(orphans.length)} imágenes huérfanas`,
     );
   }
-  const decades = [...new Set(years.map((file) => Math.floor(file.year / 10) * 10))];
-  for (const decade of decades) {
-    const json = `${JSON.stringify(await store.imageCredits(decade))}
-`;
-    if ((await store.readCredits(decade)) !== json) {
-      await store.writeCredits(decade, json);
-      summary.credits++;
-    }
-  }
-  return summary;
 }
 
 /**
@@ -149,14 +166,17 @@ export function cachedPrepare(
   download: (url: string) => Promise<Buffer>,
 ): Prepare {
   return async (fact) => {
+    // El tamaño y la calidad entran en la clave: si cambian, se prepara de nuevo.
     const key = createHash('sha256')
-      .update(`${fact.id}\n${fact.image.download_url}`)
+      .update([fact.id, fact.image.download_url, String(MAX_SIZE), String(WEBP_QUALITY)].join('\n'))
       .digest('hex')
       .slice(0, 32);
     const metaFile = path.join(cacheDir, `${key}.json`);
     const dataFile = path.join(cacheDir, `${key}.webp`);
     try {
       const meta = JSON.parse(await readFile(metaFile, 'utf8')) as Omit<PreparedImage, 'data'>;
+      // Si falta la imagen preparada, también se prepara de nuevo.
+      await access(dataFile);
       return { ...meta, data: () => readFile(dataFile) };
     } catch {
       const prepared = await prepareImage(await download(fact.image.download_url), fact.id);
