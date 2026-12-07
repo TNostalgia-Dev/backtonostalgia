@@ -14,7 +14,7 @@ import { parseArgs } from 'node:util';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '../../src/api/database.types.ts';
 import { credentials, isEnv } from '../content/credentials.ts';
-import { DEFAULT_USER_AGENT, USER_AGENT_ENV } from './http.ts';
+import { createDownloader, DEFAULT_USER_AGENT, USER_AGENT_ENV } from './http.ts';
 import {
   FactsDirMissing,
   formatIssue,
@@ -84,15 +84,12 @@ const supabase = createClient<Database>(supabaseCredentials.url, supabaseCredent
 });
 const store = supabaseFactsStore(supabase);
 
-const userAgent = process.env[USER_AGENT_ENV] ?? DEFAULT_USER_AGENT;
-async function download(url: string): Promise<Buffer> {
-  const response = await fetch(url, { headers: { 'User-Agent': userAgent } });
-  if (!response.ok) {
-    // Se lanza (no fail()) para que publishFacts actualice antes los créditos.
-    throw new Error(`No se puede descargar ${url}: HTTP ${String(response.status)}`);
-  }
-  return Buffer.from(await response.arrayBuffer());
-}
+// Con pausa por servidor y reintentos ante 429/503, como las búsquedas de
+// imágenes. Si falla, lanza (no fail()) para que publishFacts actualice antes
+// los créditos de lo ya publicado.
+const download = createDownloader({
+  userAgent: process.env[USER_AGENT_ENV] ?? DEFAULT_USER_AGENT,
+});
 
 const selected = yearsInRange(loaded.years, range.from, range.to);
 // Un hecho aprobado y cambiado después vuelve a pendiente: si ya estaba
