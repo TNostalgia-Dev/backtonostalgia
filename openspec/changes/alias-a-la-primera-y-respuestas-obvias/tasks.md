@@ -90,9 +90,9 @@ Plazo: la migración y el día 8 en prod antes de las 09:00 del 8 de diciembre d
 
 ## 7. Días 9 a 27
 
-- [ ] 7.1 Días 9 a 12: para cada pregunta `categoria` y `propiedad`, el mismo procedimiento que en 5.1. Después, `content:push --env dev --from 2026-12-09` y commit en el repositorio de contenido. Verificar con `check-day.sh` (✓ sin ✗) y `sonda.js` (todas las `obvias` aceptadas) para cada día. Con el visto bueno del usuario, cargar en prod antes de las 09:00 del 9 de diciembre de 2026 y verificar que salen como `updated`.
-- [ ] 7.2 Días 13 a 19, igual que 7.1. En prod, antes de las 09:00 del 13 de diciembre de 2026.
-- [ ] 7.3 Días 20 a 27, igual que 7.1. En prod, antes de las 09:00 del 20 de diciembre de 2026.
+- [x] 7.1 Días 9 a 12: para cada pregunta `categoria` y `propiedad`, el mismo procedimiento que en 5.1. Después, `content:push --env dev --from 2026-12-09` y commit en el repositorio de contenido. Verificar con `check-day.sh` (✓ sin ✗) y `sonda.js` (todas las `obvias` aceptadas) para cada día. Con el visto bueno del usuario, cargar en prod antes de las 09:00 del 9 de diciembre de 2026 y verificar que salen como `updated`.
+- [x] 7.2 Días 13 a 19, igual que 7.1. En prod, antes de las 09:00 del 13 de diciembre de 2026.
+- [x] 7.3 Días 20 a 27, igual que 7.1. En prod, antes de las 09:00 del 20 de diciembre de 2026.
 
 ## 8. Pull request
 
