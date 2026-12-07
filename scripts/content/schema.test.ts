@@ -495,4 +495,62 @@ describe('validateContent desde REWORKED_FROM (tipos y alias)', () => {
       },
     ]);
   });
+  describe('aviso de palabras generales (desde OBVIOUS_FROM)', () => {
+    const ALL_GENERAL: ReworkedAnswer[] = [
+      { label: 'Personas', tier: 'siempre' },
+      { label: 'Trabajadores', tier: 'siempre' },
+      { label: 'Tiendas', tier: 'siempre' },
+      { label: 'Comida', tier: 'siempre' },
+      { label: 'Bebidas', tier: 'siempre' },
+      { label: 'Seguridad', tier: 'siempre' },
+      { label: 'Baños', tier: 'siempre' },
+      { label: 'Luces', tier: 'siempre', aliases: ['Luz'] },
+    ];
+
+    function place(prompt: string, extra: ReworkedAnswer[]) {
+      return { ...reworked('propiedad', filler(299 - extra.length), extra), prompt };
+    }
+
+    function checkOn(date: string, propiedad: unknown) {
+      return validateContent([{ name: `${date}.json`, data: reworkedDay({ propiedad }) }]);
+    }
+
+    const generalMessages = (result: ReturnType<typeof checkOn>) =>
+      result.warnings.map((w) => w.message).filter((m) => m.includes('palabra general'));
+
+    it('avisa de cada palabra general que falta en una pregunta de lugar, sin impedir la carga', () => {
+      const withoutPeople = ALL_GENERAL.filter(
+        (a) => a.label !== 'Personas' && a.label !== 'Trabajadores',
+      );
+      const result = checkOn('2026-12-08', place('Cosas que hay en un tren', withoutPeople));
+      expect(result.issues).toEqual([]);
+      expect(result.days).toHaveLength(1);
+      expect(result.warnings).toContainEqual({
+        file: '2026-12-08.json',
+        path: 'questions.2',
+        message:
+          '"Cosas que hay en un tren" no acepta ninguna forma de la palabra general "personas": añádela si encaja en el lugar',
+      });
+      expect(generalMessages(result)).toHaveLength(2);
+      expect(generalMessages(result)[1]).toContain('"trabajadores"');
+    });
+
+    it('una palabra general como alias cuenta como presente', () => {
+      const answers = ALL_GENERAL.map((a) =>
+        a.label === 'Personas' ? { label: 'Clientes', tier: 'siempre', aliases: ['Gente'] } : a,
+      );
+      const result = checkOn('2026-12-08', place('Cosas que hay en un centro comercial', answers));
+      expect(generalMessages(result)).toEqual([]);
+    });
+
+    it('no avisa en una pregunta que no es de lugar', () => {
+      const result = checkOn('2026-12-08', place('Cosas que tienen motor', []));
+      expect(generalMessages(result)).toEqual([]);
+    });
+
+    it('no avisa en los días anteriores a OBVIOUS_FROM', () => {
+      const result = checkOn('2026-12-07', place('Cosas que hay en un tren', []));
+      expect(generalMessages(result)).toEqual([]);
+    });
+  });
 });
