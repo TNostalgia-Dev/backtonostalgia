@@ -47,4 +47,4 @@ Va antes que `avisos-por-pareja-de-respuestas`, que parte del umbral de este cam
 
 ## 5. Entrega
 
-- [ ] 5.1 Verificar que `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check` y `pnpm build` pasan. Commit sin Co-Authored-By, push y PR contra `main`. Verificar que la CI pasa en verde. El usuario fusiona.
+- [x] 5.1 Verificar que `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check` y `pnpm build` pasan. Commit sin Co-Authored-By, push y PR contra `main`. Verificar que la CI pasa en verde. El usuario fusiona.
