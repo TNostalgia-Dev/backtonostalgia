@@ -57,7 +57,7 @@
 
 - [ ] 9.1 Actualizar `e2e/day.spec.ts`: instalar `page.clock` y adelantarlo 60 s para cerrar cada pregunta en lugar de pulsar "Terminar", comprobar el contador de respuestas en lugar de la lista, pulsar "Viajar" en lugar de "Siguiente" y mantener las comprobaciones de la Reliquia y de Resultados. Verificar que `pnpm test:e2e` pasa
 - [x] 9.2 Ejecutar `pnpm lint`, `pnpm typecheck`, `pnpm test` y `pnpm build` y verificar que todos terminan sin errores ni avisos
-- [ ] 9.3 Revisión del movimiento con la skill `impeccable` (revisor de movimiento): grabar una partida completa en el navegador (portada → lectura → respuestas → últimos segundos → estrellas → salto → pregunta 2 → llegada → `/resultados`) con capturas seguidas, compararla momento a momento con krillion.io y corregir lo que la revisión marque como material, dejando en el informe las capturas y el resultado
+- [x] 9.3 Revisión del movimiento con la skill `impeccable` (revisor de movimiento): grabar una partida completa en el navegador (portada → lectura → respuestas → últimos segundos → estrellas → salto → pregunta 2 → llegada → `/resultados`) con capturas seguidas, compararla momento a momento con krillion.io y corregir lo que la revisión marque como material, dejando en el informe las capturas y el resultado
 
 ## Workflow follow-up
 
