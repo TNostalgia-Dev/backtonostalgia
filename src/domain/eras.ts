@@ -2,7 +2,7 @@ import { MIN_YEAR } from './yearTravel';
 
 /**
  * Épocas con tema propio (spec time-travel-results): una por década desde 1900
- * y una común para 1850-1899. Ordenadas de la más reciente a la más antigua.
+ * y una común para el siglo XIX (1800-1899). Ordenadas de la más reciente a la más antigua.
  */
 export const ERAS = [
   '2020s',
@@ -18,7 +18,7 @@ export const ERAS = [
   '1920s',
   '1910s',
   '1900s',
-  '1850-1899',
+  '1800-1899',
 ] as const;
 
 export type Era = (typeof ERAS)[number];
@@ -29,16 +29,16 @@ const NEWEST_DECADE = 2020;
 export function eraForYear(year: number): Era {
   const clamped = Math.max(MIN_YEAR, Math.trunc(year));
   if (clamped < 1900) {
-    return '1850-1899';
+    return '1800-1899';
   }
   const decade = Math.min(NEWEST_DECADE, Math.floor(clamped / 10) * 10);
   return `${String(decade)}s` as Era;
 }
 
-/** Nombre de una época para mostrar al jugador ("Años 80", "1850-1899"). */
+/** Nombre de una época para mostrar al jugador ("Años 80", "Siglo XIX"). */
 export function eraName(era: Era): string {
-  if (era === '1850-1899') {
-    return '1850-1899';
+  if (era === '1800-1899') {
+    return 'Siglo XIX';
   }
   const decade = Number(era.slice(0, 4));
   // "Años 80", pero "Años 1900" y "Años 2010" para no confundir siglos.

@@ -90,8 +90,9 @@ export function PrivacyPage() {
         <Section title="Encargados del tratamiento">
           <ul className="list-disc pl-6">
             <li>
-              <strong>Supabase</strong>: base de datos, inicio de sesión y envío de los emails con
-              enlaces. Los datos se guardan en la Unión Europea (Fráncfort, Alemania).
+              <strong>Supabase</strong>: base de datos, inicio de sesión, envío de los emails con
+              enlaces y alojamiento de las fotos de los hechos del año (al verlas, tu navegador se
+              conecta a Supabase). Los datos se guardan en la Unión Europea (Fráncfort, Alemania).
             </li>
             <li>
               <strong>Vercel</strong>: alojamiento de la web. Puede tratar datos técnicos de las

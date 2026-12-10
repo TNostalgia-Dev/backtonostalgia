@@ -136,8 +136,8 @@ describe('validateContent', () => {
     const similar = question();
     similar.answers = [
       ...similar.answers,
-      { label: 'Gato', tier: 'siempre' },
-      { label: 'Pato', tier: 'retro' },
+      { label: 'Pato', tier: 'siempre' },
+      { label: 'Plato', tier: 'retro' },
     ];
     const result = validate([
       day('2030-03-11.json', { questions: [similar, question(), question()] }),
@@ -146,7 +146,7 @@ describe('validateContent', () => {
     expect(result.warnings).toContainEqual({
       file: '2030-03-11.json',
       path: 'questions.0.answers.51.label',
-      message: '"Pato" se parece mucho a "Gato": comprueba que son respuestas distintas',
+      message: '"Plato" se parece mucho a "Pato": comprueba que son respuestas distintas',
     });
   });
 
@@ -158,6 +158,10 @@ describe('validateContent', () => {
       { label: 'Oca', tier: 'retro' },
       { label: 'Carnero', tier: 'vintage' },
       { label: 'Cordero', tier: 'retro' },
+      { label: 'Gato', tier: 'siempre' },
+      { label: 'Rato', tier: 'retro' },
+      { label: 'Lavadora', tier: 'siempre' },
+      { label: 'Lavadero', tier: 'retro' },
     ];
     const result = validate([
       day('2030-03-11.json', { questions: [pairs, question(), question()] }),
@@ -167,8 +171,14 @@ describe('validateContent', () => {
     expect(messages).not.toContain(
       '"Oca" se parece mucho a "Vaca": comprueba que son respuestas distintas',
     );
-    expect(messages).toContain(
+    expect(messages).not.toContain(
       '"Cordero" se parece mucho a "Carnero": comprueba que son respuestas distintas',
+    );
+    expect(messages).not.toContain(
+      '"Rato" se parece mucho a "Gato": comprueba que son respuestas distintas',
+    );
+    expect(messages).toContain(
+      '"Lavadero" se parece mucho a "Lavadora": comprueba que son respuestas distintas',
     );
   });
 
@@ -401,13 +411,67 @@ describe('validateContent desde REWORKED_FROM (tipos y alias)', () => {
           { label: 'Nevera', tier: 'siempre', aliases: ['Frigorífico', 'Frigo'] },
           { label: 'Whisky', tier: 'retro', aliases: ['Wiski'] },
           { label: 'Trigo', tier: 'retro' },
+          { label: 'Motocicleta', tier: 'ayer', aliases: ['Moto'] },
+          { label: 'Mono', tier: 'retro' },
         ]),
       }),
     );
     expect(result.issues).toEqual([]);
     expect(result.warnings.map((w) => w.message)).toEqual([
-      '"Trigo" se parece mucho a "Frigo" (alias de "Nevera"): comprueba que son respuestas distintas',
+      '"Mono" se parece mucho a "Moto" (alias de "Motocicleta"): comprueba que son respuestas distintas',
     ]);
+  });
+
+  describe('un aviso por pareja de respuestas', () => {
+    const messages = (extra: ReworkedAnswer[]) => {
+      const result = check(reworkedDay({ categoria: reworked('categoria', filler(10), extra) }));
+      expect(result.issues).toEqual([]);
+      return result.warnings.map((w) => w.message);
+    };
+
+    it('agrupa las parejas de formas de dos respuestas y dice cuántas más hay', () => {
+      expect(
+        messages([
+          { label: 'Pato', tier: 'siempre', aliases: ['Patos'] },
+          { label: 'Plato', tier: 'retro', aliases: ['Platos'] },
+        ]),
+      ).toEqual([
+        '"Plato" se parece mucho a "Pato", y 1 pareja de formas más: comprueba que son respuestas distintas',
+      ]);
+    });
+
+    it('con una sola pareja de formas no menciona otras', () => {
+      expect(
+        messages([
+          { label: 'Pato', tier: 'siempre' },
+          { label: 'Plato', tier: 'retro' },
+        ]),
+      ).toEqual(['"Plato" se parece mucho a "Pato": comprueba que son respuestas distintas']);
+    });
+
+    it('con tres respuestas parecidas avisa de cada pareja casi igual una vez', () => {
+      expect(
+        messages([
+          { label: 'Pato', tier: 'siempre' },
+          { label: 'Plato', tier: 'retro' },
+          { label: 'Palto', tier: 'vintage' },
+        ]),
+      ).toEqual([
+        '"Plato" se parece mucho a "Pato": comprueba que son respuestas distintas',
+        '"Palto" se parece mucho a "Pato": comprueba que son respuestas distintas',
+      ]);
+    });
+
+    it('cita la pareja de formas más parecida', () => {
+      expect(
+        messages([
+          { label: 'Lavadora', tier: 'siempre', aliases: ['Lavadoras'] },
+          { label: 'Lavadero', tier: 'retro', aliases: ['Lavadoral'] },
+        ]),
+      ).toEqual([
+        '"Lavadoral" (alias de "Lavadero") se parece mucho a "Lavadora", y 2 parejas de formas más: comprueba que son respuestas distintas',
+      ]);
+    });
   });
 
   it.each([
@@ -494,5 +558,63 @@ describe('validateContent desde REWORKED_FROM (tipos y alias)', () => {
         message: 'El alias tiene más de 100 caracteres',
       },
     ]);
+  });
+  describe('aviso de palabras generales (desde OBVIOUS_FROM)', () => {
+    const ALL_GENERAL: ReworkedAnswer[] = [
+      { label: 'Personas', tier: 'siempre' },
+      { label: 'Trabajadores', tier: 'siempre' },
+      { label: 'Tiendas', tier: 'siempre' },
+      { label: 'Comida', tier: 'siempre' },
+      { label: 'Bebidas', tier: 'siempre' },
+      { label: 'Seguridad', tier: 'siempre' },
+      { label: 'Baños', tier: 'siempre' },
+      { label: 'Luces', tier: 'siempre', aliases: ['Luz'] },
+    ];
+
+    function place(prompt: string, extra: ReworkedAnswer[]) {
+      return { ...reworked('propiedad', filler(299 - extra.length), extra), prompt };
+    }
+
+    function checkOn(date: string, propiedad: unknown) {
+      return validateContent([{ name: `${date}.json`, data: reworkedDay({ propiedad }) }]);
+    }
+
+    const generalMessages = (result: ReturnType<typeof checkOn>) =>
+      result.warnings.map((w) => w.message).filter((m) => m.includes('palabra general'));
+
+    it('avisa de cada palabra general que falta en una pregunta de lugar, sin impedir la carga', () => {
+      const withoutPeople = ALL_GENERAL.filter(
+        (a) => a.label !== 'Personas' && a.label !== 'Trabajadores',
+      );
+      const result = checkOn('2026-12-08', place('Cosas que hay en un tren', withoutPeople));
+      expect(result.issues).toEqual([]);
+      expect(result.days).toHaveLength(1);
+      expect(result.warnings).toContainEqual({
+        file: '2026-12-08.json',
+        path: 'questions.2',
+        message:
+          '"Cosas que hay en un tren" no acepta ninguna forma de la palabra general "personas": añádela si encaja en el lugar',
+      });
+      expect(generalMessages(result)).toHaveLength(2);
+      expect(generalMessages(result)[1]).toContain('"trabajadores"');
+    });
+
+    it('una palabra general como alias cuenta como presente', () => {
+      const answers = ALL_GENERAL.map((a) =>
+        a.label === 'Personas' ? { label: 'Clientes', tier: 'siempre', aliases: ['Gente'] } : a,
+      );
+      const result = checkOn('2026-12-08', place('Cosas que hay en un centro comercial', answers));
+      expect(generalMessages(result)).toEqual([]);
+    });
+
+    it('no avisa en una pregunta que no es de lugar', () => {
+      const result = checkOn('2026-12-08', place('Cosas que tienen motor', []));
+      expect(generalMessages(result)).toEqual([]);
+    });
+
+    it('no avisa en los días anteriores a OBVIOUS_FROM', () => {
+      const result = checkOn('2026-12-07', place('Cosas que hay en un tren', []));
+      expect(generalMessages(result)).toEqual([]);
+    });
   });
 });

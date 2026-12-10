@@ -3,6 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameFailure } from '../game/gameApi';
+import { MIN_YEAR } from '../domain/yearTravel';
 import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { attempt, reveal, today } from '../test/gameData';
@@ -57,7 +58,9 @@ describe('HomePage', () => {
       'Vintage5 puntos',
       'Reliquia10 puntos',
     ]);
-    expect(screen.getByText(/como mucho hasta 1850/)).toBeInTheDocument();
+    expect(
+      screen.getByText(`como mucho hasta ${String(MIN_YEAR)}`, { exact: false }),
+    ).toBeInTheDocument();
   });
 
   it('en la primera visita, ofrece "Jugar" sin crear identidad ni consultar el día', async () => {

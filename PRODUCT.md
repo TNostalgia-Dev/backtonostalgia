@@ -16,7 +16,7 @@ Back to Nostalgia es un juego web diario de respuestas raras. Cada día hay 3 pr
 
 ## Positioning
 
-Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, la puntuación no es un número suelto, sino un viaje en el tiempo. El año al que llegas cambia la estética de la pantalla final y trae curiosidades de ese año.
+Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, la puntuación no es un número suelto, sino un viaje en el tiempo. El año al que llegas cambia la estética de la pantalla final y trae un hecho positivo de ese año con su foto: ciencia, cultura, deporte o vida cotidiana, sin guerras ni desgracias.
 
 ## Operating Context
 
@@ -30,8 +30,8 @@ Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, 
 ## Capabilities and Constraints
 
 - **Rarezas:** "Lo de siempre" (1), "De ayer" (2), "Retro" (3), "Vintage" (5) y "Reliquia" (10). Hay una sola Reliquia por pregunta y la rareza no se revela hasta cerrar la pregunta.
-- **Respuestas:** solo cuentan las de la lista cerrada de cada pregunta. Las no válidas y las repetidas se rechazan sin penalización. La comparación ignora mayúsculas y tildes. Una respuesta puede tener alias (sinónimos, plurales): al escribir uno, el juego sugiere la forma principal y puntúa una sola vez.
-- **Viaje:** año de destino = año del reto − puntos, con un límite inferior provisional de 1850. Hay temas visuales por época (de 1850 a los 2020).
+- **Respuestas:** solo cuentan las de la lista cerrada de cada pregunta. Las no válidas y las repetidas se rechazan sin penalización. La comparación ignora mayúsculas y tildes. Una respuesta puede tener alias (sinónimos, plurales, formas coloquiales): al enviar uno, cuenta a la primera como su forma principal y puntúa una sola vez.
+- **Viaje:** año de destino = año del reto − puntos, con un límite inferior de 1800. Hay temas visuales por época: "Siglo XIX" para 1800–1899 y uno por década de los 1900 a los 2020.
 - **Identidad:** anónima y automática. Se puede vincular un email con enlace mágico, y el jugador puede borrar sus datos.
 - **Progreso:** rachas, estadísticas personales y % de jugadores que dieron cada respuesta.
 - **Audio:** solo efectos de sonido, sintetizados con Web Audio API, con un único interruptor "Sonido" para activarlos o silenciarlos.
@@ -45,11 +45,12 @@ Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, 
 - Nombre: **Back to Nostalgia**.
 - Logo oficial: el letrero de neón "BACK TO NOSTALGIA" de la cabecera (letras perfiladas en amarillo y magenta con una flecha hacia atrás y "TO" pequeño), hecho en texto y SVG con las fuentes y colores del sistema.
 - Tono: español cercano y con tuteo, frases cortas y un toque de humor ("¡Dentro!", "Ya la tienes", "Te has quedado en el presente").
-- Sin dependencias de terceros que rastreen o carguen recursos externos: sin publicidad, sin analítica de terceros y con las fuentes alojadas en el propio proyecto (RGPD).
+- Sin dependencias de terceros que rastreen o carguen recursos externos: sin publicidad, sin analítica de terceros y con las fuentes alojadas en el propio proyecto (RGPD). Las fotos de los hechos se sirven desde Supabase, no desde sus webs de origen.
+- Las fotos son de dominio público o con licencia libre (CC0, CC BY, CC BY-SA). La pantalla final solo muestra la foto y el hecho; el autor, la licencia y el original de cada una están en la página de créditos (`/creditos`).
 
 ## Evidence on Hand
 
-- Contenido real de los primeros días en `content/days/` y curiosidades por año en `src/content/years.json`.
+- Contenido real de los primeros días y unos 20 hechos con foto por año, de 1800 a 2026, en el repositorio privado de contenido (`days/` y `years/`).
 - La política de privacidad usa **datos de ejemplo** (responsable y email en `src/content/privacy.ts`). Hay que sustituirlos antes de anunciar el juego.
 - No hay testimonios, cifras de jugadores ni prensa. No hay que inventarlos.
 

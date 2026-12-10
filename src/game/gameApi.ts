@@ -3,11 +3,15 @@ import type {
   DayResults,
   FinishResult,
   GameApi,
+  ImageCredit,
   MyStats,
   StartResult,
   SubmitResult,
   Today,
 } from './types';
+
+/** Bucket público con las imágenes de los hechos (migración *_hechos_del_ano.sql). */
+export const FACT_IMAGES_BUCKET = 'year-facts';
 
 export class GameFailure extends Error {
   override name = 'GameFailure';
@@ -37,7 +41,12 @@ async function call<T>(
   return data as T;
 }
 
-export function createGameApi(client: GameClient): GameApi {
+/** Créditos de una década: credits/<década>.json del bucket (design.md, decisión 6). */
+export const creditsPath = (decade: number) => `credits/${String(decade)}.json`;
+
+export function createGameApi(client: GameClient, fetchImpl: typeof fetch = fetch): GameApi {
+  const publicUrl = (path: string) =>
+    client.storage.from(FACT_IMAGES_BUCKET).getPublicUrl(path).data.publicUrl;
   return {
     getToday: () => call<Today>(client.rpc('get_today')),
     startQuestion: (position) =>
@@ -58,5 +67,23 @@ export function createGameApi(client: GameClient): GameApi {
         client.rpc('get_day_results', date === undefined ? {} : { p_date: date }),
       ),
     getMyStats: () => call<MyStats>(client.rpc('get_my_stats')),
+    // Un fichero público, sin RPC: /creditos se ve sin sesión y anon no puede
+    // ejecutar funciones (spec platform-security).
+    async getImageCredits(decade) {
+      let response: Response;
+      try {
+        response = await fetchImpl(publicUrl(creditsPath(decade)));
+      } catch {
+        throw new GameFailure('No se han podido cargar los créditos. Inténtalo de nuevo.');
+      }
+      // Una década que aún no se ha publicado no tiene fichero (Storage
+      // responde 400 o 404): no hay créditos que mostrar.
+      if (response.status === 400 || response.status === 404) return [];
+      if (!response.ok) {
+        throw new GameFailure('No se han podido cargar los créditos. Inténtalo de nuevo.');
+      }
+      return (await response.json()) as ImageCredit[];
+    },
+    factImageUrl: publicUrl,
   };
 }

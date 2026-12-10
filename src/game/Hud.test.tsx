@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Hud } from './Hud';
+import { MIN_YEAR } from '../domain/yearTravel';
 
 const mark = (n: number) =>
   screen.getByRole('listitem', { name: new RegExp(`^Pregunta ${String(n)}:`) });
@@ -27,7 +28,7 @@ describe('Hud', () => {
     });
   });
 
-  it('el año límite del viaje es 1850', () => {
+  it('el año límite del viaje es MIN_YEAR', () => {
     render(
       <Hud
         challengeYear={2026}
@@ -36,7 +37,7 @@ describe('Hud', () => {
         revealing={null}
       />,
     );
-    expect(screen.getByTestId('hud-year')).toHaveTextContent('1850');
+    expect(screen.getByTestId('hud-year')).toHaveTextContent(String(MIN_YEAR));
   });
 
   it('al empezar: el año del reto, 0 puntos y la primera marca en curso', () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MIN_YEAR } from '../domain/yearTravel';
 import {
   bestTier,
   closedFromToday,
@@ -261,6 +262,9 @@ describe('hudProgress', () => {
   });
 
   it('no baja del año mínimo del viaje', () => {
-    expect(hudProgress(2026, [q(1, 100), q(2, 100)], null)).toEqual({ year: 1850, points: 200 });
+    expect(hudProgress(2026, [q(1, 150), q(2, 150)], null)).toEqual({
+      year: MIN_YEAR,
+      points: 300,
+    });
   });
 });

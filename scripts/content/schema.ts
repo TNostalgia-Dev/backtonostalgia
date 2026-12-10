@@ -24,12 +24,20 @@
 //     espacios y - ' . , & para que la normalización del cliente y la del
 //     servidor coincidan.
 //
-// Avisos (no impiden cargar): formas casi iguales de respuestas distintas y
-// plurales en -ces sin su singular como alias, para revisarlos a mano.
+// Avisos (no impiden cargar): formas casi iguales de respuestas distintas,
+// plurales en -ces sin su singular como alias y, desde OBVIOUS_FROM, preguntas
+// de lugar ("Cosas que hay en…") sin alguna palabra general, para revisarlos a
+// mano (cambio alias-a-la-primera-y-respuestas-obvias, design.md, decisión 4).
 import { z } from 'zod';
 import { normalize } from '../../src/domain/normalize.ts';
 import { TIERS } from '../../src/domain/tiers.ts';
-import { endsInCes, isSingularPluralPair, nearPairs, singularPluralPairs } from './similarity.ts';
+import {
+  editDistance,
+  endsInCes,
+  isSingularPluralPair,
+  nearPairs,
+  singularPluralPairs,
+} from './similarity.ts';
 
 /** Mínimo de respuestas por pregunta en los días anteriores a EXPANDED_FROM. */
 export const MIN_ANSWERS_LEGACY = 25;
@@ -41,6 +49,8 @@ export const MIN_ANSWERS_PROPIEDAD = 300;
 export const EXPANDED_FROM = '2026-11-29';
 /** Primer día con tipos de pregunta y alias (cambio contenido-amplio-con-alias). */
 export const REWORKED_FROM = '2026-12-05';
+/** Primer día con aviso de palabras generales (cambio alias-a-la-primera-y-respuestas-obvias). */
+export const OBVIOUS_FROM = '2026-12-08';
 export const QUESTIONS_PER_DAY = 3;
 /** Tipos de pregunta, en el orden en que se juegan cada día. */
 export const KINDS = ['categoria', 'cerrada', 'propiedad'] as const;
@@ -276,6 +286,8 @@ export interface ValidateOptions {
   expandedFrom?: string;
   /** Primer día con tipos de pregunta y alias (por defecto REWORKED_FROM). */
   reworkedFrom?: string;
+  /** Primer día con aviso de palabras generales (por defecto OBVIOUS_FROM). */
+  obviousFrom?: string;
 }
 
 /** Fecha del fichero (AAAA-MM-DD) si el nombre es válido. */
@@ -294,19 +306,79 @@ function addDays(date: string, days: number): string {
   return next.toISOString().slice(0, 10);
 }
 
+/** Enunciados de las preguntas de lugar, normalizados. */
+const PLACE_PROMPT = 'cosas que hay en ';
+
+/**
+ * Palabras generales que una pregunta de lugar debería aceptar, con las formas
+ * normalizadas que cuentan para cada una.
+ */
+export const GENERAL_WORDS: readonly (readonly [string, readonly string[]])[] = [
+  ['personas', ['persona', 'personas', 'gente']],
+  ['trabajadores', ['trabajador', 'trabajadores', 'empleado', 'empleados', 'personal']],
+  ['tienda', ['tienda', 'tiendas']],
+  ['comida', ['comida', 'comidas']],
+  ['bebida', ['bebida', 'bebidas']],
+  ['seguridad', ['seguridad']],
+  ['baño', ['baño', 'baños', 'aseo', 'aseos', 'servicios', 'lavabo', 'lavabos']],
+  ['luz', ['luz', 'luces']],
+];
+
+/** Avisos de una pregunta de lugar por cada palabra general que no acepta. */
+function generalWordWarnings(
+  file: string,
+  q: number,
+  question: { prompt: string; answers: readonly { label: string; aliases?: readonly string[] }[] },
+): ContentIssue[] {
+  if (!normalize(question.prompt).startsWith(PLACE_PROMPT)) {
+    return [];
+  }
+  const keys = new Set(formsOf(question.answers).map((form) => form.key));
+  return GENERAL_WORDS.filter(([, forms]) => !forms.some((form) => keys.has(form))).map(
+    ([word]) => ({
+      file,
+      path: `questions.${String(q)}`,
+      message: `"${question.prompt}" no acepta ninguna forma de la palabra general "${word}": añádela si encaja en el lugar`,
+    }),
+  );
+}
+
+/** Texto de las parejas de formas que un aviso agrupado no cita. */
+function morePairs(count: number): string {
+  if (count === 0) {
+    return '';
+  }
+  return count === 1 ? ', y 1 pareja de formas más' : `, y ${String(count)} parejas de formas más`;
+}
+
 /**
  * Avisos de revisión de un día válido: formas casi iguales de respuestas
- * distintas (sin contar las parejas singular/plural, que ya son un error) y
- * plurales en -ces sin su singular como alias.
+ * distintas, uno por pareja de respuestas, que cita su pareja de formas más
+ * parecida (sin contar las parejas singular/plural, que ya son un error),
+ * plurales en -ces sin su singular como alias y, si checkGeneralWords, las
+ * palabras generales que faltan en las preguntas de lugar de tipo propiedad.
  */
-function reviewWarnings(file: string, content: DayContent): ContentIssue[] {
+function reviewWarnings(
+  file: string,
+  content: DayContent,
+  checkGeneralWords: boolean,
+): ContentIssue[] {
   const warnings: ContentIssue[] = [];
   content.questions.forEach((question, q) => {
+    if (checkGeneralWords && 'kind' in question && question.kind === 'propiedad') {
+      warnings.push(...generalWordWarnings(file, q, question));
+    }
     const answers: readonly { label: string; aliases?: readonly string[] }[] = question.answers;
     const forms = formsOf(answers);
     const keys = forms.map((form) => form.key);
     const path = (form: Form) => `questions.${String(q)}.${formPath(form).join('.')}`;
 
+    // Parejas de formas por pareja de respuestas, en orden de aparición: se
+    // cita la de menor distancia y, a igualdad, la primera.
+    const byAnswers = new Map<
+      string,
+      { first: Form; second: Form; distance: number; count: number }
+    >();
     for (const [i, j] of nearPairs(keys)) {
       const first = forms[i];
       const second = forms[j];
@@ -318,10 +390,23 @@ function reviewWarnings(file: string, content: DayContent): ContentIssue[] {
       ) {
         continue;
       }
+      const id = `${String(Math.min(first.answer, second.answer))}-${String(Math.max(first.answer, second.answer))}`;
+      const distance = editDistance(first.key, second.key);
+      const group = byAnswers.get(id);
+      if (group === undefined) {
+        byAnswers.set(id, { first, second, distance, count: 1 });
+      } else {
+        group.count++;
+        if (distance < group.distance) {
+          Object.assign(group, { first, second, distance });
+        }
+      }
+    }
+    for (const { first, second, count } of byAnswers.values()) {
       warnings.push({
         file,
         path: path(second),
-        message: `${formName(second)} se parece mucho a ${formName(first)}: comprueba que son respuestas distintas`,
+        message: `${formName(second)} se parece mucho a ${formName(first)}${morePairs(count - 1)}: comprueba que son respuestas distintas`,
       });
     }
 
@@ -353,7 +438,11 @@ function reviewWarnings(file: string, content: DayContent): ContentIssue[] {
  */
 export function validateContent(
   files: readonly ContentFile[],
-  { expandedFrom = EXPANDED_FROM, reworkedFrom = REWORKED_FROM }: ValidateOptions = {},
+  {
+    expandedFrom = EXPANDED_FROM,
+    reworkedFrom = REWORKED_FROM,
+    obviousFrom = OBVIOUS_FROM,
+  }: ValidateOptions = {},
 ): {
   issues: ContentIssue[];
   warnings: ContentIssue[];
@@ -389,7 +478,7 @@ export function validateContent(
       }
       continue;
     }
-    warnings.push(...reviewWarnings(file.name, result.data));
+    warnings.push(...reviewWarnings(file.name, result.data, file.date >= obviousFrom));
     days.push({ date: file.date, number: 0, content: result.data });
   }
 

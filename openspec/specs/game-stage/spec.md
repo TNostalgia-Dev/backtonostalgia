@@ -33,8 +33,8 @@ Durante la partida, la parte superior de la pantalla SHALL mostrar un HUD con el
 - **THEN** su marca en el HUD se ve apagada
 
 #### Scenario: Límite del viaje
-- **WHEN** los puntos acumulados llevarían el año por debajo de 1850
-- **THEN** el HUD muestra 1850
+- **WHEN** los puntos acumulados llevarían el año por debajo de 1800
+- **THEN** el HUD muestra 1800
 
 ### Requirement: Aviso de lectura
 Durante la fase de lectura, la pantalla SHALL mostrar la tarjeta del enunciado con el texto "Empieza en" debajo, y en el centro, en grande, los segundos que faltan para que empiece el reloj: cada número SHALL apagarse antes de que salga el siguiente, y al empezar el reloj SHALL salir "¡YA!". El campo de respuesta MUST estar deshabilitado.

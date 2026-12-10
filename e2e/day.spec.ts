@@ -69,9 +69,7 @@ test('la primera visita no crea identidad hasta pulsar "Jugar"', async ({ page }
   expect(await sessionKeys(page)).toHaveLength(1);
 });
 
-test('un alias sugiere su forma principal, se acepta al enviarla y luego es repetida', async ({
-  page,
-}) => {
+test('un alias se acepta a la primera y luego es repetida', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Jugar' }).click();
   await expect(
@@ -79,17 +77,13 @@ test('un alias sugiere su forma principal, se acepta al enviarla y luego es repe
   ).toBeVisible();
   await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
 
-  // El alias no se acepta solo: el campo pasa a la forma principal con la sugerencia.
+  // El alias puntúa al primer envío, con su forma principal y sin sugerencia.
   await answerBox(page).fill('telefono movil');
   await answerBox(page).press('Enter');
-  await expect(answerBox(page)).toHaveValue('Móvil');
-  await expect(page.getByRole('button', { name: '¿Querías decir Móvil?' })).toBeVisible();
-  await expect(page.getByText('No está en la lista')).toHaveCount(0);
-  await expect(counter(page)).toHaveText('0 respuestas');
-
-  // Al enviar la forma principal, se acepta (sin ver su nombre ni su rareza hasta el final).
-  await answerBox(page).press('Enter');
-  await expect(counter(page)).toHaveText('1 respuesta');
+  await expect(page.getByRole('list', { name: 'Respuestas aceptadas' })).toContainText('Móvil');
+  await expect(page.getByText('¡Dentro! Móvil')).toBeVisible();
+  await expect(page.getByRole('button', { name: '¿Querías decir Móvil?' })).toHaveCount(0);
+  await expect(answerBox(page)).toHaveValue('');
 
   // El alias de una respuesta ya dada es repetida.
   await answerBox(page).fill('telefono movil');
@@ -145,7 +139,23 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   await expect(page.getByLabel(`Has viajado a ${String(year)}`)).toBeVisible();
   await expect(page.getByText('Has retrocedido 17 años.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Tu partida: 17 puntos' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: `Qué pasaba en ${String(year)}` })).toBeVisible();
+  // Hecho del año (e2e/fixtures/year-facts.json): uno de los dos, con su foto o
+  // con la ilustración de su categoría, y "Más información".
+  const factBox = page
+    .getByRole('heading', { name: `Qué pasaba en ${String(year)}` })
+    .locator('..');
+  await expect(factBox).toBeVisible();
+  await expect(
+    factBox.getByRole('img', {
+      name: /^(Péndulo colgado en el vestíbulo del museo|Ilustración: música)$/,
+    }),
+  ).toBeVisible();
+  await expect(factBox.getByRole('link', { name: 'Más información' })).toBeVisible();
+  const factText = (await factBox.locator('figcaption').innerText()).replace(
+    /\s*Más información$/,
+    '',
+  );
+  expect(factText).toMatch(/péndulo de Foucault|festival de música/);
 
   // Compartir: texto sin spoilers
   await page.getByRole('button', { name: 'Compartir' }).click();
@@ -170,4 +180,22 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
 
   await page.reload();
   await expect(page.getByLabel(`Has viajado a ${String(year)}`)).toBeVisible();
+  // El hecho es fijo para la partida: tras recargar sale el mismo.
+  await expect(page.locator('figcaption')).toContainText(factText);
+
+  // Créditos: solo el hecho con foto, con su autor y su licencia.
+  await page
+    .getByRole('navigation', { name: 'Pie de página' })
+    .getByRole('link', { name: 'Créditos' })
+    .click();
+  await expect(page).toHaveURL(/\/creditos$/);
+  const decade = Math.floor(year / 10) * 10;
+  await page.getByRole('combobox', { name: 'Década' }).selectOption(String(decade));
+  const credits = page.getByRole('list', {
+    name: `Fotos de ${String(decade)}–${String(decade + 9)}`,
+  });
+  await expect(credits).toContainText('péndulo de Foucault');
+  await expect(credits).toContainText('Fotógrafa de prueba');
+  await expect(credits.getByRole('link', { name: 'CC BY-SA 4.0' })).toBeVisible();
+  await expect(credits).not.toContainText('festival de música');
 });

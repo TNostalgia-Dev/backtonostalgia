@@ -34,7 +34,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://smoujflatfseziqygvex.supabase.co https://rpgbezszwcavivasyhui.supabase.co; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://smoujflatfseziqygvex.supabase.co https://rpgbezszwcavivasyhui.supabase.co; connect-src 'self' https://smoujflatfseziqygvex.supabase.co https://rpgbezszwcavivasyhui.supabase.co; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
         },
         {
           "key": "Permissions-Policy",

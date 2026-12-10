@@ -17,30 +17,34 @@ La especificación está en [`openspec/specs/`](openspec/specs/). Los cambios ya
 - pnpm 12, a través de Corepack: `corepack pnpm <comando>`. Si tienes permisos de administrador, `corepack enable pnpm` te deja usar `pnpm` directamente.
 - La CLI de Supabase con sesión iniciada: `pnpm exec supabase login`
 - Un fichero `.env.local` con la URL y la clave pública de Supabase dev: copia `.env.example` y rellena la clave con la _publishable_ de `pnpm exec supabase projects api-keys --project-ref smoujflatfseziqygvex`
-- Para validar o cargar el contenido, el repositorio privado `TNostalgia-Dev/backtonostalgia-contenido` clonado junto a este (`../backtonostalgia-contenido`). Si lo clonas en otro sitio, indica su carpeta `days/` con la variable de entorno `BN_CONTENT_DIR` (por ejemplo, `BN_CONTENT_DIR=../contenido/days pnpm content:check`) o con `--dir`. No se lee de `.env.local`.
+- Para validar o cargar el contenido, el repositorio privado `TNostalgia-Dev/backtonostalgia-contenido` clonado junto a este (`../backtonostalgia-contenido`). Si lo clonas en otro sitio, indica su carpeta `days/` con la variable de entorno `BN_CONTENT_DIR` (por ejemplo, `BN_CONTENT_DIR=../contenido/days pnpm content:check`) o con `--dir`. Los hechos del año están en su carpeta `years/`, que se indica con `BN_FACTS_DIR` o con `--dir`. No se lee de `.env.local`.
 - Docker Desktop es **opcional**. Solo hace falta para SonarQube en local (`sonar:up`) y para Supabase en local (`db:start`), por ejemplo para depurar un e2e o un test pgTAP que falla en CI. Ver [Trabajar en local](#trabajar-en-local).
 
 ## Comandos
 
-| Comando                        | Qué hace                                                                                   |
-| ------------------------------ | ------------------------------------------------------------------------------------------ |
-| `pnpm install`                 | Instala las dependencias                                                                   |
-| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173                                            |
-| `pnpm build`                   | Comprueba los tipos y compila a `dist/`                                                    |
-| `pnpm typecheck`               | Comprueba los tipos de TypeScript                                                          |
-| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                                                             |
-| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                                                          |
-| `pnpm test`                    | Tests unitarios y de componentes                                                           |
-| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/`                                      |
-| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)                                         |
-| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)                                         |
-| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones                                        |
-| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)                                         |
-| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev                                             |
-| `pnpm content:check`           | Valida los días del repositorio de contenido                                               |
-| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día |
-| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000                                          |
-| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate                                            |
+| Comando                        | Qué hace                                                                                                             |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`                 | Instala las dependencias                                                                                             |
+| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173                                                                      |
+| `pnpm build`                   | Comprueba los tipos y compila a `dist/`                                                                              |
+| `pnpm typecheck`               | Comprueba los tipos de TypeScript                                                                                    |
+| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                                                                                       |
+| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                                                                                    |
+| `pnpm test`                    | Tests unitarios y de componentes                                                                                     |
+| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/`                                                                |
+| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)                                                                   |
+| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)                                                                   |
+| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones                                                                  |
+| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)                                                                   |
+| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev                                                                       |
+| `pnpm content:check`           | Valida los días del repositorio de contenido; `--todos` muestra los avisos de todos los días                         |
+| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día; también admite `--todos` |
+| `pnpm content:facts:check`     | Valida los hechos del año (`--complete`: cada año de 1800 a 2026 con un hecho revisado)                              |
+| `pnpm content:facts:images`    | Busca imagen en cascada para los hechos sin imagen (`--from AAAA --to AAAA`)                                         |
+| `pnpm content:facts:review`    | Hoja de revisión local en http://127.0.0.1:4177 (`--from AAAA --to AAAA`)                                            |
+| `pnpm content:facts:push`      | Publica los hechos revisados y sus imágenes (`--env local                                                            | dev | prod`, `--from`, `--to`) |
+| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000                                                                    |
+| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate                                                                      |
 
 ### SonarQube en local
 
@@ -164,8 +168,49 @@ Cada día es un fichero `days/AAAA-MM-DD.json` del repositorio de contenido. Des
 ```
 
 - **Tipos**, en este orden cada día: `categoria` (todos los miembros que existen, sin mínimo), `cerrada` (el 100 % de un conjunto acotado, sin mínimo) y `propiedad` (al menos 300 respuestas).
-- **Alias**: otras formas de escribir la misma respuesta (sinónimos, plurales, nombres en otras lenguas). Puntúa una sola vez. Al enviar un alias, el juego sugiere la forma principal y hay que enviarla.
+- **Alias**: otras formas de escribir la misma respuesta (sinónimos, plurales, nombres en otras lenguas). Al enviar un alias, se acepta a la primera como su forma principal, que es la que se muestra, y puntúa una sola vez.
 - Cada forma (principal o alias), tras normalizar, es única en su pregunta, y el singular y el plural de una respuesta no pueden ser dos respuestas: uno es alias del otro.
 - Los días anteriores conservan sus reglas: al menos 25 respuestas antes del 2026-11-29 y 50 desde entonces, sin tipos ni alias.
 
-`pnpm content:check` valida todo esto y avisa, sin fallar, de las formas casi iguales de respuestas distintas y de los plurales en -ces sin su singular como alias.
+`pnpm content:check` valida todo esto y avisa, sin fallar, de las formas casi iguales de respuestas distintas (las que la sugerencia podría confundir: una letra de diferencia hasta 7 caracteres y dos desde 8, con la misma primera letra si la más corta tiene menos de 7) y de los plurales en -ces sin su singular como alias. Desde el 2026-12-08 también avisa de las preguntas de propiedad de lugar ("Cosas que hay en…") que no aceptan alguna palabra general: personas, trabajadores, tienda, comida, bebida, seguridad, baño y luz (o formas equivalentes como gente, empleados, aseos o luces). Si la palabra no encaja en el lugar, el aviso se puede ignorar.
+
+Las formas casi iguales de dos respuestas dan un solo aviso, que cita la pareja de formas más parecida y dice cuántas más hay ("y 2 parejas de formas más"). Por defecto, `content:check` y `content:push` muestran solo los avisos de los días posteriores al día de juego en curso (el que empieza a las 09:00, hora de Madrid), que son los que aún se pueden cambiar, con un resumen del número de avisos de cada día. Con `--todos` muestran los de todos los días. Los errores se comprueban siempre en todos los días.
+
+### Hechos del año
+
+La pantalla final muestra un hecho histórico positivo del año de destino, con su imagen. Los hechos viven en `years/AAAA.json` del repositorio de contenido, de 1800 a 2026, con un objetivo de unos 20 por año (máximo 25):
+
+```json
+{
+  "year": 1934,
+  "facts": [
+    {
+      "id": "1934-03",
+      "text": "…",
+      "category": "musica",
+      "scope": "espana",
+      "more_info": "https://es.wikipedia.org/wiki/…",
+      "wikidata": "Q…",
+      "related": ["Q…"],
+      "image": null,
+      "reviewed": null
+    }
+  ]
+}
+```
+
+- **Campos**:
+  - `category`: `ciencia`, `tecnologia`, `arte`, `musica`, `cine`, `deporte` o `vida`;
+  - `scope`: `espana`, `latinoamerica` o `internacional`;
+  - `more_info`: el artículo concreto del tema, que es el enlace "Más información";
+  - `wikidata` y `related`: opcionales, alimentan la búsqueda de imagen.
+- **Solo hechos positivos**: sin guerras, muertes, catástrofes, crímenes, epidemias ni política partidista. `content:facts:check` avisa de las palabras de riesgo y de los años en que menos de un tercio de los hechos son de España o Latinoamérica.
+- **Imágenes**: solo dominio público, CC0, CC BY y CC BY-SA, con autor si la licencia lo exige y texto alternativo. `image: null` muestra la ilustración de la categoría. Al publicarlas se reducen a 960 px como máximo, sin recortar, y se pasan a WebP.
+- **Revisión**: `reviewed` es la huella del texto, el enlace y la imagen. Si cambia cualquiera de los tres, el hecho vuelve a quedar pendiente. Solo se publican los hechos revisados.
+
+Flujo de una tanda de años:
+
+1. Investigar los hechos y escribirlos en `years/AAAA.json`. Comprobar con `pnpm content:facts:check`.
+2. `pnpm content:facts:images --from 1950 --to 1959`. Prueba Wikidata, después Commons y después Openverse, y deja la primera candidata válida. Wikimedia pide un contacto en el User-Agent: por defecto es la web pública del juego, y `BN_FACTS_USER_AGENT` lo cambia. Las respuestas se guardan en `.cache/` del repositorio de contenido.
+3. `pnpm content:facts:review --from 1950 --to 1959`. En la hoja se aprueba cada hecho, se rechaza su imagen (y se vuelve al paso 2 para buscar otra) o se rechaza el hecho.
+4. `pnpm content:facts:push --env dev` y, con el visto bueno, `--env prod --confirm-prod`. En dev y prod la carga exige al menos un hecho revisado en cada año de 1800 a 2026. Al final publica los créditos de cada década tocada en `credits/<década>.json` del bucket, que es lo que lee la página `/creditos` (sin sesión).

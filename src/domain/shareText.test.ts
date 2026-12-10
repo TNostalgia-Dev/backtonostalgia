@@ -45,9 +45,9 @@ describe('shareText', () => {
     );
   });
 
-  it('al pasar del límite muestra 1850 y los años reales', () => {
-    expect(shareText({ ...base, totalPoints: 200 }).split('\n')[0]).toBe(
-      'Back to Nostalgia #12 ⏪ 1850 (−200 años)',
+  it('al pasar del límite muestra 1800 y los años reales', () => {
+    expect(shareText({ ...base, totalPoints: 250 }).split('\n')[0]).toBe(
+      'Back to Nostalgia #12 ⏪ 1800 (−250 años)',
     );
   });
 

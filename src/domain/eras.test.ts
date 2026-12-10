@@ -10,14 +10,16 @@ describe('eraForYear', () => {
     [1980, '1980s'],
     [1909, '1900s'],
     [1900, '1900s'],
-    [1899, '1850-1899'],
-    [1850, '1850-1899'],
+    [1899, '1800-1899'],
+    [1850, '1800-1899'],
+    [1812, '1800-1899'],
+    [1800, '1800-1899'],
   ])('%i → %s', (year, era) => {
     expect(eraForYear(year)).toBe(era);
   });
 
-  it('usa el tema de 1850-1899 para años anteriores al mínimo', () => {
-    expect(eraForYear(1700)).toBe('1850-1899');
+  it('usa el tema del siglo XIX para años anteriores al mínimo', () => {
+    expect(eraForYear(1700)).toBe('1800-1899');
   });
 
   it('usa el tema de los 2020 para años posteriores', () => {
@@ -40,7 +42,7 @@ describe('eraName', () => {
     ['1900s', 'Años 1900'],
     ['1910s', 'Años 10'],
     ['2010s', 'Años 2010'],
-    ['1850-1899', '1850-1899'],
+    ['1800-1899', 'Siglo XIX'],
   ] as const)('%s → %s', (era, name) => {
     expect(eraName(era)).toBe(name);
   });

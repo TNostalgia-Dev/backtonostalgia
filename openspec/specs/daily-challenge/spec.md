@@ -199,4 +199,4 @@ Debajo de la primera pantalla, la portada SHALL mostrar tres secciones: "Cómo s
 
 #### Scenario: Hacer scroll en la portada
 - **WHEN** el jugador hace scroll bajo la primera pantalla
-- **THEN** ve "Cómo se juega", los niveles "Lo de siempre" (1), "De ayer" (2), "Retro" (3), "Vintage" (5) y "Reliquia" (10), y que cada punto le lleva un año atrás, como mucho hasta 1850
+- **THEN** ve "Cómo se juega", los niveles "Lo de siempre" (1), "De ayer" (2), "Retro" (3), "Vintage" (5) y "Reliquia" (10), y que cada punto le lleva un año atrás, como mucho hasta 1800

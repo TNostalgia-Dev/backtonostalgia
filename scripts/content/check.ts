@@ -1,16 +1,22 @@
-// pnpm content:check [--dir <carpeta>] — valida los días del contenido y falla
-// si algo no cumple. La carpeta sale de --dir, de BN_CONTENT_DIR o, por
-// defecto, del repositorio privado clonado junto a este (load.ts).
+// pnpm content:check [--dir <carpeta>] [--todos] — valida los días del
+// contenido y falla si algo no cumple. La carpeta sale de --dir, de
+// BN_CONTENT_DIR o, por defecto, del repositorio privado clonado junto a este
+// (load.ts). Los errores se comprueban en todos los días; los avisos se
+// muestran solo de los días posteriores al día de juego en curso, salvo con
+// --todos.
 import { parseArgs } from 'node:util';
 import {
   ContentDirMissing,
   formatIssue,
+  gameDayAt,
   loadContent,
   printWarnings,
   resolveContentDir,
 } from './load.ts';
 
-const { values } = parseArgs({ options: { dir: { type: 'string' } } });
+const { values } = parseArgs({
+  options: { dir: { type: 'string' }, todos: { type: 'boolean', default: false } },
+});
 
 let loaded;
 try {
@@ -24,7 +30,7 @@ try {
 }
 const { issues, warnings, days } = loaded;
 
-printWarnings(warnings);
+printWarnings(warnings, { since: values.todos ? null : gameDayAt(new Date()) });
 
 if (issues.length > 0) {
   console.error(`Contenido no válido (${String(issues.length)} problemas):`);
