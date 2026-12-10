@@ -2,14 +2,22 @@
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { serverOffset } from './clock';
 import { GameFailure } from './gameApi';
-import { gameReducer, initialView, viewFromToday, type GameView } from './machine';
+import {
+  closedFromToday,
+  closedQuestion,
+  gameReducer,
+  initialView,
+  viewFromToday,
+  type ClosedQuestion,
+  type GameView,
+} from './machine';
 import type { GameApi, SubmitResult } from './types';
 
 export interface GameActions {
   start: (position: number) => Promise<void>;
   submit: (text: string) => Promise<SubmitResult>;
   suggest: (text: string, signal: AbortSignal) => Promise<string | null>;
-  /** "Terminar" o fin del tiempo. Solo cierra una vez. */
+  /** Fin del tiempo (o el servidor ya la dio por cerrada). Solo cierra una vez. */
   finish: () => Promise<void>;
   travel: () => void;
   retry: () => void;
@@ -29,11 +37,19 @@ export function useGameMachine(
   api: GameApi,
   enabled = true,
   autostart = false,
-): { view: GameView; offset: number; challengeDate: string | null; actions: GameActions } {
+): {
+  view: GameView;
+  offset: number;
+  challengeDate: string | null;
+  /** Preguntas ya cerradas, para el HUD. */
+  closed: ClosedQuestion[];
+  actions: GameActions;
+} {
   const [view, dispatch] = useReducer(gameReducer, initialView);
   const [offset, setOffset] = useState(0);
   const [loadCount, setLoadCount] = useState(0);
   const [challengeDate, setChallengeDate] = useState<string | null>(null);
+  const [closed, setClosed] = useState<ClosedQuestion[]>([]);
   // Las acciones leen el estado más reciente sin volver a crearse.
   const viewRef = useRef(view);
   useLayoutEffect(() => {
@@ -62,6 +78,7 @@ export function useGameMachine(
         if (!active) return;
         setOffset(serverOffset(today.server_now));
         setChallengeDate(today.challenge_date);
+        setClosed(closedFromToday(today));
         dispatch({ type: 'loaded', today });
         // Aquí y no en un efecto aparte: active ya evita el doble arranque de
         // StrictMode, y "Reintentar" vuelve a pasar por esta carga.
@@ -79,10 +96,18 @@ export function useGameMachine(
   const finish = useCallback(async () => {
     const current = viewRef.current;
     if (current.phase !== 'question' || current.question.closing) return;
+    // Marca el cierre ya, sin esperar al render: dos llamadas seguidas (fin del
+    // tiempo y una respuesta que llega cerrada) no deben cerrar dos veces.
+    viewRef.current = { ...current, question: { ...current.question, closing: true } };
     dispatch({ type: 'closing' });
     try {
       const result = await api.finishQuestion(current.question.attemptId);
       dispatch({ type: 'finished', result });
+      setClosed((list) =>
+        list.some((q) => q.position === result.position)
+          ? list
+          : [...list, closedQuestion(result.position, result.reveal)],
+      );
     } catch (reason) {
       dispatch({ type: 'failed', message: message(reason) });
     }
@@ -130,6 +155,7 @@ export function useGameMachine(
     view,
     offset,
     challengeDate,
+    closed,
     actions: { start, submit, suggest, finish, travel, retry },
   };
 }

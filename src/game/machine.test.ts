@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { gameReducer, initialView, viewFromToday, type GameView } from './machine';
+import { MIN_YEAR } from '../domain/yearTravel';
+import {
+  bestTier,
+  closedFromToday,
+  closedQuestion,
+  gameReducer,
+  hudProgress,
+  initialView,
+  viewFromToday,
+  type GameView,
+} from './machine';
 import { attempt, finishResult, reveal, today } from '../test/gameData';
 
 const question = (accepted: string[] = []): GameView => ({
@@ -75,6 +85,7 @@ describe('viewFromToday', () => {
       revealed: { position: 1, prompt: 'Frutas', reveal: reveal() },
       isLast: false,
       totalPoints: null,
+      resumed: true,
     });
   });
 });
@@ -133,6 +144,7 @@ describe('gameReducer', () => {
       revealed: { position: 1, prompt: 'Frutas', reveal: reveal() },
       isLast: false,
       totalPoints: null,
+      resumed: false,
     });
   });
 
@@ -179,6 +191,7 @@ describe('gameReducer', () => {
       revealed: { position: 3, prompt: 'P3', reveal: reveal() },
       isLast: true,
       totalPoints: null,
+      resumed: true,
     };
     expect(gameReducer(view, { type: 'travel' })).toEqual({ phase: 'travel', totalPoints: 0 });
   });
@@ -187,5 +200,71 @@ describe('gameReducer', () => {
     const failed = gameReducer(question(), { type: 'failed', message: 'Sin conexión' });
     expect(failed).toEqual({ phase: 'error', message: 'Sin conexión' });
     expect(gameReducer(failed, { type: 'retry' })).toEqual({ phase: 'loading' });
+  });
+});
+
+describe('historial de preguntas cerradas', () => {
+  it('bestTier elige la rareza con más puntos, o null sin aciertos', () => {
+    expect(
+      bestTier(
+        reveal({
+          answers: [
+            { label: 'Kiwi', tier: 'ayer', points: 2 },
+            { label: 'Pomelo', tier: 'vintage', points: 5 },
+            { label: 'Pera', tier: 'siempre', points: 1 },
+          ],
+        }),
+      ),
+    ).toBe('vintage');
+    expect(bestTier(reveal({ answers: [], points: 0 }))).toBeNull();
+  });
+
+  it('al empezar el día no hay preguntas cerradas', () => {
+    expect(closedFromToday(today())).toEqual([]);
+  });
+
+  it('al reanudar, recoge las preguntas cerradas en orden', () => {
+    const closed = closedFromToday(
+      today({
+        questions: [
+          attempt({ position: 1, status: 'closed', reveal: reveal({ points: 14 }) }),
+          attempt({ attempt_id: 12, position: 2, status: 'open' }),
+          { position: 3, status: 'pending' },
+        ],
+      }),
+    );
+    expect(closed).toEqual([{ position: 1, points: 14, bestTier: 'ayer' }]);
+  });
+
+  it('tras finished, la pregunta revelada se añade con closedQuestion', () => {
+    const result = finishResult({ reveal: reveal({ points: 9 }) });
+    expect(closedQuestion(result.position, result.reveal)).toEqual({
+      position: 1,
+      points: 9,
+      bestTier: 'ayer',
+    });
+  });
+});
+
+describe('hudProgress', () => {
+  const q = (position: number, points: number) => ({ position, points, bestTier: null });
+
+  it('sin preguntas cerradas, el año del reto', () => {
+    expect(hudProgress(2026, [], null)).toEqual({ year: 2026, points: 0 });
+  });
+
+  it('en una pregunta, descuenta todas las cerradas', () => {
+    expect(hudProgress(2026, [q(1, 14)], null)).toEqual({ year: 2012, points: 14 });
+  });
+
+  it('en el revelado, la pregunta revelada aún no cuenta', () => {
+    expect(hudProgress(2026, [q(1, 14), q(2, 9)], 2)).toEqual({ year: 2012, points: 14 });
+  });
+
+  it('no baja del año mínimo del viaje', () => {
+    expect(hudProgress(2026, [q(1, 150), q(2, 150)], null)).toEqual({
+      year: MIN_YEAR,
+      points: 300,
+    });
   });
 });

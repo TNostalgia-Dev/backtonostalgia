@@ -1,7 +1,6 @@
-import { act, render, renderHook, screen } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { formatSeconds, secondsLeft, serverOffset, useServerNow } from './clock';
-import { Countdown } from './Countdown';
+import { secondsLeft, serverOffset, useServerNow } from './clock';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -32,17 +31,6 @@ describe('secondsLeft', () => {
   });
 });
 
-describe('formatSeconds', () => {
-  it.each([
-    [60, '1:00'],
-    [65, '1:05'],
-    [9, '0:09'],
-    [0, '0:00'],
-  ])('%i → %s', (seconds, text) => {
-    expect(formatSeconds(seconds)).toBe(text);
-  });
-});
-
 describe('useServerNow', () => {
   it('usa la hora del servidor aunque el reloj del dispositivo esté mal', () => {
     // El dispositivo va 30 s adelantado.
@@ -64,19 +52,5 @@ describe('useServerNow', () => {
     });
     rerender({ offset: 5000 });
     expect(result.current).toBe(Date.parse('2030-03-12T09:00:05Z'));
-  });
-});
-
-describe('Countdown', () => {
-  it('muestra el tiempo restante', () => {
-    render(<Countdown seconds={42} label="Tiempo para responder" />);
-    const timer = screen.getByRole('timer', { name: 'Tiempo para responder: 42 segundos' });
-    expect(timer).toHaveTextContent('0:42');
-    expect(timer).not.toHaveAttribute('data-warning');
-  });
-
-  it('avisa en los últimos 10 segundos', () => {
-    render(<Countdown seconds={10} label="Tiempo para responder" />);
-    expect(screen.getByRole('timer')).toHaveAttribute('data-warning', 'true');
   });
 });

@@ -1,16 +1,7 @@
-// Ayudas de la animación del viaje (TravelAnimation.tsx).
+// Ayudas del viaje en el tiempo (salto entre preguntas y llegada final).
 
-/** Duración de la cuenta: más larga cuantos más años, entre 1 y 3 s. */
-export function travelDuration(yearsBack: number): number {
-  return Math.min(3000, 1000 + yearsBack * 20);
-}
-
-/** Pausa en el año de destino antes de pasar a la pantalla final. */
-export const ARRIVAL_PAUSE_MS = 700;
-
-export function easeOutCubic(t: number): number {
-  return 1 - (1 - t) ** 3;
-}
+/** Pausa en la llegada, con el año de destino, antes de pasar a Resultados. */
+export const ARRIVAL_PAUSE_MS = 1600;
 
 export function prefersReducedMotion(): boolean {
   return (
