@@ -77,11 +77,12 @@ test('un alias se acepta a la primera y luego es repetida', async ({ page }) => 
   ).toBeVisible();
   await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
 
-  // El alias puntúa al primer envío, con su forma principal y sin sugerencia.
+  // El alias puntúa al primer envío y sin sugerencia (durante la pregunta no
+  // hay lista: la forma principal se ve en el revelado, al final).
   await answerBox(page).fill('telefono movil');
   await answerBox(page).press('Enter');
-  await expect(page.getByRole('list', { name: 'Respuestas aceptadas' })).toContainText('Móvil');
-  await expect(page.getByText('¡Dentro! Móvil')).toBeVisible();
+  await expect(counter(page)).toHaveText('1 respuesta');
+  await expect(page.getByRole('status').filter({ hasText: '¡Dentro!' })).toBeVisible();
   await expect(page.getByRole('button', { name: '¿Querías decir Móvil?' })).toHaveCount(0);
   await expect(answerBox(page)).toHaveValue('');
 
