@@ -6,7 +6,7 @@ import { fakeAudioEngine } from '../test/fakeAudioEngine';
 import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { renderApp } from '../test/renderApp';
-import { waitForReading } from '../test/time';
+import { READING_MS, waitForReading } from '../test/time';
 
 let user: ReturnType<typeof userEvent.setup>;
 
@@ -17,7 +17,11 @@ beforeEach(() => {
   // Sin reducir movimiento, para que el viaje se anime (y suene).
   vi.stubGlobal(
     'matchMedia',
-    vi.fn(() => ({ matches: false })),
+    vi.fn(() => ({
+      matches: false,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })),
   );
 });
 
@@ -27,6 +31,16 @@ afterEach(() => {
 });
 
 const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+/**
+ * Deja que se acabe el tiempo (ya no hay botón "Terminar") y que se enciendan
+ * las estrellas. En dos pasos: dentro de un mismo act, React no pinta el
+ * revelado hasta el final y sus temporizadores no llegarían a correr.
+ */
+async function timeUp() {
+  await wait(READING_MS + 60_000 + 500);
+  await screen.findByLabelText(/^Total de la pregunta/);
+  await wait(6000);
+}
 const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
 
 async function startGame() {
@@ -75,13 +89,13 @@ describe('efectos de sonido en la partida', () => {
     await user.type(input(), 'kiwi{Enter}');
     await user.type(input(), 'azufaifa{Enter}');
     audio.playEffect.mockClear();
-    await user.click(screen.getByRole('button', { name: 'Terminar' }));
+    await timeUp();
     await screen.findByText('¡Encontraste la Reliquia!');
 
     await vi.waitFor(() => {
       expect(audio.playEffect.mock.calls).toEqual([
         ['close', undefined],
-        ['reveal-reliquia', 0.35],
+        ['reveal-reliquia', undefined],
       ]);
     });
   });
@@ -89,7 +103,7 @@ describe('efectos de sonido en la partida', () => {
   it('sin respuestas, solo suena el cierre', async () => {
     const audio = await startGame();
     audio.playEffect.mockClear();
-    await user.click(screen.getByRole('button', { name: 'Terminar' }));
+    await timeUp();
     await screen.findByText(/La Reliquia era/);
     await vi.waitFor(() => {
       expect(played(audio)).toEqual(['close']);
@@ -98,16 +112,22 @@ describe('efectos de sonido en la partida', () => {
 
   it('el viaje en el tiempo tiene su sonido', async () => {
     const audio = await startGame();
-    for (const position of [1, 2, 3]) {
-      if (position > 1) {
-        await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-        await waitForReading();
-      }
-      await user.click(await screen.findByRole('button', { name: 'Terminar' }));
-    }
+    await user.type(input(), 'kiwi{Enter}');
+    await timeUp();
+    audio.playEffect.mockClear();
+    // Cada salto suena, también entre preguntas.
     await user.click(await screen.findByRole('button', { name: 'Viajar' }));
     await vi.waitFor(() => {
       expect(played(audio)).toContain('travel');
     });
+  });
+
+  it('sin respuestas no hay viaje ni su sonido', async () => {
+    const audio = await startGame();
+    await timeUp();
+    audio.playEffect.mockClear();
+    await user.click(await screen.findByRole('button', { name: 'Siguiente pregunta' }));
+    await wait(500);
+    expect(played(audio)).not.toContain('travel');
   });
 });

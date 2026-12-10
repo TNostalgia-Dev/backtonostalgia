@@ -13,11 +13,6 @@ export function secondsLeft(target: number, now: number): number {
   return Math.max(0, Math.ceil((target - now) / 1000));
 }
 
-/** "1:05", "0:09". */
-export function formatSeconds(seconds: number): string {
-  return `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, '0')}`;
-}
-
 /** "5 h 03 min 09 s", "4 min 05 s". */
 export function formatDuration(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000));

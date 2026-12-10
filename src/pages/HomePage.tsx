@@ -5,6 +5,7 @@ import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
 import { TIER_INFO, TIERS } from '../domain/tiers';
+import { MIN_YEAR } from '../domain/yearTravel';
 import { serverOffset } from '../game/clock';
 import { GameFailure } from '../game/gameApi';
 import { useGameApi } from '../game/gameContext';
@@ -19,7 +20,7 @@ type Loaded =
 /** Solo el botón "Jugar" de la portada arranca el reloj (spec daily-challenge). */
 function PlayLink() {
   return (
-    <ButtonLink to="/jugar" state={{ autostart: true }} className="self-start">
+    <ButtonLink to="/jugar" state={{ autostart: true }} className="px-10 text-lg">
       Jugar
     </ButtonLink>
   );
@@ -30,14 +31,14 @@ function DayAction({ view }: { view: GameView }) {
   switch (view.phase) {
     case 'done':
       return (
-        <ButtonLink to="/resultados" className="self-start">
+        <ButtonLink to="/resultados" className="px-10 text-lg">
           Ver tus resultados
         </ButtonLink>
       );
     case 'question':
     case 'reveal':
       return (
-        <ButtonLink to="/jugar" className="self-start">
+        <ButtonLink to="/jugar" className="px-10 text-lg">
           Seguir jugando
         </ButtonLink>
       );
@@ -63,9 +64,7 @@ function LoadError({ message, onRetry }: { message: string; onRetry: () => void 
       <p role="alert" className="text-danger">
         {message}
       </p>
-      <Button className="self-start" onClick={onRetry}>
-        Reintentar
-      </Button>
+      <Button onClick={onRetry}>Reintentar</Button>
     </>
   );
 }
@@ -133,37 +132,72 @@ export function HomePage() {
 
   return (
     <Page title="El reto de hoy" documentTitle="Inicio" hideTitle>
-      <CrtFrame className="flex flex-col gap-5">
-        <p className="text-2xl">
-          3 preguntas. 3 segundos para leer cada una y 1 minuto para responder. Escribe todas las
-          respuestas que se te ocurran: cuanto más raras, más puntos.
+      {/* Primera pantalla: solo el lema y la acción, bajo el letrero (spec daily-challenge). */}
+      <div className="flex min-h-[calc(100svh-var(--header-h,0px)-1.25rem)] flex-col items-center text-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-8">
+          <p className="text-ink flex flex-col gap-1 text-2xl sm:text-3xl">
+            <span>3 preguntas · 1 minuto</span>
+            <span className="text-accent-2">cuanto más rara, más atrás viajas</span>
+          </p>
+          <div className="flex flex-col items-center gap-4">{action}</div>
+          {loaded.status === 'ready' && loaded.view.phase === 'done' && (
+            // Al llegar a 0, se vuelve a pedir el día para ofrecer el reto nuevo.
+            <NextChallenge at={loaded.nextChallengeAt} offset={loaded.offset} onReached={reload} />
+          )}
+        </div>
+        <a
+          href="#como-se-juega"
+          className="text-muted hover:text-ink mb-2 text-lg transition-colors"
+        >
+          Cómo se juega <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <CrtFrame className="flex flex-col gap-4">
+        <h2 id="como-se-juega" className="font-display text-2xl font-black uppercase italic">
+          Cómo se juega
+        </h2>
+        <p className="text-xl">
+          Cada día hay 3 preguntas. Tienes 3 segundos para leer cada una y 1 minuto para responder.
         </p>
-        <p className="text-2xl">
-          Cada punto te lleva <strong className="text-accent-2">un año atrás</strong> en el tiempo.
+        <p className="text-xl">
+          Escribe todas las respuestas que se te ocurran. Solo sabrás si valen: su rareza la
+          descubres al acabar el minuto, cuando se encienden como estrellas.
         </p>
-        <ul className="grid grid-cols-1 gap-1 text-xl sm:grid-cols-2" aria-label="Rarezas">
+      </CrtFrame>
+
+      <CrtFrame className="flex flex-col gap-4">
+        <h2 className="font-display text-2xl font-black uppercase italic">Las rarezas</h2>
+        <p className="text-xl">
+          Cuanto menos gente da una respuesta, más rara es y más puntos vale.
+        </p>
+        <ul className="flex flex-col gap-2 text-xl" aria-label="Rarezas">
           {TIERS.map((tier) => (
             <li
               key={tier}
-              className="border-line flex justify-between gap-4 border-b border-dashed"
+              data-tier={tier}
+              className="border-line flex items-center gap-4 border-b border-dashed pb-2"
             >
-              <span>
-                {TIER_INFO[tier].emoji} {TIER_INFO[tier].label}
+              <span className="grid w-7 shrink-0 place-items-center" aria-hidden="true">
+                <span className="reveal-star-dot" />
               </span>
+              <span className="flex-1">{TIER_INFO[tier].label}</span>
               <span className="text-muted">
                 {TIER_INFO[tier].points} {TIER_INFO[tier].points === 1 ? 'punto' : 'puntos'}
               </span>
             </li>
           ))}
         </ul>
-        {action}
       </CrtFrame>
-      {loaded.status === 'ready' && loaded.view.phase === 'done' && (
-        <CrtFrame>
-          {/* Al llegar a 0, se vuelve a pedir el día para ofrecer el reto nuevo. */}
-          <NextChallenge at={loaded.nextChallengeAt} offset={loaded.offset} onReached={reload} />
-        </CrtFrame>
-      )}
+
+      <CrtFrame className="flex flex-col gap-4">
+        <h2 className="font-display text-2xl font-black uppercase italic">El viaje en el tiempo</h2>
+        <p className="text-xl">
+          Cada punto te lleva <strong className="text-accent-2">un año atrás</strong>. Al acabar
+          cada pregunta pulsas «Viajar» y saltas tantos años como puntos hayas sumado, desde el año
+          de hoy y como mucho hasta {MIN_YEAR}.
+        </p>
+      </CrtFrame>
     </Page>
   );
 }

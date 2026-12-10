@@ -29,12 +29,16 @@ function Harness({
       return Promise.resolve({ status: 'accepted', label, accepted_count: accepted.length + 1 });
     });
   return (
-    <AnswerInput
-      disabled={disabled}
-      accepted={accepted}
-      onSubmit={onSubmit}
-      onSuggest={onSuggest}
-    />
+    <>
+      <AnswerInput
+        disabled={disabled}
+        accepted={accepted}
+        onSubmit={onSubmit}
+        onSuggest={onSuggest}
+      />
+      {/* Lo que el servidor ha aceptado; la pantalla no lo muestra. */}
+      <p data-testid="accepted">{accepted.join(',')}</p>
+    </>
   );
 }
 
@@ -50,7 +54,7 @@ afterEach(() => {
 });
 
 const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
-const acceptedList = () => screen.getByRole('list', { name: 'Respuestas aceptadas' });
+const acceptedList = () => screen.getByTestId('accepted');
 /**
  * Una respuesta no válida encadena el envío, la consulta de sugerencia y el
  * repintado de React: avanzar el reloj deja que todo termine antes de comprobar.
@@ -66,15 +70,15 @@ describe('AnswerInput: longitud máxima', () => {
 });
 
 describe('AnswerInput: envío (7.3)', () => {
-  it('envía con Enter y añade la respuesta aceptada a la lista, sin rareza', async () => {
+  it('envía con Enter y solo dice "¡Dentro!": sin lista ni rareza', async () => {
     render(<Harness />);
     await user.type(input(), 'cartera{Enter}');
 
     expect(acceptedList()).toHaveTextContent('Cartera');
-    expect(acceptedList()).not.toHaveTextContent(/punto|Retro|Reliquia/);
-    expect(screen.getByRole('heading', { name: 'Tus respuestas (1)' })).toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/^¡Dentro!$/);
+    expect(document.body).not.toHaveTextContent(/punto|Retro|Reliquia/);
     expect(input()).toHaveValue('');
-    expect(screen.getByRole('status')).toHaveTextContent('¡Dentro! Cartera');
   });
 
   it('vacía el campo al enviar para escribir la siguiente sin esperar al servidor', async () => {
@@ -104,10 +108,7 @@ describe('AnswerInput: envío (7.3)', () => {
     render(<Harness />);
     await user.type(input(), 'cartera{Enter}');
     await user.type(input(), 'llave{Enter}');
-    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
-      'Cartera',
-      'Llave',
-    ]);
+    expect(acceptedList()).toHaveTextContent('Cartera,Llave');
   });
 
   it('una respuesta inválida avisa, no se añade y el texto sigue editable', async () => {
@@ -118,7 +119,7 @@ describe('AnswerInput: envío (7.3)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('No está en la lista');
     expect(input()).toHaveValue('nevera');
     expect(input()).toHaveAttribute('aria-invalid', 'true');
-    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    expect(acceptedList()).toBeEmptyDOMElement();
   });
 
   it('el aviso es breve', async () => {
@@ -273,7 +274,7 @@ describe('AnswerInput: sugerencias al enviar', () => {
     expect(chip()).toBeInTheDocument();
     await user.keyboard('{Tab}');
     expect(input()).not.toHaveFocus();
-    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    expect(acceptedList()).toBeEmptyDOMElement();
   });
 });
 

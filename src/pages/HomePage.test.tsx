@@ -25,6 +25,41 @@ function homeWith(overrides: Parameters<typeof today>[0]) {
 }
 
 describe('HomePage', () => {
+  it('la primera pantalla tiene el lema, la acción y la pista para seguir bajando', async () => {
+    renderApp('/');
+    expect(
+      screen.getByText(
+        (_, el) =>
+          el?.tagName === 'P' &&
+          el.textContent === '3 preguntas · 1 minutocuanto más rara, más atrás viajas',
+      ),
+    ).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Jugar' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Cómo se juega/ })).toHaveAttribute(
+      'href',
+      '#como-se-juega',
+    );
+  });
+
+  it('debajo explica cómo se juega, las rarezas y el viaje en el tiempo', () => {
+    renderApp('/');
+    for (const name of ['Cómo se juega', 'Las rarezas', 'El viaje en el tiempo']) {
+      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
+    }
+    expect(screen.getByText(/3 segundos para leer cada una y 1 minuto/)).toBeInTheDocument();
+    const tiers = screen
+      .getAllByRole('listitem')
+      .filter((li) => li.closest('[aria-label="Rarezas"]'));
+    expect(tiers.map((li) => li.textContent)).toEqual([
+      'Lo de siempre1 punto',
+      'De ayer2 puntos',
+      'Retro3 puntos',
+      'Vintage5 puntos',
+      'Reliquia10 puntos',
+    ]);
+    expect(screen.getByText(/como mucho hasta 1850/)).toBeInTheDocument();
+  });
+
   it('en la primera visita, ofrece "Jugar" sin crear identidad ni consultar el día', async () => {
     const auth = fakeAuthApi(null);
     const game = fakeGameApi();

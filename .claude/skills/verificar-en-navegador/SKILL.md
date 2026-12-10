@@ -20,7 +20,7 @@ Las comprobaciones en el navegador de las tareas de OpenSpec las hace Claude, no
   - la ruta: `eval "location.pathname"`;
   - los encabezados y textos esperados en el `snapshot` o con `find`;
   - los errores: `console error`.
-- Las esperas de la partida (3 s de lectura, la animación del viaje) son reales: vuelve a hacer `snapshot` hasta ver el estado esperado. Para cerrar una pregunta, pulsa "Terminar"; no esperes el minuto entero.
+- Las esperas de la partida (3 s de lectura, el minuto de cada pregunta, el salto de 2 a 5,5 s) son reales y no hay botón "Terminar": la pregunta se cierra al acabar el minuto. Si una comprobación depende de tiempos (la lectura, los últimos 10 s, el revelado), recórrela en un solo script con `run-code --filename=<script.js>`: cada llamada suelta a `playwright-cli` tarda más de un segundo y se come la lectura.
 - Si una comprobación visual importa (tema, maquetación), guarda una captura en el scratchpad (`screenshot --filename=<ruta absoluta>`) y mírala con Read.
 
 ### Límites (Supabase dev es compartido)

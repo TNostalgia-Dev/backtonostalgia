@@ -6,6 +6,8 @@
 //                                                       └─(3.ª pregunta)─► travel
 //   loading ─► unavailable (sin reto) · done (ya jugado) · question (reanudar)
 //            · reveal (volver con la pregunta caducada)
+import { tierPoints, type Tier } from '../domain/tiers';
+import { travelInTime } from '../domain/yearTravel';
 import type { AttemptState, FinishResult, Reveal, Today } from './types';
 
 export const QUESTIONS_PER_DAY = 3;
@@ -19,7 +21,7 @@ export interface ActiveQuestion {
   /** Hora del servidor (ms) en que acaba el periodo de respuesta. */
   endsAt: number;
   accepted: string[];
-  /** Se está cerrando ("Terminar" o fin del tiempo): el campo se bloquea. */
+  /** Se está cerrando (fin del tiempo): el campo se bloquea. */
   closing: boolean;
 }
 
@@ -36,7 +38,14 @@ export type GameView =
   | { phase: 'ready'; number: number | null }
   | { phase: 'starting'; position: number }
   | { phase: 'question'; question: ActiveQuestion }
-  | { phase: 'reveal'; revealed: RevealedQuestion; isLast: boolean; totalPoints: number | null }
+  | {
+      phase: 'reveal';
+      revealed: RevealedQuestion;
+      isLast: boolean;
+      totalPoints: number | null;
+      /** Al volver a /jugar con la pregunta ya cerrada: las estrellas salen encendidas. */
+      resumed: boolean;
+    }
   | { phase: 'travel'; totalPoints: number }
   | { phase: 'done'; totalPoints: number | null };
 
@@ -91,9 +100,56 @@ export function viewFromToday(today: Today): GameView {
       },
       isLast: lastClosed.position === QUESTIONS_PER_DAY,
       totalPoints: null,
+      resumed: true,
     };
   }
   return { phase: 'ready', number: today.number };
+}
+
+/** Pregunta ya cerrada, para el HUD: sus puntos y la mejor rareza (null sin aciertos). */
+export interface ClosedQuestion {
+  position: number;
+  points: number;
+  bestTier: Tier | null;
+}
+
+/** Mejor rareza encontrada en una pregunta, o null si no acertó nada. */
+export function bestTier(reveal: Reveal): Tier | null {
+  return reveal.answers.reduce<Tier | null>(
+    (best, answer) =>
+      best === null || tierPoints(answer.tier) > tierPoints(best) ? answer.tier : best,
+    null,
+  );
+}
+
+export function closedQuestion(position: number, reveal: Reveal): ClosedQuestion {
+  return { position, points: reveal.points, bestTier: bestTier(reveal) };
+}
+
+/** Preguntas cerradas del día según get_today, en orden. */
+export function closedFromToday(today: Today): ClosedQuestion[] {
+  return today.questions
+    .filter(
+      (q): q is AttemptState & { reveal: Reveal } => q.status === 'closed' && q.reveal !== null,
+    )
+    .map((q) => closedQuestion(q.position, q.reveal))
+    .sort((a, b) => a.position - b.position);
+}
+
+/**
+ * Año y puntos del HUD (spec game-stage): el año del reto menos los puntos de
+ * las preguntas cuyo salto ya se ha hecho. La pregunta que se está revelando
+ * (revealing) aún no cuenta: su salto llega al pulsar "Viajar".
+ */
+export function hudProgress(
+  challengeYear: number,
+  closed: readonly ClosedQuestion[],
+  revealing: number | null,
+): { year: number; points: number } {
+  const points = closed
+    .filter((q) => q.position !== revealing)
+    .reduce((sum, q) => sum + q.points, 0);
+  return { year: travelInTime(challengeYear, points).year, points };
 }
 
 export function gameReducer(view: GameView, event: GameEvent): GameView {
@@ -134,6 +190,7 @@ export function gameReducer(view: GameView, event: GameEvent): GameView {
         },
         isLast: view.question.position === QUESTIONS_PER_DAY,
         totalPoints: event.result.play.total_points,
+        resumed: false,
       };
     }
 

@@ -1,10 +1,13 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
+import { warp } from '../layout/scene';
 
 // jsdom no tiene canvas; sin esto avisa en cada test que monta NeonRoad.
 HTMLCanvasElement.prototype.getContext = () => null;
 
 afterEach(() => {
   cleanup();
+  // La velocidad del escenario es global: que no pase de un test a otro.
+  warp.jump(0);
 });

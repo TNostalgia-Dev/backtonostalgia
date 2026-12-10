@@ -4,12 +4,15 @@
 import { expect, test, type Page } from '@playwright/test';
 
 test.use({
-  // Sin animación del viaje, para no esperar al contador.
+  // Sin animaciones: las estrellas y "Viajar" salen a la vez y no hay salto.
   reducedMotion: 'reduce',
   permissions: ['clipboard-read', 'clipboard-write'],
 });
 
 test.beforeEach(async ({ page }) => {
+  // Reloj controlable: el tiempo corre normal y se adelanta para cerrar cada
+  // pregunta (ya no hay botón "Terminar"). El servidor acepta el cierre.
+  await page.clock.install();
   // Compartir debe copiar al portapapeles para poder comprobar el texto.
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'share', { value: undefined });
@@ -18,16 +21,24 @@ test.beforeEach(async ({ page }) => {
 
 const answerBox = (page: Page) => page.getByRole('textbox', { name: 'Tu respuesta' });
 
-/** Juega la pregunta actual: espera a que acabe la lectura, responde y termina. */
-async function playQuestion(page: Page, prompt: string, answers: [typed: string, label: string][]) {
+/** Contador de respuestas aceptadas del dock: no hay lista durante la pregunta. */
+const counter = (page: Page) => page.getByText(/^\d+ respuestas?$/);
+
+/** Deja pasar el minuto de la pregunta: se cierra sola y se revela. */
+const timeUp = (page: Page) => page.clock.fastForward('01:05');
+
+/** Juega la pregunta actual: espera a que acabe la lectura, responde y deja pasar el tiempo. */
+async function playQuestion(page: Page, prompt: string, answers: string[]) {
   await expect(page.getByRole('heading', { level: 2, name: prompt })).toBeVisible();
   await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
-  for (const [typed, label] of answers) {
+  for (const [index, typed] of answers.entries()) {
     await answerBox(page).fill(typed);
     await answerBox(page).press('Enter');
-    await expect(page.getByRole('list', { name: 'Respuestas aceptadas' })).toContainText(label);
+    await expect(counter(page)).toHaveText(
+      `${String(index + 1)} ${index === 0 ? 'respuesta' : 'respuestas'}`,
+    );
   }
-  await page.getByRole('button', { name: 'Terminar' }).click();
+  await timeUp(page);
 }
 
 const total = (page: Page) => page.getByLabel(/^Total de la pregunta:/);
@@ -74,11 +85,11 @@ test('un alias sugiere su forma principal, se acepta al enviarla y luego es repe
   await expect(answerBox(page)).toHaveValue('Móvil');
   await expect(page.getByRole('button', { name: '¿Querías decir Móvil?' })).toBeVisible();
   await expect(page.getByText('No está en la lista')).toHaveCount(0);
-  await expect(page.getByRole('list', { name: 'Respuestas aceptadas' })).not.toContainText('Móvil');
+  await expect(counter(page)).toHaveText('0 respuestas');
 
-  // Al enviar la forma principal, se acepta con ese nombre.
+  // Al enviar la forma principal, se acepta (sin ver su nombre ni su rareza hasta el final).
   await answerBox(page).press('Enter');
-  await expect(page.getByRole('list', { name: 'Respuestas aceptadas' })).toContainText('Móvil');
+  await expect(counter(page)).toHaveText('1 respuesta');
 
   // El alias de una respuesta ya dada es repetida.
   await answerBox(page).fill('telefono movil');
@@ -86,8 +97,10 @@ test('un alias sugiere su forma principal, se acepta al enviarla y luego es repe
   await expect(page.getByRole('status').filter({ hasText: 'Ya la tienes' })).toBeVisible();
 
   // Puntúa una sola vez: Móvil (1).
-  await page.getByRole('button', { name: 'Terminar' }).click();
-  await expect(total(page)).toHaveText('+1 punto');
+  await expect(page.getByRole('button', { name: 'Terminar' })).toHaveCount(0);
+  await timeUp(page);
+  await expect(total(page)).toHaveText('+1 punto · 1 año atrás');
+  await expect(page.getByRole('list', { name: 'Tus respuestas' })).toContainText('Móvil');
 });
 
 test('un día completo: tres preguntas, revelados, viaje, compartir y volver a ver los resultados', async ({
@@ -103,13 +116,11 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   await page.getByRole('link', { name: 'Jugar' }).click();
 
   // Pregunta 1: Móvil (1) + Dedal (Reliquia, 10) = 11
-  await playQuestion(page, 'Cosas que puedes llevar en el bolsillo', [
-    ['movil', 'Móvil'],
-    ['DEDAL', 'Dedal'],
-  ]);
-  await expect(total(page)).toHaveText('+11 puntos');
+  await playQuestion(page, 'Cosas que puedes llevar en el bolsillo', ['movil', 'DEDAL']);
+  await expect(total(page)).toHaveText('+11 puntos · 11 años atrás');
   await expect(page.getByText('¡Encontraste la Reliquia!')).toBeVisible();
-  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await expect(page.getByRole('list', { name: 'Tus respuestas' })).toContainText('Dedal');
+  await page.getByRole('button', { name: 'Viajar' }).click();
 
   // Pregunta 2: una inválida (no cuenta) + Rojo (1) + Ocre (5) = 6
   await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
@@ -117,18 +128,16 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   await answerBox(page).press('Enter');
   await expect(page.getByRole('status').filter({ hasText: 'No está en la lista' })).toBeVisible();
   await answerBox(page).fill('');
-  await playQuestion(page, 'Colores', [
-    ['rojo', 'Rojo'],
-    ['  ocre ', 'Ocre'],
-  ]);
-  await expect(total(page)).toHaveText('+6 puntos');
+  await playQuestion(page, 'Colores', ['rojo', '  ocre ']);
+  await expect(total(page)).toHaveText('+6 puntos · 6 años atrás');
   await expect(page.getByText(/La Reliquia era/)).toContainText('Bermellón');
-  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await page.getByRole('button', { name: 'Viajar' }).click();
 
   // Pregunta 3: sin respuestas = 0
   await playQuestion(page, 'Profesiones', []);
-  await expect(total(page)).toHaveText('+0 puntos');
-  await page.getByRole('button', { name: 'Viajar' }).click();
+  await expect(total(page)).toHaveText('0 puntos');
+  // Sin respuestas no hay viaje: el botón pasa a "Ver resultados" y no hay salto.
+  await page.getByRole('button', { name: 'Ver resultados' }).click();
 
   // Pantalla final: 17 puntos
   const year = challengeYear - 17;
