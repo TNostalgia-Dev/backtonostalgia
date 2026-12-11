@@ -35,11 +35,13 @@ async function startPlaying(page: Page): Promise<void> {
   // que con varios workers a la vez puede tardar más de 5 s.
   await expect(page).toHaveURL(/\/jugar$/);
   await expect
-    .poll(() =>
-      storedSession(page).then(
-        () => true,
-        () => false,
-      ),
+    .poll(
+      () =>
+        storedSession(page).then(
+          () => true,
+          () => false,
+        ),
+      { timeout: 20_000 },
     )
     .toBe(true);
 }
@@ -146,6 +148,46 @@ test('un código nuevo invalida el anterior y saca a los demás dispositivos', a
   await expect(third.page.getByText(/Tu cuenta tiene código/)).toBeVisible();
 
   await Promise.all([second.context.close(), stranger.context.close(), third.context.close()]);
+});
+
+test('borrar una cuenta con código no deja errores y el código deja de servir', async ({
+  page,
+  browser,
+}) => {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('response', (response) => {
+    if (response.status() >= 400) {
+      errors.push(`${String(response.status())} ${response.request().method()} ${response.url()}`);
+    }
+  });
+
+  await startPlaying(page);
+  await page.goto('/cuenta');
+  await page.getByRole('button', { name: 'Crear código de cuenta' }).click();
+  const code = await readNewCode(page);
+
+  await page.getByRole('button', { name: 'Borrar mis datos' }).click();
+  await page.getByRole('button', { name: 'Sí, borrar mis datos' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect
+    .poll(() =>
+      storedSession(page).then(
+        () => 'con sesión',
+        () => 'sin sesión',
+      ),
+    )
+    .toBe('sin sesión');
+  // Ni el 403 de /logout de un usuario ya borrado.
+  expect(errors).toEqual([]);
+
+  const other = await signInWithCode(browser, code);
+  await expect(other.page.getByLabel('Código de cuenta')).toHaveAccessibleDescription(
+    'Ese código no es válido.',
+  );
+  await other.context.close();
 });
 
 test('un código mal escrito no da acceso ni cambia la identidad', async ({ page }) => {

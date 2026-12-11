@@ -8,7 +8,10 @@
 //     así que este dispositivo vuelve a entrar en seguida con el código;
 //   * otro dispositivo entra escribiendo el código (email sintético y
 //     contraseña, src/domain/accountCode.ts);
-//   * borrar: delete_my_account y cerrar la sesión local, sin crear otra.
+//   * borrar: delete_my_account y cerrar la sesión local, sin crear otra. La
+//     cuenta ya no existe, así que primero se olvida la sesión guardada: sin
+//     ella, signOut no pide /logout (Auth lo rechazaría con 403) y solo limpia
+//     y avisa del cierre (SIGNED_OUT).
 import { FunctionsHttpError, type User } from '@supabase/supabase-js';
 import type { GameClient } from '../api/supabase';
 import { accountCodeCredentials, normalizeAccountCode } from '../domain/accountCode';
@@ -82,7 +85,11 @@ function fail(error: AuthErrorLike): never {
   throw new AuthFailure(authErrorMessage(error));
 }
 
-export function createAuthApi(client: GameClient): AuthApi {
+/**
+ * @param forgetStoredSession borra la sesión guardada del cliente sin llamar
+ *   al servidor (src/api/supabase.ts).
+ */
+export function createAuthApi(client: GameClient, forgetStoredSession: () => void): AuthApi {
   let pending: Promise<Player> | null = null;
 
   async function restorePlayer(): Promise<Player | null> {
@@ -154,6 +161,7 @@ export function createAuthApi(client: GameClient): AuthApi {
       if (error !== null) {
         throw new AuthFailure('No se han podido borrar tus datos. Inténtalo de nuevo.');
       }
+      forgetStoredSession();
       await client.auth.signOut({ scope: 'local' });
     },
 

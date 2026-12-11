@@ -4,6 +4,7 @@ import type { Database } from '../api/database.types';
 import { AuthFailure, authErrorMessage, createAuthApi } from './authApi';
 
 const URL = 'http://supabase.test';
+const STORAGE_KEY = 'sb-supabase-auth-token';
 const CODE = 'K3P7-QX2M-9ABC-DEFG';
 const CODE_EMAIL = 'k3p7qx@cuentas.backtonostalgia.invalid';
 const CODE_PASSWORD = '2M9ABCDEFG';
@@ -35,6 +36,7 @@ interface FakeUser {
 function fakeServer() {
   let users = 0;
   let current: FakeUser | null = null;
+  let deleted = false;
   /** Cuentas con código, por email sintético. */
   const accounts = new Map<string, { password: string; user: FakeUser }>();
   const calls: string[] = [];
@@ -103,9 +105,13 @@ function fakeServer() {
       }
       case 'POST /rest/v1/rpc/delete_my_account':
         current = null;
+        deleted = true;
         return json(204, null);
       case 'POST /auth/v1/logout':
-        return json(204, null);
+        // Como Auth: cerrar la sesión de un usuario borrado da 403.
+        return deleted
+          ? json(403, { error_code: 'user_not_found', msg: 'User not found' })
+          : json(204, null);
       default:
         return json(404, { msg: `ruta no simulada: ${route}` });
     }
@@ -130,10 +136,18 @@ function memoryStorage() {
 /** Una "carga" de la app: un cliente nuevo sobre el mismo almacenamiento. */
 function load(server: ReturnType<typeof fakeServer>, storage: ReturnType<typeof memoryStorage>) {
   const client = createClient<Database>(URL, 'clave-publica', {
-    auth: { storage, persistSession: true, autoRefreshToken: false, detectSessionInUrl: false },
+    auth: {
+      storage,
+      storageKey: STORAGE_KEY,
+      persistSession: true,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
     global: { fetch: server.fetch },
   });
-  return createAuthApi(client);
+  return createAuthApi(client, () => {
+    storage.removeItem(STORAGE_KEY);
+  });
 }
 
 const signups = (server: ReturnType<typeof fakeServer>) =>
@@ -272,6 +286,26 @@ describe('createAuthApi', () => {
     ).toBe(true);
     expect(signups(server)).toHaveLength(1);
     expect(await load(server, storage).restorePlayer()).toBeNull();
+  });
+
+  it('borrar la cuenta no pide /logout, que Auth rechaza para un usuario borrado', async () => {
+    const server = fakeServer();
+    const storage = memoryStorage();
+    const api = load(server, storage);
+    const listener = vi.fn();
+    api.onPlayerChange(listener);
+    await api.ensurePlayer();
+    listener.mockClear();
+
+    await api.deleteAccount();
+
+    expect(server.calls.some((call) => call.startsWith('POST /auth/v1/logout'))).toBe(false);
+    expect(await api.restorePlayer()).toBeNull();
+    expect(storage.getItem(STORAGE_KEY)).toBeNull();
+    // La app se entera del cierre como antes.
+    await vi.waitFor(() => {
+      expect(listener).toHaveBeenCalledWith(null);
+    });
   });
 
   it('si no se puede borrar, no cierra la sesión', async () => {
