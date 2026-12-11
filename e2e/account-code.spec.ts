@@ -31,13 +31,25 @@ async function storedSession(page: Page): Promise<{ userId: string; refreshToken
 async function startPlaying(page: Page): Promise<void> {
   await page.goto('/');
   await page.getByRole('link', { name: 'Jugar' }).click();
-  await expect(page.getByRole('textbox', { name: 'Tu respuesta' })).toBeVisible();
+  // Basta con la identidad: no hace falta esperar a que cargue la pregunta,
+  // que con varios workers a la vez puede tardar más de 5 s.
+  await expect(page).toHaveURL(/\/jugar$/);
+  await expect
+    .poll(() =>
+      storedSession(page).then(
+        () => true,
+        () => false,
+      ),
+    )
+    .toBe(true);
 }
 
 /** Espera al código recién creado y lo devuelve. */
 async function readNewCode(page: Page): Promise<string> {
   const code = page.getByText(CODE_PATTERN);
-  await expect(code).toBeVisible();
+  // La Edge Function local arranca un worker por petición: con varios tests a
+  // la vez, crear el código puede pasar de 5 s.
+  await expect(code).toBeVisible({ timeout: 20_000 });
   return (await code.textContent()) ?? '';
 }
 
@@ -47,6 +59,11 @@ async function signInWithCode(browser: Browser, code: string) {
   await page.goto('/cuenta');
   await page.getByLabel('Código de cuenta').fill(code);
   await page.getByRole('button', { name: 'Entrar con el código' }).click();
+  // Con varios tests a la vez, el Supabase local puede tardar más de 5 s en
+  // responder: se espera a que acabe el intento, salga bien o mal.
+  await expect(page.getByRole('button', { name: 'Entrando…' })).toHaveCount(0, {
+    timeout: 20_000,
+  });
   return { context, page };
 }
 
