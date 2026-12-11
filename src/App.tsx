@@ -6,6 +6,7 @@ import { CreditsPage } from './pages/CreditsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlayPage } from './pages/PlayPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { RankingPage } from './pages/RankingPage';
 import { ResultsPage } from './pages/ResultsPage';
 import { StatsPage } from './pages/StatsPage';
 
@@ -19,6 +20,7 @@ export function App() {
         <Route path="jugar" element={<PlayPage />} />
         <Route path="resultados" element={<ResultsPage />} />
         <Route path="estadisticas" element={<StatsPage />} />
+        <Route path="ranking" element={<RankingPage />} />
         <Route path="cuenta" element={<AccountPage />} />
         <Route path="privacidad" element={<PrivacyPage />} />
         <Route path="creditos" element={<CreditsPage />} />

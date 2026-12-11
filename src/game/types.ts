@@ -1,6 +1,7 @@
 // Respuestas de las funciones RPC del juego (supabase/migrations/*_game_play.sql).
 // Las horas llegan como texto ISO del servidor.
 import type { Tier } from '../domain/tiers';
+import type { NameStatus } from '../domain/username';
 
 export interface RevealedAnswer {
   label: string;
@@ -146,6 +147,45 @@ export interface MyStats {
   found_by_tier: Record<Tier, number>;
 }
 
+/** Periodos del ranking (spec leaderboard): hoy, semana, mes e histórico. */
+export type RankingPeriod = 'day' | 'week' | 'month' | 'all';
+
+export interface RankingRow {
+  /** Los empates comparten posición (1, 1, 3). */
+  position: number;
+  name: string;
+  points: number;
+  /** La fila es la del propio jugador. */
+  me: boolean;
+}
+
+/** get_ranking: como mucho 100 filas, y la posición propia aunque quede fuera. */
+export interface Ranking {
+  period: RankingPeriod;
+  /** null en el histórico. */
+  from: string | null;
+  to: string;
+  /** Jugadores clasificados en el periodo. */
+  total: number;
+  /** El jugador tiene nombre en el ranking. */
+  has_name: boolean;
+  rows: RankingRow[];
+  /** null si el jugador no tiene nombre o no ha terminado ningún reto en el periodo. */
+  me: Omit<RankingRow, 'me'> | null;
+}
+
+/** get_my_profile: nombre en el ranking, null si no tiene. */
+export interface MyProfile {
+  username: string | null;
+}
+
+export type SetUsernameResult =
+  { status: 'ok'; username: string } | { status: Exclude<NameStatus, 'ok'> };
+
+export interface ClearUsernameResult {
+  status: 'ok' | 'too_many';
+}
+
 export interface GameApi {
   getToday(): Promise<Today>;
   startQuestion(position: number): Promise<StartResult>;
@@ -158,6 +198,10 @@ export interface GameApi {
   getMyStats(): Promise<MyStats>;
   /** Créditos de las imágenes de una década (1980 → 1980-1989). */
   getImageCredits(decade: number): Promise<ImageCredit[]>;
+  getMyProfile(): Promise<MyProfile>;
+  setUsername(username: string): Promise<SetUsernameResult>;
+  clearUsername(): Promise<ClearUsernameResult>;
+  getRanking(period: RankingPeriod): Promise<Ranking>;
   /** URL pública de la imagen de un hecho, sin ninguna petición. */
   factImageUrl(path: string): string;
 }

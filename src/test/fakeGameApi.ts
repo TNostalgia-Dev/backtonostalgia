@@ -2,12 +2,14 @@
 // (usar con vi.useFakeTimers / vi.setSystemTime).
 import { vi } from 'vitest';
 import { normalize } from '../domain/normalize';
+import { checkName } from '../domain/username';
 import type { Tier } from '../domain/tiers';
 import type {
   AttemptState,
   DayResults,
   GameApi,
   QuestionState,
+  Ranking,
   Reveal,
   Today,
 } from '../game/types';
@@ -59,9 +61,20 @@ interface Attempt {
   accepted: string[];
 }
 
-export function fakeGameApi(options: { available?: boolean; number?: number } = {}) {
+export interface FakeGameOptions {
+  available?: boolean;
+  number?: number;
+  /** Nombre en el ranking con el que empieza el jugador. */
+  username?: string | null;
+  /** Nombres que ya tienen otros jugadores (set_username responde taken). */
+  takenNames?: string[];
+}
+
+export function fakeGameApi(options: FakeGameOptions = {}) {
   const attempts: Attempt[] = [];
   let completedAt: number | null = null;
+  let username = options.username ?? null;
+  const taken = new Set((options.takenNames ?? []).map(normalize));
 
   const iso = (ms: number) => new Date(ms).toISOString();
   const question = (position: number) => QUESTIONS[position - 1]!;
@@ -256,6 +269,41 @@ export function fakeGameApi(options: { available?: boolean; number?: number } = 
     ),
 
     getImageCredits: vi.fn<GameApi['getImageCredits']>(() => Promise.resolve([])),
+
+    getMyProfile: vi.fn<GameApi['getMyProfile']>(() => Promise.resolve({ username })),
+
+    // Como set_username, sin reservados ni límite de frecuencia.
+    setUsername: vi.fn<GameApi['setUsername']>((text) => {
+      const check = checkName(text);
+      if (check.status !== 'ok') return Promise.resolve({ status: check.status });
+      if (taken.has(normalize(check.name))) return Promise.resolve({ status: 'taken' });
+      username = check.name;
+      return Promise.resolve({ status: 'ok', username });
+    }),
+
+    clearUsername: vi.fn<GameApi['clearUsername']>(() => {
+      username = null;
+      return Promise.resolve({ status: 'ok' });
+    }),
+
+    // Un único jugador: aparece si tiene nombre y ha terminado el reto.
+    getRanking: vi.fn<GameApi['getRanking']>((period) => {
+      closeExpired();
+      const me =
+        username !== null && completedAt !== null
+          ? { position: 1, name: username, points: total() }
+          : null;
+      const ranking: Ranking = {
+        period,
+        from: period === 'all' ? null : '2030-03-12',
+        to: '2030-03-12',
+        total: me === null ? 0 : 1,
+        has_name: username !== null,
+        rows: me === null ? [] : [{ ...me, me: true }],
+        me,
+      };
+      return Promise.resolve(ranking);
+    }),
 
     factImageUrl: vi.fn<GameApi['factImageUrl']>(
       (path) => `https://supabase.test/storage/v1/object/public/year-facts/${path}`,

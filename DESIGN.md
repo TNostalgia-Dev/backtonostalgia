@@ -320,6 +320,23 @@ El código de cuenta recién creado en "Tu cuenta". No es un panel: es un bloque
   - el aviso magenta de que no se puede recuperar.
 - Arcade Yellow porque el código es una recompensa que el jugador se lleva. No brilla porque no es lo que hay que mirar mientras se juega (The Glow Is Hierarchy Rule).
 
+### Ranking
+
+La clasificación de `/ranking` va en un solo panel, bajo el panel del título.
+
+- **Selector de periodo:** una pastilla de cristal como la del interruptor de sonido (borde Line al 80%, fondo al 60%) con cuatro botones iguales: "Hoy", "Semana", "Mes" e "Histórico". Van en Kanit 800 cursiva mayúscula de 0.75rem (0.875rem desde 640px) y miden 40px de alto. Es un grupo con nombre accesible "Periodo" y cada botón lleva `aria-pressed`.
+  - **Seleccionado:** magenta al 15% con el resplandor interior magenta del botón secundario, en tinta.
+  - **El resto:** en Faded Lavender, y en tinta al pasar el puntero.
+- **Filas:** una lista ordenada con tres columnas.
+  - **Posición:** Kanit 900 cursiva en Arcade Yellow, con cifras tabulares. Los empates repiten el número.
+  - **Nombre:** VT323 de 1.25rem; si no cabe, se corta con puntos suspensivos.
+  - **Puntos:** Kanit 800 cursiva, con "pts" en Faded Lavender.
+  - Las filas se separan con una línea discontinua en Grid Purple, como la lista de rarezas de Estadísticas.
+- **Fila propia:** borde magenta de 1px, fondo magenta al 10% y el resplandor interior del botón secundario, con "(tú)" en Faded Lavender tras el nombre y `aria-current`. No brilla hacia fuera: destaca sin competir con la acción principal (The Glow Is Hierarchy Rule).
+  - Si queda fuera de las 100 primeras, va al final, después de "···".
+- **Debajo de la lista**, en Faded Lavender, el número de jugadores clasificados.
+- **Sin nombre en el ranking,** un segundo panel con la invitación "Ponte un nombre para aparecer en el ranking." y el botón primario "Elegir nombre".
+
 ## Do's and Don'ts
 
 ### Do:

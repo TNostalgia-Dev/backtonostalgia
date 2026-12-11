@@ -11,6 +11,7 @@ import { useAppHeight, useHeaderHeight } from './useAppHeight';
 
 const FOOTER_LINKS = [
   { to: '/estadisticas', label: 'Estadísticas' },
+  { to: '/ranking', label: 'Ranking' },
   { to: '/cuenta', label: 'Tu cuenta' },
   { to: '/privacidad', label: 'Privacidad' },
   { to: '/creditos', label: 'Créditos' },

@@ -143,6 +143,28 @@ export type Database = {
           },
         ];
       };
+      profiles: {
+        Row: {
+          user_id: string;
+          username: string | null;
+          username_changed_at: string | null;
+          username_key: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          user_id: string;
+          username?: string | null;
+          username_changed_at?: string | null;
+          username_key?: never;
+        };
+        Update: {
+          user_id?: string;
+          username?: string | null;
+          username_changed_at?: string | null;
+          username_key?: never;
+        };
+        Relationships: [];
+      };
       question_attempts: {
         Row: {
           closed_at: string | null;
@@ -316,6 +338,7 @@ export type Database = {
       bn_normalize: { Args: { input: string }; Returns: string };
       challenge_date_at: { Args: { ts: string }; Returns: string };
       challenge_day_start: { Args: { d: string }; Returns: string };
+      clear_username: { Args: Record<PropertyKey, never>; Returns: Json };
       content_image_credits: { Args: { p_decade: number }; Returns: Json };
       content_upsert_day: {
         Args: { p_date: string; p_number: number; p_questions: Json };
@@ -335,8 +358,11 @@ export type Database = {
       };
       finish_question: { Args: { p_attempt_id: number }; Returns: Json };
       get_day_results: { Args: { p_date?: string }; Returns: Json };
+      get_my_profile: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_stats: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_ranking: { Args: { p_period: string }; Returns: Json };
       get_today: { Args: Record<PropertyKey, never>; Returns: Json };
+      set_username: { Args: { p_username: string }; Returns: Json };
       start_question: { Args: { p_position: number }; Returns: Json };
       submit_answer: {
         Args: { p_attempt_id: number; p_text: string };

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AuthFailure } from '../auth/authApi';
 import { FAKE_CODE, anonymousPlayer, fakeAuthApi } from '../test/fakeAuthApi';
+import { fakeGameApi } from '../test/fakeGameApi';
 import { renderApp } from '../test/renderApp';
 
 afterEach(() => {
@@ -28,6 +29,175 @@ describe('AccountPage', () => {
       expect(screen.queryByRole('button', { name: 'Borrar mis datos' })).not.toBeInTheDocument();
       expect(screen.getByRole('heading', { name: '¿Ya tienes código?' })).toBeInTheDocument();
       expect(api.ensurePlayer).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('tu nombre en el ranking', () => {
+    const section = () =>
+      screen.getByRole('heading', { name: 'Tu nombre en el ranking' }).parentElement!;
+    const field = () => screen.getByRole('textbox', { name: 'Nombre en el ranking' });
+
+    async function save(name: string) {
+      const user = userEvent.setup();
+      await user.clear(field());
+      await user.type(field(), name);
+      await user.click(screen.getByRole('button', { name: 'Guardar nombre' }));
+    }
+
+    function renderName(
+      options: Parameters<typeof fakeGameApi>[0] = {},
+      player = anonymousPlayer(),
+    ) {
+      const game = fakeGameApi(options);
+      renderApp('/cuenta', fakeAuthApi(player), game);
+      return game;
+    }
+
+    it('sin identidad no se ve ni consulta el servidor', async () => {
+      const game = fakeGameApi();
+      renderApp('/cuenta', fakeAuthApi(null), game);
+      await screen.findByText('Aún no has jugado en este navegador.');
+      expect(
+        screen.queryByRole('heading', { name: 'Tu nombre en el ranking' }),
+      ).not.toBeInTheDocument();
+      expect(game.getMyProfile).not.toHaveBeenCalled();
+    });
+
+    it('sin nombre, invita a elegir uno; al guardarlo lo confirma', async () => {
+      const game = renderName();
+      expect(
+        await screen.findByText(/Elige un nombre para aparecer en el ranking/),
+      ).toBeInTheDocument();
+      expect(field()).toHaveValue('');
+      expect(screen.queryByRole('button', { name: 'Quitar mi nombre' })).not.toBeInTheDocument();
+
+      await save('Lucía');
+      expect(await screen.findByText('Tu nombre en el ranking es Lucía.')).toBeInTheDocument();
+      expect(game.setUsername).toHaveBeenCalledWith('Lucía');
+    });
+
+    it('guarda el nombre sin espacios sobrantes', async () => {
+      const game = renderName();
+      await screen.findByText(/Elige un nombre/);
+      await save('  Lucía   Pérez ');
+      expect(
+        await screen.findByText('Tu nombre en el ranking es Lucía Pérez.'),
+      ).toBeInTheDocument();
+      expect(game.setUsername).toHaveBeenCalledWith('Lucía Pérez');
+      expect(field()).toHaveValue('Lucía Pérez');
+    });
+
+    it.each([
+      ['Al', 'El nombre debe tener entre 3 y 20 caracteres.'],
+      ['Un nombre larguísimo de más', 'El nombre debe tener entre 3 y 20 caracteres.'],
+      ['Lucía<3', 'Usa solo letras, números, espacios, guion, punto o guion bajo.'],
+      ['___', 'Usa solo letras, números, espacios, guion, punto o guion bajo.'],
+    ])('«%s» no es válido: avisa sin llamar al servidor', async (name, message) => {
+      const game = renderName();
+      await screen.findByText(/Elige un nombre/);
+      await save(name);
+      expect(await screen.findByText(message)).toBeInTheDocument();
+      expect(field()).toHaveAttribute('aria-invalid', 'true');
+      expect(game.setUsername).not.toHaveBeenCalled();
+    });
+
+    it('un nombre cogido por otro jugador no se guarda', async () => {
+      renderName({ takenNames: ['Dávid'] });
+      await screen.findByText(/Elige un nombre/);
+      await save('david');
+      expect(await screen.findByText('Ese nombre ya está cogido. Elige otro.')).toBeInTheDocument();
+      expect(screen.queryByText(/Tu nombre en el ranking es/)).not.toBeInTheDocument();
+    });
+
+    it('un nombre reservado no se guarda', async () => {
+      const game = renderName();
+      game.setUsername.mockResolvedValueOnce({ status: 'reserved' });
+      await screen.findByText(/Elige un nombre/);
+      await save('Back.To.Nostalgia');
+      expect(
+        await screen.findByText('Ese nombre no está disponible. Elige otro.'),
+      ).toBeInTheDocument();
+    });
+
+    it('con nombre, el campo lo muestra y se puede cambiar', async () => {
+      renderName({ username: 'Lucía' });
+      expect(await screen.findByText('Tu nombre en el ranking es Lucía.')).toBeInTheDocument();
+      expect(field()).toHaveValue('Lucía');
+      await save('LuciaGamer');
+      expect(await screen.findByText('Tu nombre en el ranking es LuciaGamer.')).toBeInTheDocument();
+    });
+
+    it('con un nombre no válido, conserva el anterior', async () => {
+      renderName({ username: 'Lucía' });
+      await screen.findByText('Tu nombre en el ranking es Lucía.');
+      await save('Lu');
+      expect(
+        await screen.findByText('El nombre debe tener entre 3 y 20 caracteres.'),
+      ).toBeInTheDocument();
+      expect(screen.getByText('Tu nombre en el ranking es Lucía.')).toBeInTheDocument();
+    });
+
+    it('demasiados cambios seguidos: lo dice y conserva el nombre', async () => {
+      const game = renderName({ username: 'Lucía' });
+      game.setUsername.mockResolvedValueOnce({ status: 'too_many' });
+      await screen.findByText('Tu nombre en el ranking es Lucía.');
+      await save('Lucía Pérez');
+      expect(
+        await screen.findByText('Has hecho demasiados intentos. Espera un poco y vuelve a probar.'),
+      ).toBeInTheDocument();
+      expect(screen.getByText('Tu nombre en el ranking es Lucía.')).toBeInTheDocument();
+    });
+
+    it('«Quitar mi nombre» pide confirmación; cancelar no quita nada', async () => {
+      const user = userEvent.setup();
+      const game = renderName({ username: 'Lucía' });
+      await user.click(await screen.findByRole('button', { name: 'Quitar mi nombre' }));
+      const dialog = screen.getByRole('alertdialog', { name: '¿Quitar tu nombre del ranking?' });
+      expect(dialog).toHaveTextContent('Conservas tu racha y tus estadísticas.');
+      await user.click(within(dialog).getByRole('button', { name: 'Cancelar' }));
+      expect(game.clearUsername).not.toHaveBeenCalled();
+      expect(screen.getByText('Tu nombre en el ranking es Lucía.')).toBeInTheDocument();
+    });
+
+    it('al confirmar, quita el nombre y vuelve a ofrecer elegir uno', async () => {
+      const user = userEvent.setup();
+      const game = renderName({ username: 'Lucía' });
+      await user.click(await screen.findByRole('button', { name: 'Quitar mi nombre' }));
+      await user.click(screen.getByRole('button', { name: 'Sí, quitar mi nombre' }));
+      expect(
+        await screen.findByText(/Elige un nombre para aparecer en el ranking/),
+      ).toBeInTheDocument();
+      expect(game.clearUsername).toHaveBeenCalledOnce();
+      expect(field()).toHaveValue('');
+      expect(screen.queryByRole('button', { name: 'Quitar mi nombre' })).not.toBeInTheDocument();
+    });
+
+    it('sin código de cuenta, avisa de que perder el navegador es perder el nombre', async () => {
+      renderName();
+      await screen.findByText(/Elige un nombre/);
+      expect(section()).toHaveTextContent(
+        'Si pierdes este navegador sin haber creado un código de cuenta, pierdes también tu nombre.',
+      );
+    });
+
+    it('con código de cuenta, no muestra ese aviso', async () => {
+      renderName({}, withCode);
+      await screen.findByText(/Elige un nombre/);
+      expect(section()).not.toHaveTextContent(/pierdes también tu nombre/);
+    });
+
+    it('si no se puede cargar el nombre, ofrece reintentar', async () => {
+      const user = userEvent.setup();
+      const game = fakeGameApi({ username: 'Lucía' });
+      game.getMyProfile.mockRejectedValueOnce(new Error('red'));
+      renderApp('/cuenta', fakeAuthApi(), game);
+      const retry = await within(
+        await screen
+          .findByRole('heading', { name: 'Tu nombre en el ranking' })
+          .then((h) => h.parentElement!),
+      ).findByRole('button', { name: 'Reintentar' });
+      await user.click(retry);
+      expect(await screen.findByText('Tu nombre en el ranking es Lucía.')).toBeInTheDocument();
     });
   });
 

@@ -55,6 +55,28 @@ describe('createGameApi', () => {
     ]);
   });
 
+  it('llama a las RPC del nombre y del ranking con sus parámetros', async () => {
+    const { client, rpc } = fakeClient({ data: { status: 'ok' }, error: null });
+    const api = createGameApi(client);
+
+    await api.getMyProfile();
+    await api.setUsername('Lucía');
+    await api.clearUsername();
+    await api.getRanking('week');
+
+    expect(rpc.mock.calls).toEqual([
+      ['get_my_profile'],
+      ['set_username', { p_username: 'Lucía' }],
+      ['clear_username'],
+      ['get_ranking', { p_period: 'week' }],
+    ]);
+  });
+
+  it('devuelve el resultado de set_username tal cual, también si el nombre está cogido', async () => {
+    const { client } = fakeClient({ data: { status: 'taken' }, error: null });
+    await expect(createGameApi(client).setUsername('david')).resolves.toEqual({ status: 'taken' });
+  });
+
   it('pide las estadísticas del jugador', async () => {
     const { client, rpc } = fakeClient({ data: { days_played: 3 }, error: null });
     await expect(createGameApi(client).getMyStats()).resolves.toEqual({ days_played: 3 });

@@ -1,10 +1,14 @@
 import type { GameClient } from '../api/supabase';
 import type {
+  ClearUsernameResult,
   DayResults,
   FinishResult,
   GameApi,
   ImageCredit,
+  MyProfile,
   MyStats,
+  Ranking,
+  SetUsernameResult,
   StartResult,
   SubmitResult,
   Today,
@@ -67,6 +71,11 @@ export function createGameApi(client: GameClient, fetchImpl: typeof fetch = fetc
         client.rpc('get_day_results', date === undefined ? {} : { p_date: date }),
       ),
     getMyStats: () => call<MyStats>(client.rpc('get_my_stats')),
+    getMyProfile: () => call<MyProfile>(client.rpc('get_my_profile')),
+    setUsername: (username) =>
+      call<SetUsernameResult>(client.rpc('set_username', { p_username: username })),
+    clearUsername: () => call<ClearUsernameResult>(client.rpc('clear_username')),
+    getRanking: (period) => call<Ranking>(client.rpc('get_ranking', { p_period: period })),
     // Un fichero público, sin RPC: /creditos se ve sin sesión y anon no puede
     // ejecutar funciones (spec platform-security).
     async getImageCredits(decade) {

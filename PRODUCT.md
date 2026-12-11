@@ -34,10 +34,11 @@ Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, 
 - **Viaje:** año de destino = año del reto − puntos, con un límite inferior de 1800. Hay temas visuales por época: "Siglo XIX" para 1800–1899 y uno por década de los 1900 a los 2020.
 - **Identidad:** anónima y automática. Para jugar desde varios dispositivos, el jugador crea un código de cuenta (sin email ni contraseña) y lo escribe en los demás. Puede borrar sus datos.
 - **Progreso:** rachas, estadísticas personales y % de jugadores que dieron cada respuesta.
+- **Ranking global:** clasificación de hoy, de la semana, del mes y de siempre por suma de puntos de los retos terminados. Solo aparece quien se pone un nombre en "Tu cuenta": es opcional y único en todo el juego, y se puede cambiar o quitar. Sin nombre se juega igual. Las respuestas de los demás no se ven en el ranking.
 - **Audio:** solo efectos de sonido, sintetizados con Web Audio API, con un único interruptor "Sonido" para activarlos o silenciarlos.
 - **Seguridad:** las listas de respuestas y sus rarezas nunca llegan al cliente. Toda la validación y la puntuación ocurren en la base de datos (Supabase).
 - **Contenido:** el contenido de cada día vive en `content/days/*.json`. El repositorio debe ser privado.
-- **Fuera de alcance por ahora:** archivo de días anteriores, ranking global y grupos, panel de administración, multijugador, otros idiomas.
+- **Fuera de alcance por ahora:** archivo de días anteriores, grupos, panel de administración, multijugador, otros idiomas.
 - La especificación completa está en `openspec/specs/`.
 
 ## Brand Commitments

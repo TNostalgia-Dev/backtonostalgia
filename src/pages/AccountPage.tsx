@@ -1,6 +1,6 @@
 // "Tu cuenta" (spec player-account; cambio cuenta-con-codigo, design.md,
-// decisión 7): identidad, código de cuenta, entrar con un código y borrar los
-// datos.
+// decisión 7): identidad, nombre en el ranking (cambio ranking-global), código
+// de cuenta, entrar con un código y borrar los datos.
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Button } from '../components/Button';
@@ -11,6 +11,7 @@ import { TextInput } from '../components/TextInput';
 import { AuthFailure, type CreatedAccountCode, type Player } from '../auth/authApi';
 import { useAuth } from '../auth/authContext';
 import { clearAppData } from '../lib/localData';
+import { AccountUsername } from './AccountUsername';
 
 function errorMessage(reason: unknown): string {
   return reason instanceof AuthFailure
@@ -271,8 +272,8 @@ function DeleteData() {
         ¿Borrar todos tus datos?
       </p>
       <p id="delete-text">
-        Se borrarán tu identidad, tu código de cuenta, tus partidas y tus estadísticas. No se puede
-        deshacer.
+        Se borrarán tu identidad, tu código de cuenta, tu nombre en el ranking, tus partidas y tus
+        estadísticas. No se puede deshacer.
       </p>
       {error !== null && (
         <p role="alert" className="text-danger">
@@ -350,6 +351,8 @@ export function AccountPage() {
           <p>Juegas sin código de cuenta: tu progreso se guarda solo en este navegador.</p>
         )}
       </CrtFrame>
+
+      {player !== null && <AccountUsername key={`nombre-${player.id}`} player={player} />}
 
       {player !== null && <AccountCode key={player.id} player={player} />}
 
