@@ -1,8 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   BRAKE_MS,
+  carEntry,
+  carLift,
   FLASH_IN_MS,
   flashStrength,
+  isLongJump,
+  sceneX,
+  sceneY,
+  shake,
+  shakeOffset,
+  shakeScene,
   roadOpacity,
   roadPhase,
   runWarp,
@@ -68,7 +76,7 @@ describe('runWarp', () => {
     vi.useFakeTimers();
     const onBrake = vi.fn();
     let done = false;
-    void runWarp(25, onBrake).then(() => {
+    void runWarp(25, { onBrake }).then(() => {
       done = true;
     });
     await vi.advanceTimersByTimeAsync(warpDuration(25) + FLASH_IN_MS - 1);
@@ -79,5 +87,88 @@ describe('runWarp', () => {
     await vi.advanceTimersByTimeAsync(BRAKE_MS);
     expect(onBrake).toHaveBeenCalledOnce();
     expect(done).toBe(true);
+  });
+});
+
+describe('coche en el salto', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('vuela solo en los saltos que acaban en destello', () => {
+    expect(isLongJump(5)).toBe(false);
+    expect(isLongJump(11)).toBe(false);
+    expect(isLongJump(12)).toBe(true);
+    expect(isLongJump(25)).toBe(true);
+  });
+
+  it('en un salto largo desaparece en el destello y vuelve a su sitio al frenar', async () => {
+    vi.useFakeTimers();
+    const onImpact = vi.fn();
+    let done = false;
+    void runWarp(25, { onImpact }).then(() => {
+      done = true;
+    });
+    await vi.advanceTimersByTimeAsync(warpDuration(25) + FLASH_IN_MS - 1);
+    expect(onImpact).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(carLift.get()).toBe(0);
+    expect(carEntry.get()).toBe(0);
+    expect(onImpact).toHaveBeenCalledOnce();
+    expect(onImpact).toHaveBeenCalledWith('flash');
+    await vi.advanceTimersByTimeAsync(BRAKE_MS);
+    expect(done).toBe(true);
+    expect(carEntry.get()).toBe(1);
+    expect(carLift.get()).toBe(0);
+    expect(onImpact).toHaveBeenCalledOnce();
+  });
+
+  it('en un salto corto se queda en la carretera y tiembla al acabar', async () => {
+    vi.useFakeTimers();
+    const onImpact = vi.fn();
+    void runWarp(5, { onImpact });
+    await vi.advanceTimersByTimeAsync(warpTotal(5) - 1);
+    expect(onImpact).not.toHaveBeenCalled();
+    expect(carLift.get()).toBe(0);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(onImpact).toHaveBeenCalledOnce();
+    expect(onImpact).toHaveBeenCalledWith('settle');
+    expect(carLift.get()).toBe(0);
+    expect(carEntry.get()).toBe(1);
+  });
+
+  it('con movimiento reducido no hay impacto', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      media: query,
+    }));
+    const onImpact = vi.fn();
+    await runWarp(25, { onImpact });
+    expect(onImpact).not.toHaveBeenCalled();
+    expect(carEntry.get()).toBe(1);
+  });
+});
+
+describe('temblor del fondo', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('nunca se desplaza más que la fuerza del temblor', () => {
+    for (const r of [0, 0.25, 0.5, 0.999]) {
+      expect(Math.abs(shakeOffset(6, () => r))).toBeLessThanOrEqual(6);
+    }
+    expect(shakeOffset(6, () => 0)).toBe(-6);
+    expect(shakeOffset(0, () => 0.9)).toBeCloseTo(0);
+  });
+
+  it('se apaga del todo al acabar su duración', async () => {
+    vi.useFakeTimers();
+    shakeScene(6, 800, () => 0.9);
+    await vi.advanceTimersByTimeAsync(800);
+    expect(shake.get()).toBe(0);
+    expect(sceneX.get()).toBeCloseTo(0);
+    expect(sceneY.get()).toBeCloseTo(0);
   });
 });

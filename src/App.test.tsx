@@ -116,6 +116,17 @@ describe('App', () => {
     );
   });
 
+  it('el fondo (cielo, autopista y coche) va en una sola capa oculta al lector de pantalla', () => {
+    renderAt('/');
+    const scenes = document.querySelectorAll('.scene');
+    expect(scenes).toHaveLength(1);
+    const scene = scenes[0];
+    expect(scene).toHaveAttribute('aria-hidden', 'true');
+    for (const layer of ['.starfield', '.neon-road', '.scene-car']) {
+      expect(scene?.querySelector(`canvas${layer}`)).not.toBeNull();
+    }
+  });
+
   it('una ruta desconocida muestra la página 404', () => {
     renderAt('/no-existe');
     expect(

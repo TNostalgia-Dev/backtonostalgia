@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeAudioEngine } from '../test/fakeAudioEngine';
 import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
+import { AUDIO_SETTINGS_KEY } from '../audio/settings';
 import { renderApp } from '../test/renderApp';
 import { READING_MS, waitForReading } from '../test/time';
 
@@ -129,5 +130,73 @@ describe('efectos de sonido en la partida', () => {
     await user.click(await screen.findByRole('button', { name: 'Siguiente pregunta' }));
     await wait(500);
     expect(played(audio)).not.toContain('travel');
+  });
+});
+
+describe('vibración en el salto (spec scene-car)', () => {
+  let vibrate: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    vibrate = vi.fn(() => true);
+    Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'vibrate');
+    localStorage.clear();
+  });
+
+  /** Las cinco frutas: 21 puntos, un salto largo que acaba en destello. */
+  async function closeWithAllFruits() {
+    for (const fruit of ['manzana', 'kiwi', 'higo', 'caqui', 'azufaifa']) {
+      await user.type(input(), `${fruit}{Enter}`);
+    }
+    await timeUp();
+  }
+
+  it('vibra en el destello de un salto largo con el sonido activado', async () => {
+    await startGame();
+    await closeWithAllFruits();
+    await user.click(await screen.findByRole('button', { name: 'Viajar' }));
+    await wait(8000);
+    expect(vibrate).toHaveBeenCalledOnce();
+    expect(vibrate).toHaveBeenCalledWith([70, 40, 140]);
+  });
+
+  it('vibra corto al acabar un salto corto', async () => {
+    await startGame();
+    await user.type(input(), 'kiwi{Enter}');
+    await timeUp();
+    await user.click(await screen.findByRole('button', { name: 'Viajar' }));
+    await wait(8000);
+    expect(vibrate).toHaveBeenCalledOnce();
+    expect(vibrate).toHaveBeenCalledWith([40]);
+  });
+
+  it('con el sonido desactivado no vibra', async () => {
+    localStorage.setItem(AUDIO_SETTINGS_KEY, JSON.stringify({ effects: false }));
+    await startGame();
+    await closeWithAllFruits();
+    await user.click(await screen.findByRole('button', { name: 'Viajar' }));
+    await wait(8000);
+    expect(vibrate).not.toHaveBeenCalled();
+  });
+
+  it('sin vibración en el navegador, la pregunta 2 empieza igual', async () => {
+    Reflect.deleteProperty(navigator, 'vibrate');
+    await startGame();
+    await closeWithAllFruits();
+    await user.click(await screen.findByRole('button', { name: 'Viajar' }));
+    await wait(8000);
+    await waitForReading();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Colores' })).toBeInTheDocument();
+  });
+
+  it('una pregunta sin respuestas no vibra', async () => {
+    await startGame();
+    await timeUp();
+    await user.click(await screen.findByRole('button', { name: 'Siguiente pregunta' }));
+    await wait(2000);
+    expect(vibrate).not.toHaveBeenCalled();
   });
 });
