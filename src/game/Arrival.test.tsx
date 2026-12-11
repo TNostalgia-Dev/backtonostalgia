@@ -20,7 +20,11 @@ describe('Arrival', () => {
     expect(screen.getByText('1981')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Has retrocedido 45 años');
     expect(onDone).not.toHaveBeenCalled();
-    await act(() => vi.advanceTimersByTimeAsync(ARRIVAL_PAUSE_MS));
+    // No se desvanece: al final de la pausa el año sigue entero (la pantalla final se monta a su alrededor).
+    await act(() => vi.advanceTimersByTimeAsync(ARRIVAL_PAUSE_MS - 1));
+    expect(onDone).not.toHaveBeenCalled();
+    expect(screen.getByText('1981').parentElement).not.toHaveStyle({ opacity: '0' });
+    await act(() => vi.advanceTimersByTimeAsync(1));
     expect(onDone).toHaveBeenCalledOnce();
   });
 

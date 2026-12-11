@@ -138,8 +138,14 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   const year = challengeYear - 17;
   await expect(page).toHaveURL(/\/resultados$/);
   await expect(page.getByLabel(`Has viajado a ${String(year)}`)).toBeVisible();
-  await expect(page.getByText('Has retrocedido 17 años.')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Tu partida: 17 puntos' })).toBeVisible();
+  await expect(page.getByText('Has retrocedido 17 años')).toBeVisible();
+  // Escenario sin letrero; la partida está debajo, al hacer scroll.
+  await expect(page.getByText('Back to Nostalgia', { exact: true })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Tu partida' }).click();
+  await expect(page.getByRole('heading', { name: 'Tu partida 17 puntos' })).toBeInViewport();
+  const breakdown = page.getByRole('list', { name: 'Desglose por pregunta' });
+  await expect(breakdown).toContainText('Sin respuestas · La Reliquia era');
+  await expect(breakdown).toContainText('Reliquia · +10');
   // Hecho del año (e2e/fixtures/year-facts.json): uno de los dos, con su foto o
   // con la ilustración de su categoría, y "Más información".
   const factBox = page

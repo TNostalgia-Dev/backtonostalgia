@@ -6,7 +6,7 @@ import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { renderApp } from '../test/renderApp';
 import { retireMs } from '../game/reveal';
-import { warpTotal } from '../layout/scene';
+import { warpDuration, warpTotal } from '../layout/scene';
 import { READING_MS, waitForReading } from '../test/time';
 
 let user: ReturnType<typeof userEvent.setup>;
@@ -243,14 +243,26 @@ describe('PlayPage', () => {
     await user.type(input(), 'juez{Enter}');
     await timeUp();
     expect(await screen.findByLabelText('Total de la pregunta: 5 puntos')).toBeInTheDocument();
+    // A mitad de partida el escenario sigue con el tema base.
+    const root = document.documentElement;
+    expect(root).not.toHaveAttribute('data-era');
 
-    // 12 + 0 + 5 = 17 puntos: de 2030 a 2013.
-    await viajar();
+    // 12 + 0 + 5 = 17 puntos: de 2030 a 2013. La época llega al empezar la frenada.
+    const brake = retireMs(1) + warpDuration(5);
+    await user.click(screen.getByRole('button', { name: 'Viajar' }));
+    await wait(brake - 50);
+    expect(root).not.toHaveAttribute('data-era');
+    await wait(100);
+    expect(root).toHaveAttribute('data-era', '2010s');
+    expect(root).toHaveAttribute('data-era-arriving');
+    await wait(jumpMs() - brake);
+    await wait(200);
     expect(screen.getByRole('status')).toHaveTextContent('Has retrocedido 17 años');
     await wait(2000);
     expect(await screen.findByLabelText('Has viajado a 2013')).toBeInTheDocument();
     // Resultados pide el reto que se acaba de jugar, no el del día activo.
     expect(game.getDayResults).toHaveBeenCalledWith('2030-03-12');
+    expect(root).toHaveAttribute('data-era', '2010s');
   });
 
   it('al terminar el reto de ayer en la gracia de las 09:00, ve sus resultados', async () => {

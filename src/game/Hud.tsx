@@ -63,7 +63,10 @@ export function Hud({ challengeYear, closed, current, revealing, rollMs = ROLL_M
   });
 
   return (
-    <div className="flex items-center justify-center gap-5 sm:gap-8" aria-label="Viaje">
+    <div
+      className="flex items-center justify-center gap-5 sm:gap-8 lg:mx-auto lg:w-full lg:max-w-2xl lg:justify-between"
+      aria-label="Viaje"
+    >
       <p className="font-display neon-text text-accent-2 text-3xl leading-none font-black italic tabular-nums sm:text-4xl">
         <span className="sr-only">Año </span>
         <motion.span data-testid="hud-year">{shownYear}</motion.span>

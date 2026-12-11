@@ -43,7 +43,7 @@ export function NextChallenge({ at, offset, onReached }: NextChallengeProps) {
       El próximo reto empieza en{' '}
       <span
         role="timer"
-        className="font-display text-accent-2 neon-text text-xl font-extrabold italic tabular-nums"
+        className="font-display text-accent-2 neon-text text-xl font-extrabold whitespace-nowrap italic tabular-nums"
       >
         {formatDuration(at - now)}
       </span>

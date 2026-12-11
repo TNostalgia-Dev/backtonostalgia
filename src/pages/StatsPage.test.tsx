@@ -56,7 +56,15 @@ describe('StatsPage', () => {
       within(list)
         .getAllByRole('listitem')
         .map((li) => li.textContent),
-    ).toEqual(['🟨 Reliquia2', '🟪 Vintage9', '🟦 Retro18', '🟩 De ayer31', '⬜ Lo de siempre60']);
+    ).toEqual(['Reliquia2', 'Vintage9', 'Retro18', 'De ayer31', 'Lo de siempre60']);
+    // Cada rareza con su estrella (como en la portada), sin los cuadrados de compartir.
+    expect(
+      within(list)
+        .getAllByRole('listitem')
+        .map((li) => li.dataset.tier),
+    ).toEqual(['reliquia', 'vintage', 'retro', 'ayer', 'siempre']);
+    expect(list.querySelectorAll('.reveal-star-dot')).toHaveLength(5);
+    expect(list).not.toHaveTextContent(/[🟨🟩🟦🟪⬜]/u);
   });
 
   it('usa el singular con un día de racha', async () => {

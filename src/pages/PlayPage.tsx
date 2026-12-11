@@ -16,18 +16,55 @@ import { useGameMachine } from '../game/useGameMachine';
 import { retireMs } from '../game/reveal';
 import { prefersReducedMotion } from '../game/travel';
 import type { Reveal } from '../game/types';
+import { eraForYear } from '../domain/eras';
+import { useEraTheme } from '../layout/era';
 import { runWarp, warpDuration } from '../layout/scene';
 
+/** Una línea de texto del alto de la real (y su ancho, en line), con su bloque dentro. */
+function SkeletonLine({ line, block }: { line: string; block: string }) {
+  return (
+    <div className={`flex items-center justify-center ${line}`}>
+      <SkeletonBlock className={block} />
+    </div>
+  );
+}
+
+/**
+ * Con la forma de la pregunta (Hud y QuestionStage), para que nada salte al
+ * llegar: el HUD, la tarjeta del enunciado, "Empieza en" y el dock abajo.
+ */
 function QuestionSkeleton() {
   return (
-    <LoadingStatus>
-      <div className="flex flex-1 items-start justify-center pt-4">
-        <div className="stage-card flex w-full max-w-2xl flex-col items-center gap-4">
-          <SkeletonBlock className="h-10 w-3/4" />
-          <SkeletonBlock className="h-7 w-48" />
+    <LoadingStatus className="flex min-h-0 flex-1 flex-col">
+      <div className="flex items-center justify-center gap-5 sm:gap-8 lg:mx-auto lg:w-full lg:max-w-2xl lg:justify-between">
+        <SkeletonLine line="h-[1.875rem] sm:h-9" block="h-full w-[4.5rem] sm:w-[5.25rem]" />
+        <div className="flex gap-2">
+          <span className="hud-mark" />
+          <span className="hud-mark" />
+          <span className="hud-mark" />
+        </div>
+        <SkeletonLine line="h-5 sm:h-6" block="h-full w-10 sm:w-12" />
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col items-center pt-4 pb-4">
+        <div className="stage-card flex w-full max-w-2xl flex-col items-center">
+          {/* Una línea: si el enunciado es más largo, la tarjeta crece hacia abajo sin mover nada. */}
+          <SkeletonLine line="h-[1.875rem] w-full sm:h-[2.8125rem]" block="h-6 w-3/4 sm:h-9" />
+        </div>
+        <SkeletonLine line="mt-3 h-6 w-full sm:h-7" block="h-4 w-24 sm:h-5" />
+      </div>
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
+        {/* El hueco de los avisos del campo. */}
+        <div className="min-h-10" />
+        <div className="flex items-center gap-2">
+          <span className="border-line size-12 shrink-0 rounded-full border-[3px]" />
+          <SkeletonBlock className="h-[3.25rem] min-w-0 flex-1" />
+          <SkeletonBlock className="h-12 w-[5.5rem]" />
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="bg-line/60 h-1.5 flex-1 rounded-full" />
+          <SkeletonLine line="h-7" block="h-5 w-28" />
         </div>
       </div>
-      <SkeletonBlock className="mx-auto h-12 w-full max-w-2xl" />
     </LoadingStatus>
   );
 }
@@ -106,6 +143,11 @@ export function PlayPage() {
   // pregunta; al terminar empieza la siguiente (su lectura no se come el salto)
   // o la llegada.
   const [jumpFrom, setJumpFrom] = useState<number | null>(null);
+  // La época de destino tiñe el escenario al empezar la frenada del último
+  // salto (o al llegar, si no hubo salto) y se queda para /resultados.
+  const [braking, setBraking] = useState(false);
+  const destination = hudProgress(challengeYear, closed, null).year;
+  useEraTheme(braking || view.phase === 'travel' ? eraForYear(destination) : null, true);
   const [warping, setWarping] = useState<{ from: number; ms: number } | null>(null);
   const mounted = useRef(true);
   useEffect(() => {
@@ -132,7 +174,12 @@ export function PlayPage() {
       if (!mounted.current) return;
       setWarping({ from: position, ms: warpDuration(reveal.points) });
       playEffect('travel');
-      void runWarp(reveal.points).then(next);
+      const onBrake = isLast
+        ? () => {
+            if (mounted.current) setBraking(true);
+          }
+        : undefined;
+      void runWarp(reveal.points, onBrake).then(next);
     };
     // Con movimiento reducido no hay retirada (ni salto): todo pasa al momento.
     if (prefersReducedMotion()) warpNow();
@@ -181,21 +228,23 @@ export function PlayPage() {
       );
 
     case 'travel': {
-      const arrival = hudProgress(challengeYear, closed, null);
+      // Sin el relleno del escenario: el año queda donde lo pinta /resultados (ArrivalStage).
+      const arrived = { year: destination, yearsBack: challengeYear - destination };
       return (
-        <Stage {...stage} hud={null}>
+        <section>
+          <title>Jugar · Back to Nostalgia</title>
+          <h1 className="sr-only">Jugar</h1>
           <Arrival
-            year={arrival.year}
-            yearsBack={challengeYear - arrival.year}
-            // Con la fecha del reto jugado, para que Resultados no consulte el día nuevo.
+            {...arrived}
+            // Con la fecha del reto jugado, para que Resultados no consulte el día nuevo,
+            // y con el año, para que lo enseñe sin esperar a los datos.
             onDone={() =>
-              void navigate(
-                '/resultados',
-                challengeDate === null ? undefined : { state: { date: challengeDate } },
-              )
+              void navigate('/resultados', {
+                state: { ...arrived, ...(challengeDate !== null && { date: challengeDate }) },
+              })
             }
           />
-        </Stage>
+        </section>
       );
     }
 

@@ -1,176 +1,260 @@
-// Pantalla final (spec time-travel-results): año de destino con el tema de su
-// época, un hecho de ese año con su imagen, desglose de la partida, aviso del límite de
-// 1800 y cuenta atrás hasta el siguiente reto.
-import { useEffect, useLayoutEffect, useState } from 'react';
+// Pantalla final (spec time-travel-results): el escenario de la llegada con el
+// tema de la época de destino. La primera pantalla, a todo el alto, deja el año
+// donde lo dejó la llegada (ArrivalStage) y monta a su alrededor la época, el
+// aviso del límite, "Compartir" y la cuenta atrás; al hacer scroll, el hecho
+// del año y la lista de la partida, en cristal.
+import { motion } from 'motion/react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../auth/authContext';
 import { Navigate, useLocation } from 'react-router';
 import { Button } from '../components/Button';
-import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
 import { eraForYear, eraName } from '../domain/eras';
 import { shareText } from '../domain/shareText';
-import { TIER_INFO } from '../domain/tiers';
+import { TIER_INFO, type Tier } from '../domain/tiers';
 import { MIN_YEAR, travelInTime } from '../domain/yearTravel';
+import { ArrivalStage, SETTLE_MOVE_MS } from '../game/ArrivalStage';
 import { serverOffset } from '../game/clock';
 import { GameFailure } from '../game/gameApi';
 import { useGameApi } from '../game/gameContext';
 import { NextChallenge } from '../game/NextChallenge';
 import { ShareButton } from '../game/ShareButton';
+import { prefersReducedMotion } from '../game/travel';
 import type { DayResults } from '../game/types';
 import { YearFact } from '../game/YearFact';
+import { useEraTheme } from '../layout/era';
 
 type Loaded =
   | { status: 'loading' }
   | { status: 'error'; message: string }
   | { status: 'ready'; results: DayResults | null; nextChallengeAt: number; offset: number };
 
-/** Aplica el tema de la época a toda la página mientras se muestra (antes de pintar, sin parpadeo). */
-function useEraTheme(era: string | null) {
-  useLayoutEffect(() => {
-    if (era === null) return;
-    const root = document.documentElement;
-    root.dataset.era = era;
-    return () => {
-      delete root.dataset.era;
-    };
-  }, [era]);
+/** Lo que trae la llegada en la navegación (design.md de resultados-vivos, decisión 3). */
+interface Arrived {
+  year: number;
+  yearsBack: number;
 }
 
-function Results({
-  results,
-  nextChallengeAt,
-  offset,
-}: {
-  results: DayResults;
-  nextChallengeAt: number;
-  offset: number;
-}) {
-  const challengeYear = Number(results.challenge_date.slice(0, 4));
-  const points = results.total_points ?? 0;
-  const travel = travelInTime(challengeYear, points);
-  const era = eraForYear(travel.year);
-  useEraTheme(era);
-  const publicUrl = import.meta.env.VITE_PUBLIC_URL;
-  const share = shareText({
-    number: results.number,
-    challengeYear,
-    totalPoints: points,
-    questions: results.questions.map((question) => question.answers.map((answer) => answer.tier)),
-    url: publicUrl === undefined || publicUrl === '' ? window.location.origin : publicUrl,
-  });
+/** El punto de color de cada rareza: el mismo de las estrellas del revelado. */
+const TIER_DOT: Record<Tier, string> = {
+  siempre: 'bg-tier-siempre',
+  ayer: 'bg-tier-ayer',
+  retro: 'bg-tier-retro',
+  vintage: 'bg-tier-vintage',
+  reliquia: 'bg-tier-reliquia',
+};
 
+/** Tras la llegada, lo que el año espera en el centro (con los datos ya aquí) antes de subir. */
+export const SETTLE_DELAY_MS = 300;
+
+/** Lo de alrededor del año entra cuando llegan los datos (si se viene de la llegada). */
+const FADE_IN = { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.4 } };
+
+const plural = (n: number, one: string, many: string) => `${String(n)} ${n === 1 ? one : many}`;
+
+function GameList({ results, points }: { results: DayResults; points: number }) {
   return (
-    <Page
-      title={results.number === null ? 'Tu viaje' : `Reto #${String(results.number)}`}
-      documentTitle="Resultados"
-      hideTitle
+    <section
+      id="tu-partida"
+      aria-labelledby="tu-partida-titulo"
+      className="stage-card scroll-mt-16"
     >
-      <CrtFrame className="flex flex-col items-center gap-3 text-center">
-        <p className="font-display text-muted text-sm font-semibold tracking-widest uppercase">
-          {eraName(era)}
-        </p>
-        <p
-          className="font-display text-accent neon-text text-7xl font-black italic sm:text-8xl"
-          aria-label={`Has viajado a ${String(travel.year)}`}
-        >
-          {travel.year}
-        </p>
-        <p className="text-2xl">
-          {points === 0
-            ? 'Te has quedado en el presente.'
-            : `Has retrocedido ${String(travel.yearsBack)} ${travel.yearsBack === 1 ? 'año' : 'años'}.`}
-        </p>
-        {travel.reachedLimit && (
-          <p className="border-accent-2 text-accent-2 bg-accent-2/10 rounded-sm border px-3 py-1 text-xl">
-            ¡Has llegado al límite del viaje! Por ahora no se puede ir más atrás de {MIN_YEAR}.
-          </p>
-        )}
-        <ShareButton text={share} />
-      </CrtFrame>
-
-      {results.fact !== null && <YearFact fact={results.fact} />}
-
-      <CrtFrame className="flex flex-col gap-4">
-        <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
-          Tu partida: {points} {points === 1 ? 'punto' : 'puntos'}
-        </h2>
-        <p className="text-muted">
-          El % indica cuántos jugadores que cerraron la pregunta dieron la misma respuesta.
-          {results.provisional && ' Son provisionales: el día sigue abierto.'}
-        </p>
-        <ol className="flex flex-col gap-4" aria-label="Desglose por pregunta">
-          {results.questions.map((question) => (
-            <li key={question.position} className="flex flex-col gap-1">
-              <p className="flex justify-between gap-3">
-                <span>
-                  {question.position}. {question.prompt}
-                </span>
-                <strong className="text-accent">+{question.points}</strong>
-              </p>
-              {question.answers.length === 0 ? (
-                <p className="text-muted">Sin respuestas · La Reliquia era {question.reliquia}</p>
-              ) : (
-                <ul className="flex flex-wrap gap-2">
-                  {question.answers.map((answer) => (
-                    <li
-                      key={answer.label}
-                      className="border-accent/30 bg-accent/5 rounded-sm border px-2 text-lg"
-                    >
-                      <span aria-hidden="true">{TIER_INFO[answer.tier].emoji}</span> {answer.label}{' '}
+      <h2
+        id="tu-partida-titulo"
+        className="font-display flex justify-between gap-3 text-xl font-extrabold tracking-wide uppercase italic"
+      >
+        <span>Tu partida</span>{' '}
+        <span className="text-accent-2 tabular-nums">{plural(points, 'punto', 'puntos')}</span>
+      </h2>
+      <ol className="mt-4 flex flex-col gap-5" aria-label="Desglose por pregunta">
+        {results.questions.map((question) => (
+          <li key={question.position} className="border-line/60 flex flex-col gap-2 border-t pt-4">
+            <p className="flex justify-between gap-3 text-xl">
+              <span>
+                {question.position}. {question.prompt}
+              </span>
+              <strong className="text-accent-2 tabular-nums">+{question.points}</strong>
+            </p>
+            {question.answers.length === 0 ? (
+              <p className="text-muted">Sin respuestas · La Reliquia era {question.reliquia}</p>
+            ) : (
+              <ul className="flex flex-col gap-1">
+                {question.answers.map((answer) => (
+                  <li key={answer.label} className="flex items-center gap-3 text-lg">
+                    <span
+                      aria-hidden="true"
+                      className={`size-2.5 shrink-0 rounded-full ${TIER_DOT[answer.tier]}`}
+                    />
+                    <span className="min-w-0 flex-1">
+                      {answer.label}{' '}
                       <span className="text-muted">
                         {TIER_INFO[answer.tier].label} · +{answer.points}
-                      </span>{' '}
-                      <span
-                        className="text-accent-2"
-                        title="Jugadores que cerraron esta pregunta y dieron esta respuesta"
-                      >
-                        · {answer.percent} %
                       </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ol>
-      </CrtFrame>
-
-      <CrtFrame>
-        <NextChallenge at={nextChallengeAt} offset={offset} />
-      </CrtFrame>
-    </Page>
+                    </span>
+                    <span
+                      className="text-muted tabular-nums"
+                      title="Jugadores que cerraron esta pregunta y dieron esta respuesta"
+                    >
+                      {answer.percent} %
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p className="text-muted mt-5 text-lg">
+        % de jugadores que dieron la misma respuesta.
+        {results.provisional && ' Son provisionales: el día sigue abierto.'}
+      </p>
+    </section>
   );
 }
 
+interface FinalScreenProps {
+  arrived: Arrived | null;
+  data: { results: DayResults; nextChallengeAt: number; offset: number } | null;
+}
+
+/**
+ * La misma pantalla con y sin datos: si se viene de la llegada, el año sale al
+ * momento (de la navegación), en el centro como en la llegada. Al llegar los
+ * datos, que mandan, el año sube y después entran el hecho y lo demás. Sin
+ * hecho, el año se queda en el centro. Al abrirla directamente sale ya montada.
+ */
+function FinalScreen({ arrived, data }: FinalScreenProps) {
+  const results = data?.results ?? null;
+  const points = results?.total_points ?? 0;
+  const travel =
+    results === null ? null : travelInTime(Number(results.challenge_date.slice(0, 4)), points);
+  const year = travel?.year ?? arrived?.year ?? 0;
+  const yearsBack = travel?.yearsBack ?? arrived?.yearsBack ?? 0;
+  const era = eraForYear(year);
+  // Tras la llegada sigue la transición que empezó en /jugar, sin cortarla.
+  useEraTheme(era, arrived !== null);
+  const fade = arrived === null ? {} : FADE_IN;
+  const fact = results?.fact ?? null;
+  // Directamente: ya montada (los datos están desde el principio).
+  const [settled, setSettled] = useState(arrived === null && fact !== null);
+  const [revealed, setRevealed] = useState(arrived === null);
+  // Sin hecho no hay que subir el año: lo demás entra en cuanto llegan los datos.
+  const shown = revealed || (results !== null && fact === null);
+  useEffect(() => {
+    if (results === null || shown) return;
+    const reduced = prefersReducedMotion();
+    const settle = window.setTimeout(
+      () => {
+        setSettled(true);
+      },
+      reduced ? 0 : SETTLE_DELAY_MS,
+    );
+    const show = window.setTimeout(
+      () => {
+        setRevealed(true);
+      },
+      reduced ? 0 : SETTLE_DELAY_MS + SETTLE_MOVE_MS,
+    );
+    return () => {
+      window.clearTimeout(settle);
+      window.clearTimeout(show);
+    };
+  }, [results, fact, shown]);
+  const publicUrl = import.meta.env.VITE_PUBLIC_URL;
+  const share =
+    results === null
+      ? ''
+      : shareText({
+          number: results.number,
+          challengeYear: Number(results.challenge_date.slice(0, 4)),
+          totalPoints: points,
+          questions: results.questions.map((question) =>
+            question.answers.map((answer) => answer.tier),
+          ),
+          url: publicUrl === undefined || publicUrl === '' ? window.location.origin : publicUrl,
+        });
+
+  return (
+    <section>
+      <title>Resultados · Back to Nostalgia</title>
+      <h1 className="sr-only">
+        {results?.number == null ? 'Tu viaje' : `Reto #${String(results.number)}`}
+      </h1>
+      <ArrivalStage
+        year={year}
+        yearsBack={yearsBack}
+        above={
+          // Tras la llegada entra con un fundido, como lo de debajo: la llegada no lo tenía.
+          <motion.p
+            className="font-display text-muted text-sm font-semibold tracking-widest uppercase"
+            {...fade}
+          >
+            {eraName(era)}
+          </motion.p>
+        }
+        settled={settled}
+        middle={
+          shown &&
+          fact !== null && (
+            <motion.div
+              className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center pt-5"
+              {...fade}
+            >
+              <YearFact fact={fact} />
+            </motion.div>
+          )
+        }
+        below={
+          shown &&
+          data !== null &&
+          travel !== null && (
+            <motion.div className="flex flex-1 flex-col items-center gap-5" {...fade}>
+              {travel.reachedLimit && (
+                <p className="border-accent-2 text-accent-2 bg-accent-2/10 max-w-md rounded-sm border px-3 py-1 text-xl">
+                  ¡Has llegado al límite del viaje! Por ahora no se puede ir más atrás de {MIN_YEAR}
+                  .
+                </p>
+              )}
+              <ShareButton text={share} />
+              <NextChallenge at={data.nextChallengeAt} offset={data.offset} />
+              {/* Como "Cómo se juega" en la portada. */}
+              <a
+                href="#tu-partida"
+                className="text-muted hover:text-ink mt-auto mb-2 text-lg transition-colors"
+              >
+                Tu partida <span aria-hidden="true">↓</span>
+              </a>
+            </motion.div>
+          )
+        }
+      />
+      {results !== null && shown && (
+        <motion.div className="mx-auto w-full max-w-2xl px-4 sm:px-6" {...fade}>
+          <GameList results={results} points={points} />
+        </motion.div>
+      )}
+    </section>
+  );
+}
+
+/** Con la forma de la primera pantalla (spec page-title, "Resultados mientras cargan"). */
 function ResultsSkeleton() {
   return (
     <LoadingStatus>
-      <CrtFrame className="flex flex-col items-center gap-3">
-        <SkeletonBlock className="h-4 w-32" />
-        <SkeletonBlock className="h-20 w-56 sm:h-24 sm:w-72" />
-        <SkeletonBlock className="h-7 w-64 max-w-full" />
-        <SkeletonBlock className="h-11 w-32" />
-      </CrtFrame>
-      <CrtFrame className="flex flex-col gap-4">
-        <SkeletonBlock className="h-7 w-1/2" />
-        <SkeletonBlock className="h-5 w-full" />
-        {Array.from({ length: 5 }, (_, i) => (
-          <div key={i} className="flex flex-col gap-2">
-            <div className="flex justify-between gap-3">
-              <SkeletonBlock className="h-6 w-1/2" />
-              <SkeletonBlock className="h-6 w-10" />
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <SkeletonBlock className="h-7 w-36" />
-              <SkeletonBlock className="h-7 w-28" />
-            </div>
-          </div>
-        ))}
-      </CrtFrame>
-      <CrtFrame>
-        <SkeletonBlock className="h-7 w-2/3" />
-      </CrtFrame>
+      {/* Como la pantalla ya montada (ArrivalStage asentada): el año arriba y el hecho en medio. */}
+      <div className="flex h-[var(--app-h,100svh)] flex-col items-center px-4 pb-2 sm:px-6">
+        <div className="flex flex-col items-center gap-4 pt-16 sm:pt-20">
+          <SkeletonBlock className="h-4 w-32" />
+          <SkeletonBlock className="h-[4.5rem] w-56 sm:h-32 sm:w-96" />
+          <SkeletonBlock className="h-7 w-64 max-w-full" />
+        </div>
+        <SkeletonBlock className="mt-5 min-h-0 w-full max-w-2xl flex-1" />
+        <div className="flex flex-col items-center gap-5 pt-5">
+          <SkeletonBlock className="h-11 w-36" />
+          <SkeletonBlock className="h-7 w-72 max-w-full" />
+        </div>
+      </div>
     </LoadingStatus>
   );
 }
@@ -187,6 +271,15 @@ export function ResultsPage() {
     typeof state === 'object' && state !== null && 'date' in state && typeof state.date === 'string'
       ? state.date
       : undefined;
+  const arrived: Arrived | null =
+    typeof state === 'object' &&
+    state !== null &&
+    'year' in state &&
+    'yearsBack' in state &&
+    typeof state.year === 'number' &&
+    typeof state.yearsBack === 'number'
+      ? { year: state.year, yearsBack: state.yearsBack }
+      : null;
 
   // Sin identidad en este navegador no hay resultados: la portada dice qué hacer.
   const newVisitor = auth.status === 'ready' && auth.player === null;
@@ -225,6 +318,8 @@ export function ResultsPage() {
   }
 
   if (loaded.status === 'loading') {
+    // Tras la llegada, el año ya está: la pantalla se monta a su alrededor.
+    if (arrived !== null) return <FinalScreen arrived={arrived} data={null} />;
     return (
       <Page title="Resultados" hideTitle>
         <ResultsSkeleton />
@@ -257,7 +352,5 @@ export function ResultsPage() {
     return <Navigate to="/" replace />;
   }
 
-  return (
-    <Results results={results} nextChallengeAt={loaded.nextChallengeAt} offset={loaded.offset} />
-  );
+  return <FinalScreen arrived={arrived} data={{ ...loaded, results }} />;
 }
