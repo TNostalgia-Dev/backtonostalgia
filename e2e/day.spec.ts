@@ -1,7 +1,13 @@
 // 13.1 Un día completo contra Supabase local: tres preguntas con sus
 // revelados, el viaje, compartir y volver a ver los resultados.
 // Contenido: e2e/fixtures/day.json (cargado en global-setup.ts).
-import { expect, test, type Page } from '@playwright/test';
+import { expect as baseExpect, test, type Page } from '@playwright/test';
+
+// Casi cada paso espera una respuesta del servidor. Con varios workers a la
+// vez, el Supabase local tarda a veces varios segundos por llamada (medido:
+// hasta 3 s en submit_answer y otros 3 s en suggest_answer, así que "No está
+// en la lista" llegó a tardar 6,6 s), más que los 5 s por defecto.
+const expect = baseExpect.configure({ timeout: 15_000 });
 
 test.use({
   // Sin animaciones: las estrellas y "Viajar" salen a la vez y no hay salto.
@@ -30,7 +36,7 @@ const timeUp = (page: Page) => page.clock.fastForward('01:05');
 /** Juega la pregunta actual: espera a que acabe la lectura, responde y deja pasar el tiempo. */
 async function playQuestion(page: Page, prompt: string, answers: string[]) {
   await expect(page.getByRole('heading', { level: 2, name: prompt })).toBeVisible();
-  await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
+  await expect(answerBox(page)).toBeEnabled();
   for (const [index, typed] of answers.entries()) {
     await answerBox(page).fill(typed);
     await answerBox(page).press('Enter');
@@ -75,7 +81,7 @@ test('un alias se acepta a la primera y luego es repetida', async ({ page }) => 
   await expect(
     page.getByRole('heading', { level: 2, name: 'Cosas que puedes llevar en el bolsillo' }),
   ).toBeVisible();
-  await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
+  await expect(answerBox(page)).toBeEnabled();
 
   // El alias puntúa al primer envío y sin sugerencia (durante la pregunta no
   // hay lista: la forma principal se ve en el revelado, al final).
@@ -118,7 +124,7 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   await page.getByRole('button', { name: 'Viajar' }).click();
 
   // Pregunta 2: una inválida (no cuenta) + Rojo (1) + Ocre (5) = 6
-  await expect(answerBox(page)).toBeEnabled({ timeout: 6000 });
+  await expect(answerBox(page)).toBeEnabled();
   await answerBox(page).fill('nevera');
   await answerBox(page).press('Enter');
   await expect(page.getByRole('status').filter({ hasText: 'No está en la lista' })).toBeVisible();
