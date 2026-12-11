@@ -301,6 +301,18 @@ Es otra ruta de escenario: sin letrero, con la cabecera flotando ("Inicio" y aud
 - **Al hacer scroll,** en la columna de 42rem y en cristal (`.stage-card`, como el enunciado de /jugar): la lista "Tu partida". La lista lleva en la cabecera el total alineado a la derecha en `--color-accent-2`; por pregunta, una fila con el enunciado y "+N"; por respuesta, el punto de color de su rareza (`--color-tier-*`, el mismo de las estrellas del revelado, que no cambia con la época), el texto, el nivel y los puntos en Faded Lavender y el % alineado a la derecha. Cierra una línea corta sobre el % y, mientras el día siga abierto, "provisionales". Los emojis de rareza solo quedan en el texto para compartir.
 - **Al final,** el pie de página.
 
+### Account Code
+
+El código de cuenta recién creado en "Tu cuenta". No es un panel: es un bloque dentro del panel, como los avisos.
+
+- **Bloque:** fondo Midnight Violet al 70%, igual que los campos, con borde de 1px en Arcade Yellow al 60% y esquinas de 4px.
+- **Contenido:**
+  - la etiqueta "Tu código de cuenta" en Kanit seminegrita en mayúsculas;
+  - el código en VT323 de 2.25rem en Arcade Yellow, con espaciado ancho y sin brillo;
+  - el botón secundario "Copiar";
+  - el aviso magenta de que no se puede recuperar.
+- Arcade Yellow porque el código es una recompensa que el jugador se lleva. No brilla porque no es lo que hay que mirar mientras se juega (The Glow Is Hierarchy Rule).
+
 ## Do's and Don'ts
 
 ### Do:

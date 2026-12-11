@@ -7,7 +7,7 @@ La especificación está en [`openspec/specs/`](openspec/specs/). Los cambios ya
 ## Stack
 
 - **Frontend:** Vite + React + TypeScript + Tailwind CSS v4
-- **Backend:** Supabase (Postgres, Auth). La lógica del juego vive en funciones SQL.
+- **Backend:** Supabase (Postgres, Auth y una Edge Function). La lógica del juego vive en funciones SQL. La Edge Function `account-code` crea los códigos de cuenta.
 - **Calidad:** ESLint, Prettier, Vitest + Testing Library, Playwright y SonarQube Community (Docker)
 - **Despliegue:** Vercel (previews → Supabase dev, `main` → Supabase prod)
 
@@ -77,17 +77,15 @@ El script sigue terminando con error. El informe está en `scripts/sonar/`.
 
 Por defecto, en local se trabaja contra **Supabase dev** (`backtonostalgia-dev`), que solo usamos nosotros para probar. No hace falta Docker.
 
-1. `pnpm exec supabase login` y `pnpm exec supabase link --project-ref smoujflatfseziqygvex`. Enlaza siempre con **dev**, nunca con prod: `db push` actúa sobre el proyecto enlazado.
+1. `pnpm exec supabase login` y `pnpm exec supabase link --project-ref smoujflatfseziqygvex`. Enlaza siempre con **dev**, nunca con prod: `db push --remote` actúa sobre el proyecto enlazado.
 2. `.env.local` a partir de `.env.example` (ver [Requisitos](#requisitos)) y `pnpm dev`.
 3. Contenido: `pnpm content:push --env dev`, con el repositorio de contenido clonado (ver [Requisitos](#requisitos)).
 4. Migraciones:
    - `pnpm exec supabase migration new <nombre>` y escribes el SQL a mano. `supabase db diff` necesita Docker.
-   - `pnpm exec supabase db push` las aplica a dev y luego `pnpm db:types` regenera los tipos. Primero el `db push`: los tipos salen de lo que hay en dev.
+   - `pnpm exec supabase db push --remote` las aplica a dev (prueba antes con `--dry-run`) y luego `pnpm db:types` regenera los tipos. Primero el `db push`: los tipos salen de lo que hay en dev.
+   - Sin `--remote`, la CLI 3 aplica las migraciones al Supabase **local**, no a dev.
    - Una migración rota en dev se corrige con otra migración. La CI comprueba las migraciones desde cero en cada PR.
-5. Emails (vincular cuenta o entrar):
-   - Dev usa el SMTP por defecto de Supabase, limitado a **2 emails por hora** y, en principio, solo a direcciones del equipo de la organización.
-   - Los enlaces vuelven a `http://localhost:5173`, que está en las _Redirect URLs_ de dev.
-   - Si el límite molesta, configura un SMTP propio en el panel de dev (Authentication → Emails), o usa Supabase local, donde los emails llegan a Mailpit: http://127.0.0.1:54324
+5. Código de cuenta: "Crear código de cuenta" llama a la Edge Function `account-code` del proyecto al que apunta `.env.local`. Si la cambias, despliégala en dev (ver [Código de cuenta](#código-de-cuenta)). Con Supabase local, `pnpm db:start` la sirve desde `supabase/functions/` y recarga los cambios.
 
 ### Lo que necesita Docker
 
@@ -105,6 +103,17 @@ Organización `backtonostalgia`, región `eu-central-1` (Frankfurt), plan gratui
 | prod    | `backtonostalgia-prod` | `rpgbezszwcavivasyhui` |
 
 Las contraseñas de las bases de datos están en `supabase/.env.local`, que no se commitea. Pídeselas a quien creó los proyectos o cámbialas en el panel.
+
+### Código de cuenta
+
+El juego no envía emails. Para jugar con la misma cuenta en varios dispositivos, el jugador crea un código de cuenta: la Edge Function `account-code` le pone a su cuenta un email sintético (`@cuentas.backtonostalgia.invalid`, que nunca recibe nada) y una contraseña, y el código es la suma de los dos. Además de las migraciones, cada entorno necesita:
+
+1. **La función desplegada.** Se despliega a mano, como las migraciones, primero en dev y luego en prod:
+   - `pnpm exec supabase functions deploy account-code --remote=smoujflatfseziqygvex` (dev)
+   - `pnpm exec supabase functions deploy account-code --remote=rpgbezszwcavivasyhui` (prod)
+2. **El hook "Before User Created" activado** en Authentication → Hooks, con la función de Postgres `private.hook_only_anonymous_signups`. Rechaza cualquier alta que no sea anónima. En local lo activa `supabase/config.jsonc`.
+
+El proveedor Email de Auth debe seguir activado, porque el inicio de sesión con el código usa email y contraseña.
 
 ## Despliegue (Vercel)
 

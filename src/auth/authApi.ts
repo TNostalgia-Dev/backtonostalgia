@@ -1,21 +1,32 @@
-// Identidad del jugador con Supabase Auth (spec player-account; design.md,
-// decisión 9):
-//   * la cuenta anónima se crea al empezar a jugar o al vincular un email
-//     (signInAnonymously), no al abrir el juego; supabase-js guarda la sesión
-//     en localStorage, así que el navegador la recuerda;
-//   * vincular email con updateUser({ email }) mantiene el mismo user_id;
-//   * otro dispositivo: enlace mágico sin crear usuarios nuevos;
+// Identidad del jugador con Supabase Auth (spec player-account; cambio
+// cuenta-con-codigo, design.md, decisiones 4 y 6):
+//   * la cuenta anónima se crea al empezar a jugar (signInAnonymously), no al
+//     abrir el juego; supabase-js guarda la sesión en localStorage, así que el
+//     navegador la recuerda;
+//   * el código de cuenta lo crea la Edge Function account-code: la cuenta deja
+//     de ser anónima sin cambiar de user_id y todas sus sesiones se revocan,
+//     así que este dispositivo vuelve a entrar en seguida con el código;
+//   * otro dispositivo entra escribiendo el código (email sintético y
+//     contraseña, src/domain/accountCode.ts);
 //   * borrar: delete_my_account y cerrar la sesión local, sin crear otra.
-import type { User } from '@supabase/supabase-js';
+import { FunctionsHttpError, type User } from '@supabase/supabase-js';
 import type { GameClient } from '../api/supabase';
+import { accountCodeCredentials, normalizeAccountCode } from '../domain/accountCode';
 
 export interface Player {
   id: string;
-  /** Email confirmado, si lo hay. */
-  email: string | null;
-  /** Email pendiente de confirmar tras pedir vincularlo. */
-  pendingEmail: string | null;
-  isAnonymous: boolean;
+  /** La cuenta tiene código: se puede entrar en ella desde otros dispositivos. */
+  hasCode: boolean;
+}
+
+export interface CreatedAccountCode {
+  /** El código en formato XXXX-XXXX-XXXX-XXXX. Solo se puede ver ahora. */
+  code: string;
+  /**
+   * El jugador con la sesión renovada, o null si no se pudo volver a entrar
+   * con el código (por ejemplo, sin red): habrá que escribirlo para entrar.
+   */
+  player: Player | null;
 }
 
 export interface AuthApi {
@@ -23,13 +34,13 @@ export interface AuthApi {
   restorePlayer(): Promise<Player | null>;
   /** Devuelve el jugador de la sesión guardada o crea uno anónimo. */
   ensurePlayer(): Promise<Player>;
-  /** Envía el enlace para vincular un email a la cuenta actual (la crea si no hay). */
-  linkEmail(email: string): Promise<Player>;
-  /** Envía un enlace mágico para entrar con una cuenta ya vinculada. */
-  signInWithEmail(email: string): Promise<void>;
+  /** Crea (o sustituye) el código de cuenta del jugador de la sesión. */
+  createAccountCode(): Promise<CreatedAccountCode>;
+  /** Entra en la cuenta de un código, en lugar de la identidad actual. */
+  signInWithCode(code: string): Promise<Player>;
   /** Borra la cuenta y sus datos y cierra la sesión, sin crear otra identidad. */
   deleteAccount(): Promise<void>;
-  /** Avisa cuando cambia la sesión (por ejemplo, al volver de un enlace del email). */
+  /** Avisa cuando cambia la sesión (por ejemplo, al caducar tras un código nuevo). */
   onPlayerChange(listener: (player: Player | null) => void): () => void;
 }
 
@@ -38,15 +49,9 @@ export class AuthFailure extends Error {
 }
 
 export function toPlayer(user: User): Player {
-  return {
-    id: user.id,
-    email: user.email === undefined || user.email === '' ? null : user.email,
-    pendingEmail: user.new_email ?? null,
-    isAnonymous: user.is_anonymous ?? false,
-  };
+  return { id: user.id, hasCode: !(user.is_anonymous ?? false) };
 }
 
-/** Traduce los errores de Supabase Auth a mensajes para el jugador. */
 /** Error de Supabase Auth (AuthError) o equivalente. */
 export interface AuthErrorLike {
   code?: string;
@@ -54,39 +59,30 @@ export interface AuthErrorLike {
   message: string;
 }
 
+export const INVALID_CODE_MESSAGE = 'Ese código no es válido.';
+export const TOO_MANY_MESSAGE = 'Has hecho demasiados intentos. Espera un poco y vuelve a probar.';
+const GENERIC_MESSAGE = 'No se ha podido completar. Inténtalo de nuevo.';
+
+/** Traduce los errores de Supabase Auth a mensajes para el jugador. */
 export function authErrorMessage(error: AuthErrorLike): string {
   if (
     error.status === 429 ||
-    error.code === 'over_email_send_rate_limit' ||
-    error.code === 'over_request_rate_limit'
+    error.code === 'over_request_rate_limit' ||
+    error.code === 'too_many_requests'
   ) {
-    return 'Has hecho demasiados intentos. Espera un poco y vuelve a probar.';
+    return TOO_MANY_MESSAGE;
   }
-  if (
-    error.code === 'otp_disabled' ||
-    error.code === 'user_not_found' ||
-    /signups not allowed/i.test(error.message)
-  ) {
-    return 'No hay ninguna cuenta con ese email. Vincúlalo primero desde el dispositivo donde juegas.';
+  if (error.code === 'invalid_credentials') {
+    return INVALID_CODE_MESSAGE;
   }
-  if (error.code === 'email_exists') {
-    return 'Ese email ya está vinculado a otra cuenta. Usa "Entrar con tu email".';
-  }
-  if (error.code === 'email_address_not_authorized') {
-    // El SMTP por defecto de Supabase solo envía a los miembros del equipo.
-    return 'Vincular el email aún no está disponible. Puedes seguir jugando sin cuenta.';
-  }
-  if (error.code === 'email_address_invalid' || error.code === 'validation_failed') {
-    return 'Ese email no es válido.';
-  }
-  return 'No se ha podido completar. Inténtalo de nuevo.';
+  return GENERIC_MESSAGE;
 }
 
 function fail(error: AuthErrorLike): never {
   throw new AuthFailure(authErrorMessage(error));
 }
 
-export function createAuthApi(client: GameClient, redirectTo: string): AuthApi {
+export function createAuthApi(client: GameClient): AuthApi {
   let pending: Promise<Player> | null = null;
 
   async function restorePlayer(): Promise<Player | null> {
@@ -114,29 +110,42 @@ export function createAuthApi(client: GameClient, redirectTo: string): AuthApi {
     return pending;
   }
 
+  async function signInWithCode(code: string): Promise<Player> {
+    const canonical = normalizeAccountCode(code);
+    if (canonical === null) {
+      throw new AuthFailure(INVALID_CODE_MESSAGE);
+    }
+    const { data, error } = await client.auth.signInWithPassword(accountCodeCredentials(canonical));
+    if (error !== null) {
+      fail(error);
+    }
+    return toPlayer(data.user);
+  }
+
   return {
     restorePlayer,
     ensurePlayer,
+    signInWithCode,
 
-    async linkEmail(email) {
-      await ensurePlayer();
-      const { data, error } = await client.auth.updateUser(
-        { email },
-        { emailRedirectTo: redirectTo },
-      );
-      if (error !== null) {
-        fail(error);
-      }
-      return toPlayer(data.user);
-    },
-
-    async signInWithEmail(email) {
-      const { error } = await client.auth.signInWithOtp({
-        email,
-        options: { shouldCreateUser: false, emailRedirectTo: redirectTo },
+    async createAccountCode() {
+      const result = await client.functions.invoke<{ code?: string }>('account-code', {
+        method: 'POST',
       });
-      if (error !== null) {
-        fail(error);
+      // functions-js tipa el error como any.
+      const error: unknown = result.error;
+      if (error !== null && error !== undefined) {
+        const status = error instanceof FunctionsHttpError ? (error.context as Response).status : 0;
+        fail({ status, message: 'account-code' });
+      }
+      const code = result.data?.code;
+      if (code === undefined) {
+        fail({ message: 'Sin código' });
+      }
+      // Crear el código revoca todas las sesiones de la cuenta, también esta.
+      try {
+        return { code, player: await signInWithCode(code) };
+      } catch {
+        return { code, player: null };
       }
     },
 

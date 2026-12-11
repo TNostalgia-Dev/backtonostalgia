@@ -1,6 +1,7 @@
--- Borrado de identidades anónimas inactivas (spec privacy-compliance; cambio
--- endurecer-seguridad, design.md, decisión 7): anónimas creadas hace más de
--- 365 días y sin ninguna partida empezada en los últimos 365 días.
+-- Borrado de identidades anónimas inactivas (spec privacy-compliance; cambios
+-- endurecer-seguridad, design.md, decisión 7, y cuenta-con-codigo): anónimas,
+-- es decir, sin código de cuenta, creadas hace más de 365 días y sin ninguna
+-- partida empezada en los últimos 365 días.
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(10);
@@ -18,8 +19,8 @@ insert into auth.users (id, email, is_anonymous, created_at) values
   ('10000000-0000-0000-0000-000000000003', null, true, '2030-01-01 10:00+01'),
   -- anónima, creada hace 300 días: se conserva
   ('10000000-0000-0000-0000-000000000004', null, true, '2030-05-17 10:00+02'),
-  -- con email, 800 días sin jugar: se conserva
-  ('10000000-0000-0000-0000-000000000005', 'eva@example.com', false, '2029-01-01 10:00+01');
+  -- con código de cuenta (email sintético), 800 días sin jugar: se conserva
+  ('10000000-0000-0000-0000-000000000005', 'k3p7qx@cuentas.backtonostalgia.invalid', false, '2029-01-01 10:00+01');
 
 insert into public.plays (user_id, challenge_date, started_at) values
   ('10000000-0000-0000-0000-000000000002', '2030-03-11', '2030-03-11 10:00 Europe/Madrid'),
@@ -58,7 +59,7 @@ select ok(exists (select 1 from auth.users where id = '10000000-0000-0000-0000-0
 select ok(exists (select 1 from auth.users where id = '10000000-0000-0000-0000-000000000004'),
           'conserva la anónima creada hace 300 días');
 select ok(exists (select 1 from auth.users where id = '10000000-0000-0000-0000-000000000005'),
-          'conserva la identidad con email aunque lleve años sin jugar');
+          'conserva la identidad con código de cuenta aunque lleve años sin jugar');
 
 select is(private.purge_inactive_anonymous_users(), 0, 'una segunda pasada no borra nada');
 

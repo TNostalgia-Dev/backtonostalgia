@@ -9,7 +9,7 @@ export interface AuthState {
   player: Player | null;
   error: string | null;
   api: AuthApi;
-  /** Devuelve la identidad, creando una anónima si no hay (al jugar o vincular un email). */
+  /** Devuelve la identidad, creando una anónima si no hay (al empezar a jugar). */
   ensurePlayer: () => Promise<Player>;
   /** Fija la identidad actual; null tras borrar los datos. */
   setPlayer: (player: Player | null) => void;

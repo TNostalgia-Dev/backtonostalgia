@@ -14,7 +14,8 @@ if (process.env.E2E_SUPABASE_ANON_KEY === undefined) {
   const supabase = localSupabase();
   process.env.E2E_SUPABASE_URL = supabase.url;
   process.env.E2E_SUPABASE_ANON_KEY = supabase.publishableKey;
-  process.env.E2E_MAILPIT_URL = supabase.mailpitUrl;
+  // Solo para e2e/account-code.spec.ts: simular que pasa el límite de códigos.
+  process.env.E2E_SUPABASE_SECRET_KEY = supabase.secretKey;
 }
 
 export default defineConfig({

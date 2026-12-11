@@ -254,6 +254,9 @@
     "email": {
       // Allow/disallow the email provider. When false, users can't sign up or sign in with email.
       // To block new signups only, set enable_signup = false under [auth] instead.
+      // Activado: el código de cuenta entra con email sintético y contraseña. El
+      // juego no envía emails, y el hook before_user_created rechaza las altas
+      // con email (cambio cuenta-con-codigo).
       "enabled": true,
       // If enabled, a user will be required to confirm any email change on both the old, and new email
       // addresses. If disabled, only the new email is required to confirm.
@@ -282,20 +285,6 @@
       //   "admin_email": "admin@email.com",
       //   "sender_name": "Admin"
       // },
-
-      // Plantillas en español (tarea 6.2).
-      "template": {
-        // Vincular un email a la cuenta anónima (updateUser({ email })).
-        "email_change": {
-          "subject": "Confirma tu email en Back to Nostalgia",
-          "content_path": "./supabase/templates/email_change.html"
-        },
-        // Entrar desde otro dispositivo (signInWithOtp).
-        "magic_link": {
-          "subject": "Tu enlace para entrar en Back to Nostalgia",
-          "content_path": "./supabase/templates/magic_link.html"
-        }
-      },
 
       // Uncomment to customize notification email template
       // "notification": {
@@ -341,6 +330,15 @@
     //   // Force log out if the user has been inactive longer than the specified duration.
     //   "inactivity_timeout": "8h"
     // },
+
+    // Solo altas anónimas (spec platform-security; cambio cuenta-con-codigo,
+    // design.md, decisión 5). En dev y prod se activa en el panel de Auth.
+    "hook": {
+      "before_user_created": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/private/hook_only_anonymous_signups"
+      }
+    },
 
     // This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
     // "hook": {
@@ -470,6 +468,14 @@
     // "secrets": {
     //   "secret_key": "env(SECRET_VALUE)"
     // },
+  },
+
+  // Código de cuenta (cambio cuenta-con-codigo, design.md, decisión 3). La
+  // plataforma exige un JWT y la función comprueba además el usuario.
+  "functions": {
+    "account-code": {
+      "verify_jwt": true
+    }
   },
 
   "analytics": {

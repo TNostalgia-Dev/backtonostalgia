@@ -14,11 +14,15 @@ El sistema SHALL ofrecer una página de política de privacidad en español, enl
 - **THEN** ve la política de privacidad completa
 
 ### Requirement: Datos mínimos
-El sistema SHALL tratar solo los datos necesarios para el juego: identificador del jugador, sus respuestas y partidas, ajustes y, si lo vincula, su email. El email MUST NOT mostrarse a otros jugadores.
+El sistema SHALL tratar solo los datos necesarios para el juego: identificador del jugador, sus respuestas y partidas, ajustes y, si lo crea, su código de cuenta, guardado solo como resumen criptográfico (hash). El sistema MUST NOT pedir ni guardar el email del jugador.
 
 #### Scenario: Revisión de datos guardados
-- **WHEN** se revisan los datos guardados de un jugador sin email vinculado
+- **WHEN** se revisan los datos guardados de un jugador sin código de cuenta
 - **THEN** solo contienen su identificador anónimo, partidas, respuestas y ajustes
+
+#### Scenario: Cuenta con código
+- **WHEN** se revisan los datos guardados de un jugador con código de cuenta
+- **THEN** no contienen ningún email real ni el código en claro
 
 ### Requirement: Sin rastreo de terceros
 El sistema MUST NOT cargar publicidad, analítica de terceros ni recursos externos que revelen la IP del jugador a terceros, aparte de los proveedores de alojamiento y base de datos. El almacenamiento local SHALL limitarse a lo estrictamente necesario, por lo que no se mostrará banner de cookies.
@@ -34,8 +38,8 @@ Los datos de los jugadores SHALL almacenarse en una región de la Unión Europea
 - **WHEN** se revisa la configuración de los proyectos de base de datos de dev y prod
 - **THEN** ambos están en una región de la UE
 
-### Requirement: Borrado de identidades anónimas inactivas
-El sistema SHALL borrar automáticamente, con todos sus datos de juego, las identidades anónimas sin email vinculado que no tengan ninguna partida empezada en los últimos 365 días y que se crearon hace más de 365 días. Las identidades con email vinculado MUST NOT borrarse por inactividad.
+### Requirement: Borrado de identidades sin código inactivas
+El sistema SHALL borrar automáticamente, con todos sus datos de juego, las identidades anónimas (sin código de cuenta) que no tengan ninguna partida empezada en los últimos 365 días y que se crearon hace más de 365 días. Las identidades con código de cuenta MUST NOT borrarse por inactividad.
 
 #### Scenario: Identidad anónima inactiva
 - **WHEN** una identidad anónima creada hace más de 365 días no ha empezado ninguna partida en los últimos 365 días
@@ -45,13 +49,17 @@ El sistema SHALL borrar automáticamente, con todos sus datos de juego, las iden
 - **WHEN** una identidad anónima creada hace más de 365 días empezó una partida hace menos de 365 días
 - **THEN** no se borra
 
-#### Scenario: Identidad con email vinculado
-- **WHEN** una identidad con email vinculado lleva más de 365 días sin jugar
+#### Scenario: Identidad con código de cuenta
+- **WHEN** una identidad con código de cuenta lleva más de 365 días sin jugar
 - **THEN** no se borra
 
 ### Requirement: Plazo de conservación en la política
-La política de privacidad SHALL indicar que los datos de quien juega sin email se borran automáticamente tras 365 días sin jugar, y que los de una cuenta con email se conservan hasta que el jugador la borre.
+La política de privacidad SHALL indicar que los datos de quien juega sin código de cuenta se borran automáticamente tras 365 días sin jugar, y que los de una cuenta con código se conservan hasta que el jugador la borre.
 
 #### Scenario: Leer el plazo de conservación
 - **WHEN** el jugador abre `/privacidad` y lee la sección "Cuánto tiempo los guardamos"
-- **THEN** ve que, si juega sin email, sus datos se borran automáticamente tras 365 días sin jugar
+- **THEN** ve que, si juega sin código de cuenta, sus datos se borran automáticamente tras 365 días sin jugar, y que con código se conservan hasta que borre su cuenta
+
+#### Scenario: Sin emails en la política
+- **WHEN** el jugador lee "Qué datos tratamos" y "Encargados del tratamiento"
+- **THEN** no aparece el email del jugador entre los datos tratados ni el envío de emails entre las tareas de los encargados

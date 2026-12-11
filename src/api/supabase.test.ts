@@ -20,7 +20,7 @@ describe('getSupabase', () => {
     expect(getSupabase()).toBe(getSupabase());
   });
 
-  it('usa el flujo PKCE para los enlaces de email', async () => {
+  it('usa el flujo PKCE, sin tokens en la URL', async () => {
     vi.stubEnv('VITE_SUPABASE_URL', 'http://supabase.test');
     vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'clave-publica');
     const { getSupabase } = await import('./supabase');

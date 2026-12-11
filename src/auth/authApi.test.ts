@@ -4,7 +4,9 @@ import type { Database } from '../api/database.types';
 import { AuthFailure, authErrorMessage, createAuthApi } from './authApi';
 
 const URL = 'http://supabase.test';
-const REDIRECT = 'http://localhost:5173/cuenta';
+const CODE = 'K3P7-QX2M-9ABC-DEFG';
+const CODE_EMAIL = 'k3p7qx@cuentas.backtonostalgia.invalid';
+const CODE_PASSWORD = '2M9ABCDEFG';
 
 function urlOf(input: RequestInfo | globalThis.URL): string {
   if (typeof input === 'string') return input;
@@ -20,18 +22,23 @@ interface FakeUser {
   aud: string;
   role: string;
   email: string;
-  new_email?: string;
   is_anonymous: boolean;
   app_metadata: object;
   user_metadata: object;
   created_at: string;
 }
 
-/** Servidor de Supabase Auth en memoria: lo justo para estos tests. */
+/**
+ * Servidor de Supabase Auth y de la Edge Function account-code en memoria: lo
+ * justo para estos tests. La función siempre da el código CODE.
+ */
 function fakeServer() {
   let users = 0;
   let current: FakeUser | null = null;
+  /** Cuentas con código, por email sintético. */
+  const accounts = new Map<string, { password: string; user: FakeUser }>();
   const calls: string[] = [];
+  const bodies: Record<string, unknown>[] = [];
   const failures = new Map<string, { status: number; body: object }>();
 
   function session(user: FakeUser) {
@@ -57,12 +64,13 @@ function fakeServer() {
         headers: { 'Content-Type': 'application/json' },
       });
 
+    const body =
+      typeof init?.body === 'string' ? (JSON.parse(init.body) as Record<string, unknown>) : {};
+    bodies.push(body);
     const failure = failures.get(route);
     if (failure !== undefined) {
       return json(failure.status, failure.body);
     }
-    const body =
-      typeof init?.body === 'string' ? (JSON.parse(init.body) as Record<string, unknown>) : {};
 
     switch (route) {
       case 'POST /auth/v1/signup': {
@@ -79,12 +87,20 @@ function fakeServer() {
         };
         return json(200, session(current));
       }
-      case 'PUT /auth/v1/user':
-        if (current === null) return json(401, { code: 'no_session', msg: 'sin sesión' });
-        current = { ...current, new_email: String(body.email) };
-        return json(200, current);
-      case 'POST /auth/v1/otp':
-        return json(200, {});
+      case 'POST /functions/v1/account-code': {
+        if (current === null) return json(401, { error: 'unauthorized' });
+        current = { ...current, email: CODE_EMAIL, is_anonymous: false };
+        accounts.set(CODE_EMAIL, { password: CODE_PASSWORD, user: current });
+        return json(200, { code: CODE });
+      }
+      case 'POST /auth/v1/token': {
+        const account = accounts.get(String(body.email));
+        if (account === undefined || account.password !== body.password) {
+          return json(400, { error_code: 'invalid_credentials', msg: 'Invalid login credentials' });
+        }
+        current = account.user;
+        return json(200, session(current));
+      }
       case 'POST /rest/v1/rpc/delete_my_account':
         current = null;
         return json(204, null);
@@ -99,7 +115,7 @@ function fakeServer() {
     Promise.resolve(handle(input, init)),
   );
 
-  return { fetch, calls, failures };
+  return { fetch, calls, bodies, failures };
 }
 
 function memoryStorage() {
@@ -117,16 +133,17 @@ function load(server: ReturnType<typeof fakeServer>, storage: ReturnType<typeof 
     auth: { storage, persistSession: true, autoRefreshToken: false, detectSessionInUrl: false },
     global: { fetch: server.fetch },
   });
-  return createAuthApi(client, REDIRECT);
+  return createAuthApi(client);
 }
+
+const signups = (server: ReturnType<typeof fakeServer>) =>
+  server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'));
 
 describe('createAuthApi', () => {
   it('restorePlayer sin sesión guardada devuelve null sin crear ninguna identidad', async () => {
     const server = fakeServer();
-    const storage = memoryStorage();
 
-    expect(await load(server, storage).restorePlayer()).toBeNull();
-    expect(server.calls.some((call) => call.startsWith('POST /auth/v1/signup'))).toBe(false);
+    expect(await load(server, memoryStorage()).restorePlayer()).toBeNull();
     expect(server.calls).toEqual([]);
   });
 
@@ -136,15 +153,15 @@ describe('createAuthApi', () => {
     const created = await load(server, storage).ensurePlayer();
 
     expect(await load(server, storage).restorePlayer()).toEqual(created);
-    expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
+    expect(signups(server)).toHaveLength(1);
   });
 
   it('ensurePlayer crea una identidad anónima si no hay ninguna', async () => {
     const server = fakeServer();
     const player = await load(server, memoryStorage()).ensurePlayer();
 
-    expect(player).toEqual({ id: 'anon-1', email: null, pendingEmail: null, isAnonymous: true });
-    expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
+    expect(player).toEqual({ id: 'anon-1', hasCode: false });
+    expect(signups(server)).toHaveLength(1);
   });
 
   it('una segunda carga reutiliza la misma identidad sin crear otra', async () => {
@@ -154,7 +171,7 @@ describe('createAuthApi', () => {
     const second = await load(server, storage).ensurePlayer();
 
     expect(second.id).toBe(first.id);
-    expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
+    expect(signups(server)).toHaveLength(1);
   });
 
   it('dos llamadas a la vez crean una sola identidad', async () => {
@@ -163,41 +180,84 @@ describe('createAuthApi', () => {
     const [a, b] = await Promise.all([api.ensurePlayer(), api.ensurePlayer()]);
 
     expect(a.id).toBe(b.id);
-    expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
+    expect(signups(server)).toHaveLength(1);
   });
 
-  it('vincular email sin identidad crea primero la anónima', async () => {
+  it('crear el código conserva la identidad y vuelve a entrar con él', async () => {
     const server = fakeServer();
-    const after = await load(server, memoryStorage()).linkEmail('ana@example.com');
-
-    expect(after).toMatchObject({ id: 'anon-1', pendingEmail: 'ana@example.com' });
-    expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
-  });
-
-  it('vincular email conserva el id y deja el email pendiente de confirmar', async () => {
-    const server = fakeServer();
-    const api = load(server, memoryStorage());
+    const storage = memoryStorage();
+    const api = load(server, storage);
     const before = await api.ensurePlayer();
-    const after = await api.linkEmail('ana@example.com');
 
-    expect(after).toMatchObject({ id: before.id, email: null, pendingEmail: 'ana@example.com' });
-    expect(server.calls).toContain(`PUT /auth/v1/user?redirect_to=${encodeURIComponent(REDIRECT)}`);
+    const created = await api.createAccountCode();
+
+    expect(created).toEqual({ code: CODE, player: { id: before.id, hasCode: true } });
+    expect(server.calls).toContain('POST /functions/v1/account-code');
+    expect(server.calls).toContain('POST /auth/v1/token?grant_type=password');
+    expect(await load(server, storage).restorePlayer()).toEqual({ id: before.id, hasCode: true });
   });
 
-  it('entrar desde otro dispositivo no crea usuarios nuevos', async () => {
+  it('si no puede volver a entrar, devuelve el código sin jugador', async () => {
     const server = fakeServer();
     const api = load(server, memoryStorage());
-    await api.signInWithEmail('ana@example.com');
+    await api.ensurePlayer();
+    server.failures.set('POST /auth/v1/token', { status: 503, body: { msg: 'sin servicio' } });
 
-    const otpCall = server.fetch.mock.calls.find(([input]) =>
-      urlOf(input).includes('/auth/v1/otp'),
+    expect(await api.createAccountCode()).toEqual({ code: CODE, player: null });
+  });
+
+  it('traduce los errores de la función', async () => {
+    const server = fakeServer();
+    const api = load(server, memoryStorage());
+    await api.ensurePlayer();
+
+    server.failures.set('POST /functions/v1/account-code', {
+      status: 429,
+      body: { error: 'too_many_requests' },
+    });
+    await expect(api.createAccountCode()).rejects.toThrow(
+      'Has hecho demasiados intentos. Espera un poco y vuelve a probar.',
     );
-    const sent = otpCall?.[1]?.body;
-    const body = JSON.parse(typeof sent === 'string' ? sent : '{}') as {
-      email: string;
-      create_user: boolean;
-    };
-    expect(body).toMatchObject({ email: 'ana@example.com', create_user: false });
+
+    server.failures.set('POST /functions/v1/account-code', {
+      status: 500,
+      body: { error: 'internal_error' },
+    });
+    await expect(api.createAccountCode()).rejects.toThrow(
+      'No se ha podido completar. Inténtalo de nuevo.',
+    );
+  });
+
+  it('entrar con el código en otro dispositivo da la misma cuenta, aunque se escriba distinto', async () => {
+    const server = fakeServer();
+    const first = load(server, memoryStorage());
+    const owner = await first.ensurePlayer();
+    await first.createAccountCode();
+
+    const other = load(server, memoryStorage());
+    const player = await other.signInWithCode('  k3p7 qx2m 9abc defg ');
+
+    expect(player).toEqual({ id: owner.id, hasCode: true });
+    expect(server.bodies.at(-1)).toMatchObject({ email: CODE_EMAIL, password: CODE_PASSWORD });
+    expect(signups(server)).toHaveLength(1);
+  });
+
+  it('un código mal formado se rechaza sin llamar al servidor', async () => {
+    const server = fakeServer();
+    const api = load(server, memoryStorage());
+
+    await expect(api.signInWithCode('K3P7-QX2M')).rejects.toThrow('Ese código no es válido.');
+    expect(server.calls).toEqual([]);
+  });
+
+  it('un código que no existe se rechaza', async () => {
+    const server = fakeServer();
+    const api = load(server, memoryStorage());
+
+    await expect(api.signInWithCode('0000-0000-0000-0000')).rejects.toThrow(
+      'Ese código no es válido.',
+    );
+    expect(await api.restorePlayer()).toBeNull();
   });
 
   it('borrar la cuenta cierra la sesión sin crear otra identidad', async () => {
@@ -210,7 +270,7 @@ describe('createAuthApi', () => {
     expect(
       server.calls.some((call) => call.startsWith('POST /rest/v1/rpc/delete_my_account')),
     ).toBe(true);
-    expect(server.calls.filter((call) => call.startsWith('POST /auth/v1/signup'))).toHaveLength(1);
+    expect(signups(server)).toHaveLength(1);
     expect(await load(server, storage).restorePlayer()).toBeNull();
   });
 
@@ -227,7 +287,7 @@ describe('createAuthApi', () => {
     expect(server.calls.some((call) => call.startsWith('POST /auth/v1/logout'))).toBe(false);
   });
 
-  it('traduce los errores del servidor', async () => {
+  it('traduce los errores al crear la identidad', async () => {
     const server = fakeServer();
     server.failures.set('POST /auth/v1/signup', {
       status: 429,
@@ -236,23 +296,6 @@ describe('createAuthApi', () => {
     await expect(load(server, memoryStorage()).ensurePlayer()).rejects.toThrow(
       'Has hecho demasiados intentos. Espera un poco y vuelve a probar.',
     );
-
-    server.failures.set('POST /auth/v1/otp', {
-      status: 422,
-      body: { error_code: 'otp_disabled', msg: 'Signups not allowed for otp' },
-    });
-    await expect(
-      load(server, memoryStorage()).signInWithEmail('nadie@example.com'),
-    ).rejects.toThrow(/No hay ninguna cuenta con ese email/);
-
-    server.failures.delete('POST /auth/v1/signup');
-    server.failures.set('PUT /auth/v1/user', {
-      status: 422,
-      body: { error_code: 'email_exists', msg: 'exists' },
-    });
-    const api = load(server, memoryStorage());
-    await api.ensurePlayer();
-    await expect(api.linkEmail('ana@example.com')).rejects.toThrow(/ya está vinculado/);
   });
 
   it('avisa de los cambios de sesión y deja de avisar al cancelar', async () => {
@@ -275,13 +318,9 @@ describe('createAuthApi', () => {
 describe('authErrorMessage', () => {
   it.each([
     [{ status: 429, message: '' }, 'demasiados intentos'],
-    [{ code: 'over_email_send_rate_limit', message: '' }, 'demasiados intentos'],
-    [{ code: 'user_not_found', message: '' }, 'No hay ninguna cuenta'],
-    [{ message: 'Signups not allowed for otp' }, 'No hay ninguna cuenta'],
-    [{ code: 'email_exists', message: '' }, 'ya está vinculado'],
-    [{ code: 'email_address_not_authorized', message: '' }, 'aún no está disponible'],
-    [{ code: 'email_address_invalid', message: '' }, 'no es válido'],
-    [{ code: 'validation_failed', message: '' }, 'no es válido'],
+    [{ code: 'over_request_rate_limit', message: '' }, 'demasiados intentos'],
+    [{ code: 'too_many_requests', message: '' }, 'demasiados intentos'],
+    [{ code: 'invalid_credentials', message: '' }, 'Ese código no es válido.'],
     [{ message: 'otra cosa' }, 'No se ha podido completar'],
   ] as const)('%o → %s', (error, expected) => {
     expect(authErrorMessage(error as Parameters<typeof authErrorMessage>[0])).toContain(expected);

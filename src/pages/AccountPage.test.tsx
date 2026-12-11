@@ -2,141 +2,186 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AuthFailure } from '../auth/authApi';
-import { anonymousPlayer, fakeAuthApi } from '../test/fakeAuthApi';
+import { FAKE_CODE, anonymousPlayer, fakeAuthApi } from '../test/fakeAuthApi';
 import { renderApp } from '../test/renderApp';
 
 afterEach(() => {
   localStorage.clear();
+  vi.unstubAllGlobals();
 });
 
-describe('AccountPage', () => {
-  it('explica que se juega sin cuenta', async () => {
-    renderApp('/cuenta');
-    expect(await screen.findByText(/Juegas sin cuenta/)).toBeInTheDocument();
-  });
+const withCode = { id: 'u1', hasCode: true };
 
-  it('muestra el email vinculado y no ofrece vincular otro', async () => {
-    renderApp(
-      '/cuenta',
-      fakeAuthApi({ id: 'u1', email: 'ana@example.com', pendingEmail: null, isAnonymous: false }),
-    );
-    expect(await screen.findByText('ana@example.com')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Vincular email' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Entrar con tu email' })).not.toBeInTheDocument();
+describe('AccountPage', () => {
+  it('explica que se juega sin código de cuenta', async () => {
+    renderApp('/cuenta');
+    expect(await screen.findByText(/Juegas sin código de cuenta/)).toBeInTheDocument();
   });
 
   describe('sin identidad en este navegador', () => {
-    it('dice que aún no ha jugado aquí y no ofrece borrar datos', async () => {
+    it('no ofrece crear un código ni borrar datos, pero sí entrar con uno', async () => {
       const api = renderApp('/cuenta', fakeAuthApi(null));
       expect(await screen.findByText('Aún no has jugado en este navegador.')).toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: 'Crear código de cuenta' }),
+      ).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Borrar mis datos' })).not.toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Vincular email' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Entrar con tu email' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: '¿Ya tienes código?' })).toBeInTheDocument();
       expect(api.ensurePlayer).not.toHaveBeenCalled();
-    });
-
-    it('vincular un email crea antes la identidad anónima', async () => {
-      const api = renderApp('/cuenta', fakeAuthApi(null));
-      await userEvent.type(await screen.findByLabelText('Tu email'), 'ana@example.com');
-      await userEvent.click(screen.getByRole('button', { name: 'Vincular email' }));
-
-      expect(await screen.findByRole('status')).toHaveTextContent('ana@example.com');
-      expect(api.ensurePlayer).toHaveBeenCalledOnce();
-      expect(api.ensurePlayer.mock.invocationCallOrder[0]).toBeLessThan(
-        api.linkEmail.mock.invocationCallOrder[0] ?? 0,
-      );
-      expect(screen.getByRole('button', { name: 'Borrar mis datos' })).toBeInTheDocument();
     });
   });
 
-  describe('vincular email', () => {
-    it('envía el enlace y muestra el email pendiente de confirmar', async () => {
+  describe('crear el código', () => {
+    it('muestra el código una vez, con el aviso, y la cuenta pasa a tener código', async () => {
       const api = renderApp('/cuenta');
-      await userEvent.type(await screen.findByLabelText('Tu email'), '  ana@example.com ');
-      await userEvent.click(screen.getByRole('button', { name: 'Vincular email' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'Crear código de cuenta' }));
 
-      expect(api.linkEmail).toHaveBeenCalledWith('ana@example.com');
-      expect(await screen.findByRole('status')).toHaveTextContent(
-        'Te hemos enviado un enlace a ana@example.com. Ábrelo en este mismo navegador',
-      );
-      expect(screen.getByText(/Falta confirmar/)).toHaveTextContent('ana@example.com');
+      expect(api.createAccountCode).toHaveBeenCalledOnce();
+      expect(await screen.findByText(FAKE_CODE)).toBeInTheDocument();
+      expect(
+        screen.getByText(/no podremos volver a enseñártelo ni recuperarlo/),
+      ).toBeInTheDocument();
+      expect(screen.getByText(/Tu cuenta tiene código/)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Generar código nuevo' })).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: '¿Ya tienes código?' })).not.toBeInTheDocument();
     });
 
-    it('si el servidor aún no puede enviar emails, lo dice sin bloquear el juego', async () => {
+    it('copia el código y lo confirma', async () => {
+      const writeText = vi.fn(() => Promise.resolve());
+      vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+      renderApp('/cuenta');
+      await userEvent.click(await screen.findByRole('button', { name: 'Crear código de cuenta' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'Copiar' }));
+
+      expect(writeText).toHaveBeenCalledWith(FAKE_CODE);
+      expect(await screen.findByRole('status')).toHaveTextContent('Copiado');
+    });
+
+    it('si no puede copiar, pide apuntarlo a mano', async () => {
+      const writeText = vi.fn(() => Promise.reject(new Error('sin permiso')));
+      vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+      renderApp('/cuenta');
+      await userEvent.click(await screen.findByRole('button', { name: 'Crear código de cuenta' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'Copiar' }));
+
+      expect(await screen.findByRole('status')).toHaveTextContent('apúntalo a mano');
+    });
+
+    it('si se cierra la sesión al crearlo, dice cómo volver a entrar', async () => {
       const api = fakeAuthApi();
-      api.linkEmail.mockRejectedValueOnce(
-        new AuthFailure(
-          'Vincular el email aún no está disponible. Puedes seguir jugando sin cuenta.',
-        ),
+      api.createAccountCode.mockResolvedValueOnce({ code: FAKE_CODE, player: null });
+      renderApp('/cuenta', api);
+      await userEvent.click(await screen.findByRole('button', { name: 'Crear código de cuenta' }));
+
+      expect(await screen.findByText(FAKE_CODE)).toBeInTheDocument();
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'Escribe el código en «¿Ya tienes código?»',
+      );
+      expect(screen.getByRole('heading', { name: '¿Ya tienes código?' })).toBeInTheDocument();
+    });
+
+    it('muestra los errores del servidor', async () => {
+      const api = fakeAuthApi();
+      api.createAccountCode.mockRejectedValueOnce(
+        new AuthFailure('Has hecho demasiados intentos. Espera un poco y vuelve a probar.'),
       );
       renderApp('/cuenta', api);
-      await userEvent.type(await screen.findByLabelText('Tu email'), 'ana@example.com');
-      await userEvent.click(screen.getByRole('button', { name: 'Vincular email' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'Crear código de cuenta' }));
 
-      expect(
-        await screen.findByText(
-          'Vincular el email aún no está disponible. Puedes seguir jugando sin cuenta.',
-        ),
-      ).toBeInTheDocument();
-    });
-
-    it('rechaza un email no válido sin llamar al servidor', async () => {
-      const api = renderApp('/cuenta');
-      await userEvent.type(await screen.findByLabelText('Tu email'), 'ana@');
-      await userEvent.click(screen.getByRole('button', { name: 'Vincular email' }));
-
-      expect(api.linkEmail).not.toHaveBeenCalled();
-      expect(screen.getByLabelText('Tu email')).toHaveAccessibleDescription(
-        'Escribe un email válido.',
-      );
-    });
-
-    it('muestra el error del servidor', async () => {
-      const api = fakeAuthApi();
-      api.linkEmail.mockRejectedValueOnce(
-        new AuthFailure('Ese email ya está vinculado a otra cuenta.'),
-      );
-      renderApp('/cuenta', api);
-      await userEvent.type(await screen.findByLabelText('Tu email'), 'ana@example.com');
-      await userEvent.click(screen.getByRole('button', { name: 'Vincular email' }));
-
-      expect(
-        await screen.findByText('Ese email ya está vinculado a otra cuenta.'),
-      ).toBeInTheDocument();
+      expect(await screen.findByRole('alert')).toHaveTextContent('demasiados intentos');
+      expect(screen.getByRole('button', { name: 'Crear código de cuenta' })).toBeEnabled();
     });
 
     it('usa un mensaje genérico para errores inesperados', async () => {
       const api = fakeAuthApi();
-      api.linkEmail.mockRejectedValueOnce(new Error('fallo de red'));
+      api.createAccountCode.mockRejectedValueOnce(new Error('fallo de red'));
       renderApp('/cuenta', api);
-      await userEvent.type(await screen.findByLabelText('Tu email'), 'ana@example.com');
-      await userEvent.click(screen.getByRole('button', { name: 'Vincular email' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'Crear código de cuenta' }));
 
-      expect(
-        await screen.findByText('No se ha podido completar. Inténtalo de nuevo.'),
-      ).toBeInTheDocument();
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'No se ha podido completar. Inténtalo de nuevo.',
+      );
     });
   });
 
-  describe('entrar desde otro dispositivo', () => {
-    it('avisa de que se pierde el progreso anónimo de este dispositivo', async () => {
+  describe('cuenta con código', () => {
+    it('no enseña el código y ofrece generar uno nuevo', async () => {
+      renderApp('/cuenta', fakeAuthApi(withCode));
+      expect(await screen.findByText(/Tu cuenta tiene código/)).toBeInTheDocument();
+      expect(screen.queryByText(FAKE_CODE)).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Generar código nuevo' })).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: '¿Ya tienes código?' })).not.toBeInTheDocument();
+    });
+
+    it('pide confirmación antes de generar uno nuevo', async () => {
+      const api = renderApp('/cuenta', fakeAuthApi(withCode));
+      await userEvent.click(await screen.findByRole('button', { name: 'Generar código nuevo' }));
+
+      const dialog = screen.getByRole('alertdialog', { name: '¿Generar un código nuevo?' });
+      expect(dialog).toHaveAccessibleDescription(/los demás dispositivos perderán el acceso/);
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }));
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+      expect(api.createAccountCode).not.toHaveBeenCalled();
+    });
+
+    it('al confirmar, muestra el código nuevo', async () => {
+      const api = fakeAuthApi(withCode);
+      api.setNextCode('ZZZZ-YYYY-XXXX-WWWW');
+      renderApp('/cuenta', api);
+      await userEvent.click(await screen.findByRole('button', { name: 'Generar código nuevo' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Sí, generar código nuevo' }));
+
+      expect(await screen.findByText('ZZZZ-YYYY-XXXX-WWWW')).toBeInTheDocument();
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+      expect(screen.getByText(/Tu cuenta tiene código/)).toBeInTheDocument();
+    });
+
+    it('si hay que esperar, lo dice y su código sigue valiendo', async () => {
+      const api = fakeAuthApi(withCode);
+      api.createAccountCode.mockRejectedValueOnce(
+        new AuthFailure('Has hecho demasiados intentos. Espera un poco y vuelve a probar.'),
+      );
+      renderApp('/cuenta', api);
+      await userEvent.click(await screen.findByRole('button', { name: 'Generar código nuevo' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Sí, generar código nuevo' }));
+
+      expect(await screen.findByRole('alert')).toHaveTextContent('demasiados intentos');
+      expect(screen.getByText(/Tu cuenta tiene código/)).toBeInTheDocument();
+    });
+  });
+
+  describe('entrar con un código', () => {
+    it('avisa de que se pierde el progreso sin código de este dispositivo', async () => {
       renderApp('/cuenta');
       expect(
         await screen.findByText(
-          /el progreso que tengas en este dispositivo sin cuenta no se conservará/,
+          /el progreso que tengas en este dispositivo sin código no se conservará/,
         ),
       ).toBeInTheDocument();
     });
 
-    it('envía el enlace mágico', async () => {
-      const api = renderApp('/cuenta');
-      await userEvent.type(await screen.findByLabelText('Email de tu cuenta'), 'ana@example.com');
-      await userEvent.click(screen.getByRole('button', { name: 'Entrar con tu email' }));
+    it('entra en la cuenta del código aunque se escriba en minúsculas y sin guiones', async () => {
+      const api = fakeAuthApi(null);
+      api.addCode(FAKE_CODE, withCode);
+      renderApp('/cuenta', api);
+      await userEvent.type(await screen.findByLabelText('Código de cuenta'), 'k3p7qx2m9abcdefg');
+      await userEvent.click(screen.getByRole('button', { name: 'Entrar con el código' }));
 
-      expect(api.signInWithEmail).toHaveBeenCalledWith('ana@example.com');
-      expect(await screen.findByRole('status')).toHaveTextContent(
-        'Ábrelo en este mismo navegador para entrar',
+      expect(api.signInWithCode).toHaveBeenCalledWith('k3p7qx2m9abcdefg');
+      expect(await screen.findByText(/Tu cuenta tiene código/)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Borrar mis datos' })).toBeInTheDocument();
+    });
+
+    it('un código incorrecto lo dice y no cambia la identidad', async () => {
+      const api = renderApp('/cuenta');
+      await userEvent.type(await screen.findByLabelText('Código de cuenta'), '0000-0000-0000-0000');
+      await userEvent.click(screen.getByRole('button', { name: 'Entrar con el código' }));
+
+      expect(await screen.findByLabelText('Código de cuenta')).toHaveAccessibleDescription(
+        'Ese código no es válido.',
       );
+      expect(screen.getByText(/Juegas sin código de cuenta/)).toBeInTheDocument();
+      expect(api.ensurePlayer).not.toHaveBeenCalled();
     });
   });
 
@@ -146,7 +191,7 @@ describe('AccountPage', () => {
       await userEvent.click(await screen.findByRole('button', { name: 'Borrar mis datos' }));
 
       const dialog = screen.getByRole('alertdialog', { name: '¿Borrar todos tus datos?' });
-      expect(dialog).toHaveAccessibleDescription(/No se puede deshacer/);
+      expect(dialog).toHaveAccessibleDescription(/tu código de cuenta.*No se puede deshacer/);
       expect(api.deleteAccount).not.toHaveBeenCalled();
 
       await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }));
@@ -171,6 +216,14 @@ describe('AccountPage', () => {
       expect(api.ensurePlayer).not.toHaveBeenCalled();
       // Sin identidad, la portada vuelve a ofrecer "Jugar" sin consultar el día.
       expect(screen.getByRole('link', { name: 'Jugar' })).toBeInTheDocument();
+    });
+
+    it('el código de una cuenta borrada deja de servir', async () => {
+      const api = fakeAuthApi(withCode);
+      api.addCode(FAKE_CODE, withCode);
+      await api.deleteAccount();
+
+      await expect(api.signInWithCode(FAKE_CODE)).rejects.toThrow('Ese código no es válido.');
     });
 
     it('si falla, lo dice y deja volver a intentarlo', async () => {
@@ -207,7 +260,7 @@ describe('AccountPage', () => {
         'No se ha podido conectar con el juego.',
       );
       await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
-      expect(await screen.findByText(/Juegas sin cuenta/)).toBeInTheDocument();
+      expect(await screen.findByText(/Juegas sin código de cuenta/)).toBeInTheDocument();
       expect(api.restorePlayer).toHaveBeenCalledTimes(2);
     });
 
@@ -220,22 +273,14 @@ describe('AccountPage', () => {
       expect(await screen.findByRole('alert')).toHaveTextContent('demasiados intentos');
     });
 
-    it('actualiza la cuenta cuando cambia la sesión (al volver del enlace del email)', async () => {
+    it('actualiza la cuenta cuando cambia la sesión', async () => {
       const api = fakeAuthApi();
       renderApp('/cuenta', api);
-      await screen.findByText(/Juegas sin cuenta/);
+      await screen.findByText(/Juegas sin código de cuenta/);
 
       const listener = api.onPlayerChange.mock.calls[0]?.[0];
-      listener?.({
-        id: 'anon-1',
-        email: 'ana@example.com',
-        pendingEmail: null,
-        isAnonymous: false,
-      });
-      expect(await screen.findByText('ana@example.com')).toBeInTheDocument();
-
-      listener?.(null);
-      expect(screen.getByText('ana@example.com')).toBeInTheDocument();
+      listener?.({ id: 'anon-1', hasCode: true });
+      expect(await screen.findByText(/Tu cuenta tiene código/)).toBeInTheDocument();
     });
   });
 });

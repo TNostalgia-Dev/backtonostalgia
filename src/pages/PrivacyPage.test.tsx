@@ -19,9 +19,20 @@ describe('PrivacyPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument();
   });
 
-  it('explica que el email no se muestra a otros jugadores', () => {
+  it('explica el código de cuenta: opcional, cifrado y nunca visible para otros', () => {
     renderApp('/privacidad');
-    expect(screen.getByText(/Nunca se muestra a otros jugadores/)).toBeInTheDocument();
+    expect(screen.getByText(/Lo guardamos cifrado/)).toHaveTextContent(
+      /nunca\s+se muestra a otros jugadores/,
+    );
+  });
+
+  it('no trata el email del jugador ni envía emails', () => {
+    renderApp('/privacidad');
+    const section = (title: string) =>
+      screen.getByRole('heading', { level: 2, name: title }).closest('section');
+    expect(section('Qué datos tratamos')).not.toHaveTextContent(/Tu email|vincul/i);
+    expect(section('Qué datos tratamos')).toHaveTextContent('No te pedimos el email.');
+    expect(section('Encargados del tratamiento')).not.toHaveTextContent(/emails?\b/i);
   });
 
   it('dice dónde se alojan los datos (UE)', () => {
@@ -29,15 +40,15 @@ describe('PrivacyPage', () => {
     expect(screen.getByText(/Unión Europea/)).toBeInTheDocument();
   });
 
-  it('dice cuánto tiempo se guardan los datos con y sin email', () => {
+  it('dice cuánto tiempo se guardan los datos con y sin código de cuenta', () => {
     renderApp('/privacidad');
     expect(
       screen.getByText(
-        /Si juegas sin email, tus datos se borran automáticamente cuando pasan 365 días/,
+        /Si juegas sin código de cuenta, tus datos se borran automáticamente cuando pasan 365 días/,
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Si has vinculado un email, se conservan mientras mantengas tu cuenta/),
+      screen.getByText(/Si has creado un código, se conservan hasta que borres tu cuenta/),
     ).toBeInTheDocument();
     expect(screen.getByText(/Los registros técnicos de los proveedores/)).toBeInTheDocument();
   });

@@ -42,8 +42,9 @@ export function PrivacyPage() {
               pregunta, con las que se calculan tus resultados, rachas y estadísticas.
             </li>
             <li>
-              Tu <strong>email</strong>, solo si decides vincularlo a tu cuenta. Nunca se muestra a
-              otros jugadores.
+              Tu <strong>código de cuenta</strong>, solo si decides crearlo para jugar desde otros
+              dispositivos. Lo guardamos cifrado (solo un resumen que no permite recuperarlo) y
+              nunca se muestra a otros jugadores. No te pedimos el email.
             </li>
             <li>
               En tu navegador guardamos la <strong>sesión</strong> (para recordarte) y tus{' '}
@@ -60,8 +61,8 @@ export function PrivacyPage() {
         <Section title="Para qué los usamos">
           <p>
             Para que puedas jugar el reto diario, guardar tu progreso, sincronizarlo entre
-            dispositivos si vinculas tu email, y calcular el porcentaje de jugadores que dio cada
-            respuesta (que solo se muestra de forma agregada, sin identificar a nadie). No hay
+            dispositivos si creas un código de cuenta, y calcular el porcentaje de jugadores que dio
+            cada respuesta (que solo se muestra de forma agregada, sin identificar a nadie). No hay
             publicidad, ni analítica de terceros, ni perfiles comerciales.
           </p>
         </Section>
@@ -69,29 +70,29 @@ export function PrivacyPage() {
         <Section title="Base legal">
           <p>
             Tratamos tus datos porque son necesarios para prestarte el servicio que pides al jugar
-            (artículo 6.1.b del Reglamento General de Protección de Datos). Vincular tu email es
-            opcional.
+            (artículo 6.1.b del Reglamento General de Protección de Datos). Crear un código de
+            cuenta es opcional.
           </p>
         </Section>
 
         <Section title="Cuánto tiempo los guardamos">
           <p>
-            Si juegas sin email, tus datos se borran automáticamente cuando pasan 365 días sin que
-            juegues. Si has vinculado un email, se conservan mientras mantengas tu cuenta.
+            Si juegas sin código de cuenta, tus datos se borran automáticamente cuando pasan 365
+            días sin que juegues. Si has creado un código, se conservan hasta que borres tu cuenta.
           </p>
           <p>
             En los dos casos puedes borrarlos cuando quieras desde «Tu cuenta», con el botón «Borrar
-            mis datos»: se eliminan al momento tu identificador, tu email, tus partidas y tus
-            estadísticas. Los registros técnicos de los proveedores se conservan durante el tiempo
-            limitado que fija cada uno.
+            mis datos»: se eliminan al momento tu identificador, tu código de cuenta, tus partidas y
+            tus estadísticas. Los registros técnicos de los proveedores se conservan durante el
+            tiempo limitado que fija cada uno.
           </p>
         </Section>
 
         <Section title="Encargados del tratamiento">
           <ul className="list-disc pl-6">
             <li>
-              <strong>Supabase</strong>: base de datos, inicio de sesión, envío de los emails con
-              enlaces y alojamiento de las fotos de los hechos del año (al verlas, tu navegador se
+              <strong>Supabase</strong>: base de datos, inicio de sesión, creación del código de
+              cuenta y alojamiento de las fotos de los hechos del año (al verlas, tu navegador se
               conecta a Supabase). Los datos se guardan en la Unión Europea (Fráncfort, Alemania).
             </li>
             <li>
