@@ -2,6 +2,13 @@
 // de red van al dominio del juego o a su base de datos (Supabase).
 import { expect, test, type Page } from '@playwright/test';
 
+// Sin animaciones. El cielo y los neones, pintados por software en varios
+// navegadores a la vez, se comían la CPU que necesita el Supabase local (en la
+// máquina virtual de Docker): con 4 workers, de "Jugar" al campo de respuesta
+// se pasaba de 1 s a 15-24 s. Las peticiones son las mismas con y sin
+// movimiento (comprobado: las mismas 94 rutas en ambos casos).
+test.use({ reducedMotion: 'reduce' });
+
 const ROUTES = [
   '/',
   '/jugar',
