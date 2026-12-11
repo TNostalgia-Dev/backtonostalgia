@@ -117,7 +117,7 @@ Jugar es conducir de noche hacia el pasado. El jugador avanza por una cuadrícul
 
 Es un sistema oscuro por defecto y de densidad baja: una columna estrecha, pensada para el pulgar, con un solo panel o dos por pantalla y una acción principal clara. El brillo es el recurso de jerarquía: lo que importa (el año de destino, la cuenta atrás, los puntos, el botón de jugar) emite luz; lo demás se queda en violeta apagado.
 
-El rótulo de la cabecera es un letrero de neón hecho con el propio sistema (`src/components/NeonSign.tsx`): "BACK", "TO" y "NOSTALGIA" en Kanit 900 cursiva, solo con contorno y halo de tubo de neón, y una flecha hacia atrás dibujada con el mismo trazo. En escritorio la flecha va entre las palabras con "TO" debajo; en móvil, "BACK" con la flecha y debajo "TO NOSTALGIA". "BACK" y la flecha van en `--color-accent-2`, "TO" y "NOSTALGIA" en `--color-accent`, así que cada época lo repinta; en las épocas claras (`--decor: 0`) pierde el halo y engrosa el trazo. Como un tubo de verdad, cada 4–15 s una pieza (una letra, "TO" o la flecha) chisporrotea un instante, animando solo su opacidad; muy de vez en cuando, y nunca en los primeros 30 s, una letra se funde y se queda con el tubo apagado (22% de opacidad) hasta que el jugador la pulsa tres veces: dos chispazos fallidos, con su zumbido, y al tercero se enciende. Solo hay una fundida a la vez, y la flecha y "TO" nunca se funden. Con movimiento reducido o en las épocas claras, el letrero no parpadea. No hay imagen de logo: la fuente de la paleta son las variables del tema base y su noche synthwave (violeta, magenta, amarillo arcade, azul del portal). Todo color nuevo debe poder encontrarse en ese mundo.
+El rótulo de la cabecera es un letrero de neón hecho con el propio sistema (`src/components/NeonSign.tsx`): "BACK", "TO" y "NOSTALGIA" en Kanit 900 cursiva, solo con contorno y halo de tubo de neón, y una flecha hacia atrás dibujada con el mismo trazo. Siempre en dos líneas: "BACK" con la flecha y debajo "TO NOSTALGIA" (de 40 a 56px en móvil según el ancho, 72px desde 640px). Al aparecer, las piezas se encienden en orden, de "BACK" a "NOSTALGIA" (55ms entre una y otra), cada una con un chispazo seco antes de quedarse encendida; todo está encendido en 1,35s. Cada 9s una sombra recorre la flecha de la cola a la punta (110ms por tramo), como un letrero secuencial. "BACK" y la flecha van en `--color-accent-2`, "TO" y "NOSTALGIA" en `--color-accent`, siempre con los colores del tema base: la pantalla final, que es la única con tema de época, no lleva letrero. Como un tubo de verdad, cada 4–15 s una pieza (una letra, "TO" o la flecha) chisporrotea un instante, animando solo su opacidad; muy de vez en cuando, y nunca en los primeros 30 s, una letra se funde y se queda con el tubo apagado (22% de opacidad) hasta que el jugador la pulsa tres veces: dos chispazos fallidos, con su zumbido, y al tercero se enciende. Solo hay una fundida a la vez, y la flecha y "TO" nunca se funden. Con movimiento reducido, el letrero no parpadea. No hay imagen de logo: la fuente de la paleta son las variables del tema base y su noche synthwave (violeta, magenta, amarillo arcade, azul del portal). Todo color nuevo debe poder encontrarse en ese mundo.
 
 **Key Characteristics:**
 
@@ -141,7 +141,8 @@ Una noche violeta casi negra, iluminada por magenta, amarillo arcade y un azul e
 
 ### Tertiary
 
-- **Volt Blue** (`volt-blue`): el azul eléctrico del portal (`--color-volt`). Solo para el anillo de foco del teclado y los interruptores de sonido activos. No es un color de contenido.
+- **Volt Blue** (`volt-blue`): el azul eléctrico del portal (`--color-volt`). Solo para el anillo de foco del teclado, los interruptores de sonido activos y la estrella "Retro" del revelado. No es un color de texto corrido.
+- **Escala de estrellas** (`--color-tier-*`, `--star-*`): la rareza como luz, de menos a más: Faded Lavender a 5px ("Lo de siempre"), Neon Lilac Ink a 6px ("De ayer"), Volt Blue a 7px ("Retro"), Hot Magenta a 8px ("Vintage") y Arcade Yellow a 9px ("Reliquia"): 1px más por nivel; en móvil (menos de 640px), de 4 a 8px. El color y el halo marcan la diferencia. El texto de cada respuesta, a 15px (18px desde 640px). Sustituye a los emojis de nivel en la portada, en `/jugar`, en la lista de resultados y en las estadísticas; los emojis solo quedan en el texto para compartir.
 - **Sun Gradient** (`sun-yellow` → `sun-orange` → `hot-magenta`, 100°, expuesto como `--sun`): el degradado del rótulo. Título de página, relleno del botón principal, filo superior de cada panel y línea del pie.
 
 ### Neutral
@@ -160,7 +161,16 @@ Una noche violeta casi negra, iluminada por magenta, amarillo arcade y un azul e
 
 **The One Sun Rule.** El degradado del rótulo aparece como mucho en tres sitios por pantalla: el título, la acción principal y el filo de los paneles. Si cuesta encontrar el botón de jugar, sobra degradado.
 
-**The Era Override Rule.** La pantalla de resultados sustituye toda la paleta por la de la época alcanzada (`[data-era]` en `<html>`). Todo componente usa las variables `--color-*`, nunca hex fijos, para heredar el tema de la época. En las épocas claras, `--decor: 0` apaga cielo y cuadrícula.
+**The Era Override Rule.** La pantalla de resultados sustituye toda la paleta por la de la época alcanzada (`[data-era]` en `<html>`). Todo componente usa las variables `--color-*`, nunca hex fijos, para heredar el tema de la época. Todas las épocas son nocturnas: el cielo, sus estrellas y la autopista se ven siempre, y la época los tiñe con suavidad. Cada época declara solo su paleta (`bg`, `surface`, `ink`, `muted`, `line`, `accent`, `accent-ink`, `accent-2`); una regla común deriva de ella las variables del escenario: `--road-1` y `--road-2` (líneas verticales y horizontales de la autopista, `accent` al 75% y `accent-2` al 70%) y `--glow-top` y `--glow-horizon` (resplandor de arriba y del horizonte, `accent` al 24% y `accent-2` al 20%). En el tema base son el violeta y el magenta de siempre. Las épocas que antes eran claras pasan a una noche con su carácter, con contraste AA en todo el texto:
+
+| Época     | Noche                         | bg        | ink       | accent    | accent-2  |
+| --------- | ----------------------------- | --------- | --------- | --------- | --------- |
+| 2010s     | Diseño plano, de noche        | `#10141c` | `#f4f1ea` | `#ff5a5f` | `#19c2b0` |
+| 1960s     | Pop art, de noche             | `#1a1030` | `#fdf3e1` | `#ff4f5e` | `#ff9f1c` |
+| 1950s     | Cafetería americana, de noche | `#0d1f24` | `#e8f6f3` | `#ff6b86` | `#4fd1e8` |
+| 1910s     | Sepia nocturno                | `#1c150e` | `#ece3d0` | `#d98b6c` | `#a3b48a` |
+| 1900s     | Placa antigua                 | `#1d160c` | `#f1e6cf` | `#e0a458` | `#9fb38a` |
+| Siglo XIX | Farolas de gas                | `#17130d` | `#e9dcc0` | `#f2b84b` | `#c9c1ad` |
 
 ## Typography
 
@@ -189,7 +199,7 @@ Una noche violeta casi negra, iluminada por magenta, amarillo arcade y un azul e
 
 La cabecera es una banda más ancha que el contenido (56rem como máximo): arriba a la izquierda, el botón "Inicio" (fuera de la portada y de `/jugar`); arriba a la derecha, los interruptores de sonido; debajo, el rótulo centrado (36rem como máximo). Debajo va una sola columna centrada de 42rem como máximo, con márgenes de 16px en móvil y 24px desde 640px, que empieza 20px por debajo del rótulo y separa contenido y pie 32px. Dentro de una página, el título visible va centrado en su propio panel, que solo lo contiene a él, y ese panel y los de contenido se separan 24px (en inicio el título solo existe para lectores de pantalla, no hay panel de título y el primer panel va directamente bajo el rótulo); dentro de un panel, los grupos van a 12–20px. Los paneles tienen 20px de relleno en móvil y 32px desde 640px.
 
-El cielo y la cuadrícula son fijos y cubren la ventana. El cielo tiene dos capas de estrellas: unas tenues fijas y 46 (`Starfield`) que titilan cada una a su ritmo (2,5–6,5 s, entre el 20% y el 100% de opacidad), algunas con halo. Además, dos estrellas fugaces cruzan en diagonal cada 11 y 17 s, como las estelas del rótulo. Solo se animan la opacidad y el transform, y con movimiento reducido todo se queda quieto. La cuadrícula ocupa el 36% inferior y la dibuja un canvas (`NeonRoad`) en perspectiva (celdas de 56px en el borde inferior, filas cada 28px), fundida en elipse desde el centro del borde inferior (`radial-gradient(ellipse 65% 100% at 50% 100%)`), así que se apaga hacia los lados y hacia el horizonte. Las estrellas que titilan se quedan por encima de la carretera (hasta el 58% del alto). No se hace con CSS: una capa inclinada con `rotateX` hace parpadear las líneas lejanas al moverse.
+El cielo y la cuadrícula son fijos y cubren la ventana. El cielo tiene dos capas de estrellas: unas tenues fijas (CSS) y hasta 120 que dibuja un canvas (`Starfield`, una por cada 9000 px² de ventana) y que titilan cada una a su ritmo (2,5–6,5 s, entre el 20% y el 100% de opacidad). Además, dos estrellas fugaces cruzan en diagonal cada 11 y 17 s, como las estelas del rótulo. En el salto entre preguntas, las estrellas vienen hacia el jugador desde el punto de fuga del horizonte y se estiran en estelas (ver Movimiento del escenario). Con movimiento reducido todo se queda quieto. La cuadrícula ocupa el 36% inferior y la dibuja un canvas (`NeonRoad`, con los colores `--road-1` y `--road-2` del tema) en perspectiva (celdas de 56px en el borde inferior, filas cada 28px), fundida en elipse desde el centro del borde inferior (`radial-gradient(ellipse 65% 100% at 50% 100%)`), así que se apaga hacia los lados y hacia el horizonte. Las estrellas que titilan se quedan por encima de la carretera (hasta el 58% del alto). No se hace con CSS: una capa inclinada con `rotateX` hace parpadear las líneas lejanas al moverse.
 
 ## Elevation & Depth
 
@@ -227,7 +237,6 @@ Llamativos y con empuje: parecen letreros encendidos.
 ### Chips
 
 - **Respuesta aceptada:** magenta al 10% con borde magenta al 40%, en VT323 de 1.25rem.
-- **Desglose de resultados:** magenta al 5% con borde al 30%, más el nivel y el porcentaje en Faded Lavender y Arcade Yellow.
 - **Reliquia revelada:** amarillo al 10% con borde Arcade Yellow, texto amarillo, resplandor amarillo y pulso (solo con motion-safe).
 
 ### Cards / Containers
@@ -253,9 +262,44 @@ Llamativos y con empuje: parecen letreros encendidos.
 - **Sonido:** una píldora de cristal (Midnight Violet al 60%, borde Grid Purple, desenfoque) con un solo botón circular de 28px en móvil y 36px desde 640px y el icono de trazo de 1.75px de un altavoz. Encendido, en Volt Blue con fondo y resplandor azul; apagado, en Faded Lavender cruzado por una barra. El nombre accesible es "Sonido", con `aria-pressed`.
 - **Footer:** separado por una línea de 1px con el degradado del rótulo. Los enlaces son texto subrayado (1px): Faded Lavender en reposo, Neon Lilac Ink al pasar por encima y magenta en la página activa.
 
-### Countdown
+### Escenario de juego (`/jugar`)
 
-El reloj de la pregunta: Kanit 900 cursiva con cifras tabulares (2.25rem → 3rem) y brillo de neón. Va en Arcade Yellow y cambia a Warning Red con pulso en los últimos 10 segundos.
+Sin letrero ni pie: la pantalla es el cielo, la autopista y tres piezas de cristal (`--glass`, borde `--glass-line`, 6px), sin degradado de marca.
+
+- **HUD:** arriba, tres pastillas: el año alcanzado (Kanit 900 cursiva, cifras tabulares, Arcade Yellow con brillo), tres marcas de pregunta (la de cada pregunta cerrada en el color de su mejor estrella, apagada sin aciertos) y los puntos (tinta, "pts" en Faded Lavender). Van juntos y centrados; desde 1024px se reparten a lo ancho de la tarjeta del enunciado (42rem), que antes chocaría con el botón de sonido: el año en su borde izquierdo, las marcas en el centro y los puntos en el derecho. En el salto, año y puntos ruedan juntos hasta el nuevo valor y la marca toma su color.
+- **Tarjeta del enunciado:** arriba, justo debajo del HUD; cristal con el enunciado en Title redonda. Durante la lectura, bajo la tarjeta, "Empieza en" en texto de cuerpo (Faded Lavender) y la cuenta 3, 2, 1 en grande en el centro de la pantalla (Kanit 900 cursiva, Arcade Yellow con brillo, 9rem; 12rem en pantallas grandes): cada número entra en 160ms y, a mitad de su segundo, se agranda y se apaga, de modo que se ha ido antes de que salga el siguiente (900ms en total). Tras el 1, al empezar el reloj, "¡YA!" con la misma animación (7rem; 10rem en pantallas grandes); no sale al volver a una pregunta ya empezada. Es decorativa: el lector de pantalla oye "Empieza en N". Con movimiento reducido, el número cambia sin animación. Al empezar el reloj, "Empieza en" se apaga (250ms).
+- **Dock:** una fila abajo: anillo de tiempo (SVG, Arcade Yellow, con los segundos en el centro), campo y botón principal, con una barra de tiempo de 2px bajo el campo y el contador de respuestas. En los últimos 10 s el anillo, el borde del campo y la barra pasan a Warning Red y los bordes de la pantalla se tiñen de rojo.
+
+### Movimiento del escenario
+
+Un solo momento de autor: **el salto**. Al pulsar "Viajar", las estrellas de las respuestas se retiran de una en una en el orden en que se encendieron (se encogen y apagan en 250ms, cada 80ms, todo en menos de 1,2s). Después, el cielo acelera con ease-in en 1,6s y se mantiene en estelas a toda velocidad 0,5s + 75ms por año (hasta 3,8s): ese tramo es el protagonista; el año y los puntos del HUD ruedan con la misma curva y duración. Todo lo mueve una única velocidad compartida (`warp`, de 0 a 1; un salto de 25 años o más llega a 1):
+
+- Las estrellas se estiran en estelas radiales finas, cada una con su velocidad y su largo; un 15% se queda en punto. Con velocidad entran más estrellas en el cielo.
+- Desde `warp` 0,6 la autopista se apaga (del todo en 0,9) y las estelas del túnel llenan la parte baja: sensación de agujero negro.
+- Solo si la autopista se ha apagado (unos 11 años o más), el pico acaba en un destello radial blanco y lila (90ms de subida, 350ms de bajada), tanto más intenso cuanto más apagada está.
+- Tras el pico, la velocidad frena en 1000ms (deprisa al principio, suave al final): las estelas se acortan hasta volver a puntos y la autopista reaparece. Entonces entra la siguiente pregunta.
+
+Lo demás solo explica estado:
+
+- La palabra aceptada sale del campo hacia el horizonte (sube, encoge y se apaga, 450ms; no con movimiento reducido); la rechazada tiembla 6px.
+- Al acabarse el tiempo, el cristal de la tarjeta y el dock se van (150 y 200ms) y el enunciado sube a su sitio sobre el cielo (400ms); entonces empiezan las estrellas. Con movimiento reducido el cambio es directo.
+- Al cerrar, las respuestas se encienden como estrellas de la escala, de menos a más rara, en cascada corta y con una pausa antes de la mejor; la Reliquia llega con un destello dorado. Cada estrella lleva solo su texto (sin nivel ni puntos) y se reparte en la franja del cielo, nunca sobre la autopista; junto a un borde, el texto se desplaza hacia dentro (el punto se queda) para no salirse de la pantalla. Después, si se encontró la Reliquia (o cuál era) y "Viajar", a todo el ancho en móvil y al ancho del dock en pantallas grandes. El nivel y los puntos no se escriben en grande: los cuentan las estrellas y el HUD al saltar (quedan para el lector de pantalla).
+- Sin respuestas no hay viaje: el botón es "Siguiente pregunta" (o "Ver resultados" en la tercera) y no hay salto ni su sonido.
+- Entradas con `--ease-arrive` (`cubic-bezier(0.16, 1, 0.3, 1)`), salidas más cortas que las entradas, sin rebotes.
+- Con movimiento reducido: sin estelas, aceleración, vuelos ni temblores; las estrellas aparecen ya encendidas y el año cambia de golpe. Los cambios de color y opacidad que dicen algo se mantienen.
+
+### Llegada
+
+Tras la tercera pregunta, el último salto termina en el año de destino en Numeral `--color-accent-2` con brillo y "Has retrocedido N años". Al empezar la frenada del último salto, la época de destino tiñe el escenario: el cielo, la autopista, el resplandor y el texto pasan a su paleta en 1s (`html[data-era-arriving]` anima las variables de color, registradas con `@property`), así que la llegada ya se ve con sus colores. Tras una pausa de 1,6s pasa a resultados sin desvanecerse: la llegada y la pantalla final comparten maquetación (`ArrivalStage`, una rejilla a todo el alto con el año en la fila central), así que el año se queda donde está y la pantalla final se monta a su alrededor. Con movimiento reducido se salta directamente al resultado, con la época ya puesta.
+
+### Pantalla final
+
+Es otra ruta de escenario: sin letrero, con la cabecera flotando ("Inicio" y audio) y el cielo y la autopista con los colores de la época.
+
+- **Primera pantalla, a todo el alto:** arriba, bajo la cabecera, el nombre de la época en Label, el año y "Has retrocedido N años" (o "Te has quedado en el presente."); en medio, el hecho del año en cristal (`.stage-card`) con su imagen, que es lo único que encoge si falta alto; abajo, el aviso del límite si se alcanza, "Compartir" y la cuenta atrás (el tiempo nunca se parte en dos líneas), y "Tu partida ↓", que baja a la lista, pegado al borde inferior con el mismo estilo que "Cómo se juega" en la portada. Sin hecho para el año, el año se queda en el centro y lo demás va debajo.
+- **Carga progresiva tras la llegada:** el año aparece en el mismo sitio que en la llegada, en el centro, y el nombre de la época entra con un fundido de 400ms. Con los datos, a los 300ms el año sube a su sitio (600ms, `--ease-arrive`) y al terminar entran el hecho, lo de abajo y la lista con un fundido de 400ms. Al abrir la pantalla directamente o recargar, un skeleton con la forma de la pantalla ya montada y después todo a la vez, sin fundidos ni subida. Con movimiento reducido, el año cambia de sitio de golpe.
+- **Al hacer scroll,** en la columna de 42rem y en cristal (`.stage-card`, como el enunciado de /jugar): la lista "Tu partida". La lista lleva en la cabecera el total alineado a la derecha en `--color-accent-2`; por pregunta, una fila con el enunciado y "+N"; por respuesta, el punto de color de su rareza (`--color-tier-*`, el mismo de las estrellas del revelado, que no cambia con la época), el texto, el nivel y los puntos en Faded Lavender y el % alineado a la derecha. Cierra una línea corta sobre el % y, mientras el día siga abierto, "provisionales". Los emojis de rareza solo quedan en el texto para compartir.
+- **Al final,** el pie de página.
 
 ### Account Code
 
@@ -268,10 +312,6 @@ El código de cuenta recién creado en "Tu cuenta". No es un panel: es un bloque
   - el botón secundario "Copiar";
   - el aviso magenta de que no se puede recuperar.
 - Arcade Yellow porque el código es una recompensa que el jugador se lleva. No brilla porque no es lo que hay que mirar mientras se juega (The Glow Is Hierarchy Rule).
-
-### Travel Counter
-
-El momento estrella: el año baja desde el actual hasta el de destino en Numeral magenta con brillo, debajo de la etiqueta "Viajando en el tiempo…". Con movimiento reducido se salta directamente al resultado.
 
 ## Do's and Don'ts
 

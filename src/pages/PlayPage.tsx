@@ -1,120 +1,103 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import { useAudio } from '../audio/audioContext';
 import { revealEffect } from '../audio/effects';
 import { useAuth } from '../auth/authContext';
 import { Button, ButtonLink } from '../components/Button';
-import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
-import { AnswerInput } from '../game/AnswerInput';
-import { secondsLeft, useServerNow } from '../game/clock';
-import { Countdown } from '../game/Countdown';
+import { Arrival } from '../game/Arrival';
 import { useGameApi } from '../game/gameContext';
-import { QUESTIONS_PER_DAY, type ActiveQuestion } from '../game/machine';
-import { QuestionReveal } from '../game/QuestionReveal';
+import { Hud } from '../game/Hud';
+import { hudProgress, type ClosedQuestion } from '../game/machine';
+import { QuestionStage } from '../game/QuestionStage';
+import { StarReveal } from '../game/StarReveal';
+import { useGameMachine } from '../game/useGameMachine';
+import { retireMs } from '../game/reveal';
+import { prefersReducedMotion } from '../game/travel';
 import type { Reveal } from '../game/types';
-import { tierPoints, type Tier } from '../domain/tiers';
-import { TravelAnimation } from '../game/TravelAnimation';
-import { useGameMachine, type GameActions } from '../game/useGameMachine';
+import { eraForYear } from '../domain/eras';
+import { useEraTheme } from '../layout/era';
+import { runWarp, warpDuration } from '../layout/scene';
 
-interface QuestionScreenProps {
-  question: ActiveQuestion;
-  offset: number;
-  actions: GameActions;
-}
-
-function QuestionScreen({ question, offset, actions }: QuestionScreenProps) {
-  const now = useServerNow(offset);
-  const reading = now < question.readingEndsAt;
-  const timeUp = now >= question.endsAt;
-  const { finish } = actions;
-  const { playEffect } = useAudio();
-  const seconds = secondsLeft(reading ? question.readingEndsAt : question.endsAt, now);
-
-  // Fin del tiempo: se cierra la pregunta (el servidor ya no acepta respuestas).
-  useEffect(() => {
-    if (timeUp) void finish();
-  }, [timeUp, finish]);
-
-  // Un tic por segundo en los últimos 10 s.
-  useEffect(() => {
-    if (!reading && seconds > 0 && seconds <= 10) playEffect('tick');
-  }, [reading, seconds, playEffect]);
-
+/** Una línea de texto del alto de la real (y su ancho, en line), con su bloque dentro. */
+function SkeletonLine({ line, block }: { line: string; block: string }) {
   return (
-    <CrtFrame className="flex flex-col gap-5">
-      <div className="flex items-start justify-between gap-4">
-        <p className="text-muted">
-          Pregunta {question.position} de {QUESTIONS_PER_DAY}
-        </p>
-        <Countdown
-          seconds={seconds}
-          label={reading ? 'Lectura' : 'Tiempo para responder'}
-          warnAt={reading ? -1 : 10}
-        />
-      </div>
-      <h2 className="font-display text-2xl leading-snug font-semibold sm:text-3xl">
-        {question.prompt}
-      </h2>
-      <AnswerInput
-        disabled={reading || question.closing || timeUp}
-        accepted={question.accepted}
-        onSubmit={actions.submit}
-        onSuggest={actions.suggest}
-        onFeedback={(kind) => {
-          playEffect(kind === 'accepted' ? 'accepted' : 'rejected');
-        }}
-      />
-      <Button
-        variant="secondary"
-        className="self-start"
-        disabled={reading || question.closing}
-        onClick={() => void finish()}
-      >
-        {question.closing ? 'Cerrando…' : 'Terminar'}
-      </Button>
-    </CrtFrame>
+    <div className={`flex items-center justify-center ${line}`}>
+      <SkeletonBlock className={block} />
+    </div>
   );
 }
 
+/**
+ * Con la forma de la pregunta (Hud y QuestionStage), para que nada salte al
+ * llegar: el HUD, la tarjeta del enunciado, "Empieza en" y el dock abajo.
+ */
 function QuestionSkeleton() {
   return (
-    <LoadingStatus>
-      <CrtFrame className="flex flex-col gap-5">
-        <div className="flex items-start justify-between gap-4">
-          <SkeletonBlock className="h-6 w-36" />
-          <SkeletonBlock className="h-12 w-20" />
+    <LoadingStatus className="flex min-h-0 flex-1 flex-col">
+      <div className="flex items-center justify-center gap-5 sm:gap-8 lg:mx-auto lg:w-full lg:max-w-2xl lg:justify-between">
+        <SkeletonLine line="h-[1.875rem] sm:h-9" block="h-full w-[4.5rem] sm:w-[5.25rem]" />
+        <div className="flex gap-2">
+          <span className="hud-mark" />
+          <span className="hud-mark" />
+          <span className="hud-mark" />
         </div>
-        <SkeletonBlock className="h-9 w-3/4" />
-        <SkeletonBlock className="h-12 w-full" />
-        <SkeletonBlock className="h-11 w-32" />
-      </CrtFrame>
+        <SkeletonLine line="h-5 sm:h-6" block="h-full w-10 sm:w-12" />
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col items-center pt-4 pb-4">
+        <div className="stage-card flex w-full max-w-2xl flex-col items-center">
+          {/* Una línea: si el enunciado es más largo, la tarjeta crece hacia abajo sin mover nada. */}
+          <SkeletonLine line="h-[1.875rem] w-full sm:h-[2.8125rem]" block="h-6 w-3/4 sm:h-9" />
+        </div>
+        <SkeletonLine line="mt-3 h-6 w-full sm:h-7" block="h-4 w-24 sm:h-5" />
+      </div>
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
+        {/* El hueco de los avisos del campo. */}
+        <div className="min-h-10" />
+        <div className="flex items-center gap-2">
+          <span className="border-line size-12 shrink-0 rounded-full border-[3px]" />
+          <SkeletonBlock className="h-[3.25rem] min-w-0 flex-1" />
+          <SkeletonBlock className="h-12 w-[5.5rem]" />
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="bg-line/60 h-1.5 flex-1 rounded-full" />
+          <SkeletonLine line="h-7" block="h-5 w-28" />
+        </div>
+      </div>
     </LoadingStatus>
   );
 }
 
-/** Mejor rareza encontrada en una pregunta, o null si no acertó nada. */
-function bestTier(reveal: Reveal): Tier | null {
-  return reveal.answers.reduce<Tier | null>(
-    (best, answer) =>
-      best === null || tierPoints(answer.tier) > tierPoints(best) ? answer.tier : best,
-    null,
+interface StageProps {
+  /** HUD de la pregunta en curso; sin él (cargando), solo el contenido. */
+  hud: { current: number; revealing: number | null; rollMs?: number } | null;
+  challengeYear: number;
+  closed: readonly ClosedQuestion[];
+  children: ReactNode;
+}
+
+/** Escenario de /jugar: ocupa la pantalla visible (también con el teclado abierto). */
+function Stage({ hud, challengeYear, closed, children }: StageProps) {
+  return (
+    <section className="flex h-[var(--app-h,100dvh)] flex-col px-4 pt-3 pb-4 sm:px-6 sm:pb-6">
+      <title>Jugar · Back to Nostalgia</title>
+      <h1 className="sr-only">Jugar</h1>
+      {hud !== null && <Hud challengeYear={challengeYear} closed={closed} {...hud} />}
+      {children}
+    </section>
   );
 }
 
-/** Sonido de cierre y, después, el de la mejor rareza (distinto para la Reliquia). */
-function useRevealSound(reveal: Reveal | null, position: number | null) {
+/** Sonido de cierre al acabarse el tiempo, una vez por pregunta (no al recargar). */
+function useCloseSound(position: number | null) {
   const { playEffect } = useAudio();
-  // Pregunta cuyo revelado ya sonó: suena una vez por pregunta, no en cada render.
   const played = useRef<number | null>(null);
   useEffect(() => {
-    if (reveal === null || position === played.current) return;
+    if (position === null || position === played.current) return;
     played.current = position;
     playEffect('close');
-    const best = bestTier(reveal);
-    if (best !== null) playEffect(revealEffect(best), 0.35);
-  }, [reveal, position, playEffect]);
+  }, [position, playEffect]);
 }
 
 /** En los errores del reto, reintentar o salir: la cabecera no tiene botón de inicio en /jugar. */
@@ -135,7 +118,7 @@ export function PlayPage() {
   // Solo el botón "Jugar" de la portada arranca el reloj (spec daily-challenge).
   const autostart = (useLocation().state as { autostart?: boolean } | null)?.autostart === true;
   const newVisitor = auth.status === 'ready' && auth.player === null;
-  const { view, offset, challengeDate, actions } = useGameMachine(
+  const { view, offset, challengeDate, closed, actions } = useGameMachine(
     api,
     auth.status === 'ready' && auth.player !== null,
     autostart,
@@ -149,10 +132,59 @@ export function PlayPage() {
     }
   }, [newVisitor, autostart, ensurePlayer]);
   const navigate = useNavigate();
-  useRevealSound(
-    view.phase === 'reveal' ? view.revealed.reveal : null,
-    view.phase === 'reveal' ? view.revealed.position : null,
-  );
+  const challengeYear = Number((challengeDate ?? new Date().toISOString()).slice(0, 4));
+  const stage = { challengeYear, closed };
+  const { playEffect } = useAudio();
+  useCloseSound(view.phase === 'reveal' && !view.resumed ? view.revealed.position : null);
+
+  // Salto al pulsar "Viajar" (design.md, decisión 6): no es una fase del
+  // reducer. Primero las estrellas de las respuestas se retiran de una en una;
+  // después, el salto (con su sonido), mientras el año del HUD descuenta la
+  // pregunta; al terminar empieza la siguiente (su lectura no se come el salto)
+  // o la llegada.
+  const [jumpFrom, setJumpFrom] = useState<number | null>(null);
+  // La época de destino tiñe el escenario al empezar la frenada del último
+  // salto (o al llegar, si no hubo salto) y se queda para /resultados.
+  const [braking, setBraking] = useState(false);
+  const destination = hudProgress(challengeYear, closed, null).year;
+  useEraTheme(braking || view.phase === 'travel' ? eraForYear(destination) : null, true);
+  const [warping, setWarping] = useState<{ from: number; ms: number } | null>(null);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  const { start, travel } = actions;
+  const jump = (position: number, isLast: boolean, reveal: Reveal) => {
+    setJumpFrom(position);
+    const next = () => {
+      // Si se ha ido de /jugar durante el salto, no se arranca el reloj de otra pregunta.
+      if (!mounted.current) return;
+      if (isLast) travel();
+      else void start(position + 1);
+    };
+    // Sin respuestas no hay viaje: ni retirada, ni salto ni su sonido.
+    if (reveal.answers.length === 0) {
+      next();
+      return;
+    }
+    const warpNow = () => {
+      if (!mounted.current) return;
+      setWarping({ from: position, ms: warpDuration(reveal.points) });
+      playEffect('travel');
+      const onBrake = isLast
+        ? () => {
+            if (mounted.current) setBraking(true);
+          }
+        : undefined;
+      void runWarp(reveal.points, onBrake).then(next);
+    };
+    // Con movimiento reducido no hay retirada (ni salto): todo pasa al momento.
+    if (prefersReducedMotion()) warpNow();
+    else window.setTimeout(warpNow, retireMs(reveal.answers.length));
+  };
 
   if (auth.status === 'error') {
     return (
@@ -180,27 +212,41 @@ export function PlayPage() {
     case 'ready': // con autostart: la pregunta 1 ya se está pidiendo
     case 'starting':
       return (
-        <Page title="Jugar" hideTitle>
-          <QuestionSkeleton />
-        </Page>
+        <Stage
+          {...stage}
+          hud={view.phase === 'starting' ? { current: view.position, revealing: null } : null}
+        >
+          {view.phase === 'starting' && view.position > 1 ? (
+            // Tras un salto, el escenario sigue en crucero sin skeleton.
+            <LoadingStatus>
+              <div />
+            </LoadingStatus>
+          ) : (
+            <QuestionSkeleton />
+          )}
+        </Stage>
       );
 
-    case 'travel':
+    case 'travel': {
+      // Sin el relleno del escenario: el año queda donde lo pinta /resultados (ArrivalStage).
+      const arrived = { year: destination, yearsBack: challengeYear - destination };
       return (
-        <Page title="Viaje en el tiempo" documentTitle="Jugar" hideTitle>
-          <TravelAnimation
-            fromYear={Number((challengeDate ?? new Date().toISOString()).slice(0, 4))}
-            points={view.totalPoints}
-            // Con la fecha del reto jugado, para que Resultados no consulte el día nuevo.
+        <section>
+          <title>Jugar · Back to Nostalgia</title>
+          <h1 className="sr-only">Jugar</h1>
+          <Arrival
+            {...arrived}
+            // Con la fecha del reto jugado, para que Resultados no consulte el día nuevo,
+            // y con el año, para que lo enseñe sin esperar a los datos.
             onDone={() =>
-              void navigate(
-                '/resultados',
-                challengeDate === null ? undefined : { state: { date: challengeDate } },
-              )
+              void navigate('/resultados', {
+                state: { ...arrived, ...(challengeDate !== null && { date: challengeDate }) },
+              })
             }
           />
-        </Page>
+        </section>
       );
+    }
 
     case 'error':
       return (
@@ -214,34 +260,45 @@ export function PlayPage() {
 
     case 'question':
       return (
-        <Page title="Jugar" hideTitle>
-          <QuestionScreen question={view.question} offset={offset} actions={actions} />
-        </Page>
+        <Stage {...stage} hud={{ current: view.question.position, revealing: null }}>
+          <QuestionStage question={view.question} offset={offset} actions={actions} />
+        </Stage>
       );
 
-    case 'reveal':
+    case 'reveal': {
+      const travels = view.revealed.reveal.answers.length > 0;
       return (
-        <Page title="Jugar" hideTitle>
-          <CrtFrame className="flex flex-col gap-5">
-            <QuestionReveal
-              position={view.revealed.position}
-              prompt={view.revealed.prompt}
-              reveal={view.revealed.reveal}
-            />
-            {view.isLast ? (
-              <Button className="self-start" onClick={actions.travel}>
-                Viajar
-              </Button>
-            ) : (
-              <Button
-                className="self-start"
-                onClick={() => void actions.start(view.revealed.position + 1)}
-              >
-                Siguiente
-              </Button>
-            )}
-          </CrtFrame>
-        </Page>
+        <Stage
+          {...stage}
+          hud={{
+            current: view.revealed.position,
+            // El año y los puntos ruedan durante el salto, no durante la retirada.
+            revealing: warping?.from === view.revealed.position ? null : view.revealed.position,
+            ...(warping && { rollMs: warping.ms }),
+          }}
+        >
+          <StarReveal
+            key={view.revealed.position}
+            position={view.revealed.position}
+            prompt={view.revealed.prompt}
+            reveal={view.revealed.reveal}
+            resumed={view.resumed}
+            leaving={jumpFrom === view.revealed.position}
+            onBest={(tier) => {
+              playEffect(revealEffect(tier));
+            }}
+          >
+            <Button
+              className="w-full"
+              onClick={() => {
+                jump(view.revealed.position, view.isLast, view.revealed.reveal);
+              }}
+            >
+              {travels ? 'Viajar' : view.isLast ? 'Ver resultados' : 'Siguiente pregunta'}
+            </Button>
+          </StarReveal>
+        </Stage>
       );
+    }
   }
 }

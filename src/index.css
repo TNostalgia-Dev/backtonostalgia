@@ -26,33 +26,143 @@
   --color-accent-2: #ffd23f;
   --color-volt: #4dc9ff;
   --color-danger: #ff5a6a;
+
+  /*
+   * Estrellas del revelado (juego-vivo): una escala de luz con los colores del
+   * rótulo, de la estrella tenue de lo común a la dorada de la Reliquia. No
+   * cambian con la época: también marcan la rareza en la lista de resultados.
+   */
+  --color-tier-siempre: #b9a3d9;
+  --color-tier-ayer: #f7ecff;
+  --color-tier-retro: #4dc9ff;
+  --color-tier-vintage: #ff2fb9;
+  --color-tier-reliquia: #ffd23f;
+}
+
+:root {
+  /* Diámetro del núcleo de cada estrella del revelado (más pequeño en móvil). */
+  --star-siempre: 4px;
+  --star-ayer: 5px;
+  --star-retro: 6px;
+  --star-vintage: 7px;
+  --star-reliquia: 8px;
+  @media (width >= 40rem) {
+    --star-siempre: 5px;
+    --star-ayer: 6px;
+    --star-retro: 7px;
+    --star-vintage: 8px;
+    --star-reliquia: 9px;
+  }
+  /* Superficie del HUD y del dock: cristal de la noche, sin degradado de marca. */
+  --glass: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  --glass-line: color-mix(in srgb, var(--color-line) 85%, transparent);
+  /* Curva de llegada de todo el escenario (deceleración exponencial). */
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
   --scanline: rgb(0 0 0 / 0.16);
   /* Degradado del rótulo: amarillo, naranja y rosa. */
   --sun: linear-gradient(100deg, #ffe14a 0%, #ff8a1f 45%, #ff2fb9 100%);
-  /* Estrellas, resplandor y cuadrícula del fondo; las épocas claras lo apagan. */
-  --decor: 1;
   color-scheme: dark;
+  /* Escenario (design.md de resultados-vivos, decisión 5): líneas de la autopista
+     (verticales y horizontales) y resplandores del cielo (arriba y horizonte). */
+  --road-1: rgb(176 38 255 / 0.8);
+  --road-2: rgb(255 47 185 / 0.75);
+  --glow-top: rgb(155 48 255 / 0.3);
+  --glow-horizon: rgb(255 47 185 / 0.24);
 }
 
-[data-era='2010s'],
-[data-era='1960s'],
-[data-era='1950s'],
-[data-era='1910s'],
-[data-era='1900s'],
-[data-era='1800-1899'] {
-  --decor: 0;
+/*
+ * Registradas como color: el canvas de la autopista lee el valor ya resuelto y,
+ * al llegar a la época de destino, el navegador puede animarlas
+ * (design.md de resultados-vivos, decisión 4).
+ */
+@property --color-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b0418;
+}
+@property --color-surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #170a2e;
+}
+@property --color-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f7ecff;
+}
+@property --color-muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #b9a3d9;
+}
+@property --color-line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4a2378;
+}
+@property --color-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff2fb9;
+}
+@property --color-accent-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1c0012;
+}
+@property --color-accent-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffd23f;
+}
+
+@property --road-1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(176 38 255 / 0.8);
+}
+@property --road-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(255 47 185 / 0.75);
+}
+@property --glow-top {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(155 48 255 / 0.3);
+}
+@property --glow-horizon {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(255 47 185 / 0.24);
 }
 
 /* ---------------------------------------------------------------------------
  * Temas por época (spec time-travel-results, design.md decisión 11)
  * ------------------------------------------------------------------------- */
 
+/* Llegada al final del viaje: el tema pasa de la partida a la época en 1 s. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-era-arriving] {
+    transition-property:
+      --color-bg, --color-surface, --color-ink, --color-muted, --color-line, --color-accent,
+      --color-accent-ink, --color-accent-2, --road-1, --road-2, --glow-top, --glow-horizon;
+    transition-duration: 1s;
+    transition-timing-function: ease-in-out;
+  }
+}
+
 [data-era] {
   background-color: var(--color-bg);
   color: var(--color-ink);
+  /* La época tiñe el escenario con suavidad: cada época solo declara su paleta. */
+  --road-1: color-mix(in srgb, var(--color-accent) 75%, transparent);
+  --road-2: color-mix(in srgb, var(--color-accent-2) 70%, transparent);
+  --glow-top: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  --glow-horizon: color-mix(in srgb, var(--color-accent-2) 20%, transparent);
 }
 
 /* Neón moderno */
@@ -67,18 +177,16 @@
   --color-accent-2: #00e0c6;
 }
 
-/* Diseño plano */
+/* Diseño plano, de noche */
 [data-era='2010s'] {
-  --color-bg: #f4f1ea;
-  --color-surface: #ffffff;
-  --color-ink: #1f1f1f;
-  --color-muted: #5c5c5c;
-  --color-line: #cfc8b8;
-  --color-accent: #d6363c;
-  --color-accent-ink: #ffffff;
-  --color-accent-2: #007a70;
-  --scanline: rgb(0 0 0 / 0.05);
-  color-scheme: light;
+  --color-bg: #10141c;
+  --color-surface: #1a2030;
+  --color-ink: #f4f1ea;
+  --color-muted: #a6a29a;
+  --color-line: #2f3747;
+  --color-accent: #ff5a5f;
+  --color-accent-ink: #1a0507;
+  --color-accent-2: #19c2b0;
 }
 
 /* Web 2.0 */
@@ -129,32 +237,28 @@
   --color-accent-2: #d9b23a;
 }
 
-/* Pop art */
+/* Pop art, de noche */
 [data-era='1960s'] {
-  --color-bg: #fdf3e1;
-  --color-surface: #fffaf0;
-  --color-ink: #2a1f3d;
-  --color-muted: #5f5a6b;
-  --color-line: #e0c9a6;
-  --color-accent: #c92a37;
-  --color-accent-ink: #ffffff;
-  --color-accent-2: #b85a12;
-  --scanline: rgb(0 0 0 / 0.05);
-  color-scheme: light;
+  --color-bg: #1a1030;
+  --color-surface: #281a45;
+  --color-ink: #fdf3e1;
+  --color-muted: #b8a9c9;
+  --color-line: #47336b;
+  --color-accent: #ff4f5e;
+  --color-accent-ink: #22050a;
+  --color-accent-2: #ff9f1c;
 }
 
-/* Cafetería americana */
+/* Cafetería americana, de noche */
 [data-era='1950s'] {
-  --color-bg: #e8f6f3;
-  --color-surface: #ffffff;
-  --color-ink: #1f2d3d;
-  --color-muted: #4f6370;
-  --color-line: #b9d9d2;
-  --color-accent: #c43d57;
-  --color-accent-ink: #ffffff;
-  --color-accent-2: #1f7f96;
-  --scanline: rgb(0 0 0 / 0.05);
-  color-scheme: light;
+  --color-bg: #0d1f24;
+  --color-surface: #163038;
+  --color-ink: #e8f6f3;
+  --color-muted: #93b3ad;
+  --color-line: #2c4d55;
+  --color-accent: #ff6b86;
+  --color-accent-ink: #2a0810;
+  --color-accent-2: #4fd1e8;
 }
 
 /* Caqui de posguerra */
@@ -193,46 +297,40 @@
   --color-accent-2: #e0e0e0;
 }
 
-/* Sepia */
+/* Sepia nocturno */
 [data-era='1910s'] {
-  --color-bg: #ece3d0;
-  --color-surface: #f7f0e1;
-  --color-ink: #2b2218;
-  --color-muted: #5e5244;
-  --color-line: #cdbd9c;
-  --color-accent: #7a3b2e;
-  --color-accent-ink: #ffffff;
-  --color-accent-2: #4a5a3c;
-  --scanline: rgb(60 40 20 / 0.06);
-  color-scheme: light;
+  --color-bg: #1c150e;
+  --color-surface: #2a2016;
+  --color-ink: #ece3d0;
+  --color-muted: #b3a58c;
+  --color-line: #4a3b2a;
+  --color-accent: #d98b6c;
+  --color-accent-ink: #1c0d07;
+  --color-accent-2: #a3b48a;
 }
 
-/* Fotografía antigua */
+/* Placa antigua */
 [data-era='1900s'] {
-  --color-bg: #f1e6cf;
-  --color-surface: #faf3e2;
-  --color-ink: #3a2c1e;
-  --color-muted: #66553f;
-  --color-line: #d4c09b;
-  --color-accent: #84521f;
-  --color-accent-ink: #ffffff;
-  --color-accent-2: #4f6340;
-  --scanline: rgb(60 40 20 / 0.06);
-  color-scheme: light;
+  --color-bg: #1d160c;
+  --color-surface: #2b2114;
+  --color-ink: #f1e6cf;
+  --color-muted: #b5a58a;
+  --color-line: #4d3d27;
+  --color-accent: #e0a458;
+  --color-accent-ink: #1d1204;
+  --color-accent-2: #9fb38a;
 }
 
-/* Daguerrotipo */
+/* Farolas de gas */
 [data-era='1800-1899'] {
-  --color-bg: #e9dcc0;
-  --color-surface: #f4ead3;
-  --color-ink: #2e2418;
-  --color-muted: #5f523f;
-  --color-line: #c9b58f;
-  --color-accent: #6b4226;
-  --color-accent-ink: #ffffff;
-  --color-accent-2: #44403a;
-  --scanline: rgb(60 40 20 / 0.08);
-  color-scheme: light;
+  --color-bg: #17130d;
+  --color-surface: #241e15;
+  --color-ink: #e9dcc0;
+  --color-muted: #ad9f84;
+  --color-line: #463a2a;
+  --color-accent: #f2b84b;
+  --color-accent-ink: #1a1203;
+  --color-accent-2: #c9c1ad;
 }
 
 /* ---------------------------------------------------------------------------
@@ -243,6 +341,13 @@
   html {
     background-color: var(--color-bg);
     scrollbar-color: var(--color-line) var(--color-bg);
+  }
+
+  /* "Cómo se juega ↓" y "Tu partida ↓" bajan deslizando; con movimiento reducido, de golpe. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -256,17 +361,16 @@
     caret-color: var(--color-accent);
   }
 
-  /* Cielo: resplandor violeta arriba, brillo rosa en el horizonte y estrellas tenues fijas (las que titilan van en Starfield.tsx). */
+  /* Cielo: resplandor arriba y brillo en el horizonte (--glow-*, violeta y rosa en el tema base) y estrellas tenues fijas (las que titilan van en Starfield.tsx). */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    opacity: var(--decor);
     background-image:
-      radial-gradient(ellipse 80% 45% at 50% 0%, rgb(155 48 255 / 0.3), transparent 70%),
-      radial-gradient(ellipse 70% 28% at 50% 100%, rgb(255 47 185 / 0.24), transparent 70%),
+      radial-gradient(ellipse 80% 45% at 50% 0%, var(--glow-top), transparent 70%),
+      radial-gradient(ellipse 70% 28% at 50% 100%, var(--glow-horizon), transparent 70%),
       radial-gradient(1px 1px at 12% 18%, #ffffff90 50%, transparent),
       radial-gradient(1px 1px at 72% 9%, #ffffffa0 50%, transparent),
       radial-gradient(1.5px 1.5px at 38% 32%, #ffffffb0 50%, transparent),
@@ -308,7 +412,7 @@
   height: 36vh;
   z-index: -1;
   pointer-events: none;
-  opacity: calc(var(--decor) * 0.5);
+  opacity: 0.5;
   /* Fundido en elipse desde el centro del borde inferior: se apaga hacia los lados y el horizonte. */
   mask-image: radial-gradient(ellipse 65% 100% at 50% 100%, #000 25%, transparent 80%);
 }
@@ -394,8 +498,7 @@
 
 /*
  * Letrero de neón de la cabecera (NeonSign.tsx): letras perfiladas que brillan
- * en el color del texto, que sale del tema. En las épocas claras (--decor: 0)
- * el halo se apaga y el trazo engorda para leerse sobre fondo claro.
+ * en el color del texto, que sale del tema base.
  */
 .neon-sign {
   display: flex;
@@ -409,7 +512,7 @@
   text-transform: uppercase;
 }
 
-/* Móvil: "BACK" con la flecha en la primera fila, "TO NOSTALGIA" en la segunda. */
+/* "BACK" con la flecha en la primera fila, "TO NOSTALGIA" en la segunda. */
 .neon-sign-row {
   display: flex;
   align-items: center;
@@ -425,61 +528,72 @@
 .neon-arrow path {
   fill: none;
   stroke: currentColor;
-  stroke-width: calc(2px + 1px * (1 - var(--decor)));
+  stroke-width: 2px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
 .neon-word.neon-to {
   font-size: 0.42em;
-  -webkit-text-stroke-width: calc(1.5px + 1px * (1 - var(--decor)));
+  -webkit-text-stroke-width: 1.5px;
 }
 
-/* Escritorio: una sola línea con la flecha entre las palabras y "TO" debajo. */
+/* Siempre en dos líneas; en escritorio, más grande. */
 @media (width >= 40rem) {
   .neon-sign {
-    display: grid;
-    grid-template-areas:
-      'back arrow nostalgia'
-      'back to nostalgia';
-    align-items: center;
-    column-gap: 0.15em;
+    font-size: 4.5rem;
+  }
+}
+
+/*
+ * Encendido al aparecer: cada pieza arranca con el tubo apagado y, en orden
+ * (--i, de "BACK" a "NOSTALGIA"), chisporrotea una vez y se queda encendida.
+ * Después, de vez en cuando, una sombra recorre la flecha de la cola a la punta,
+ * como un letrero secuencial. Saltos secos (step-end), sin fundidos.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .neon-letter,
+  .neon-arrow,
+  .neon-word.neon-to {
+    animation: neon-ignite 640ms step-end calc(120ms + var(--i, 0) * 55ms) backwards;
   }
 
-  .neon-sign-row {
-    display: contents;
+  .neon-arrow path {
+    animation: neon-chase 9s step-end calc(2.6s + (4 - var(--p)) * 110ms) infinite;
   }
+}
 
-  .neon-back {
-    grid-area: back;
+@keyframes neon-ignite {
+  0% {
+    opacity: 0.22;
   }
-
-  .neon-nostalgia {
-    grid-area: nostalgia;
+  45% {
+    opacity: 1;
   }
-
-  .neon-arrow {
-    grid-area: arrow;
-    align-self: end;
-    width: 2.1em;
-    height: 0.52em;
+  58% {
+    opacity: 0.22;
   }
+  72% {
+    opacity: 1;
+  }
+}
 
-  .neon-to {
-    grid-area: to;
-    align-self: start;
-    justify-self: center;
+@keyframes neon-chase {
+  0% {
+    opacity: 0.4;
+  }
+  2.5% {
+    opacity: 1;
   }
 }
 
 .neon-word {
   /* El relleno es transparente, pero color sigue siendo el del trazo y el halo. */
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: calc(2px + 1px * (1 - var(--decor))) currentColor;
+  -webkit-text-stroke: 2px currentColor;
   /* La cursiva se sale por la derecha. */
   padding-right: 0.08em;
-  filter: drop-shadow(0 0 calc(4px * var(--decor)) currentColor)
-    drop-shadow(0 0 calc(14px * var(--decor)) currentColor);
+  filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 14px currentColor);
 }
 
 /*
@@ -498,91 +612,171 @@
   cursor: pointer;
 }
 
-/* Cielo animado (Starfield.tsx): estrellas que titilan y estrellas fugaces. */
+/* Cielo animado: lo dibuja Starfield.tsx en un canvas; aquí solo el sitio. */
+/* Destello al final del salto: blanco en el punto de fuga, lila y magenta hacia fuera. */
+.warp-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 64%,
+    rgb(255 255 255 / 0.95),
+    rgb(230 212 255 / 0.75) 30%,
+    rgb(255 47 185 / 0.3) 65%,
+    rgb(255 47 185 / 0.1)
+  );
+}
+
 .starfield {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: -2;
-  overflow: hidden;
   pointer-events: none;
-  opacity: var(--decor);
 }
 
-.star {
+/* Escenario de /jugar (spec game-stage). */
+.stage-card {
+  padding: 1.5rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 0.375rem;
+  background: var(--glass);
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.15s ease-in,
+    border-color 0.15s ease-in,
+    backdrop-filter 0.15s ease-in;
+}
+/* Al cerrarse la pregunta el cristal se disuelve y solo queda el enunciado. */
+.stage-card[data-closing] {
+  border-color: transparent;
+  background-color: transparent;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-card {
+    transition: none;
+  }
+}
+
+/* Marcas del HUD: apagada, en curso o del color del mejor nivel de la pregunta. */
+.hud-mark {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--color-line);
+  border-radius: 9999px;
+  background: var(--mark, transparent);
+  box-shadow: 0 0 10px var(--mark, transparent);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-mark {
+    transition: none;
+  }
+}
+.hud-mark[data-state='current'] {
+  border-color: var(--color-ink);
+}
+.hud-mark[data-state='empty'] {
+  --mark: color-mix(in srgb, var(--color-line) 60%, transparent);
+  box-shadow: none;
+}
+.hud-mark[data-state='siempre'] {
+  --mark: var(--color-tier-siempre);
+}
+.hud-mark[data-state='ayer'] {
+  --mark: var(--color-tier-ayer);
+}
+.hud-mark[data-state='retro'] {
+  --mark: var(--color-tier-retro);
+}
+.hud-mark[data-state='vintage'] {
+  --mark: var(--color-tier-vintage);
+}
+.hud-mark[data-state='reliquia'] {
+  --mark: var(--color-tier-reliquia);
+}
+.hud-mark:not([data-state='current'], [data-state='pending']) {
+  border-color: transparent;
+}
+
+/* Últimos 10 s: los bordes de la pantalla se tiñen de rojo y laten. */
+.edge-alert {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  box-shadow: inset 0 0 90px -12px color-mix(in srgb, var(--color-danger) 60%, transparent);
+  animation: edge-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes edge-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge-alert {
+    animation: none;
+  }
+}
+
+/* Estrellas del revelado: tamaño y color crecen con la rareza. */
+/* Color y tamaño de estrella de cada nivel, en cualquier elemento con data-tier. */
+[data-tier] {
+  --c: var(--color-tier-siempre);
+  --s: var(--star-siempre);
+}
+.reveal-star {
   position: absolute;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  translate: -50% -50%;
 }
-
-.star-bright {
+[data-tier='ayer'] {
+  --c: var(--color-tier-ayer);
+  --s: var(--star-ayer);
+}
+[data-tier='retro'] {
+  --c: var(--color-tier-retro);
+  --s: var(--star-retro);
+}
+[data-tier='vintage'] {
+  --c: var(--color-tier-vintage);
+  --s: var(--star-vintage);
+}
+[data-tier='reliquia'] {
+  --c: var(--color-tier-reliquia);
+  --s: var(--star-reliquia);
+}
+.reveal-star-dot {
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  background: var(--c);
   box-shadow:
-    0 0 4px 1px currentColor,
-    0 0 10px 2px rgb(255 47 185 / 0.35);
+    0 0 calc(var(--s) * 0.8) var(--c),
+    0 0 calc(var(--s) * 2.2) color-mix(in srgb, var(--c) 45%, transparent);
 }
-
-/* Estela de 140px que cruza en diagonal, como las del rótulo. */
-.shooting-star {
-  position: absolute;
-  top: 32%;
-  left: 86%;
-  width: 140px;
-  height: 1px;
-  border-radius: 1px;
-  background: linear-gradient(to right, #fff, rgb(255 47 185 / 0.6) 30%, transparent);
-  box-shadow: 0 0 6px rgb(255 255 255 / 0.6);
-  opacity: 0;
-  transform: rotate(-18deg);
-}
-
-.shooting-star-late {
-  top: 40%;
-  left: 44%;
-  width: 100px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .star {
-    animation: twinkle ease-in-out infinite;
-  }
-
-  .shooting-star {
-    animation: shooting-star 11s ease-out infinite 3s;
-  }
-
-  .shooting-star-late {
-    animation-duration: 17s;
-    animation-delay: 9s;
+  .reveal-star[data-tier='reliquia'][data-lit] .reveal-star-dot {
+    animation: reliquia-glow 1.6s ease-in-out infinite alternate;
   }
 }
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.2;
-    transform: scale(0.7);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Cruza en el primer 8% del ciclo y el resto del tiempo descansa. */
-@keyframes shooting-star {
-  0% {
-    opacity: 0;
-    transform: rotate(-18deg) translateX(0);
-  }
-  1.5% {
-    opacity: 1;
-  }
-  8% {
-    opacity: 0;
-    transform: rotate(-18deg) translateX(-38vw);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(-18deg) translateX(-38vw);
+@keyframes reliquia-glow {
+  to {
+    box-shadow:
+      0 0 calc(var(--s) * 1.2) var(--c),
+      0 0 calc(var(--s) * 3.5) color-mix(in srgb, var(--c) 60%, transparent);
   }
 }

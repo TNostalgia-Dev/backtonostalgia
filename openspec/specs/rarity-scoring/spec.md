@@ -32,7 +32,7 @@ Durante el periodo de respuesta, el sistema MUST NOT mostrar la rareza ni los pu
 
 #### Scenario: Pregunta en curso
 - **WHEN** el jugador tiene respuestas aceptadas y la pregunta sigue abierta
-- **THEN** solo ve el texto de sus respuestas y cuántas lleva
+- **THEN** solo ve cuántas respuestas lleva, sin su rareza ni sus puntos
 
 ### Requirement: Revelado al cerrar la pregunta
 Al cerrar una pregunta, el sistema SHALL revelar el nivel y los puntos de cada respuesta del jugador, el total de la pregunta y cuál era la Reliquia de esa pregunta.

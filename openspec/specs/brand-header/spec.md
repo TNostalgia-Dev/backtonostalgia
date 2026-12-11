@@ -7,35 +7,32 @@ Define la marca del juego en la cabecera común de todas las pantallas: un letre
 ## Requirements
 
 ### Requirement: Letrero de neón en la cabecera
-Todas las pantallas SHALL mostrar en la cabecera el nombre "Back to Nostalgia" como un letrero de neón: "BACK", "TO" y "NOSTALGIA" con contorno luminoso en la tipografía display del juego, "TO" más pequeño, y una flecha también perfilada que apunta hacia "BACK" con franjas de velocidad en la cola. El letrero MUST NOT ser una imagen ráster.
+Todas las pantallas salvo `/jugar` y la pantalla final (`/resultados`) SHALL mostrar en la cabecera el nombre "Back to Nostalgia" como un letrero de neón: "BACK", "TO" y "NOSTALGIA" con contorno luminoso en la tipografía display del juego, "TO" más pequeño, y una flecha también perfilada que apunta hacia "BACK" con franjas de velocidad en la cola. El letrero MUST NOT ser una imagen ráster.
 
 #### Scenario: Cabecera en escritorio
 
 - **WHEN** el jugador abre la portada en una pantalla ancha
-- **THEN** ve en una línea "BACK", la flecha apuntando a "BACK" con "TO" debajo y "NOSTALGIA", con aspecto de tubo de neón, y la cabecera no carga ninguna imagen de logo
+- **THEN** ve el letrero en dos líneas, "BACK" seguido de la flecha y debajo "TO NOSTALGIA", más grande que en el móvil, con aspecto de tubo de neón, y la cabecera no carga ninguna imagen de logo
 
 #### Scenario: Pantalla estrecha
 
 - **WHEN** el jugador abre el juego en una pantalla de 360 px de ancho
 - **THEN** el letrero se reparte en dos líneas, "BACK" seguido de la flecha y debajo "TO NOSTALGIA", completo y sin desbordar ni cortarse
 
-### Requirement: El letrero sigue el tema de la época
-Los colores del letrero SHALL salir del tema activo, de modo que en la pantalla de resultados adopte la paleta de la época alcanzada. En las épocas de fondo claro el letrero MUST verse con contorno sólido y sin halo de neón, con contraste suficiente sobre el fondo.
+#### Scenario: Pantalla de juego
 
-#### Scenario: Época oscura
+- **WHEN** el jugador está en `/jugar`
+- **THEN** la cabecera no muestra el letrero
 
-- **WHEN** el jugador llega a resultados con destino en los años 80
-- **THEN** el letrero usa los colores de acento de esa época, con su brillo de neón
+#### Scenario: Pantalla final
 
-#### Scenario: Época clara
+- **WHEN** el jugador está en `/resultados`
+- **THEN** la cabecera no muestra el letrero, y sí el botón para volver al inicio y los controles de audio
 
-- **WHEN** el jugador llega a resultados con destino en los años 2010
-- **THEN** el letrero se ve con contorno sólido en los colores de esa época, sin halo, y se lee bien sobre el fondo claro
+#### Scenario: Volver de la pantalla final
 
-#### Scenario: Volver al tema base
-
-- **WHEN** el jugador sale de resultados a la portada
-- **THEN** el letrero vuelve a los colores del tema base
+- **WHEN** el jugador sale de `/resultados` a `/estadisticas`
+- **THEN** vuelve a ver el letrero, con los colores del tema base
 
 ### Requirement: El letrero se anuncia una sola vez
 El letrero SHALL anunciarse a las tecnologías de asistencia una sola vez, con el texto "Back to Nostalgia". El letrero MUST NOT ser un enlace ni recibir el foco del teclado, y sus piezas decorativas (cada letra, "TO" y la flecha) MUST quedar ocultas para las tecnologías de asistencia.
@@ -60,7 +57,7 @@ A intervalos aleatorios, el letrero SHALL hacer parpadear una sola de sus piezas
 
 #### Scenario: Ráfaga de una letra
 
-- **WHEN** el jugador deja la portada abierta en una época oscura
+- **WHEN** el jugador deja la portada abierta
 - **THEN** cada pocos segundos una pieza distinta, elegida al azar, parpadea brevemente y vuelve a encenderse, mientras el resto del letrero sigue encendido
 
 #### Scenario: Pestaña en segundo plano
@@ -70,8 +67,8 @@ A intervalos aleatorios, el letrero SHALL hacer parpadear una sola de sus piezas
 
 #### Scenario: Época clara
 
-- **WHEN** el jugador está en resultados con destino en los años 2010
-- **THEN** ninguna pieza del letrero parpadea
+- **WHEN** el jugador está en la pantalla final con destino en los años 2010
+- **THEN** no ve el letrero, así que ninguna pieza parpadea
 
 ### Requirement: Una letra puede fundirse
 De forma ocasional, una ráfaga de parpadeo SHALL terminar con la letra apagada (fundida) en lugar de encendida. Solo las letras de "BACK" y "NOSTALGIA" SHALL poder fundirse; "TO" y la flecha MUST NOT fundirse. Como máximo una letra SHALL estar fundida a la vez, y ninguna MUST fundirse en los primeros 30 segundos desde que se carga la página. La letra fundida MUST seguir fundida al cambiar de pantalla y se enciende de nuevo al recargar la página.
@@ -149,3 +146,14 @@ Si el jugador tiene activado `prefers-reduced-motion: reduce`, el letrero MUST N
 
 - **WHEN** el jugador tiene activado `prefers-reduced-motion: reduce` y deja la portada abierta varios minutos
 - **THEN** el letrero se ve encendido y quieto todo el tiempo
+
+### Requirement: El letrero se enciende al aparecer
+Al aparecer el letrero, sus piezas SHALL encenderse en orden, de "BACK" a "NOSTALGIA", cada una con un único chispazo antes de quedarse encendida, y todo el letrero MUST estar encendido en menos de 1,5 segundos. Después, de vez en cuando, una sombra SHALL recorrer la flecha de la cola a la punta. Con movimiento reducido, el letrero MUST verse encendido desde el principio y sin la sombra.
+
+#### Scenario: Abrir la portada
+- **WHEN** el jugador abre la portada
+- **THEN** las piezas del letrero se encienden una tras otra y en menos de 1,5 segundos está todo encendido
+
+#### Scenario: Movimiento reducido
+- **WHEN** el jugador tiene activado `prefers-reduced-motion: reduce` y abre la portada
+- **THEN** el letrero aparece encendido y la flecha no se anima

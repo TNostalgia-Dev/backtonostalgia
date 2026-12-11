@@ -45,7 +45,7 @@ Cuando una pantalla oculta su título a la vista, el sistema MUST NOT mostrar la
 #### Scenario: Portada
 
 - **WHEN** el jugador abre la portada
-- **THEN** no ve ninguna tarjeta de título; el primer panel va directamente bajo el rótulo, y un lector de pantalla anuncia el encabezado "El reto de hoy"
+- **THEN** no ve ninguna tarjeta de título; el lema y la acción principal van directamente bajo el rótulo, y un lector de pantalla anuncia el encabezado "El reto de hoy"
 
 #### Scenario: Estadísticas sin retos terminados
 
