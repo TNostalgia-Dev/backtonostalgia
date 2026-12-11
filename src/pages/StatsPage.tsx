@@ -63,13 +63,16 @@ function StatsView({ stats }: { stats: MyStats }) {
         </h2>
         <ul aria-label="Respuestas por rareza" className="flex flex-col gap-1">
           {[...TIERS].reverse().map((tier) => (
+            // La estrella de cada rareza, como en la portada y en el revelado.
             <li
               key={tier}
-              className="border-line flex justify-between gap-4 border-b border-dashed text-xl"
+              data-tier={tier}
+              className="border-line flex items-center gap-4 border-b border-dashed text-xl"
             >
-              <span>
-                <span aria-hidden="true">{TIER_INFO[tier].emoji}</span> {TIER_INFO[tier].label}
+              <span className="grid w-7 shrink-0 place-items-center" aria-hidden="true">
+                <span className="reveal-star-dot" />
               </span>
+              <span className="flex-1">{TIER_INFO[tier].label}</span>
               <strong>{stats.found_by_tier[tier]}</strong>
             </li>
           ))}

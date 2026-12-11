@@ -21,7 +21,6 @@ afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
-  document.documentElement.style.removeProperty('--decor');
 });
 
 function renderSign() {
@@ -124,13 +123,6 @@ describe('NeonSign', () => {
       matches: query === '(prefers-reduced-motion: reduce)',
       media: query,
     }));
-    const sign = renderSign();
-    wait(10 * 60_000);
-    expect(sign.fusedLetters()).toHaveLength(0);
-  });
-
-  it('en una época clara (--decor: 0) no hay ráfagas ni fundidos', () => {
-    document.documentElement.style.setProperty('--decor', '0');
     const sign = renderSign();
     wait(10 * 60_000);
     expect(sign.fusedLetters()).toHaveLength(0);

@@ -84,9 +84,10 @@ const sleep = (ms: number) =>
  * llegado al túnel y frena poco a poco hasta crucero (la autopista vuelve
  * sola al bajar la velocidad). Termina con temporizadores (no con la
  * animación) para que el reloj de los tests lo mande. Con movimiento reducido
- * no hay salto.
+ * no hay salto. onBrake avisa al empezar la frenada (ahí llega la época de
+ * destino en el último salto).
  */
-export async function runWarp(years: number): Promise<void> {
+export async function runWarp(years: number, onBrake?: () => void): Promise<void> {
   if (prefersReducedMotion()) return;
   const peak = warpPeak(years);
   const strength = flashStrength(years);
@@ -98,6 +99,7 @@ export async function runWarp(years: number): Promise<void> {
     await sleep(FLASH_IN_MS);
     animate(flash, 0, { duration: FLASH_OUT_MS / 1000, ease: 'easeOut' });
   }
+  onBrake?.();
   animate(warp, 0, { duration: BRAKE_MS / 1000, ease: BRAKE_EASE });
   await sleep(BRAKE_MS);
 }

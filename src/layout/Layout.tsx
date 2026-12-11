@@ -47,12 +47,41 @@ function isPlayRoute(pathname: string): boolean {
   return pathname === '/jugar' || pathname.startsWith('/jugar/');
 }
 
-/** Salida del letrero al entrar en /jugar. */
+/** Rutas de escenario: sin letrero, con la cabecera flotando y main a todo el ancho (spec brand-header). */
+function isStageRoute(pathname: string): boolean {
+  return isPlayRoute(pathname) || pathname === '/resultados';
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-transparent pt-4 [border-image:var(--sun)_1]">
+      <nav aria-label="Pie de página">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {FOOTER_LINKS.map(({ to, label }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                className={({ isActive }) =>
+                  `underline decoration-1 transition-colors ${isActive ? 'text-accent decoration-accent' : 'text-muted hover:text-ink decoration-line'}`
+                }
+              >
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </footer>
+  );
+}
+
+/** Salida del letrero al entrar en una ruta de escenario. */
 const LEAVE = { opacity: 0, transition: { duration: 0.2 } };
 
 export function Layout() {
   const { pathname } = useLocation();
   const playing = isPlayRoute(pathname);
+  const stage = isStageRoute(pathname);
   const showHome = !playing && pathname !== '/';
   useAppHeight();
   const header = useRef<HTMLElement>(null);
@@ -65,17 +94,14 @@ export function Layout() {
         <NeonRoad />
         {/* Destello con el que acaba el salto (scene.ts): tapa la vuelta a crucero. */}
         <motion.div className="warp-flash" style={{ opacity: flash }} aria-hidden="true" />
-        {/* En /jugar la cabecera flota: solo quedan los controles de audio, sobre el HUD. */}
-        <header
-          ref={header}
-          className={playing ? 'absolute inset-x-0 top-0 z-20' : 'flex flex-col'}
-        >
+        {/* En el escenario la cabecera flota: solo quedan "Inicio" (fuera de /jugar) y el audio. */}
+        <header ref={header} className={stage ? 'absolute inset-x-0 top-0 z-20' : 'flex flex-col'}>
           <div className="flex w-full items-center justify-between px-4 pt-2 pb-3 sm:px-6 sm:pt-3 sm:pb-2">
             {showHome ? <HomeLink /> : <span />}
             <AudioControls />
           </div>
           <AnimatePresence initial={false}>
-            {!playing && (
+            {!stage && (
               // El letrero no es un enlace: sus letras se pueden pulsar (spec brand-header).
               <motion.p
                 key="sign"
@@ -89,34 +115,24 @@ export function Layout() {
           </AnimatePresence>
         </header>
 
-        {playing ? (
-          <main className="flex w-full flex-1 flex-col">
-            <Outlet />
-          </main>
+        {stage ? (
+          <>
+            <main className="flex w-full flex-1 flex-col">
+              <Outlet />
+            </main>
+            {/* La pantalla final lleva el pie al final del scroll, en la columna de siempre. */}
+            {!playing && (
+              <div className="mx-auto w-full max-w-2xl px-4 pt-8 pb-6 sm:px-6">
+                <Footer />
+              </div>
+            )}
+          </>
         ) : (
           <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 pt-5 pb-6 sm:px-6">
             <main className="flex-1">
               <Outlet />
             </main>
-
-            <footer className="border-t border-transparent pt-4 [border-image:var(--sun)_1]">
-              <nav aria-label="Pie de página">
-                <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                  {FOOTER_LINKS.map(({ to, label }) => (
-                    <li key={to}>
-                      <NavLink
-                        to={to}
-                        className={({ isActive }) =>
-                          `underline decoration-1 transition-colors ${isActive ? 'text-accent decoration-accent' : 'text-muted hover:text-ink decoration-line'}`
-                        }
-                      >
-                        {label}
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </footer>
+            <Footer />
           </div>
         )}
       </div>

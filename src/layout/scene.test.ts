@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   BRAKE_MS,
   FLASH_IN_MS,
   flashStrength,
   roadOpacity,
   roadPhase,
+  runWarp,
   warpDuration,
   warpPeak,
   warpTotal,
@@ -55,5 +56,28 @@ describe('salto', () => {
   it('frena poco a poco, con destello solo si hubo túnel', () => {
     expect(warpTotal(5)).toBe(warpDuration(5) + BRAKE_MS);
     expect(warpTotal(25)).toBe(warpDuration(25) + FLASH_IN_MS + BRAKE_MS);
+  });
+});
+
+describe('runWarp', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('avisa una vez al empezar la frenada', async () => {
+    vi.useFakeTimers();
+    const onBrake = vi.fn();
+    let done = false;
+    void runWarp(25, onBrake).then(() => {
+      done = true;
+    });
+    await vi.advanceTimersByTimeAsync(warpDuration(25) + FLASH_IN_MS - 1);
+    expect(onBrake).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(onBrake).toHaveBeenCalledOnce();
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(BRAKE_MS);
+    expect(onBrake).toHaveBeenCalledOnce();
+    expect(done).toBe(true);
   });
 });

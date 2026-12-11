@@ -1,6 +1,7 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SETTLE_MOVE_MS } from '../game/ArrivalStage';
 import { formatDuration } from '../game/clock';
 import { GameFailure } from '../game/gameApi';
 import type { DayResults, YearFact } from '../game/types';
@@ -8,6 +9,7 @@ import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { renderApp } from '../test/renderApp';
 import { skipTime } from '../test/time';
+import { SETTLE_DELAY_MS } from './ResultsPage';
 
 const FACT: YearFact = {
   id: '1992-04',
@@ -85,8 +87,81 @@ describe('ResultsPage', () => {
   it('muestra el año de destino y los años retrocedidos', async () => {
     renderResults(results());
     expect(await screen.findByLabelText('Has viajado a 1981')).toHaveTextContent('1981');
-    expect(screen.getByText('Has retrocedido 45 años.')).toBeInTheDocument();
+    expect(screen.getByText('Has retrocedido 45 años')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Reto #12' })).toBeInTheDocument();
+  });
+
+  it('no muestra el letrero', async () => {
+    renderResults(results());
+    await screen.findByLabelText('Has viajado a 1981');
+    expect(screen.queryByText('Back to Nostalgia')).not.toBeInTheDocument();
+  });
+
+  it('tras la llegada, enseña el año antes de que lleguen los datos', async () => {
+    const game = fakeGameApi();
+    game.getDayResults.mockReturnValue(new Promise(() => undefined));
+    renderApp(
+      { pathname: '/resultados', state: { year: 1981, yearsBack: 45, date: '2026-03-12' } },
+      fakeAuthApi(),
+      game,
+    );
+    expect(await screen.findByLabelText('Has viajado a 1981')).toHaveTextContent('1981');
+    expect(screen.getByText('Has retrocedido 45 años')).toBeInTheDocument();
+    expect(screen.getByText('Años 80')).toBeInTheDocument();
+    expect(document.documentElement.dataset.era).toBe('1980s');
+    // Lo demás llega con los datos: sin skeleton mientras tanto.
+    expect(screen.queryByText('Cargando…')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Compartir' })).not.toBeInTheDocument();
+  });
+
+  it('tras la llegada, el año sube y después aparecen el hecho y lo demás', async () => {
+    const game = fakeGameApi();
+    // Los datos se retienen hasta después de pintar el año, para medir desde que llegan.
+    let deliver: (value: DayResults) => void = () => undefined;
+    game.getDayResults.mockReturnValue(
+      new Promise((resolve) => {
+        deliver = resolve;
+      }),
+    );
+    renderApp(
+      { pathname: '/resultados', state: { year: 1992, yearsBack: 34, date: '2026-03-12' } },
+      fakeAuthApi(),
+      game,
+    );
+    expect(await screen.findByLabelText('Has viajado a 1992')).toBeInTheDocument();
+    await act(async () => {
+      deliver(results({ total_points: 34, fact: FACT }));
+      await Promise.resolve();
+    });
+    // Con los datos ya aquí, el año sigue en el centro y sube antes de que entre el hecho.
+    expect(screen.queryByRole('heading', { name: 'Qué pasaba en 1992' })).not.toBeInTheDocument();
+    await act(() => vi.advanceTimersByTimeAsync(SETTLE_DELAY_MS + SETTLE_MOVE_MS - 50));
+    expect(screen.queryByRole('heading', { name: 'Qué pasaba en 1992' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Compartir' })).not.toBeInTheDocument();
+    await act(() => vi.advanceTimersByTimeAsync(50));
+    expect(screen.getByRole('heading', { name: 'Qué pasaba en 1992' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Compartir' })).toBeInTheDocument();
+  });
+
+  it('tras la llegada y sin hecho, lo demás entra en cuanto llegan los datos', async () => {
+    const game = fakeGameApi();
+    game.getDayResults.mockResolvedValue(results());
+    renderApp(
+      { pathname: '/resultados', state: { year: 1981, yearsBack: 45, date: '2026-03-12' } },
+      fakeAuthApi(),
+      game,
+    );
+    expect(await screen.findByRole('button', { name: 'Compartir' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Qué pasaba en/ })).not.toBeInTheDocument();
+  });
+
+  it('la primera pantalla lleva a la partida, debajo', async () => {
+    renderResults(results());
+    const link = await screen.findByRole('link', { name: 'Tu partida' });
+    expect(link).toHaveAttribute('href', '#tu-partida');
+    expect(document.getElementById('tu-partida')).toContainElement(
+      screen.getByRole('list', { name: 'Desglose por pregunta' }),
+    );
   });
 
   it('usa el tema de la época del año de destino', async () => {
@@ -113,7 +188,8 @@ describe('ResultsPage', () => {
       'src',
       'https://supabase.test/storage/v1/object/public/year-facts/1992/1992-04-ab12cd34.webp',
     );
-    expect(image).toHaveAttribute('loading', 'lazy');
+    // Va en la primera pantalla: no se carga en diferido.
+    expect(image).not.toHaveAttribute('loading', 'lazy');
     expect(within(section).getByRole('link', { name: 'Más información' })).toHaveAttribute(
       'href',
       FACT.more_info,
@@ -158,12 +234,16 @@ describe('ResultsPage', () => {
   it('muestra el desglose por pregunta con la rareza de cada respuesta', async () => {
     renderResults(results());
     const breakdown = await screen.findByRole('list', { name: 'Desglose por pregunta' });
-    expect(screen.getByRole('heading', { name: 'Tu partida: 45 puntos' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tu partida 45 puntos' })).toBeInTheDocument();
     const items = within(breakdown)
       .getAllByRole('listitem')
       .filter((li) => li.parentElement === breakdown);
     expect(items[0]).toHaveTextContent('1. Frutas+12');
-    expect(items[0]).toHaveTextContent('Azufaifa Reliquia · +10');
+    expect(items[0]).toHaveTextContent('Azufaifa Reliquia · +103 %');
+    expect(items[0]).toHaveTextContent('Kiwi De ayer · +240 %');
+    expect(items[2]).toHaveTextContent('3. Profesiones+33');
+    // Sin emojis: la rareza la dicen el punto de color y el nombre del nivel.
+    expect(breakdown).not.toHaveTextContent(/[🟨🟩🟦🟪⬜]/u);
     expect(items[1]).toHaveTextContent('Sin respuestas · La Reliquia era Bermellón');
   });
 
@@ -209,7 +289,7 @@ describe('ResultsPage', () => {
   it('avisa al llegar al límite de 1800 y muestra los años reales', async () => {
     renderResults(results({ total_points: 250 }));
     expect(await screen.findByLabelText('Has viajado a 1800')).toBeInTheDocument();
-    expect(screen.getByText('Has retrocedido 250 años.')).toBeInTheDocument();
+    expect(screen.getByText('Has retrocedido 250 años')).toBeInTheDocument();
     expect(screen.getByText(/Has llegado al límite del viaje/)).toHaveTextContent('1800');
     expect(document.documentElement.dataset.era).toBe('1800-1899');
     expect(screen.getByText('Siglo XIX')).toBeInTheDocument();

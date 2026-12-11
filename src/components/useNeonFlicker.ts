@@ -24,15 +24,6 @@ export interface NeonFlickerOptions {
 
 const defaultNow = () => performance.now();
 
-/** Épocas claras (--decor: 0) y movimiento reducido: el letrero no parpadea. */
-function signAtRest(): boolean {
-  if (prefersReducedMotion()) return true;
-  const decor = Number.parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue('--decor'),
-  );
-  return decor === 0;
-}
-
 export function useNeonFlicker({ random = Math.random, now = defaultNow }: NeonFlickerOptions) {
   const { playEffect } = useAudio();
   const pieces = useRef<(Element | null)[]>([]);
@@ -65,7 +56,8 @@ export function useNeonFlicker({ random = Math.random, now = defaultNow }: NeonF
       timer = setTimeout(burst, nextDelay(random));
     };
     const burst = () => {
-      if (!signAtRest()) {
+      // Con movimiento reducido el letrero no parpadea.
+      if (!prefersReducedMotion()) {
         const plan = planBurst(random, {
           elapsedMs: now() - startedAt,
           fusedIndex: fusedRef.current,

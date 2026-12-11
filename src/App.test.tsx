@@ -39,6 +39,19 @@ describe('App', () => {
     expect(screen.queryByRole('link', { name: 'Privacidad' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sonido' })).toBeInTheDocument();
   });
+
+  it('/resultados no muestra el letrero, y sí "Inicio", el sonido y el pie', () => {
+    renderAt('/resultados');
+    expect(screen.queryByText('Back to Nostalgia')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Volver al inicio' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sonido' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Pie de página' })).toBeInTheDocument();
+  });
+
+  it('/estadisticas sigue con el letrero', () => {
+    renderAt('/estadisticas');
+    expect(screen.getByText('Back to Nostalgia')).toBeInTheDocument();
+  });
   it.each(ROUTES.filter(([path]) => path !== '/jugar'))(
     '%s tiene el pie con los enlaces a Privacidad y Créditos',
     (path) => {
