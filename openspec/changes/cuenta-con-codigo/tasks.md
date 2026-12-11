@@ -75,7 +75,7 @@
   - `/auth/v1/signup` con email y contraseña falla.
   - Quitar Mailpit de `e2e/local-supabase.ts` y `playwright.config.ts`.
   - Verificación: `pnpm test:e2e` en verde con Supabase local.
-- [ ] 8.3 `.github/workflows/e2e.yml`: arrancar `edge-runtime`, excluir `mailpit` y actualizar los comentarios. Verificación: el job E2E del PR pasa en verde.
+- [x] 8.3 `.github/workflows/e2e.yml`: arrancar `edge-runtime`, excluir `mailpit` y actualizar los comentarios. Verificación: el job E2E del PR pasa en verde.
 
 ## 9. Despliegue en dev y comprobación en el navegador
 
