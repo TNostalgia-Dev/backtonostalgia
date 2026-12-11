@@ -3,8 +3,9 @@ import { useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { AudioControls } from '../audio/AudioControls';
 import { NeonSign } from '../components/NeonSign';
+import { DeLorean } from './DeLorean';
 import { NeonRoad } from './NeonRoad';
-import { flash } from './scene';
+import { flash, sceneX, sceneY } from './scene';
 import { Starfield } from './Starfield';
 import { useAppHeight, useHeaderHeight } from './useAppHeight';
 
@@ -90,8 +91,12 @@ export function Layout() {
     // Con movimiento reducido, Motion no anima transformaciones en toda la app.
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-dvh flex-col">
-        <Starfield />
-        <NeonRoad />
+        {/* Fondo: cielo, autopista y coche tiemblan juntos sin mover el contenido (scene.ts). */}
+        <motion.div className="scene" style={{ x: sceneX, y: sceneY }} aria-hidden="true">
+          <Starfield />
+          <NeonRoad />
+          <DeLorean />
+        </motion.div>
         {/* Destello con el que acaba el salto (scene.ts): tapa la vuelta a crucero. */}
         <motion.div className="warp-flash" style={{ opacity: flash }} aria-hidden="true" />
         {/* En el escenario la cabecera flota: solo quedan "Inicio" (fuera de /jugar) y el audio. */}

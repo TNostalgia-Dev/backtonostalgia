@@ -18,7 +18,7 @@ import { prefersReducedMotion } from '../game/travel';
 import type { Reveal } from '../game/types';
 import { eraForYear } from '../domain/eras';
 import { useEraTheme } from '../layout/era';
-import { runWarp, warpDuration } from '../layout/scene';
+import { runWarp, warpDuration, type Impact } from '../layout/scene';
 
 /** Una línea de texto del alto de la real (y su ancho, en line), con su bloque dentro. */
 function SkeletonLine({ line, block }: { line: string; block: string }) {
@@ -100,6 +100,19 @@ function useCloseSound(position: number | null) {
   }, [position, playEffect]);
 }
 
+/** Vibración con el temblor del salto (spec scene-car): más larga en el destello. */
+const VIBRATION: Record<Impact, number[]> = { flash: [70, 40, 140], settle: [40] };
+
+/** Vibra solo si el dispositivo lo admite; si el navegador se niega, no pasa nada. */
+function vibrate(impact: Impact) {
+  if (typeof navigator.vibrate !== 'function') return;
+  try {
+    navigator.vibrate(VIBRATION[impact]);
+  } catch {
+    // Sin vibración, el salto sigue igual.
+  }
+}
+
 /** En los errores del reto, reintentar o salir: la cabecera no tiene botón de inicio en /jugar. */
 function ErrorActions({ onRetry }: { onRetry: () => void }) {
   return (
@@ -134,7 +147,7 @@ export function PlayPage() {
   const navigate = useNavigate();
   const challengeYear = Number((challengeDate ?? new Date().toISOString()).slice(0, 4));
   const stage = { challengeYear, closed };
-  const { playEffect } = useAudio();
+  const { playEffect, settings } = useAudio();
   useCloseSound(view.phase === 'reveal' && !view.resumed ? view.revealed.position : null);
 
   // Salto al pulsar "Viajar" (design.md, decisión 6): no es una fase del
@@ -179,7 +192,9 @@ export function PlayPage() {
             if (mounted.current) setBraking(true);
           }
         : undefined;
-      void runWarp(reveal.points, onBrake).then(next);
+      // La vibración va con el interruptor "Sonido": quien juega en silencio no la nota.
+      const onImpact = settings.effects ? vibrate : undefined;
+      void runWarp(reveal.points, { onBrake, onImpact }).then(next);
     };
     // Con movimiento reducido no hay retirada (ni salto): todo pasa al momento.
     if (prefersReducedMotion()) warpNow();

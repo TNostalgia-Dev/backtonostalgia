@@ -1,0 +1,348 @@
+// El coche del escenario (spec scene-car): un DeLorean visto desde detrás
+// (public/delorean.webp, sacado de docs/delorean-original.png), que circula
+// por la autopista y protagoniza el salto. Tras el destello deja dos surcos de
+// fuego en el suelo que se apagan poco a poco. Lee en cada fotograma el estado que anima runWarp (scene.ts) y calcula su pose
+// con car.ts; aquí solo se dibuja. Mismo esqueleto que NeonRoad: canvas a
+// pantalla completa, pausa con la pestaña oculta y un solo fotograma con
+// movimiento reducido.
+import { useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '../game/travel';
+import {
+  CAR_BOX,
+  carPoint,
+  carPose,
+  fireTracks,
+  newWander,
+  RIBBON_MS,
+  stepFlames,
+  stepHeat,
+  stepRibbon,
+  stepTrail,
+  stepWander,
+  trailWarp,
+  wheelStreaks,
+  type CarPose,
+  type Particle,
+  type RibbonPoint,
+  type Streak,
+} from './car';
+import { carEntry, carLift, carVanish, HORIZON, warp } from './scene';
+
+/** Imagen del coche: recortada a su contorno, con la proporción de CAR_BOX. */
+const CAR_SRC = `${import.meta.env.BASE_URL}delorean.webp`;
+/**
+ * Los escapes: los dos bloques rectangulares de encima de los pilotos, en
+ * unidades de CAR_BOX (medidos en public/delorean.webp). Las estelas salen de
+ * su centro y, en vuelo, se encienden enteros.
+ */
+const VENTS = [
+  { x: 21.5, y: 8.5, w: 15, h: 18 },
+  { x: 64, y: 8.5, w: 15, h: 18 },
+] as const;
+const EMITTERS = VENTS.map((v) => [v.x + v.w / 2, v.y + v.h / 2] as const);
+
+interface CarColors {
+  /** Halo del coche. */
+  glow: string;
+  trail: string;
+  /** Estelas de las ruedas: accent-2, para no confundirse con las líneas de la autopista. */
+  streak: string;
+}
+const BASE_COLORS: CarColors = {
+  glow: '#ff2fb9',
+  trail: 'rgb(255 47 185 / 0.75)',
+  streak: '#ffd23f',
+};
+
+/** Colores del tema, leídos en cada fotograma para seguir la época. */
+function themeColors(style: CSSStyleDeclaration): CarColors {
+  const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
+  return {
+    glow: read('--color-accent', BASE_COLORS.glow),
+    trail: read('--road-2', BASE_COLORS.trail),
+    streak: read('--color-accent-2', BASE_COLORS.streak),
+  };
+}
+
+function drawTrail(ctx: CanvasRenderingContext2D, particles: readonly Particle[], color: string) {
+  ctx.fillStyle = color;
+  for (const p of particles) {
+    const u = p.life / p.max;
+    ctx.globalAlpha = 0.7 * (1 - u);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 1.2 + u * 2.4, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/** Estelas de las ruedas: líneas finas que se desvanecen hacia el borde. */
+function drawStreaks(ctx: CanvasRenderingContext2D, streaks: readonly Streak[], color: string) {
+  if (streaks.length === 0) return;
+  ctx.save();
+  ctx.lineWidth = 1.5;
+  ctx.lineCap = 'round';
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 4;
+  for (const s of streaks) {
+    const gradient = ctx.createLinearGradient(s.x1, s.y1, s.x2, s.y2);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(1, 'transparent');
+    ctx.globalAlpha = Math.min(1, 0.4 + s.strength);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(s.x1, s.y1);
+    ctx.lineTo(s.x2, s.y2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/**
+ * Fuego del suelo, con los colores del rótulo (--sun: amarillo, naranja y
+ * rosa): surcos encendidos y llamas que pasan de amarillo a rosa al apagarse.
+ * Suma luz ('lighter'), como el fuego de verdad.
+ */
+const FIRE = { core: '#ffe14a', mid: '#ff8a1f', edge: '#ff2fb9' } as const;
+
+function drawFire(
+  ctx: CanvasRenderingContext2D,
+  tracks: readonly Streak[],
+  flames: readonly Particle[],
+  heat: number,
+  h: number,
+) {
+  if (tracks.length === 0 && flames.length === 0) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  ctx.shadowColor = FIRE.mid;
+  ctx.shadowBlur = 12;
+  for (const track of tracks) {
+    const gradient = ctx.createLinearGradient(track.x1, track.y1, track.x2, track.y2);
+    gradient.addColorStop(0, FIRE.core);
+    gradient.addColorStop(0.5, FIRE.mid);
+    gradient.addColorStop(1, FIRE.edge);
+    ctx.globalAlpha = 0.85 * heat;
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = 2 + 2 * heat;
+    ctx.beginPath();
+    ctx.moveTo(track.x1, track.y1);
+    ctx.lineTo(track.x2, track.y2);
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+  for (const p of flames) {
+    const u = p.life / p.max;
+    ctx.fillStyle = u < 0.3 ? FIRE.core : u < 0.65 ? FIRE.mid : FIRE.edge;
+    ctx.globalAlpha = (1 - u) * Math.min(1, 0.3 + heat);
+    // Más grandes cuanto más cerca de la cámara (más abajo).
+    const near = Math.max(0, (p.y - h * HORIZON) / (h * (1 - HORIZON)));
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, (1.5 + 4 * near) * (1 - 0.5 * u), 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/**
+ * Estela de luz de cada escape en vuelo: un halo rosa ancho y un núcleo
+ * amarillo fino, que se estrechan y se apagan con la edad de cada tramo.
+ */
+function drawRibbons(
+  ctx: CanvasRenderingContext2D,
+  ribbons: readonly (readonly RibbonPoint[])[],
+  scale: number,
+) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  for (const [color, width, alpha] of [
+    [FIRE.edge, 5, 0.35],
+    [FIRE.core, 1.6, 0.9],
+  ] as const) {
+    ctx.strokeStyle = color;
+    for (const points of ribbons) {
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1];
+        const b = points[i];
+        if (a === undefined || b === undefined) continue;
+        const life = 1 - b.age / RIBBON_MS;
+        ctx.globalAlpha = alpha * life * life;
+        ctx.lineWidth = width * scale * (0.3 + 0.7 * life);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+/**
+ * Escapes encendidos en vuelo: cada bloque se ilumina entero, con un borde
+ * naranja y el centro amarillo, parpadeando. Suma luz, así que la rejilla del
+ * bloque se sigue viendo.
+ */
+function drawVents(ctx: CanvasRenderingContext2D, pose: CarPose, strength: number) {
+  if (strength <= 0.01 || !pose.visible) return;
+  const k = pose.width / CAR_BOX.w;
+  ctx.save();
+  ctx.translate(pose.x, pose.y);
+  ctx.rotate(pose.tilt);
+  ctx.scale(k, k);
+  ctx.translate(-CAR_BOX.w / 2, -CAR_BOX.h / 2);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.shadowColor = FIRE.mid;
+  ctx.shadowBlur = 10;
+  for (const vent of VENTS) {
+    const flicker = 0.75 + 0.25 * Math.random();
+    ctx.globalAlpha = 0.5 * strength * flicker;
+    ctx.fillStyle = FIRE.mid;
+    ctx.fillRect(vent.x, vent.y, vent.w, vent.h);
+    ctx.globalAlpha = 0.6 * strength * flicker;
+    ctx.fillStyle = FIRE.core;
+    ctx.fillRect(vent.x + 3, vent.y + 3, vent.w - 6, vent.h - 6);
+  }
+  ctx.restore();
+}
+
+function drawCar(
+  ctx: CanvasRenderingContext2D,
+  pose: CarPose,
+  image: HTMLImageElement,
+  colors: CarColors,
+) {
+  // Hasta que carga la imagen no se dibuja nada.
+  if (!pose.visible || !image.complete || image.naturalWidth === 0) return;
+  const height = pose.width * (CAR_BOX.h / CAR_BOX.w);
+  ctx.save();
+  ctx.translate(pose.x, pose.y);
+  ctx.rotate(pose.tilt);
+  ctx.shadowColor = colors.glow;
+  ctx.shadowBlur = 6 * pose.glow;
+  ctx.drawImage(image, -pose.width / 2, -height / 2, pose.width, height);
+  ctx.restore();
+}
+
+export function DeLorean() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const image = new Image();
+    image.src = CAR_SRC;
+
+    let w = 0;
+    let h = 0;
+    const resize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    const style = getComputedStyle(document.documentElement);
+
+    if (prefersReducedMotion()) {
+      // Aparcado: un solo fotograma en su sitio de crucero.
+      const redraw = () => {
+        resize();
+        ctx.clearRect(0, 0, w, h);
+        const pose = carPose({
+          w,
+          h,
+          warp: 0,
+          lift: 0,
+          entry: 1,
+          vanish: 0,
+          wander: newWander(),
+          time: 0,
+        });
+        drawCar(ctx, pose, image, themeColors(style));
+      };
+      redraw();
+      image.addEventListener('load', redraw);
+      const era = new MutationObserver(redraw);
+      era.observe(document.documentElement, { attributeFilter: ['data-era'] });
+      window.addEventListener('resize', redraw);
+      return () => {
+        era.disconnect();
+        image.removeEventListener('load', redraw);
+        window.removeEventListener('resize', redraw);
+      };
+    }
+
+    const particles: Particle[] = [];
+    const flames: Particle[] = [];
+    const ribbons: RibbonPoint[][] = EMITTERS.map(() => []);
+    let heat = 0;
+    const wander = newWander();
+    let frame = 0;
+    let last: number | null = null;
+    const tick = (time: number) => {
+      const dt = last === null ? 0 : Math.min(64, time - last);
+      last = time;
+      const warpValue = warp.get();
+      const lift = carLift.get();
+      const entry = carEntry.get();
+      stepWander(wander, dt, w, h, lift);
+      const pose = carPose({
+        w,
+        h,
+        warp: warpValue,
+        lift,
+        entry,
+        vanish: carVanish.get(),
+        wander,
+        time,
+      });
+      const streaks = wheelStreaks(pose, w, h, warpValue, lift, entry);
+      const emitters = pose.visible ? EMITTERS.map(([bx, by]) => carPoint(pose, bx, by)) : [];
+      stepTrail(particles, dt, trailWarp(warpValue, lift), emitters);
+      // En vuelo, estela de luz y escapes encendidos (se apagan al desaparecer).
+      const vanish = carVanish.get();
+      const jet = Math.min(1, lift * 2) * (1 - vanish);
+      ribbons.forEach((points, i) =>
+        stepRibbon(points, dt, jet > 0.1 ? (emitters[i] ?? null) : null),
+      );
+      heat = stepHeat(heat, dt, entry);
+      const tracks = fireTracks(pose, w, h, heat);
+      stepFlames(flames, dt, heat, tracks);
+      const colors = themeColors(style);
+      ctx.clearRect(0, 0, w, h);
+      drawFire(ctx, tracks, flames, heat, h);
+      drawStreaks(ctx, streaks, colors.streak);
+      drawTrail(ctx, particles, colors.trail);
+      drawCar(ctx, pose, image, colors);
+      drawVents(ctx, pose, jet);
+      // En vuelo, la estela de luz va por encima del coche.
+      drawRibbons(ctx, ribbons, pose.scale);
+      frame = window.requestAnimationFrame(tick);
+    };
+    const start = () => {
+      last = null;
+      frame = window.requestAnimationFrame(tick);
+    };
+    // En segundo plano no se dibuja nada.
+    const onVisibility = () => {
+      window.cancelAnimationFrame(frame);
+      if (!document.hidden) start();
+    };
+    start();
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  return <canvas ref={ref} className="scene-car" aria-hidden="true" />;
+}

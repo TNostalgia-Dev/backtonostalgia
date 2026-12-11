@@ -404,6 +404,28 @@
   }
 }
 
+/*
+ * Fondo (Layout.tsx): cielo, autopista y coche en una sola capa, por detrás
+ * del contenido, que tiembla en el salto sin mover el HUD ni los textos
+ * (scene.ts). Ocupa la ventana, así que sus capas fijas no cambian de sitio.
+ */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* El coche (DeLorean.tsx), por encima de la autopista. */
+.scene-car {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
 /* Suelo de neón: lo dibuja NeonRoad.tsx en un canvas; aquí solo el sitio y el fundido. */
 .neon-road {
   position: fixed;
