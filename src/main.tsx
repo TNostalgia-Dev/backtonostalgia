@@ -15,8 +15,7 @@ import { GameApiContext } from './game/gameContext';
 const root = document.getElementById('root');
 if (!root) throw new Error('No se encontró el elemento #root');
 
-// Los enlaces de los emails vuelven a "Tu cuenta".
-const authApi = createAuthApi(getSupabase(), `${window.location.origin}/cuenta`);
+const authApi = createAuthApi(getSupabase());
 const gameApi = createGameApi(getSupabase());
 const audioEngine = createAudioEngine(undefined, loadAudioSettings());
 

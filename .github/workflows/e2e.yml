@@ -27,12 +27,13 @@ jobs:
       - uses: ./.github/actions/setup
 
       - name: Arrancar Supabase local (aplica las migraciones)
-        # Solo lo que usa el juego: base de datos, Auth, PostgREST, Storage (las
-        # imágenes de los hechos del año, e2e/global-setup.ts) y Kong, y Mailpit
-        # para leer los emails de los enlaces (e2e/auth-links.spec.ts).
+        # Solo lo que usa el juego: base de datos, Auth (con el hook de altas
+        # anónimas), PostgREST, Storage (las imágenes de los hechos del año,
+        # e2e/global-setup.ts), Kong y el runtime de Edge Functions (account-code,
+        # e2e/account-code.spec.ts). Sin Mailpit: el juego no envía emails.
         run: >
           pnpm exec supabase start
-          -x realtime,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+          -x realtime,imgproxy,postgres-meta,studio,mailpit,logflare,vector,supavisor
 
       - name: Tests de la base de datos (pgTAP)
         run: pnpm db:test

@@ -16,6 +16,10 @@ export default defineConfig([
     '.claude',
     // Generado con pnpm db:types
     'src/api/database.types.ts',
+    // Edge Functions: código Deno, fuera de los tsconfig del proyecto. Lo que
+    // se prueba (_shared/accountCode.ts) lo comprueba tsc al importarlo desde
+    // src/domain/accountCode.test.ts.
+    'supabase/functions',
   ]),
   {
     files: ['**/*.{ts,tsx}'],

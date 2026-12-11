@@ -7,8 +7,8 @@ let client: GameClient | undefined;
 
 /**
  * Cliente de Supabase con la clave pública (VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY).
- * Los enlaces de email usan PKCE: solo los canjea el navegador que los pidió,
- * que guarda el verificador (spec player-account).
+ * Flujo PKCE: si algún día Auth vuelve a redirigir al juego, los tokens no viajan
+ * en la URL. Hoy el juego no usa enlaces de Auth (cambio cuenta-con-codigo).
  */
 export function getSupabase(): GameClient {
   if (client === undefined) {

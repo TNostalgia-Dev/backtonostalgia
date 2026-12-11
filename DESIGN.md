@@ -257,6 +257,18 @@ Llamativos y con empuje: parecen letreros encendidos.
 
 El reloj de la pregunta: Kanit 900 cursiva con cifras tabulares (2.25rem → 3rem) y brillo de neón. Va en Arcade Yellow y cambia a Warning Red con pulso en los últimos 10 segundos.
 
+### Account Code
+
+El código de cuenta recién creado en "Tu cuenta". No es un panel: es un bloque dentro del panel, como los avisos.
+
+- **Bloque:** fondo Midnight Violet al 70%, igual que los campos, con borde de 1px en Arcade Yellow al 60% y esquinas de 4px.
+- **Contenido:**
+  - la etiqueta "Tu código de cuenta" en Kanit seminegrita en mayúsculas;
+  - el código en VT323 de 2.25rem en Arcade Yellow, con espaciado ancho y sin brillo;
+  - el botón secundario "Copiar";
+  - el aviso magenta de que no se puede recuperar.
+- Arcade Yellow porque el código es una recompensa que el jugador se lleva. No brilla porque no es lo que hay que mirar mientras se juega (The Glow Is Hierarchy Rule).
+
 ### Travel Counter
 
 El momento estrella: el año baja desde el actual hasta el de destino en Numeral magenta con brillo, debajo de la etiqueta "Viajando en el tiempo…". Con movimiento reducido se salta directamente al resultado.

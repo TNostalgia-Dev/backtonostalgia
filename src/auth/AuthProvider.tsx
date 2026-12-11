@@ -13,8 +13,8 @@ function failureMessage(reason: unknown): string {
 
 /**
  * Al montar, recupera la sesión guardada sin crear ninguna identidad. La
- * identidad anónima se crea con ensurePlayer(), al empezar a jugar o al
- * vincular un email (spec player-account).
+ * identidad anónima se crea con ensurePlayer(), al empezar a jugar (spec
+ * player-account).
  */
 export function AuthProvider({ api, children }: AuthProviderProps) {
   const [status, setStatus] = useState<AuthStatus>('loading');

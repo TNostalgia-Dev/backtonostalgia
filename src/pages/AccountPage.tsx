@@ -1,3 +1,6 @@
+// "Tu cuenta" (spec player-account; cambio cuenta-con-codigo, design.md,
+// decisión 7): identidad, código de cuenta, entrar con un código y borrar los
+// datos.
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Button } from '../components/Button';
@@ -5,16 +8,9 @@ import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
 import { LoadingStatus, SkeletonBlock } from '../components/Skeleton';
 import { TextInput } from '../components/TextInput';
-import { AuthFailure } from '../auth/authApi';
+import { AuthFailure, type CreatedAccountCode, type Player } from '../auth/authApi';
 import { useAuth } from '../auth/authContext';
-import { looksLikeEmail } from '../lib/email';
 import { clearAppData } from '../lib/localData';
-
-type FormStatus =
-  | { kind: 'idle' }
-  | { kind: 'sending' }
-  | { kind: 'sent'; message: string }
-  | { kind: 'error'; message: string };
 
 function errorMessage(reason: unknown): string {
   return reason instanceof AuthFailure
@@ -22,54 +18,209 @@ function errorMessage(reason: unknown): string {
     : 'No se ha podido completar. Inténtalo de nuevo.';
 }
 
-interface EmailFormProps {
-  label: string;
-  submitLabel: string;
-  onSubmit: (email: string) => Promise<string>;
+function SectionTitle({ children }: { children: string }) {
+  return (
+    <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
+      {children}
+    </h2>
+  );
 }
 
-/** Formulario de un email que muestra el resultado del envío. */
-function EmailForm({ label, submitLabel, onSubmit }: EmailFormProps) {
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<FormStatus>({ kind: 'idle' });
+/** El código recién creado: se ve una sola vez. */
+function CreatedCode({ created }: { created: CreatedAccountCode }) {
+  const [copy, setCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmed = email.trim();
-    if (!looksLikeEmail(trimmed)) {
-      setStatus({ kind: 'error', message: 'Escribe un email válido.' });
-      return;
-    }
-    setStatus({ kind: 'sending' });
+  async function handleCopy() {
     try {
-      setStatus({ kind: 'sent', message: await onSubmit(trimmed) });
-    } catch (reason) {
-      setStatus({ kind: 'error', message: errorMessage(reason) });
+      await navigator.clipboard.writeText(created.code);
+      setCopy('copied');
+    } catch {
+      setCopy('failed');
     }
   }
 
   return (
-    <form className="flex flex-col gap-3" onSubmit={(event) => void handleSubmit(event)} noValidate>
-      <TextInput
-        label={label}
-        type="email"
-        autoComplete="email"
-        value={email}
-        onChange={(event) => {
-          setEmail(event.target.value);
-        }}
-        invalid={status.kind === 'error'}
-        hint={status.kind === 'error' ? status.message : undefined}
-      />
-      <Button type="submit" className="self-start" disabled={status.kind === 'sending'}>
-        {status.kind === 'sending' ? 'Enviando…' : submitLabel}
-      </Button>
-      {status.kind === 'sent' && (
-        <p role="status" className="text-accent-2">
-          {status.message}
+    <div className="border-accent-2/60 bg-bg/70 flex flex-col gap-3 rounded-sm border p-4">
+      <p className="font-display text-sm font-semibold tracking-widest uppercase">
+        Tu código de cuenta
+      </p>
+      <p className="text-accent-2 font-body text-4xl tracking-widest break-all">{created.code}</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="secondary" onClick={() => void handleCopy()}>
+          Copiar
+        </Button>
+        {copy !== 'idle' && (
+          <p role="status" className={copy === 'copied' ? 'text-accent-2' : 'text-danger'}>
+            {copy === 'copied' ? 'Copiado' : 'No se ha podido copiar: apúntalo a mano.'}
+          </p>
+        )}
+      </div>
+      <p className="border-accent/40 bg-accent/10 rounded-sm border px-3 py-2">
+        Apúntalo: no podremos volver a enseñártelo ni recuperarlo. Con él, cualquiera puede entrar
+        en tu cuenta.
+      </p>
+      {created.player === null && (
+        <p role="alert" className="text-danger">
+          Se ha cerrado tu sesión en este dispositivo. Escribe el código en «¿Ya tienes código?»
+          para volver a entrar.
         </p>
       )}
-    </form>
+    </div>
+  );
+}
+
+/** Crear el código de cuenta o, si ya hay uno, generar otro con confirmación. */
+function AccountCode({ player }: { player: Player }) {
+  const { api, setPlayer } = useAuth();
+  const [created, setCreated] = useState<CreatedAccountCode | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleCreate() {
+    setCreating(true);
+    setError(null);
+    try {
+      const result = await api.createAccountCode();
+      setCreated(result);
+      setConfirming(false);
+      if (result.player !== null) setPlayer(result.player);
+    } catch (reason) {
+      setError(errorMessage(reason));
+    } finally {
+      setCreating(false);
+    }
+  }
+
+  return (
+    <CrtFrame className="flex flex-col gap-4">
+      <SectionTitle>Código de cuenta</SectionTitle>
+      {player.hasCode ? (
+        <p>
+          Si has perdido tu código o crees que alguien lo conoce, genera uno nuevo: el anterior
+          dejará de servir y los demás dispositivos tendrán que volver a entrar.
+        </p>
+      ) : (
+        <p>
+          Crea un código para jugar con tu cuenta desde otros dispositivos, con tu racha y tus
+          estadísticas. Sin email ni contraseñas.
+        </p>
+      )}
+
+      {created !== null && <CreatedCode created={created} />}
+
+      {error !== null && (
+        <p role="alert" className="text-danger">
+          {error}
+        </p>
+      )}
+
+      {!player.hasCode && created === null && (
+        <Button className="self-start" disabled={creating} onClick={() => void handleCreate()}>
+          {creating ? 'Creando…' : 'Crear código de cuenta'}
+        </Button>
+      )}
+
+      {player.hasCode && !confirming && (
+        <Button
+          variant="secondary"
+          className="self-start"
+          onClick={() => {
+            setConfirming(true);
+          }}
+        >
+          Generar código nuevo
+        </Button>
+      )}
+
+      {player.hasCode && confirming && (
+        <div
+          role="alertdialog"
+          aria-labelledby="new-code-title"
+          aria-describedby="new-code-text"
+          className="border-accent/40 bg-accent/10 flex flex-col gap-3 rounded-sm border p-4"
+        >
+          <p
+            id="new-code-title"
+            className="font-display text-sm font-semibold tracking-widest uppercase"
+          >
+            ¿Generar un código nuevo?
+          </p>
+          <p id="new-code-text">
+            El código actual dejará de servir y los demás dispositivos perderán el acceso. Este
+            dispositivo sigue dentro.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button disabled={creating} onClick={() => void handleCreate()}>
+              {creating ? 'Generando…' : 'Sí, generar código nuevo'}
+            </Button>
+            <Button
+              variant="secondary"
+              disabled={creating}
+              onClick={() => {
+                setConfirming(false);
+              }}
+            >
+              Cancelar
+            </Button>
+          </div>
+        </div>
+      )}
+    </CrtFrame>
+  );
+}
+
+/** "¿Ya tienes código?": entrar en la cuenta de un código en este dispositivo. */
+function SignInWithCode() {
+  const { api, setPlayer } = useAuth();
+  const [code, setCode] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSending(true);
+    setError(null);
+    try {
+      setPlayer(await api.signInWithCode(code));
+    } catch (reason) {
+      setError(errorMessage(reason));
+      setSending(false);
+    }
+  }
+
+  return (
+    <CrtFrame className="flex flex-col gap-4">
+      <SectionTitle>¿Ya tienes código?</SectionTitle>
+      <p>Si creaste un código en otro dispositivo, escríbelo para jugar aquí con esa cuenta.</p>
+      <p className="border-accent/40 bg-accent/10 rounded-sm border px-3 py-2">
+        Atención: si entras con un código, el progreso que tengas en este dispositivo sin código no
+        se conservará.
+      </p>
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={(event) => void handleSubmit(event)}
+        noValidate
+      >
+        <TextInput
+          label="Código de cuenta"
+          placeholder="XXXX-XXXX-XXXX-XXXX"
+          autoComplete="off"
+          autoCapitalize="characters"
+          autoCorrect="off"
+          spellCheck={false}
+          value={code}
+          onChange={(event) => {
+            setCode(event.target.value);
+          }}
+          invalid={error !== null}
+          hint={error ?? undefined}
+        />
+        <Button type="submit" className="self-start" disabled={sending}>
+          {sending ? 'Entrando…' : 'Entrar con el código'}
+        </Button>
+      </form>
+    </CrtFrame>
   );
 }
 
@@ -120,7 +271,8 @@ function DeleteData() {
         ¿Borrar todos tus datos?
       </p>
       <p id="delete-text">
-        Se borrarán tu identidad, tu email, tus partidas y tus estadísticas. No se puede deshacer.
+        Se borrarán tu identidad, tu código de cuenta, tus partidas y tus estadísticas. No se puede
+        deshacer.
       </p>
       {error !== null && (
         <p role="alert" className="text-danger">
@@ -156,7 +308,6 @@ function AccountSkeleton() {
         <SkeletonBlock className="h-7 w-1/2" />
         <SkeletonBlock className="h-6 w-full" />
         <SkeletonBlock className="h-6 w-4/5" />
-        <SkeletonBlock className="h-11 w-full" />
         <SkeletonBlock className="h-11 w-40" />
       </CrtFrame>
     </LoadingStatus>
@@ -164,7 +315,7 @@ function AccountSkeleton() {
 }
 
 export function AccountPage() {
-  const { status, player, error, api, ensurePlayer, setPlayer, retry } = useAuth();
+  const { status, player, error, retry } = useAuth();
 
   if (status === 'loading') {
     return (
@@ -190,77 +341,23 @@ export function AccountPage() {
   return (
     <Page title="Tu cuenta">
       <CrtFrame className="flex flex-col gap-4">
-        <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
-          Tu identidad
-        </h2>
+        <SectionTitle>Tu identidad</SectionTitle>
         {player === null ? (
           <p>Aún no has jugado en este navegador.</p>
-        ) : player.email === null ? (
-          <p>Juegas sin cuenta: tu progreso se guarda solo en este navegador.</p>
+        ) : player.hasCode ? (
+          <p>Tu cuenta tiene código: puedes entrar en ella desde cualquier dispositivo.</p>
         ) : (
-          <p>
-            Tu cuenta está vinculada a <strong className="text-accent-2">{player.email}</strong>.
-            Puedes entrar con ese email desde cualquier dispositivo.
-          </p>
-        )}
-        {player?.pendingEmail != null && (
-          <p className="text-muted">
-            Falta confirmar <strong>{player.pendingEmail}</strong>: abre el enlace que te hemos
-            enviado.
-          </p>
+          <p>Juegas sin código de cuenta: tu progreso se guarda solo en este navegador.</p>
         )}
       </CrtFrame>
 
-      {(player?.email ?? null) === null && (
-        <>
-          <CrtFrame className="flex flex-col gap-4">
-            <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
-              Vincular un email
-            </h2>
-            <p>
-              Guarda tu racha y tus estadísticas y juega desde otros dispositivos. Sin contraseñas:
-              te enviamos un enlace.
-            </p>
-            <EmailForm
-              label="Tu email"
-              submitLabel="Vincular email"
-              onSubmit={async (email) => {
-                // Sin identidad, se crea la anónima a la que vincular el email.
-                await ensurePlayer();
-                setPlayer(await api.linkEmail(email));
-                return `Te hemos enviado un enlace a ${email}. Ábrelo en este mismo navegador para terminar de vincularlo.`;
-              }}
-            />
-          </CrtFrame>
+      {player !== null && <AccountCode key={player.id} player={player} />}
 
-          <CrtFrame className="flex flex-col gap-4">
-            <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
-              ¿Ya tienes cuenta?
-            </h2>
-            <p>
-              Si vinculaste tu email en otro dispositivo, entra con él para recuperar tu progreso.
-            </p>
-            <p className="border-accent/40 bg-accent/10 rounded-sm border px-3 py-2">
-              Atención: si entras con tu email, el progreso que tengas en este dispositivo sin
-              cuenta no se conservará.
-            </p>
-            <EmailForm
-              label="Email de tu cuenta"
-              submitLabel="Entrar con tu email"
-              onSubmit={async (email) => {
-                await api.signInWithEmail(email);
-                return `Te hemos enviado un enlace a ${email}. Ábrelo en este mismo navegador para entrar.`;
-              }}
-            />
-          </CrtFrame>
-        </>
-      )}
+      {player?.hasCode !== true && <SignInWithCode />}
 
       {player !== null && (
         <CrtFrame className="flex flex-col gap-4">
-          <h2 className="font-display text-xl font-extrabold tracking-wide uppercase italic">
-            Borrar mis datos
-          </h2>
+          <SectionTitle>Borrar mis datos</SectionTitle>
           <p>
             Elimina tu identidad y todo tu progreso. El juego volverá a empezar como la primera vez.
           </p>
