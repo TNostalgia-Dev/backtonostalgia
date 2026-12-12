@@ -13,6 +13,7 @@ const ROUTES = [
   ['/resultados', 'Resultados'],
   ['/estadisticas', 'Estadísticas'],
   ['/ranking', 'Ranking'],
+  ['/grupos', 'Grupos'],
   ['/cuenta', 'Tu cuenta'],
   ['/privacidad', 'Privacidad'],
   ['/creditos', 'Créditos'],
@@ -75,6 +76,17 @@ describe('App', () => {
     const footer = screen.getByRole('navigation', { name: 'Pie de página' });
     await userEvent.click(within(footer).getByRole('link', { name: 'Ranking' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Ranking' })).toBeInTheDocument();
+  });
+
+  it('el pie lleva a los grupos, después del ranking', async () => {
+    renderAt('/');
+    const footer = screen.getByRole('navigation', { name: 'Pie de página' });
+    const labels = within(footer)
+      .getAllByRole('link')
+      .map((link) => link.textContent);
+    expect(labels.indexOf('Grupos')).toBe(labels.indexOf('Ranking') + 1);
+    await userEvent.click(within(footer).getByRole('link', { name: 'Grupos' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Grupos' })).toBeInTheDocument();
   });
 
   it('el pie lleva a la política de privacidad', async () => {
@@ -160,15 +172,20 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'El reto de hoy' })).toBeInTheDocument();
   });
 
-  it.each(['/estadisticas', '/ranking', '/privacidad', '/no-existe'])(
-    '%s muestra el botón Inicio en la cabecera',
-    (path) => {
-      renderAt(path);
-      expect(
-        within(screen.getByRole('banner')).getByRole('link', { name: 'Volver al inicio' }),
-      ).toBeInTheDocument();
-    },
-  );
+  it.each([
+    '/estadisticas',
+    '/ranking',
+    '/grupos',
+    '/grupos/unirse/ABCDEF',
+    '/grupos/1',
+    '/privacidad',
+    '/no-existe',
+  ])('%s muestra el botón Inicio en la cabecera', (path) => {
+    renderAt(path);
+    expect(
+      within(screen.getByRole('banner')).getByRole('link', { name: 'Volver al inicio' }),
+    ).toBeInTheDocument();
+  });
 
   it.each(['/', '/jugar'])('%s no muestra el botón Inicio en la cabecera', (path) => {
     renderAt(path);

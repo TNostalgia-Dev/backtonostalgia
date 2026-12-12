@@ -336,6 +336,18 @@ La clasificación de `/ranking` va en un solo panel, bajo el panel del título.
   - Si queda fuera de las 100 primeras, va al final, después de "···".
 - **Debajo de la lista**, en Faded Lavender, el número de jugadores clasificados.
 - **Sin nombre en el ranking,** un segundo panel con la invitación "Ponte un nombre para aparecer en el ranking." y el botón primario "Elegir nombre".
+- La clasificación es un componente compartido (`Leaderboard`): el ranking de cada grupo usa las mismas pestañas, filas y estados.
+
+### Grupos
+
+`/grupos`, `/grupos/unirse/<código>` y `/grupos/<id>` usan los paneles, campos y botones de siempre, con un título de sección en Kanit 800 cursiva mayúscula por panel.
+
+- **Lista de grupos:** cada grupo es un enlace a toda la anchura con borde Grid Purple de 1px. Lleva el nombre en Kanit 800 cursiva mayúscula y, debajo en Faded Lavender, los miembros, el nombre del jugador en el grupo y "Administras" si es el caso. Al pasar el puntero, el borde pasa a magenta y el fondo a magenta al 10%.
+- **Código del grupo:** las 6 letras con guion (`ABC-DEF`) en Kanit 900 de 1.5rem, en Arcade Yellow y con tracking ancho, para dictarlo sin confusiones. Debajo, el botón primario "Invitar", que comparte o copia el enlace y confirma con "Enlace copiado" como "Compartir".
+- **Campo del código:** se escribe con formato `ABC-DEF` mientras se teclea (mayúsculas y guion tras la tercera letra).
+- **Filas expandibles:** en "Hoy" de un grupo, la fila de otro miembro es un botón con `aria-expanded` y `aria-controls`, con un triángulo (▾/▴) en Faded Lavender tras el nombre. Al pasar el puntero, fondo magenta al 10%. Debajo se abren sus respuestas, por pregunta: el enunciado en Kanit cursiva, los puntos y cada respuesta con su rareza y sus puntos en Faded Lavender. Si no se pueden ver, una línea en Faded Lavender lo explica. La fila propia y las de los otros periodos no se despliegan.
+- **Miembros:** una lista con separadores discontinuos en Grid Purple, como las filas del ranking. Lleva el nombre en VT323 de 1.25rem, "(tú)" en Faded Lavender y "Administra" en Arcade Yellow. Para el administrador, "Expulsar" es un botón secundario a la derecha.
+- **Confirmaciones** ("Expulsar", "Salir del grupo"): el mismo bloque en dos pasos que "Borrar mis datos". Es un `alertdialog` con borde Danger, el botón de peligro "Sí, …" y "Cancelar".
 
 ## Do's and Don'ts
 

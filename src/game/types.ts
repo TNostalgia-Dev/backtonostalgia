@@ -157,6 +157,8 @@ export interface RankingRow {
   points: number;
   /** La fila es la del propio jugador. */
   me: boolean;
+  /** En el ranking de un grupo, el id de la pertenencia (member_id). */
+  id?: number;
 }
 
 /** get_ranking: como mucho 100 filas, y la posición propia aunque quede fuera. */
@@ -186,6 +188,80 @@ export interface ClearUsernameResult {
   status: 'ok' | 'too_many';
 }
 
+/** get_my_groups: los grupos del jugador, por orden de entrada. */
+export interface GroupSummary {
+  id: number;
+  name: string;
+  members: number;
+  /** Su nombre en ese grupo. */
+  nickname: string;
+  is_admin: boolean;
+}
+
+/** Fallos del nombre dentro de un grupo (mismas reglas que el del ranking). */
+export type NicknameFailure = 'invalid_length' | 'invalid_chars' | 'reserved';
+
+export type CreateGroupResult =
+  | { status: 'ok'; group_id: number; code: string }
+  | { status: 'invalid_group_name' | 'group_limit' | NicknameFailure };
+
+/** Por qué no se puede entrar en un grupo con un código. */
+export type JoinFailure = 'not_found' | 'banned' | 'full' | 'group_limit' | 'too_many';
+
+/** find_group: antes de unirse solo se conoce el nombre del grupo. */
+export type FindGroupResult =
+  { status: 'ok'; name: string } | { status: 'member'; group_id: number } | { status: JoinFailure };
+
+export type JoinGroupResult =
+  | { status: 'ok' | 'member'; group_id: number }
+  | { status: JoinFailure | NicknameFailure | 'taken' };
+
+/** Un miembro se identifica por su pertenencia, nunca por su cuenta. */
+export interface GroupMember {
+  member_id: number;
+  nickname: string;
+  is_admin: boolean;
+}
+
+/** get_group: solo para sus miembros. */
+export interface Group {
+  id: number;
+  name: string;
+  /** 6 letras, sin guion. */
+  code: string;
+  me: GroupMember;
+  members: GroupMember[];
+}
+
+export interface MemberAnswer {
+  label: string;
+  tier: Tier;
+  points: number;
+}
+
+export interface MemberQuestion {
+  position: number;
+  prompt: string;
+  /** Puntos de la pregunta. */
+  points: number;
+  /** En el orden en que las dio. */
+  answers: MemberAnswer[];
+}
+
+/** get_member_answers: locked si quien pregunta no ha terminado hoy. */
+export type MemberAnswers =
+  { status: 'ok'; questions: MemberQuestion[] } | { status: 'locked' | 'not_played' };
+
+export type SetGroupNicknameResult =
+  { status: 'ok'; nickname: string } | { status: NicknameFailure | 'taken' };
+
+export type RenameGroupResult =
+  { status: 'ok'; name: string } | { status: 'invalid_group_name' | 'forbidden' };
+
+export interface ExpelMemberResult {
+  status: 'ok' | 'forbidden';
+}
+
 export interface GameApi {
   getToday(): Promise<Today>;
   startQuestion(position: number): Promise<StartResult>;
@@ -202,6 +278,18 @@ export interface GameApi {
   setUsername(username: string): Promise<SetUsernameResult>;
   clearUsername(): Promise<ClearUsernameResult>;
   getRanking(period: RankingPeriod): Promise<Ranking>;
+  getMyGroups(): Promise<GroupSummary[]>;
+  createGroup(name: string, nickname: string): Promise<CreateGroupResult>;
+  findGroup(code: string): Promise<FindGroupResult>;
+  joinGroup(code: string, nickname: string): Promise<JoinGroupResult>;
+  /** Falla con el código not_a_member si el jugador no es miembro. */
+  getGroup(groupId: number): Promise<Group>;
+  getGroupRanking(groupId: number, period: RankingPeriod): Promise<Ranking>;
+  getMemberAnswers(groupId: number, memberId: number): Promise<MemberAnswers>;
+  setGroupNickname(groupId: number, nickname: string): Promise<SetGroupNicknameResult>;
+  renameGroup(groupId: number, name: string): Promise<RenameGroupResult>;
+  leaveGroup(groupId: number): Promise<void>;
+  expelMember(groupId: number, memberId: number): Promise<ExpelMemberResult>;
   /** URL pública de la imagen de un hecho, sin ninguna petición. */
   factImageUrl(path: string): string;
 }

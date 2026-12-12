@@ -97,6 +97,107 @@ export type Database = {
         };
         Relationships: [];
       };
+      group_bans: {
+        Row: {
+          group_id: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          group_id: number;
+          user_id: string;
+        };
+        Update: {
+          group_id?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'group_bans_group_id_fkey';
+            columns: ['group_id'];
+            isOneToOne: false;
+            referencedRelation: 'groups';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      group_join_failures: {
+        Row: {
+          failed_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          failed_at: string;
+          user_id: string;
+        };
+        Update: {
+          failed_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      group_members: {
+        Row: {
+          group_id: number;
+          id: number;
+          is_admin: boolean;
+          joined_at: string;
+          nickname: string;
+          nickname_key: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          group_id: number;
+          id?: never;
+          is_admin?: boolean;
+          joined_at?: string;
+          nickname: string;
+          nickname_key?: never;
+          user_id: string;
+        };
+        Update: {
+          group_id?: number;
+          id?: never;
+          is_admin?: boolean;
+          joined_at?: string;
+          nickname?: string;
+          nickname_key?: never;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'group_members_group_id_fkey';
+            columns: ['group_id'];
+            isOneToOne: false;
+            referencedRelation: 'groups';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      groups: {
+        Row: {
+          code: string;
+          created_at: string;
+          id: number;
+          name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          created_at?: string;
+          id?: never;
+          name: string;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          id?: never;
+          name?: string;
+        };
+        Relationships: [];
+      };
       plays: {
         Row: {
           challenge_date: string;
@@ -348,6 +449,10 @@ export type Database = {
         Args: { p_facts: Json; p_year: number };
         Returns: Json;
       };
+      create_group: {
+        Args: { p_name: string; p_nickname: string };
+        Returns: Json;
+      };
       current_challenge_date: {
         Args: Record<PropertyKey, never>;
         Returns: string;
@@ -356,12 +461,40 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: undefined;
       };
+      expel_member: {
+        Args: { p_group_id: number; p_member_id: number };
+        Returns: Json;
+      };
+      find_group: { Args: { p_code: string }; Returns: Json };
       finish_question: { Args: { p_attempt_id: number }; Returns: Json };
       get_day_results: { Args: { p_date?: string }; Returns: Json };
+      get_group: { Args: { p_group_id: number }; Returns: Json };
+      get_group_ranking: {
+        Args: { p_group_id: number; p_period: string };
+        Returns: Json;
+      };
+      get_member_answers: {
+        Args: { p_group_id: number; p_member_id: number };
+        Returns: Json;
+      };
+      get_my_groups: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_profile: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_stats: { Args: Record<PropertyKey, never>; Returns: Json };
       get_ranking: { Args: { p_period: string }; Returns: Json };
       get_today: { Args: Record<PropertyKey, never>; Returns: Json };
+      join_group: {
+        Args: { p_code: string; p_nickname: string };
+        Returns: Json;
+      };
+      leave_group: { Args: { p_group_id: number }; Returns: Json };
+      rename_group: {
+        Args: { p_group_id: number; p_name: string };
+        Returns: Json;
+      };
+      set_group_nickname: {
+        Args: { p_group_id: number; p_nickname: string };
+        Returns: Json;
+      };
       set_username: { Args: { p_username: string }; Returns: Json };
       start_question: { Args: { p_position: number }; Returns: Json };
       submit_answer: {

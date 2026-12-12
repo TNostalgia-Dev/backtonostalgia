@@ -3,6 +3,7 @@
 import { vi } from 'vitest';
 import { normalize } from '../domain/normalize';
 import { checkName } from '../domain/username';
+import { fakeGroups, type FakeGroupSeed } from './fakeGroups';
 import type { Tier } from '../domain/tiers';
 import type {
   AttemptState,
@@ -68,6 +69,10 @@ export interface FakeGameOptions {
   username?: string | null;
   /** Nombres que ya tienen otros jugadores (set_username responde taken). */
   takenNames?: string[];
+  /** Grupos que ya existen, con o sin el jugador entre sus miembros. */
+  groups?: FakeGroupSeed[];
+  /** El jugador ya ha terminado el reto de hoy (para ver respuestas en un grupo). */
+  finishedToday?: boolean;
 }
 
 export function fakeGameApi(options: FakeGameOptions = {}) {
@@ -77,6 +82,14 @@ export function fakeGameApi(options: FakeGameOptions = {}) {
   const taken = new Set((options.takenNames ?? []).map(normalize));
 
   const iso = (ms: number) => new Date(ms).toISOString();
+
+  const groupState = fakeGroups(options.groups ?? [], {
+    finished: () => {
+      closeExpired();
+      return options.finishedToday === true || completedAt !== null;
+    },
+    points: () => (completedAt === null ? null : total()),
+  });
   const question = (position: number) => QUESTIONS[position - 1]!;
   const tierOf = (position: number, label: string) => question(position).answers[label]!;
 
@@ -305,12 +318,15 @@ export function fakeGameApi(options: FakeGameOptions = {}) {
       return Promise.resolve(ranking);
     }),
 
+    ...groupState.api,
+
     factImageUrl: vi.fn<GameApi['factImageUrl']>(
       (path) => `https://supabase.test/storage/v1/object/public/year-facts/${path}`,
     ),
   } satisfies GameApi;
 
-  return api;
+  // groupState: el estado de los grupos y codeOf(nombre) para los tests.
+  return Object.assign(api, { groupState });
 }
 
 export type FakeGameApi = ReturnType<typeof fakeGameApi>;
