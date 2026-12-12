@@ -44,6 +44,30 @@ describe('PrivacyPage', () => {
     expect(screen.getByText(/se eliminan al momento/)).toHaveTextContent(/tu nombre en el ranking/);
   });
 
+  it('explica los grupos: opcionales, quién ve qué y las expulsiones', () => {
+    renderApp('/privacidad');
+    const item = screen.getByText(/en los que estás, solo si creas uno o te unes/);
+    expect(item).toHaveTextContent(/Son opcionales/);
+    expect(item).toHaveTextContent(
+      /El nombre del grupo, tu nombre en él, tus puntos y tu posición solo los ven los miembros de ese grupo/,
+    );
+    expect(item).toHaveTextContent(
+      /Tus respuestas del día las ven los demás miembros que ya han terminado el reto de ese día/,
+    );
+    expect(item).toHaveTextContent(/si te expulsan, guardamos que no puedes volver a entrar/);
+  });
+
+  it('los grupos tienen finalidad y plazo, y se borran con la cuenta', () => {
+    renderApp('/privacidad');
+    expect(screen.getByText(/Para que puedas jugar el reto diario/)).toHaveTextContent(
+      /mostrar a los miembros de cada grupo su ranking y sus respuestas del día/,
+    );
+    expect(screen.getByText(/se borran automáticamente cuando pasan 365/)).toHaveTextContent(
+      /Tus grupos también/,
+    );
+    expect(screen.getByText(/se eliminan al momento/)).toHaveTextContent(/tus grupos/);
+  });
+
   it('muestra la fecha de la última actualización', () => {
     renderApp('/privacidad');
     expect(screen.getByText('Última actualización: 12 de diciembre de 2026.')).toBeInTheDocument();

@@ -52,9 +52,11 @@ select is(
   (select array_agg(name order by name)
      from own_functions
     where has_function_privilege('authenticated', oid, 'EXECUTE')),
-  array['clear_username', 'delete_my_account', 'finish_question', 'get_day_results',
-        'get_my_profile', 'get_my_stats', 'get_ranking', 'get_today', 'set_username',
-        'start_question', 'submit_answer', 'suggest_answer'],
+  array['clear_username', 'create_group', 'delete_my_account', 'expel_member', 'find_group',
+        'finish_question', 'get_day_results', 'get_group', 'get_group_ranking',
+        'get_member_answers', 'get_my_groups', 'get_my_profile', 'get_my_stats', 'get_ranking',
+        'get_today', 'join_group', 'leave_group', 'rename_group', 'set_group_nickname',
+        'set_username', 'start_question', 'submit_answer', 'suggest_answer'],
   'authenticated solo puede ejecutar las funciones del juego'
 );
 

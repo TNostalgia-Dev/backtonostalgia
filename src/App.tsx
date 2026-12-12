@@ -3,6 +3,9 @@ import { Layout } from './layout/Layout';
 import { HomePage } from './pages/HomePage';
 import { AccountPage } from './pages/AccountPage';
 import { CreditsPage } from './pages/CreditsPage';
+import { GroupPage } from './pages/GroupPage';
+import { GroupsPage } from './pages/GroupsPage';
+import { JoinGroupPage } from './pages/JoinGroupPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlayPage } from './pages/PlayPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -21,6 +24,9 @@ export function App() {
         <Route path="resultados" element={<ResultsPage />} />
         <Route path="estadisticas" element={<StatsPage />} />
         <Route path="ranking" element={<RankingPage />} />
+        <Route path="grupos" element={<GroupsPage />} />
+        <Route path="grupos/unirse/:code" element={<JoinGroupPage />} />
+        <Route path="grupos/:groupId" element={<GroupPage />} />
         <Route path="cuenta" element={<AccountPage />} />
         <Route path="privacidad" element={<PrivacyPage />} />
         <Route path="creditos" element={<CreditsPage />} />

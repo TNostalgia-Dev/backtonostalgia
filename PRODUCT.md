@@ -35,10 +35,11 @@ Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, 
 - **Identidad:** anónima y automática. Para jugar desde varios dispositivos, el jugador crea un código de cuenta (sin email ni contraseña) y lo escribe en los demás. Puede borrar sus datos.
 - **Progreso:** rachas, estadísticas personales y % de jugadores que dieron cada respuesta.
 - **Ranking global:** clasificación de hoy, de la semana, del mes y de siempre por suma de puntos de los retos terminados. Solo aparece quien se pone un nombre en "Tu cuenta": es opcional y único en todo el juego, y se puede cambiar o quitar. Sin nombre se juega igual. Las respuestas de los demás no se ven en el ranking.
+- **Grupos:** cualquier jugador puede crear un grupo o unirse con su código de 6 letras o su enlace de invitación, sin registrarse. Tiene hasta 50 miembros y se puede estar en 5 grupos. Cada miembro tiene un nombre propio en cada grupo, independiente del del ranking global y único dentro del grupo. El grupo tiene su propio ranking con los mismos periodos que el global. En "Hoy", quien ya ha terminado el reto ve las respuestas del día de los demás miembros. Lo administra quien lo crea: cambia su nombre y expulsa, y un expulsado no puede volver. Si sale el administrador, la administración pasa al miembro más antiguo. Solo los miembros ven el grupo.
 - **Audio:** solo efectos de sonido, sintetizados con Web Audio API, con un único interruptor "Sonido" para activarlos o silenciarlos.
 - **Seguridad:** las listas de respuestas y sus rarezas nunca llegan al cliente. Toda la validación y la puntuación ocurren en la base de datos (Supabase).
 - **Contenido:** el contenido de cada día vive en `content/days/*.json`. El repositorio debe ser privado.
-- **Fuera de alcance por ahora:** archivo de días anteriores, grupos, panel de administración, multijugador, otros idiomas.
+- **Fuera de alcance por ahora:** archivo de días anteriores, panel de administración, multijugador, otros idiomas.
 - La especificación completa está en `openspec/specs/`.
 
 ## Brand Commitments

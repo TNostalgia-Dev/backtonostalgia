@@ -15,6 +15,8 @@ const ROUTES = [
   '/resultados',
   '/estadisticas',
   '/ranking',
+  '/grupos',
+  '/grupos/unirse/ABCDEF',
   '/cuenta',
   '/privacidad',
   '/no-existe',

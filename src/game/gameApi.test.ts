@@ -72,6 +72,46 @@ describe('createGameApi', () => {
     ]);
   });
 
+  it('llama a las RPC de los grupos con sus parámetros', async () => {
+    const { client, rpc } = fakeClient({ data: { status: 'ok' }, error: null });
+    const api = createGameApi(client);
+
+    await api.getMyGroups();
+    await api.createGroup('Curro', 'El Jefe');
+    await api.findGroup('ABC-DEF');
+    await api.joinGroup('ABCDEF', 'Lucía');
+    await api.getGroup(7);
+    await api.getGroupRanking(7, 'month');
+    await api.getMemberAnswers(7, 101);
+    await api.setGroupNickname(7, 'Jefazo');
+    await api.renameGroup(7, 'Oficina');
+    await api.leaveGroup(7);
+    await api.expelMember(7, 102);
+
+    expect(rpc.mock.calls).toEqual([
+      ['get_my_groups'],
+      ['create_group', { p_name: 'Curro', p_nickname: 'El Jefe' }],
+      ['find_group', { p_code: 'ABC-DEF' }],
+      ['join_group', { p_code: 'ABCDEF', p_nickname: 'Lucía' }],
+      ['get_group', { p_group_id: 7 }],
+      ['get_group_ranking', { p_group_id: 7, p_period: 'month' }],
+      ['get_member_answers', { p_group_id: 7, p_member_id: 101 }],
+      ['set_group_nickname', { p_group_id: 7, p_nickname: 'Jefazo' }],
+      ['rename_group', { p_group_id: 7, p_name: 'Oficina' }],
+      ['leave_group', { p_group_id: 7 }],
+      ['expel_member', { p_group_id: 7, p_member_id: 102 }],
+    ]);
+  });
+
+  it('un error del servidor conserva su código, como not_a_member', async () => {
+    const { client } = fakeClient({ data: null, error: { message: 'not_a_member' } });
+    const failure = await createGameApi(client)
+      .getGroup(7)
+      .catch((error: unknown) => error);
+    expect(failure).toBeInstanceOf(GameFailure);
+    expect(failure).toMatchObject({ code: 'not_a_member', message: 'Ya no estás en este grupo.' });
+  });
+
   it('devuelve el resultado de set_username tal cual, también si el nombre está cogido', async () => {
     const { client } = fakeClient({ data: { status: 'taken' }, error: null });
     await expect(createGameApi(client).setUsername('david')).resolves.toEqual({ status: 'taken' });
@@ -140,7 +180,7 @@ describe('createGameApi', () => {
   it('traduce los errores de las RPC', async () => {
     const { client } = fakeClient({ data: null, error: { message: 'play_completed' } });
     await expect(createGameApi(client).startQuestion(1)).rejects.toThrow(
-      new GameFailure('Ya has jugado el reto de hoy.'),
+      new GameFailure('Ya has jugado el reto de hoy.', 'play_completed'),
     );
   });
 
