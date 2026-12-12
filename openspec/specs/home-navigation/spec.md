@@ -21,7 +21,7 @@ Fuera de la portada y de `/jugar`, la cabecera SHALL mostrar en su fila superior
 
 #### Scenario: Pantallas con el botón
 
-- **WHEN** el jugador abre `/resultados` con el reto completado, `/estadisticas`, `/cuenta`, `/privacidad` o una ruta que no existe
+- **WHEN** el jugador abre `/resultados` con el reto completado, `/estadisticas`, `/ranking`, `/cuenta`, `/privacidad` o una ruta que no existe
 - **THEN** ve el botón "Inicio" arriba a la izquierda de la cabecera
 
 #### Scenario: Pantalla estrecha

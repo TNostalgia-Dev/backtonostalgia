@@ -14,6 +14,7 @@ const ROUTES = [
   '/jugar',
   '/resultados',
   '/estadisticas',
+  '/ranking',
   '/cuenta',
   '/privacidad',
   '/no-existe',

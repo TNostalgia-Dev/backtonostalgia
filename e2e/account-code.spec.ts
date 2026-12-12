@@ -6,6 +6,12 @@
 import { createClient } from '@supabase/supabase-js';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 
+// Sin animaciones: aquí no se comprueba ninguna, y el cielo y los neones,
+// pintados por software en varios navegadores a la vez, se comen la CPU que
+// necesita el Supabase local y frenan también a los tests que corren al lado
+// (ver e2e/privacy.spec.ts).
+test.use({ reducedMotion: 'reduce' });
+
 const CODE_PATTERN = /^[0-9A-HJKMNP-TV-Z]{4}(-[0-9A-HJKMNP-TV-Z]{4}){3}$/;
 
 function env(name: string): string {

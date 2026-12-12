@@ -12,6 +12,7 @@ const ROUTES = [
   ['/jugar', 'Jugar'],
   ['/resultados', 'Resultados'],
   ['/estadisticas', 'Estadísticas'],
+  ['/ranking', 'Ranking'],
   ['/cuenta', 'Tu cuenta'],
   ['/privacidad', 'Privacidad'],
   ['/creditos', 'Créditos'],
@@ -67,6 +68,13 @@ describe('App', () => {
     await userEvent.click(screen.getByRole('link', { name: 'Créditos' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Créditos' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Década' })).toBeInTheDocument();
+  });
+
+  it('el pie lleva al ranking', async () => {
+    renderAt('/');
+    const footer = screen.getByRole('navigation', { name: 'Pie de página' });
+    await userEvent.click(within(footer).getByRole('link', { name: 'Ranking' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Ranking' })).toBeInTheDocument();
   });
 
   it('el pie lleva a la política de privacidad', async () => {
@@ -152,7 +160,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'El reto de hoy' })).toBeInTheDocument();
   });
 
-  it.each(['/estadisticas', '/privacidad', '/no-existe'])(
+  it.each(['/estadisticas', '/ranking', '/privacidad', '/no-existe'])(
     '%s muestra el botón Inicio en la cabecera',
     (path) => {
       renderAt(path);

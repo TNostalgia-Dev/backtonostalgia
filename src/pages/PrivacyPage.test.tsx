@@ -26,6 +26,29 @@ describe('PrivacyPage', () => {
     );
   });
 
+  it('explica el nombre del ranking: opcional, público con puntos y posición, y cómo cambiarlo', () => {
+    renderApp('/privacidad');
+    const item = screen.getByText(/solo si decides ponértelo/);
+    expect(item).toHaveTextContent(/Es opcional/);
+    expect(item).toHaveTextContent(
+      /Lo ve cualquier jugador del juego junto a tus puntos y tu posición/,
+    );
+    expect(item).toHaveTextContent(/cambiarlo o quitarlo cuando quieras desde «Tu cuenta»/);
+  });
+
+  it('el nombre del ranking se borra con la cuenta y con el borrado por inactividad', () => {
+    renderApp('/privacidad');
+    expect(screen.getByText(/se borran automáticamente cuando pasan 365/)).toHaveTextContent(
+      'Tu nombre en el ranking sigue la misma regla.',
+    );
+    expect(screen.getByText(/se eliminan al momento/)).toHaveTextContent(/tu nombre en el ranking/);
+  });
+
+  it('muestra la fecha de la última actualización', () => {
+    renderApp('/privacidad');
+    expect(screen.getByText('Última actualización: 12 de diciembre de 2026.')).toBeInTheDocument();
+  });
+
   it('no trata el email del jugador ni envía emails', () => {
     renderApp('/privacidad');
     const section = (title: string) =>

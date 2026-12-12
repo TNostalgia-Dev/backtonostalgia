@@ -52,8 +52,9 @@ select is(
   (select array_agg(name order by name)
      from own_functions
     where has_function_privilege('authenticated', oid, 'EXECUTE')),
-  array['delete_my_account', 'finish_question', 'get_day_results', 'get_my_stats',
-        'get_today', 'start_question', 'submit_answer', 'suggest_answer'],
+  array['clear_username', 'delete_my_account', 'finish_question', 'get_day_results',
+        'get_my_profile', 'get_my_stats', 'get_ranking', 'get_today', 'set_username',
+        'start_question', 'submit_answer', 'suggest_answer'],
   'authenticated solo puede ejecutar las funciones del juego'
 );
 

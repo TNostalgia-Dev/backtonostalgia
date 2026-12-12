@@ -42,6 +42,12 @@ export function PrivacyPage() {
               pregunta, con las que se calculan tus resultados, rachas y estadísticas.
             </li>
             <li>
+              Tu <strong>nombre en el ranking</strong>, solo si decides ponértelo. Es opcional: sin
+              él juegas igual, pero no apareces en el ranking. Lo ve cualquier jugador del juego
+              junto a tus puntos y tu posición, y puedes cambiarlo o quitarlo cuando quieras desde
+              «Tu cuenta». Al cambiarlo o quitarlo no guardamos el anterior.
+            </li>
+            <li>
               Tu <strong>código de cuenta</strong>, solo si decides crearlo para jugar desde otros
               dispositivos. Lo guardamos cifrado (solo un resumen que no permite recuperarlo) y
               nunca se muestra a otros jugadores. No te pedimos el email.
@@ -61,9 +67,10 @@ export function PrivacyPage() {
         <Section title="Para qué los usamos">
           <p>
             Para que puedas jugar el reto diario, guardar tu progreso, sincronizarlo entre
-            dispositivos si creas un código de cuenta, y calcular el porcentaje de jugadores que dio
-            cada respuesta (que solo se muestra de forma agregada, sin identificar a nadie). No hay
-            publicidad, ni analítica de terceros, ni perfiles comerciales.
+            dispositivos si creas un código de cuenta, mostrar el ranking a quien se pone nombre, y
+            calcular el porcentaje de jugadores que dio cada respuesta (que solo se muestra de forma
+            agregada, sin identificar a nadie). No hay publicidad, ni analítica de terceros, ni
+            perfiles comerciales.
           </p>
         </Section>
 
@@ -79,12 +86,13 @@ export function PrivacyPage() {
           <p>
             Si juegas sin código de cuenta, tus datos se borran automáticamente cuando pasan 365
             días sin que juegues. Si has creado un código, se conservan hasta que borres tu cuenta.
+            Tu nombre en el ranking sigue la misma regla.
           </p>
           <p>
             En los dos casos puedes borrarlos cuando quieras desde «Tu cuenta», con el botón «Borrar
-            mis datos»: se eliminan al momento tu identificador, tu código de cuenta, tus partidas y
-            tus estadísticas. Los registros técnicos de los proveedores se conservan durante el
-            tiempo limitado que fija cada uno.
+            mis datos»: se eliminan al momento tu identificador, tu código de cuenta, tu nombre en
+            el ranking, tus partidas y tus estadísticas. Los registros técnicos de los proveedores
+            se conservan durante el tiempo limitado que fija cada uno.
           </p>
         </Section>
 
