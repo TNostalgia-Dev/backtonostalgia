@@ -4,6 +4,7 @@
 // (cambio endurecer-seguridad, design.md, decisión 1).
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { loadRetiredPrompts, retiredPromptIssues } from './retired.ts';
 import { dateFromFileName, validateContent, type ContentIssue, type ValidDay } from './schema.ts';
 
 /** Variable de entorno con la carpeta de los días, si no está en el sitio por defecto. */
@@ -37,8 +38,16 @@ async function isDirectory(dir: string): Promise<boolean> {
   }
 }
 
+export interface LoadOptions {
+  /** Día de juego en curso: las preguntas vetadas solo cuentan después. */
+  today?: string;
+  /** Huellas de las preguntas vetadas (por defecto, retired-prompts.json). */
+  retired?: ReadonlySet<string>;
+}
+
 export async function loadContent(
   dir = resolveContentDir(),
+  options: LoadOptions = {},
 ): Promise<{ issues: ContentIssue[]; warnings: ContentIssue[]; days: ValidDay[] }> {
   if (!(await isDirectory(dir))) {
     throw new ContentDirMissing(
@@ -65,9 +74,15 @@ export async function loadContent(
   }
 
   const result = validateContent(files);
+  const retiredIssues = retiredPromptIssues(
+    files,
+    options.retired ?? (await loadRetiredPrompts()),
+    options.today ?? gameDayAt(new Date()),
+  );
+  const issues = [...parseIssues, ...result.issues, ...retiredIssues];
   return parseIssues.length === 0
-    ? result
-    : { issues: [...parseIssues, ...result.issues], warnings: result.warnings, days: [] };
+    ? { ...result, issues }
+    : { issues, warnings: result.warnings, days: [] };
 }
 
 const MADRID_PARTS = new Intl.DateTimeFormat('en-CA', {

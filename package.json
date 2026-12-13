@@ -1,7 +1,7 @@
 {
   "name": "backtonostalgia",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "packageManager": "pnpm@12.23.0",
   "engines": {
@@ -30,6 +30,7 @@
     "sonar:down": "docker compose -f docker-compose.sonar.yml down",
     "sonar:scan": "bash scripts/sonar-scan.sh",
     "content:push": "node scripts/content/push.ts",
+    "content:retired": "node scripts/content/retired-prompts.ts",
     "admin:block-name": "node scripts/admin/block-name.ts",
     "content:facts:check": "node scripts/facts/check.ts",
     "content:facts:images": "node scripts/facts/images.ts",
