@@ -204,8 +204,9 @@ describe('createGameApi', () => {
 
 describe('gameErrorMessage', () => {
   it.each([
-    ['question_in_progress', 'Ya tienes una pregunta en marcha.'],
-    ['question_out_of_order', 'Las preguntas se juegan en orden.'],
+    ['question_in_progress', 'Ya tienes un tema en marcha.'],
+    ['question_out_of_order', 'Los temas se juegan en orden.'],
+    ['question_not_found', 'Este tema no existe.'],
     ['not_authenticated', 'Tu sesión ha caducado. Recarga la página.'],
     ['algo raro', 'No se ha podido conectar con el juego. Inténtalo de nuevo.'],
   ])('%s → %s', (code, message) => {

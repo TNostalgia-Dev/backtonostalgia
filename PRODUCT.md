@@ -21,6 +21,7 @@ Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, 
 ## Operating Context
 
 - El reto cambia cada día a las 09:00, hora de Madrid. Se juega una sola partida al día.
+- En la interfaz, cada una de las 3 preguntas del día se llama "tema" ("3 temas · 1 minuto por tema", "Siguiente tema"), porque el enunciado es un tema como «Aves» y no una pregunta.
 - Cada pregunta tiene 3 s de lectura y 60 s de respuesta, y el tiempo lo controla el servidor.
 - El jugador escribe deprisa con el teclado del móvil. Recibe al momento la respuesta aceptada, repetida o no válida y sugerencias de autocompletado (aceptables con Tab o con un toque).
 - Al cerrar cada pregunta se revelan la rareza y los puntos de cada respuesta, y la Reliquia.

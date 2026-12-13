@@ -67,7 +67,7 @@ function GameList({ results, points }: { results: DayResults; points: number }) 
         <span>Tu partida</span>{' '}
         <span className="text-accent-2 tabular-nums">{plural(points, 'punto', 'puntos')}</span>
       </h2>
-      <ol className="mt-4 flex flex-col gap-5" aria-label="Desglose por pregunta">
+      <ol className="mt-4 flex flex-col gap-5" aria-label="Desglose por tema">
         {results.questions.map((question) => (
           <li key={question.position} className="border-line/60 flex flex-col gap-2 border-t pt-4">
             <p className="flex justify-between gap-3 text-xl">
@@ -94,7 +94,7 @@ function GameList({ results, points }: { results: DayResults; points: number }) 
                     </span>
                     <span
                       className="text-muted tabular-nums"
-                      title="Jugadores que cerraron esta pregunta y dieron esta respuesta"
+                      title="Jugadores que cerraron este tema y dieron esta respuesta"
                     >
                       {answer.percent} %
                     </span>

@@ -32,7 +32,8 @@ describe('HomePage', () => {
       screen.getByText(
         (_, el) =>
           el?.tagName === 'P' &&
-          el.textContent === '3 preguntas · 1 minutocuanto más rara, más atrás viajas',
+          el.textContent ===
+            '3 temas · 1 minuto por temacuanto más rara la respuesta, más atrás viajas',
       ),
     ).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: 'Jugar' })).toBeInTheDocument();
@@ -47,7 +48,15 @@ describe('HomePage', () => {
     for (const name of ['Cómo se juega', 'Las rarezas', 'El viaje en el tiempo']) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
     }
-    expect(screen.getByText(/3 segundos para leer cada una y 1 minuto/)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Cada día hay 3 temas\. Tienes 3 segundos para\s+leer cada uno y 1 minuto para escribir todo lo que se te ocurra que encaje\./,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/^Solo sabrás si tus respuestas valen: su rareza la descubres/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Escribe todas las respuestas/)).not.toBeInTheDocument();
     const tiers = screen
       .getAllByRole('listitem')
       .filter((li) => li.closest('[aria-label="Rarezas"]'));
@@ -61,6 +70,12 @@ describe('HomePage', () => {
     expect(
       screen.getByText(`como mucho hasta ${String(MIN_YEAR)}`, { exact: false }),
     ).toBeInTheDocument();
+  });
+
+  it('la portada habla de temas y nunca de preguntas', async () => {
+    renderApp('/');
+    await screen.findByRole('link', { name: 'Jugar' });
+    expect(document.body.textContent).not.toMatch(/pregunta/i);
   });
 
   it('en la primera visita, ofrece "Jugar" sin crear identidad ni consultar el día', async () => {
@@ -128,7 +143,7 @@ describe('HomePage', () => {
     game.getToday.mockReturnValue(new Promise(() => undefined));
     renderApp('/', fakeAuthApi(), game);
     expect(await screen.findByRole('status')).toHaveTextContent('Cargando…');
-    expect(screen.getByText(/3 segundos para leer cada una/)).toBeInTheDocument();
+    expect(screen.getByText(/3 segundos para\s+leer cada uno/)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Jugar' })).not.toBeInTheDocument();
   });
 

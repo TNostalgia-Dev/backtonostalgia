@@ -309,7 +309,7 @@ export function PlayPage() {
                 jump(view.revealed.position, view.isLast, view.revealed.reveal);
               }}
             >
-              {travels ? 'Viajar' : view.isLast ? 'Ver resultados' : 'Siguiente pregunta'}
+              {travels ? 'Viajar' : view.isLast ? 'Ver resultados' : 'Siguiente tema'}
             </Button>
           </StarReveal>
         </Stage>

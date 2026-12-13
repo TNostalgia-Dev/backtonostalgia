@@ -50,7 +50,7 @@ export function PrivacyPage() {
             </li>
             <li>
               Tus <strong>partidas</strong>: las respuestas que das, sus puntos y la hora de cada
-              pregunta, con las que se calculan tus resultados, rachas y estadísticas.
+              tema, con las que se calculan tus resultados, rachas y estadísticas.
             </li>
             <li>
               Tu <strong>nombre en el ranking</strong>, solo si decides ponértelo. Es opcional: sin

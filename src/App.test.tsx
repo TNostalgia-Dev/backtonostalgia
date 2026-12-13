@@ -103,10 +103,10 @@ describe('App', () => {
     );
   });
 
-  it('la portada explica la lectura de 3 s y el minuto para responder', () => {
+  it('la portada explica la lectura de 3 s y el minuto para escribir', () => {
     renderAt('/');
     expect(
-      screen.getByText(/3 segundos para leer cada una y 1 minuto para responder/),
+      screen.getByText(/3 segundos para\s+leer cada uno y 1 minuto para escribir/),
     ).toBeInTheDocument();
   });
 

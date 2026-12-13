@@ -160,7 +160,7 @@ describe('ResultsPage', () => {
     const link = await screen.findByRole('link', { name: 'Tu partida' });
     expect(link).toHaveAttribute('href', '#tu-partida');
     expect(document.getElementById('tu-partida')).toContainElement(
-      screen.getByRole('list', { name: 'Desglose por pregunta' }),
+      screen.getByRole('list', { name: 'Desglose por tema' }),
     );
   });
 
@@ -231,9 +231,9 @@ describe('ResultsPage', () => {
     expect(screen.queryByRole('heading', { name: /Qué pasaba en/ })).not.toBeInTheDocument();
   });
 
-  it('muestra el desglose por pregunta con la rareza de cada respuesta', async () => {
+  it('muestra el desglose por tema con la rareza de cada respuesta', async () => {
     renderResults(results());
-    const breakdown = await screen.findByRole('list', { name: 'Desglose por pregunta' });
+    const breakdown = await screen.findByRole('list', { name: 'Desglose por tema' });
     expect(screen.getByRole('heading', { name: 'Tu partida 45 puntos' })).toBeInTheDocument();
     const items = within(breakdown)
       .getAllByRole('listitem')
@@ -249,7 +249,7 @@ describe('ResultsPage', () => {
 
   it('muestra junto a cada respuesta el % de jugadores que la dieron', async () => {
     renderResults(results());
-    const breakdown = await screen.findByRole('list', { name: 'Desglose por pregunta' });
+    const breakdown = await screen.findByRole('list', { name: 'Desglose por tema' });
     expect(within(breakdown).getByText('Kiwi', { exact: false }).closest('li')).toHaveTextContent(
       '40 %',
     );
@@ -265,7 +265,7 @@ describe('ResultsPage', () => {
 
   it('con el día cerrado, los porcentajes no son provisionales', async () => {
     renderResults(results({ provisional: false }));
-    await screen.findByRole('list', { name: 'Desglose por pregunta' });
+    await screen.findByRole('list', { name: 'Desglose por tema' });
     expect(screen.queryByText(/Son provisionales/)).not.toBeInTheDocument();
   });
 

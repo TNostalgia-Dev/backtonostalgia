@@ -47,7 +47,7 @@ async function playQuestion(page: Page, prompt: string, answers: string[]) {
   await timeUp(page);
 }
 
-const total = (page: Page) => page.getByLabel(/^Total de la pregunta:/);
+const total = (page: Page) => page.getByLabel(/^Total del tema:/);
 
 /** Claves de sesión de supabase-js en localStorage (sb-<ref>-auth-token). */
 const sessionKeys = (page: Page) =>
@@ -116,7 +116,7 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   // "Jugar" empieza la pregunta 1 directamente, sin pantalla intermedia.
   await page.getByRole('link', { name: 'Jugar' }).click();
 
-  // Pregunta 1: Móvil (1) + Dedal (Reliquia, 10) = 11
+  // Tema 1: Móvil (1) + Dedal (Reliquia, 10) = 11
   await playQuestion(page, 'Cosas que puedes llevar en el bolsillo', ['movil', 'DEDAL']);
   await expect(total(page)).toHaveText('+11 puntos · 11 años atrás');
   await expect(page.getByText('¡Encontraste la Reliquia!')).toBeVisible();
@@ -149,7 +149,7 @@ test('un día completo: tres preguntas, revelados, viaje, compartir y volver a v
   await expect(page.getByText('Back to Nostalgia', { exact: true })).toHaveCount(0);
   await page.getByRole('link', { name: 'Tu partida' }).click();
   await expect(page.getByRole('heading', { name: 'Tu partida 17 puntos' })).toBeInViewport();
-  const breakdown = page.getByRole('list', { name: 'Desglose por pregunta' });
+  const breakdown = page.getByRole('list', { name: 'Desglose por tema' });
   await expect(breakdown).toContainText('Sin respuestas · La Reliquia era');
   await expect(breakdown).toContainText('Reliquia · +10');
   // Hecho del año (e2e/fixtures/year-facts.json): uno de los dos, con su foto o
