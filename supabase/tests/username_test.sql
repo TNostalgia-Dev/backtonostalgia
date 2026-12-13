@@ -3,7 +3,7 @@
 -- clear_username.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(28);
+select plan(33);
 \ir helpers/game.psql
 
 select pg_temp.at('2030-03-12 10:00 Europe/Madrid');
@@ -68,6 +68,18 @@ select is(public.clear_username() ->> 'status', 'too_many', 'quitarlo también e
 
 select pg_temp.login('carla');
 select is(public.set_username('lucía') ->> 'status', 'ok', 'el nombre que ana ha quitado queda libre para otro');
+
+-- Nombres bloqueados (cambio ranking-solo-con-nombre, design.md, decisión 4) --------
+select pg_temp.as_admin();
+insert into private.blocked_usernames (name_key, name)
+values (private.display_name_reserved_key('Insulto99'), 'Insulto99');
+select pg_temp.login('carla');
+select is(public.set_username('insulto99') ->> 'status', 'reserved', 'un nombre bloqueado se rechaza como reservado');
+select is(public.set_username('Ínsulto.99') ->> 'status', 'reserved', 'también con tildes y puntos');
+select is(public.set_username('insulto_99') ->> 'status', 'reserved', 'y con guion bajo');
+select is(public.get_my_profile() ->> 'username', 'lucía', 'el nombre bloqueado no cambia el nombre');
+select pg_temp.at('2030-03-12 10:03 Europe/Madrid');
+select is(public.set_username('Insulto 98') ->> 'status', 'ok', 'un nombre no bloqueado se guarda igual');
 
 select * from finish();
 rollback;

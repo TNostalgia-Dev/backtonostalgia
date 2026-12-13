@@ -30,6 +30,7 @@
     "sonar:down": "docker compose -f docker-compose.sonar.yml down",
     "sonar:scan": "bash scripts/sonar-scan.sh",
     "content:push": "node scripts/content/push.ts",
+    "admin:block-name": "node scripts/admin/block-name.ts",
     "content:facts:check": "node scripts/facts/check.ts",
     "content:facts:images": "node scripts/facts/images.ts",
     "content:facts:review": "node scripts/facts/review.ts",

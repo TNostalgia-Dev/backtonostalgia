@@ -436,6 +436,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_block_username: { Args: { p_username: string }; Returns: Json };
       bn_normalize: { Args: { input: string }; Returns: string };
       challenge_date_at: { Args: { ts: string }; Returns: string };
       challenge_day_start: { Args: { d: string }; Returns: string };

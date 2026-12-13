@@ -3,7 +3,7 @@
 -- depende del reloj del servidor: solo se verifica aquí.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(17);
+select plan(19);
 \ir helpers/game.psql
 
 insert into public.days (challenge_date, number) values ('2030-02-20', 20);
@@ -93,6 +93,15 @@ select is((select array_agg((r ->> 'id')::bigint order by r ->> 'name')
              from jsonb_array_elements(public.get_group_ranking(pg_temp.got('curro'), 'all') -> 'rows') r),
           array[pg_temp.member('Beto'), pg_temp.member('Dani'), pg_temp.member('Jefazo')],
           'cada fila lleva el id de la pertenencia');
+
+-- Sin nombre global, el ranking del grupo se ve igual (cambio
+-- ranking-solo-con-nombre: solo el global exige nombre).
+select pg_temp.login('beto');
+select is(pg_temp.rows(public.get_group_ranking(pg_temp.got('curro'), 'all')),
+          array['1 Dani 100', '2 Jefazo 40', '3 Beto 25'],
+          'un miembro sin nombre global recibe las filas de su grupo');
+select is(public.get_ranking('all') -> 'rows', '[]'::jsonb,
+          'y no recibe las del ranking global');
 
 select pg_temp.as_admin();
 select pg_temp.done(pg_temp.uid('beto'), '2030-03-11', 15);

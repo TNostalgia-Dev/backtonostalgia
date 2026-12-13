@@ -3,7 +3,7 @@
 -- en el esquema public. Los objetos de extensiones no cuentan.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(9);
+select plan(11);
 
 create temporary view own_relations as
 select c.oid, c.relname::text as name, c.relkind
@@ -75,6 +75,19 @@ select ok(
 select ok(
   has_function_privilege('service_role', 'public.content_image_credits(smallint)', 'EXECUTE'),
   'service_role puede ejecutar content_image_credits (content:facts:push)'
+);
+
+-- Retirar nombres (cambio ranking-solo-con-nombre): solo con la clave secreta.
+select ok(
+  has_function_privilege('service_role', 'public.admin_block_username(text)', 'EXECUTE')
+  and not has_function_privilege('anon', 'public.admin_block_username(text)', 'EXECUTE')
+  and not has_function_privilege('authenticated', 'public.admin_block_username(text)', 'EXECUTE'),
+  'solo service_role puede ejecutar admin_block_username (admin:block-name)'
+);
+select ok(
+  not has_table_privilege('anon', 'private.blocked_usernames', 'SELECT,INSERT,UPDATE,DELETE')
+  and not has_table_privilege('authenticated', 'private.blocked_usernames', 'SELECT,INSERT,UPDATE,DELETE'),
+  'ni anon ni authenticated pueden leer ni cambiar los nombres bloqueados'
 );
 
 -- Una tabla nueva sin grants explícitos nace cerrada (privilegios por defecto).

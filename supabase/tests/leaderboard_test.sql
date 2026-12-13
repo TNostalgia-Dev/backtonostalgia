@@ -1,12 +1,13 @@
 -- Clasificaciones y ranking global (cambio ranking-global, design.md,
 -- decisión 3; spec leaderboard). Los cambios de día, semana y mes dependen
--- del reloj del servidor: solo se verifican aquí.
+-- del reloj del servidor: solo se verifican aquí. Sin nombre no se recibe la
+-- clasificación (cambio ranking-solo-con-nombre, design.md, decisión 1).
 --
 -- Calendario de los datos: 2030-03-11 es lunes; 11 a 14 son los días del
 -- helper, y se añade el 2030-02-20 para el histórico.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(31);
+select plan(38);
 \ir helpers/game.psql
 
 insert into public.days (challenge_date, number) values ('2030-02-20', 20);
@@ -120,13 +121,36 @@ select pg_temp.login_id('d0000000-0000-0000-0000-00000000000d');
 select public.get_ranking('day') as r \gset
 select is((:'r'::jsonb) -> 'me', 'null'::jsonb, 'sin nombre, no tiene fila propia');
 select is(((:'r'::jsonb) ->> 'has_name')::boolean, false, 'has_name es false sin nombre');
+select is((:'r'::jsonb) - 'period' - 'from' - 'to',
+          '{"total": 0, "has_name": false, "rows": [], "me": null}'::jsonb,
+          'sin nombre, hoy: ni filas, ni total, ni posición, aunque haya jugadores con nombre');
+select is(public.get_ranking('week') - 'period' - 'from' - 'to',
+          '{"total": 0, "has_name": false, "rows": [], "me": null}'::jsonb,
+          'sin nombre, semana: lo mismo');
+select is(public.get_ranking('month') - 'period' - 'from' - 'to',
+          '{"total": 0, "has_name": false, "rows": [], "me": null}'::jsonb,
+          'sin nombre, mes: lo mismo');
+select is(public.get_ranking('all') - 'period' - 'from' - 'to',
+          '{"total": 0, "has_name": false, "rows": [], "me": null}'::jsonb,
+          'sin nombre, histórico: lo mismo');
+select is((:'r'::jsonb) - 'rows' - 'me' - 'total' - 'has_name',
+          '{"period": "day", "from": "2030-03-13", "to": "2030-03-13"}'::jsonb,
+          'sin nombre, devuelve igualmente el periodo y sus límites');
+select throws_ok($$select public.get_ranking('year')$$, '22023', 'invalid_period',
+                 'sin nombre también se valida el periodo');
 select is(public.set_username('Dani') ->> 'status', 'ok', 'dani se pone nombre');
 select is(public.get_ranking('day') -> 'me', '{"position": 1, "name": "Dani", "points": 90}'::jsonb,
           'al ponerse nombre aparece con sus partidas de antes');
 select pg_temp.at('2030-03-13 10:01:10 Europe/Madrid');
 select is(public.clear_username() ->> 'status', 'ok', 'dani se quita el nombre');
-select is(public.get_ranking('all') -> 'me', 'null'::jsonb, 'al quitárselo desaparece del ranking');
-select is((public.get_ranking('all') ->> 'total')::integer, 3, 'y deja de contar en el total');
+select is(public.get_ranking('all') - 'period' - 'from' - 'to',
+          '{"total": 0, "has_name": false, "rows": [], "me": null}'::jsonb,
+          'al quitárselo deja de recibir el ranking');
+select pg_temp.login('ana');
+select is(public.get_ranking('all') -> 'me', '{"position": 1, "name": "Lucía", "points": 185}'::jsonb,
+          'un jugador con nombre sigue recibiendo la clasificación');
+select is((public.get_ranking('all') ->> 'total')::integer, 3,
+          'y dani, sin nombre, deja de contar en el total');
 
 -- Top 100 ---------------------------------------------------------------------------
 -- 102 jugadores con nombre por encima de todos: "Jugador 001" (101 puntos)

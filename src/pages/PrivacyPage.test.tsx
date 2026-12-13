@@ -26,14 +26,21 @@ describe('PrivacyPage', () => {
     );
   });
 
-  it('explica el nombre del ranking: opcional, público con puntos y posición, y cómo cambiarlo', () => {
+  it('explica el nombre del ranking: opcional, lo ven los jugadores con nombre, y cómo cambiarlo', () => {
     renderApp('/privacidad');
     const item = screen.getByText(/solo si decides ponértelo/);
     expect(item).toHaveTextContent(/Es opcional/);
     expect(item).toHaveTextContent(
-      /Lo ve cualquier jugador del juego junto a tus puntos y tu posición/,
+      /Lo ven los jugadores que también tienen nombre, junto a tus puntos y tu posición/,
     );
     expect(item).toHaveTextContent(/cambiarlo o quitarlo cuando quieras desde «Tu cuenta»/);
+  });
+
+  it('explica que un nombre retirado por ofensivo se guarda sin relación con ninguna cuenta', () => {
+    renderApp('/privacidad');
+    expect(screen.getByText(/solo si decides ponértelo/)).toHaveTextContent(
+      /Si retiramos un nombre por ofensivo, guardamos ese nombre, sin relación con ninguna cuenta, solo para que nadie lo vuelva a usar/,
+    );
   });
 
   it('el nombre del ranking se borra con la cuenta y con el borrado por inactividad', () => {

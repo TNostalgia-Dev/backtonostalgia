@@ -43,9 +43,11 @@ export function PrivacyPage() {
             </li>
             <li>
               Tu <strong>nombre en el ranking</strong>, solo si decides ponértelo. Es opcional: sin
-              él juegas igual, pero no apareces en el ranking. Lo ve cualquier jugador del juego
-              junto a tus puntos y tu posición, y puedes cambiarlo o quitarlo cuando quieras desde
-              «Tu cuenta». Al cambiarlo o quitarlo no guardamos el anterior.
+              él juegas igual, pero no apareces en el ranking ni puedes verlo. Lo ven los jugadores
+              que también tienen nombre, junto a tus puntos y tu posición, y puedes cambiarlo o
+              quitarlo cuando quieras desde «Tu cuenta». Al cambiarlo o quitarlo no guardamos el
+              anterior. Si retiramos un nombre por ofensivo, guardamos ese nombre, sin relación con
+              ninguna cuenta, solo para que nadie lo vuelva a usar.
             </li>
             <li>
               Los <strong>grupos</strong> en los que estás, solo si creas uno o te unes. Son
