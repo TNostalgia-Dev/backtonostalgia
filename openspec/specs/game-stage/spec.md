@@ -131,11 +131,11 @@ En el salto, las estrellas SHALL estirarse en estelas, la autopista SHALL aceler
 - **THEN** la autopista acelera sin apagarse, no hay destello y el escenario frena poco a poco hasta crucero
 
 ### Requirement: Pregunta sin respuestas, sin viaje
-Si la pregunta cerró sin respuestas aceptadas, el botón SHALL decir "Siguiente pregunta" (o "Ver resultados" tras la tercera) en lugar de "Viajar". Al pulsarlo MUST NOT hacerse el salto: la siguiente pregunta empieza al momento.
+Si la pregunta cerró sin respuestas aceptadas, el botón SHALL decir "Siguiente tema" (o "Ver resultados" tras la tercera) en lugar de "Viajar". Al pulsarlo MUST NOT hacerse el salto: la siguiente pregunta empieza al momento.
 
 #### Scenario: Sin respuestas, sin viaje
 - **WHEN** la pregunta 1 cerró sin respuestas aceptadas
-- **THEN** el revelado ofrece "Siguiente pregunta" en lugar de "Viajar"; al pulsarlo no hay estelas ni aceleración, el año del HUD no cambia y empieza la lectura de la pregunta 2
+- **THEN** el revelado ofrece "Siguiente tema" en lugar de "Viajar"; al pulsarlo no hay estelas ni aceleración, el año del HUD no cambia y empieza la lectura de la pregunta 2
 
 ### Requirement: Reanudación del escenario
 Al volver a `/jugar` con la partida a medias, el HUD SHALL mostrar el año, los puntos y las marcas de las preguntas ya cerradas cuyo salto corresponde. Si la pregunta en curso ya está cerrada, el sistema SHALL mostrar su revelado con las estrellas encendidas y el año aún sin descontar sus puntos.
