@@ -1,22 +1,88 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { privacyHasPlaceholders } from '../content/privacy';
+import { PRIVACY_CONTROLLER, privacyHasPlaceholders } from '../content/privacy';
 import { renderApp } from '../test/renderApp';
 
+const section = (title: string) =>
+  screen.getByRole('heading', { level: 2, name: title }).closest('section');
+
 describe('PrivacyPage', () => {
-  // Apartados exigidos por el spec privacy-compliance.
-  it.each([
-    'Responsable',
-    'Qué datos tratamos',
-    'Para qué los usamos',
-    'Base legal',
-    'Cuánto tiempo los guardamos',
-    'Encargados del tratamiento',
-    'Tus derechos',
-  ])('tiene el apartado "%s"', (title) => {
+  it('tiene los once apartados de la spec privacy-compliance, en orden', () => {
     renderApp('/privacidad');
-    expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Quiénes somos',
+      'Qué datos tratamos',
+      'Para qué los usamos',
+      'Base legal',
+      'Cuánto tiempo los guardamos',
+      'Con quién compartimos tus datos',
+      'Transferencias fuera de la Unión Europea',
+      'Cookies y almacenamiento en tu navegador',
+      'Cómo protegemos tus datos',
+      'Tus derechos',
+      'Cambios en esta política',
+    ]);
+  });
+
+  it('identifica al responsable con un enlace para escribirle', () => {
+    renderApp('/privacidad');
+    expect(section('Quiénes somos')).toHaveTextContent(
+      'El responsable del tratamiento de tus datos es Back to Nostalgia.',
+    );
+    for (const title of ['Quiénes somos', 'Tus derechos']) {
+      const link = within(section(title)!).getByRole('link', { name: 'tnosltalgia.dev@gmail.com' });
+      expect(link).toHaveAttribute('href', 'mailto:tnosltalgia.dev@gmail.com');
+    }
+  });
+
+  it('no contiene datos de ejemplo ni marcadores', () => {
+    renderApp('/privacidad');
+    const text = screen.getByRole('main').textContent ?? '';
+    expect(text).not.toMatch(/ejemplo|example\.com|\[|\]/i);
+    expect(PRIVACY_CONTROLLER.contactEmail).toBe('tnosltalgia.dev@gmail.com');
+  });
+
+  it('explica las transferencias fuera de la UE y sus garantías', () => {
+    renderApp('/privacidad');
+    const s = section('Transferencias fuera de la Unión Europea');
+    expect(s).toHaveTextContent(/se guardan en la Unión Europea, en Fráncfort \(Alemania\)/);
+    expect(s).toHaveTextContent(/empresas de fuera de la Unión Europea/);
+    expect(s).toHaveTextContent(/sobre todo desde Estados Unidos/);
+    expect(s).toHaveTextContent(/cláusulas contractuales tipo aprobadas por la Comisión Europea/);
+    expect(s).toHaveTextContent(/Marco de Privacidad de Datos UE-EE\. UU\./);
+  });
+
+  it('enumera lo que se guarda en el navegador y explica por qué no hay banner de cookies', () => {
+    renderApp('/privacidad');
+    const s = section('Cookies y almacenamiento en tu navegador');
+    expect(s).toHaveTextContent('No usamos cookies.');
+    expect(s).toHaveTextContent(/tu sesión/);
+    expect(s).toHaveTextContent(/tus ajustes de sonido/);
+    expect(s).toHaveTextContent(
+      /los ficheros del juego, para que cargue rápido y puedas instalarlo/,
+    );
+    expect(s).toHaveTextContent(/No hay cookies de publicidad ni de analítica/);
+    expect(s).toHaveTextContent(/por eso no verás un banner de cookies/);
+  });
+
+  it('explica cómo se protegen los datos', () => {
+    renderApp('/privacidad');
+    const s = section('Cómo protegemos tus datos');
+    expect(s).toHaveTextContent('Todas las conexiones con el juego van cifradas.');
+    expect(s).toHaveTextContent(/solo se accede a través de las funciones del juego/);
+    expect(s).toHaveTextContent(/Tu código de cuenta no se guarda en claro/);
+    expect(s).toHaveTextContent(
+      /Tus partidas no las puede leer nadie más, salvo las respuestas del día que ven los miembros de tus grupos/,
+    );
+    expect(s).toHaveTextContent(/Los datos de cada grupo solo los ven sus miembros/);
+  });
+
+  it('explica que los cambios se publican en esta página con su fecha', () => {
+    renderApp('/privacidad');
+    expect(section('Cambios en esta política')).toHaveTextContent(
+      /publicaremos la versión nueva en esta misma página y actualizaremos la fecha de «Última actualización»/,
+    );
   });
 
   it('explica el código de cuenta: opcional, cifrado y nunca visible para otros', () => {
@@ -77,21 +143,23 @@ describe('PrivacyPage', () => {
 
   it('muestra la fecha de la última actualización', () => {
     renderApp('/privacidad');
-    expect(screen.getByText('Última actualización: 12 de diciembre de 2026.')).toBeInTheDocument();
+    expect(screen.getByText('Última actualización: 13 de diciembre de 2026.')).toBeInTheDocument();
   });
 
   it('no trata el email del jugador ni envía emails', () => {
     renderApp('/privacidad');
-    const section = (title: string) =>
-      screen.getByRole('heading', { level: 2, name: title }).closest('section');
     expect(section('Qué datos tratamos')).not.toHaveTextContent(/Tu email|vincul/i);
     expect(section('Qué datos tratamos')).toHaveTextContent('No te pedimos el email.');
-    expect(section('Encargados del tratamiento')).not.toHaveTextContent(/emails?\b/i);
+    expect(section('Con quién compartimos tus datos')).not.toHaveTextContent(/emails?\b/i);
   });
 
-  it('dice dónde se alojan los datos (UE)', () => {
+  it('dice quiénes son los encargados y que no se ceden datos a nadie más', () => {
     renderApp('/privacidad');
-    expect(screen.getByText(/Unión Europea/)).toBeInTheDocument();
+    const s = section('Con quién compartimos tus datos');
+    expect(s).toHaveTextContent(/encargados del tratamiento/);
+    expect(s).toHaveTextContent(/Supabase/);
+    expect(s).toHaveTextContent(/Vercel/);
+    expect(s).toHaveTextContent('No vendemos tus datos ni los cedemos a nadie más.');
   });
 
   it('dice cuánto tiempo se guardan los datos con y sin código de cuenta', () => {
@@ -111,6 +179,9 @@ describe('PrivacyPage', () => {
     renderApp('/privacidad');
     expect(screen.getAllByText(/Borrar mis datos/).length).toBeGreaterThan(0);
     expect(screen.getByText(/aepd\.es/)).toBeInTheDocument();
+    expect(section('Tus derechos')).toHaveTextContent(
+      /La supresión la puedes hacer tú mismo con «Borrar mis datos»/,
+    );
   });
 
   // Sin '/jugar' ni '/resultados': sin partida (o sin pasar por la portada)
@@ -126,8 +197,8 @@ describe('PrivacyPage', () => {
 });
 
 describe('privacyHasPlaceholders', () => {
-  it('los datos actuales son de ejemplo y se detectan como pendientes', () => {
-    expect(privacyHasPlaceholders()).toBe(true);
+  it('los datos publicados son reales, sin marcadores ni datos de ejemplo', () => {
+    expect(privacyHasPlaceholders()).toBe(false);
   });
 
   it('detecta los datos del responsable sin rellenar o de ejemplo', () => {

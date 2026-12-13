@@ -53,7 +53,6 @@ Premia lo raro y no lo común: las respuestas menos obvias valen más. Además, 
 ## Evidence on Hand
 
 - Contenido real de los primeros días y unos 20 hechos con foto por año, de 1800 a 2026, en el repositorio privado de contenido (`days/` y `years/`).
-- La política de privacidad usa **datos de ejemplo** (responsable y email en `src/content/privacy.ts`). Hay que sustituirlos antes de anunciar el juego.
 - No hay testimonios, cifras de jugadores ni prensa. No hay que inventarlos.
 
 ## Product Principles
