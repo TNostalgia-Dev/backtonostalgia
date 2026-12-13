@@ -6,16 +6,21 @@ Define las clasificaciones de jugadores de Back to Nostalgia: qué periodos hay,
 
 ## Requirements
 
+
 ### Requirement: Pantalla del ranking
-El sistema SHALL ofrecer la pantalla `/ranking`, con el título "Ranking", enlazada desde el pie de página con el texto "Ranking". La pantalla SHALL mostrar el ranking global con cuatro pestañas de periodo: "Hoy", "Semana", "Mes" e "Histórico". Al abrirla SHALL estar seleccionada "Hoy".
+El sistema SHALL ofrecer la pantalla `/ranking`, con el título "Ranking", enlazada desde el pie de página con el texto "Ranking". A un jugador con nombre en el ranking, la pantalla SHALL mostrarle el ranking global con cuatro pestañas de periodo: "Hoy", "Semana", "Mes" e "Histórico". Al abrirla SHALL estar seleccionada "Hoy".
 
 #### Scenario: Abrir el ranking
-- **WHEN** un jugador con identidad pulsa "Ranking" en el pie de página
+- **WHEN** un jugador con nombre en el ranking pulsa "Ranking" en el pie de página
 - **THEN** llega a `/ranking`, ve la tarjeta con el título "Ranking" y las pestañas "Hoy", "Semana", "Mes" e "Histórico", con "Hoy" seleccionada
 
 #### Scenario: Cambiar de periodo
-- **WHEN** el jugador pulsa la pestaña "Mes"
+- **WHEN** el jugador con nombre pulsa la pestaña "Mes"
 - **THEN** ve la clasificación del mes en curso y "Mes" queda seleccionada
+
+#### Scenario: Enlace para todos
+- **WHEN** cualquier persona, tenga identidad o nombre o no, mira el pie de página fuera del periodo de respuesta
+- **THEN** ve el enlace "Ranking"
 
 ### Requirement: Periodos del ranking
 Cada periodo SHALL agrupar las partidas por su día de juego (que empieza a las 09:00 de Madrid): "Hoy" es el día de juego actual; "Semana", de lunes a domingo, la que contiene el día actual; "Mes", el mes natural del día actual; "Histórico", todos los días. El sistema SHALL mostrar solo el periodo en curso y MUST NOT ofrecer periodos anteriores.
@@ -95,16 +100,36 @@ El ranking global SHALL incluir solo a los jugadores que tienen nombre en el ran
 - **WHEN** un jugador clasificado se quita el nombre
 - **THEN** deja de aparecer en todos los periodos del ranking global
 
+#### Scenario: Nombre retirado por un administrador
+- **WHEN** un administrador retira el nombre de un jugador clasificado
+- **THEN** ese jugador deja de aparecer en todos los periodos del ranking global
+
 ### Requirement: Ranking sin nombre propio
-Con identidad pero sin nombre, la pantalla `/ranking` SHALL mostrar el ranking y, en lugar de la fila propia, una tarjeta con el texto "Ponte un nombre para aparecer en el ranking." y el botón "Elegir nombre", que lleva a "Tu cuenta".
+Con identidad pero sin nombre, la pantalla `/ranking` MUST NOT mostrar la clasificación, las pestañas de periodo, el total de jugadores clasificados ni la posición propia. SHALL mostrar en su lugar una tarjeta con el texto "Ponte un nombre para ver el ranking." y el botón "Elegir nombre", que lleva a "Tu cuenta". El servidor MUST NOT devolver datos del ranking global a una sesión sin nombre, aunque se le pidan directamente.
 
 #### Scenario: Invitación a ponerse nombre
 - **WHEN** un jugador con identidad y sin nombre abre `/ranking`
-- **THEN** ve la clasificación de "Hoy" y la tarjeta "Ponte un nombre para aparecer en el ranking." con el botón "Elegir nombre"
+- **THEN** ve la tarjeta "Ponte un nombre para ver el ranking." con el botón "Elegir nombre", y no ve ninguna fila, pestaña ni total de jugadores
 
 #### Scenario: Ir a elegir nombre
 - **WHEN** el jugador pulsa "Elegir nombre"
 - **THEN** llega a `/cuenta`
+
+#### Scenario: Ponerse nombre y volver
+- **WHEN** el jugador se pone el nombre "Lucía" en "Tu cuenta" y vuelve a `/ranking`
+- **THEN** ve las pestañas y la clasificación de "Hoy"
+
+#### Scenario: Quitarse el nombre y volver
+- **WHEN** un jugador con nombre se lo quita en "Tu cuenta" y vuelve a `/ranking`
+- **THEN** ve solo la tarjeta "Ponte un nombre para ver el ranking."
+
+#### Scenario: Pedir el ranking sin nombre por la API
+- **WHEN** un jugador con sesión y sin nombre pide directamente el ranking global de cualquier periodo
+- **THEN** la respuesta indica que no tiene nombre y no contiene ninguna fila, ni el total de jugadores clasificados, ni su posición
+
+#### Scenario: Ranking de un grupo sin nombre global
+- **WHEN** un miembro de "Curro" sin nombre en el ranking global abre la pantalla de "Curro"
+- **THEN** ve el ranking del grupo como siempre
 
 ### Requirement: Ranking sin identidad
 Sin identidad guardada en el navegador, `/ranking` MUST NOT crear una identidad ni consultar el servidor. SHALL mostrar en su lugar una tarjeta con el texto "Juega tu primer reto para ver el ranking." y el botón "Ir al reto de hoy", que lleva a la portada.

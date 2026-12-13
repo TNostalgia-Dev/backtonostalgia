@@ -6,6 +6,7 @@ Define las garantías de seguridad de la plataforma: qué contenido nunca se pub
 
 ## Requirements
 
+
 ### Requirement: Contenido de los días fuera del repositorio público
 El contenido del juego (preguntas, respuestas, rarezas y Reliquias) MUST NOT guardarse en el repositorio público del código. SHALL vivir en un repositorio privado, y las herramientas de validación y carga SHALL leerlo desde allí.
 
@@ -150,7 +151,7 @@ El código de cuenta SHALL generarse en el servidor con un generador aleatorio c
 - **THEN** el código se crea para la cuenta de su propia sesión, sin tener en cuenta el identificador indicado
 
 ### Requirement: Nombre del ranking solo de la propia cuenta
-Las funciones que eligen, cambian o quitan el nombre del ranking SHALL actuar solo sobre la cuenta de la sesión que las llama, sin aceptar el identificador de otro jugador. El servidor SHALL validar el formato, la unicidad y los reservados aunque la petición no llegue desde la web, SHALL descartar sin procesar los textos de más de 100 caracteres y MUST limitar los cambios a uno por minuto y cuenta.
+Las funciones que eligen, cambian o quitan el nombre del ranking SHALL actuar solo sobre la cuenta de la sesión que las llama, sin aceptar el identificador de otro jugador. El servidor SHALL validar el formato, la unicidad, los reservados y los bloqueados aunque la petición no llegue desde la web, SHALL descartar sin procesar los textos de más de 100 caracteres y MUST limitar los cambios a uno por minuto y cuenta.
 
 #### Scenario: Nombre no válido enviado a la API
 - **WHEN** un jugador con sesión llama directamente a la función de elegir nombre con "<script>"
@@ -159,6 +160,10 @@ Las funciones que eligen, cambian o quitan el nombre del ranking SHALL actuar so
 #### Scenario: Cambios seguidos por la API
 - **WHEN** un jugador con sesión pide dos cambios de nombre válidos en menos de un minuto
 - **THEN** el segundo se rechaza por límite de frecuencia y el nombre es el del primero
+
+#### Scenario: Nombre bloqueado enviado a la API
+- **WHEN** un jugador con sesión llama directamente a la función de elegir nombre con un nombre bloqueado por un administrador
+- **THEN** recibe el resultado de nombre no disponible y su nombre no cambia
 
 ### Requirement: Datos de un grupo solo para sus miembros
 Las funciones de grupos SHALL actuar con la cuenta de la sesión y comprobar en el servidor que es miembro del grupo antes de devolver sus miembros, su código, su ranking o respuestas. Expulsar y renombrar SHALL comprobar que es su administrador. Fuera de un grupo, solo SHALL poder conocerse su nombre a partir de su código. Las respuestas de un miembro SHALL devolverse solo si las dos cuentas han terminado el reto del día de juego actual.
@@ -181,3 +186,18 @@ El servidor MUST limitar los intentos de buscar o unirse a un grupo con un códi
 #### Scenario: Demasiados códigos que no existen
 - **WHEN** un jugador ha probado 10 códigos que no existen en la última hora y escribe un código válido
 - **THEN** ve "Has hecho demasiados intentos. Espera un poco y vuelve a probar." y no se le muestra el grupo
+
+### Requirement: Retirada de nombres solo con la clave secreta
+La función que retira y bloquea un nombre del ranking SHALL poder ejecutarse solo con la clave secreta del proyecto. Un cliente sin sesión o con la sesión de un jugador MUST NOT poder ejecutarla ni leer o modificar la lista de nombres bloqueados.
+
+#### Scenario: Retirar un nombre con sesión
+- **WHEN** un jugador con sesión llama directamente a la función de retirar nombres
+- **THEN** recibe un error de permiso y no cambia ningún nombre
+
+#### Scenario: Retirar un nombre sin sesión
+- **WHEN** un cliente sin sesión llama a la función de retirar nombres
+- **THEN** recibe un error de permiso y no cambia ningún nombre
+
+#### Scenario: Leer los nombres bloqueados
+- **WHEN** un jugador con sesión intenta leer directamente la lista de nombres bloqueados
+- **THEN** recibe un error de permiso
