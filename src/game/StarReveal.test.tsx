@@ -66,9 +66,9 @@ describe('StarReveal', () => {
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Reliquia');
     // Nivel y puntos solo para el lector de pantalla: en pantalla no se escriben.
     expect(screen.getByRole('heading', { level: 2 })).toHaveClass('sr-only');
-    expect(screen.getByLabelText('Total de la pregunta: 14 puntos')).toHaveClass('sr-only');
+    expect(screen.getByLabelText('Total del tema: 14 puntos')).toHaveClass('sr-only');
     expect(screen.getByText('¡Encontraste la Reliquia!')).toBeInTheDocument();
-    expect(screen.getByLabelText('Total de la pregunta: 14 puntos')).toHaveTextContent(
+    expect(screen.getByLabelText('Total del tema: 14 puntos')).toHaveTextContent(
       '+14 puntos · 14 años atrás',
     );
   });
@@ -83,7 +83,7 @@ describe('StarReveal', () => {
     const list = screen.getByRole('list', { name: 'Tus respuestas' });
     expect(list).toHaveTextContent('Pizza: Lo de siempre, 1 punto');
     expect(list).toHaveTextContent('Peseta: Reliquia, 10 puntos');
-    expect(screen.getByLabelText('Total de la pregunta: 14 puntos')).toBeInTheDocument();
+    expect(screen.getByLabelText('Total del tema: 14 puntos')).toBeInTheDocument();
   });
 
   it('sin respuestas: ninguna estrella, "No has viajado", 0 puntos, la Reliquia y "Viajar"', async () => {
@@ -91,7 +91,7 @@ describe('StarReveal', () => {
     await act(() => vi.advanceTimersByTimeAsync(1000));
     expect(document.querySelectorAll('.reveal-star')).toHaveLength(0);
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('No has viajado');
-    expect(screen.getByLabelText('Total de la pregunta: 0 puntos')).toHaveTextContent('0 puntos');
+    expect(screen.getByLabelText('Total del tema: 0 puntos')).toHaveTextContent('0 puntos');
     expect(screen.getByText(/La Reliquia era/)).toHaveTextContent('Azufaifa');
     expect(viajar()).toBeInTheDocument();
     expect(onBest).not.toHaveBeenCalled();

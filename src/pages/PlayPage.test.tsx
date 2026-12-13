@@ -30,7 +30,7 @@ const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 /** Lo que dura el salto del revelado en pantalla: retirada de sus estrellas y salto por sus puntos. */
 function jumpMs() {
   const answers = screen.getByRole('list', { name: 'Tus respuestas' }).children.length;
-  const label = screen.getByLabelText(/^Total de la pregunta/).getAttribute('aria-label') ?? '';
+  const label = screen.getByLabelText(/^Total del tema/).getAttribute('aria-label') ?? '';
   const points = Number(/(\d+) puntos/.exec(label)?.[1]);
   return answers === 0 ? 0 : retireMs(answers) + warpTotal(points);
 }
@@ -38,9 +38,9 @@ function jumpMs() {
 /** Pulsa "Viajar" y deja que acabe el salto (en dos pasos, por lo mismo que timeUp). */
 async function viajar() {
   const ms = jumpMs();
-  // Sin respuestas el botón es "Siguiente pregunta" o "Ver resultados" (sin salto).
+  // Sin respuestas el botón es "Siguiente tema" o "Ver resultados" (sin salto).
   await user.click(
-    await screen.findByRole('button', { name: /^(Viajar|Siguiente pregunta|Ver resultados)$/ }),
+    await screen.findByRole('button', { name: /^(Viajar|Siguiente tema|Ver resultados)$/ }),
   );
   await wait(ms);
   await wait(200);
@@ -48,7 +48,7 @@ async function viajar() {
 
 async function timeUp() {
   await wait(READING_MS + 60_000 + 500);
-  await screen.findByLabelText(/^Total de la pregunta/);
+  await screen.findByLabelText(/^Total del tema/);
   await wait(6000);
 }
 const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
@@ -208,7 +208,7 @@ describe('PlayPage', () => {
     );
 
     await timeUp();
-    expect(await screen.findByLabelText('Total de la pregunta: 12 puntos')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Total del tema: 12 puntos')).toBeInTheDocument();
     expect(screen.getByText('¡Encontraste la Reliquia!')).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Tus respuestas' })).toHaveTextContent('Azufaifa');
 
@@ -229,20 +229,20 @@ describe('PlayPage', () => {
     expect(screen.getByText('Empieza en')).toBeInTheDocument();
     expect(screen.getByTestId('reading-count')).toHaveTextContent(/^[23]$/);
     // El HUD ya descuenta la pregunta 1 (año y puntos ruedan: lo prueba el test de movimiento reducido).
-    expect(screen.getByRole('listitem', { name: 'Pregunta 1: Reliquia' })).toBeInTheDocument();
+    expect(screen.getByRole('listitem', { name: 'Tema 1: Reliquia' })).toBeInTheDocument();
     await waitForReading();
     await timeUp();
-    expect(await screen.findByLabelText('Total de la pregunta: 0 puntos')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Total del tema: 0 puntos')).toBeInTheDocument();
     expect(screen.getByText(/La Reliquia era/)).toHaveTextContent('Bermellón');
     // Sin respuestas no hay viaje: el botón cambia y no hay salto.
     expect(screen.queryByRole('button', { name: 'Viajar' })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Siguiente pregunta' }));
+    await user.click(screen.getByRole('button', { name: 'Siguiente tema' }));
     await wait(200);
     expect(game.startQuestion).toHaveBeenCalledTimes(3);
     await waitForReading();
     await user.type(input(), 'juez{Enter}');
     await timeUp();
-    expect(await screen.findByLabelText('Total de la pregunta: 5 puntos')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Total del tema: 5 puntos')).toBeInTheDocument();
     // A mitad de partida el escenario sigue con el tema base.
     const root = document.documentElement;
     expect(root).not.toHaveAttribute('data-era');
@@ -316,7 +316,7 @@ describe('PlayPage', () => {
     await user.type(input(), 'manzana{Enter}');
     await wait(60_000);
     expect(game.finishQuestion).toHaveBeenCalledOnce();
-    expect(await screen.findByLabelText('Total de la pregunta: 1 puntos')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Total del tema: 1 puntos')).toBeInTheDocument();
   });
 
   it('si una respuesta llega tarde, la pregunta se cierra', async () => {
@@ -325,9 +325,9 @@ describe('PlayPage', () => {
     game.submitAnswer.mockResolvedValueOnce({ status: 'closed' });
     await user.type(input(), 'kiwi{Enter}');
     // Como timeUp: primero el revelado, luego su secuencia (act agrupa los renders).
-    await screen.findByLabelText(/^Total de la pregunta/);
+    await screen.findByLabelText(/^Total del tema/);
     await wait(6000);
-    expect(await screen.findByRole('button', { name: 'Siguiente pregunta' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Siguiente tema' })).toBeInTheDocument();
   });
 
   it('al recargar en mitad de una pregunta, continúa con el tiempo restante y sus respuestas', async () => {
@@ -358,7 +358,7 @@ describe('PlayPage', () => {
     await wait(5 * 60_000);
     renderApp('/jugar', fakeAuthApi(), game);
 
-    expect(await screen.findByLabelText('Total de la pregunta: 3 puntos')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Total del tema: 3 puntos')).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Tus respuestas' })).toHaveTextContent('Higo');
     expect(screen.getByRole('button', { name: 'Viajar' })).toBeInTheDocument();
   });

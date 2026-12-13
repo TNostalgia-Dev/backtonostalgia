@@ -231,7 +231,7 @@ export function StarReveal({
         {/* El nivel y los puntos solo para el lector de pantalla: en pantalla los
             cuentan las estrellas y el HUD al saltar. */}
         <h2 className="sr-only">{best === null ? 'No has viajado' : TIER_INFO[best].label}</h2>
-        <p className="sr-only" aria-label={`Total de la pregunta: ${String(reveal.points)} puntos`}>
+        <p className="sr-only" aria-label={`Total del tema: ${String(reveal.points)} puntos`}>
           {reveal.points === 0
             ? '0 puntos'
             : `+${String(reveal.points)} ${reveal.points === 1 ? 'punto' : 'puntos'} · ${String(reveal.points)} ${years} atrás`}

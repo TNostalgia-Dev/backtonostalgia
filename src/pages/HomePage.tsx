@@ -136,8 +136,8 @@ export function HomePage() {
       <div className="flex min-h-[calc(100svh-var(--header-h,0px)-1.25rem)] flex-col items-center text-center">
         <div className="flex flex-1 flex-col items-center justify-center gap-8">
           <p className="text-ink flex flex-col gap-1 text-2xl sm:text-3xl">
-            <span>3 preguntas · 1 minuto</span>
-            <span className="text-accent-2">cuanto más rara, más atrás viajas</span>
+            <span>3 temas · 1 minuto por tema</span>
+            <span className="text-accent-2">cuanto más rara la respuesta, más atrás viajas</span>
           </p>
           <div className="flex flex-col items-center gap-4">{action}</div>
           {loaded.status === 'ready' && loaded.view.phase === 'done' && (
@@ -158,11 +158,12 @@ export function HomePage() {
           Cómo se juega
         </h2>
         <p className="text-xl">
-          Cada día hay 3 preguntas. Tienes 3 segundos para leer cada una y 1 minuto para responder.
+          Cada día hay 3 temas. Tienes 3 segundos para leer cada uno y 1 minuto para escribir todo
+          lo que se te ocurra que encaje.
         </p>
         <p className="text-xl">
-          Escribe todas las respuestas que se te ocurran. Solo sabrás si valen: su rareza la
-          descubres al acabar el minuto, cuando se encienden como estrellas.
+          Solo sabrás si tus respuestas valen: su rareza la descubres al acabar el minuto, cuando se
+          encienden como estrellas.
         </p>
       </CrtFrame>
 
@@ -194,8 +195,8 @@ export function HomePage() {
         <h2 className="font-display text-2xl font-black uppercase italic">El viaje en el tiempo</h2>
         <p className="text-xl">
           Cada punto te lleva <strong className="text-accent-2">un año atrás</strong>. Al acabar
-          cada pregunta pulsas «Viajar» y saltas tantos años como puntos hayas sumado, desde el año
-          de hoy y como mucho hasta {MIN_YEAR}.
+          cada tema pulsas «Viajar» y saltas tantos años como puntos hayas sumado, desde el año de
+          hoy y como mucho hasta {MIN_YEAR}.
         </p>
       </CrtFrame>
     </Page>

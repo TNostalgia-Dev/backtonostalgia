@@ -33,7 +33,7 @@ async function playDay(page: Page) {
   await playQuestion(page, 'Cosas que puedes llevar en el bolsillo', ['movil', 'dedal']);
   await page.getByRole('button', { name: 'Viajar' }).click();
   await playQuestion(page, 'Colores', []);
-  await page.getByRole('button', { name: 'Siguiente pregunta' }).click();
+  await page.getByRole('button', { name: 'Siguiente tema' }).click();
   await playQuestion(page, 'Profesiones', []);
   await page.getByRole('button', { name: 'Ver resultados' }).click();
   await expect(page).toHaveURL(/\/resultados$/);

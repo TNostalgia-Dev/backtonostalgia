@@ -175,7 +175,7 @@ describe('AnswerInput: envío (7.3)', () => {
   it('deshabilitado durante la lectura', () => {
     render(<Harness disabled />);
     expect(input()).toBeDisabled();
-    expect(input()).toHaveAttribute('placeholder', 'Lee la pregunta…');
+    expect(input()).toHaveAttribute('placeholder', 'Lee el tema…');
     expect(screen.getByRole('button', { name: 'Enviar' })).toBeDisabled();
   });
 

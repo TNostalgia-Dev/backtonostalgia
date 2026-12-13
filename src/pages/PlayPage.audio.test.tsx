@@ -39,7 +39,7 @@ const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
  */
 async function timeUp() {
   await wait(READING_MS + 60_000 + 500);
-  await screen.findByLabelText(/^Total de la pregunta/);
+  await screen.findByLabelText(/^Total del tema/);
   await wait(6000);
 }
 const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
@@ -127,7 +127,7 @@ describe('efectos de sonido en la partida', () => {
     const audio = await startGame();
     await timeUp();
     audio.playEffect.mockClear();
-    await user.click(await screen.findByRole('button', { name: 'Siguiente pregunta' }));
+    await user.click(await screen.findByRole('button', { name: 'Siguiente tema' }));
     await wait(500);
     expect(played(audio)).not.toContain('travel');
   });
@@ -195,7 +195,7 @@ describe('vibración en el salto (spec scene-car)', () => {
   it('una pregunta sin respuestas no vibra', async () => {
     await startGame();
     await timeUp();
-    await user.click(await screen.findByRole('button', { name: 'Siguiente pregunta' }));
+    await user.click(await screen.findByRole('button', { name: 'Siguiente tema' }));
     await wait(2000);
     expect(vibrate).not.toHaveBeenCalled();
   });

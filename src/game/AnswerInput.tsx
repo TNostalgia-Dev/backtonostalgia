@@ -217,7 +217,7 @@ export function AnswerInput({
             spellCheck={false}
             enterKeyHint="send"
             placeholder={
-              disabled ? (closed ? 'Se acabó el tiempo' : 'Lee la pregunta…') : 'Escribe aquí'
+              disabled ? (closed ? 'Se acabó el tiempo' : 'Lee el tema…') : 'Escribe aquí'
             }
             aria-invalid={feedback?.kind === 'invalid' || undefined}
             className={`bg-surface/80 font-body text-ink min-h-12 ${flights.length > 0 ? 'placeholder:text-transparent' : 'placeholder:text-muted'} w-full rounded-sm border-2 px-3 py-2 text-2xl transition-colors disabled:opacity-50 ${

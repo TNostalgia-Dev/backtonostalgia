@@ -4,7 +4,7 @@ import { Hud } from './Hud';
 import { MIN_YEAR } from '../domain/yearTravel';
 
 const mark = (n: number) =>
-  screen.getByRole('listitem', { name: new RegExp(`^Pregunta ${String(n)}:`) });
+  screen.getByRole('listitem', { name: new RegExp(`^Tema ${String(n)}:`) });
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -60,7 +60,8 @@ describe('Hud', () => {
     expect(screen.getByTestId('hud-year')).toHaveTextContent('2012');
     expect(screen.getByTestId('hud-points')).toHaveTextContent('14');
     expect(mark(1)).toHaveAttribute('data-state', 'retro');
-    expect(mark(1)).toHaveAccessibleName('Pregunta 1: Retro');
+    expect(screen.getByRole('list', { name: 'Temas' })).toBeInTheDocument();
+    expect(mark(1)).toHaveAccessibleName('Tema 1: Retro');
     expect(mark(2)).toHaveAttribute('data-state', 'current');
   });
 

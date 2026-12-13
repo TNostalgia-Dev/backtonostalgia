@@ -141,6 +141,12 @@ describe('PrivacyPage', () => {
     expect(screen.getByText(/se eliminan al momento/)).toHaveTextContent(/tus grupos/);
   });
 
+  it('habla de la hora de cada tema y nunca de preguntas', () => {
+    renderApp('/privacidad');
+    expect(screen.getByText(/la hora de cada\s+tema/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/pregunta/i);
+  });
+
   it('muestra la fecha de la última actualización', () => {
     renderApp('/privacidad');
     expect(screen.getByText('Última actualización: 13 de diciembre de 2026.')).toBeInTheDocument();

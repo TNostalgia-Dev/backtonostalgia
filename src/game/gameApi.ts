@@ -40,9 +40,9 @@ export class GameFailure extends Error {
 
 const MESSAGES: Record<string, string> = {
   play_completed: 'Ya has jugado el reto de hoy.',
-  question_in_progress: 'Ya tienes una pregunta en marcha.',
-  question_out_of_order: 'Las preguntas se juegan en orden.',
-  question_not_found: 'Esta pregunta no existe.',
+  question_in_progress: 'Ya tienes un tema en marcha.',
+  question_out_of_order: 'Los temas se juegan en orden.',
+  question_not_found: 'Este tema no existe.',
   attempt_not_found: 'No se ha encontrado tu partida.',
   not_authenticated: 'Tu sesión ha caducado. Recarga la página.',
   not_a_member: 'Ya no estás en este grupo.',

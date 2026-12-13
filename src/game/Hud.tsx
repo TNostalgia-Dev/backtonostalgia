@@ -71,12 +71,12 @@ export function Hud({ challengeYear, closed, current, revealing, rollMs = ROLL_M
         <span className="sr-only">Año </span>
         <motion.span data-testid="hud-year">{shownYear}</motion.span>
       </p>
-      <ol className="flex gap-2" aria-label="Preguntas">
+      <ol className="flex gap-2" aria-label="Temas">
         {marks.map((mark) => (
           <li
             key={mark.position}
             data-state={mark.state}
-            aria-label={`Pregunta ${String(mark.position)}: ${mark.label}`}
+            aria-label={`Tema ${String(mark.position)}: ${mark.label}`}
             className="hud-mark"
           />
         ))}
