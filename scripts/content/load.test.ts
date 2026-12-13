@@ -11,6 +11,7 @@ import {
   printWarnings,
   resolveContentDir,
 } from './load.ts';
+import { promptFingerprint } from './retired.ts';
 
 describe('resolveContentDir', () => {
   it('usa --dir antes que la variable de entorno', () => {
@@ -54,6 +55,53 @@ describe('loadContent', () => {
     const { issues } = await loadContent(dir);
     expect(issues).toHaveLength(1);
     expect(issues[0]?.file).toBe('2030-01-01.json');
+  });
+
+  describe('preguntas ya publicadas en el historial', () => {
+    const retired = new Set([promptFingerprint('Cosas que hay en una cocina')]);
+    const today = '2030-01-10';
+
+    async function retiredIssues(name: string, prompt: string) {
+      dir = await mkdtemp(path.join(tmpdir(), 'bn-days-'));
+      const day = { questions: [{ kind: 'categoria', prompt, answers: ['Nevera'] }] };
+      await writeFile(path.join(dir, name), JSON.stringify(day), 'utf8');
+      const { issues } = await loadContent(dir, { today, retired });
+      return issues.filter((issue) => issue.message.includes('ya publicada en el historial'));
+    }
+
+    it('un día futuro con una pregunta vetada da error, con el día y la pregunta', async () => {
+      expect(await retiredIssues('2030-01-11.json', 'Cosas que hay en una cocina')).toEqual([
+        {
+          file: '2030-01-11.json',
+          path: 'questions[0].prompt',
+          message:
+            'pregunta ya publicada en el historial del repositorio público: "Cosas que hay en una cocina"',
+        },
+      ]);
+    });
+
+    it('con otras mayúsculas, tildes o espacios, también', async () => {
+      expect(await retiredIssues('2030-01-11.json', '  COSAS que háy en una  cocina')).toHaveLength(
+        1,
+      );
+    });
+
+    it('un día ya jugado (o el de hoy) con esa pregunta no da error', async () => {
+      expect(await retiredIssues('2030-01-10.json', 'Cosas que hay en una cocina')).toEqual([]);
+      await rm(dir ?? '', { recursive: true, force: true });
+      expect(await retiredIssues('2030-01-02.json', 'Cosas que hay en una cocina')).toEqual([]);
+    });
+
+    it('un día futuro sin preguntas vetadas pasa', async () => {
+      expect(await retiredIssues('2030-01-11.json', 'Cosas que hay en un baño')).toEqual([]);
+    });
+
+    it('por defecto usa la lista del repositorio y el día de juego actual', async () => {
+      dir = await mkdtemp(path.join(tmpdir(), 'bn-days-'));
+      await writeFile(path.join(dir, '2999-01-01.json'), '{"questions":[]}', 'utf8');
+      const { issues } = await loadContent(dir);
+      expect(issues.some((issue) => issue.message.includes('ya publicada'))).toBe(false);
+    });
   });
 });
 

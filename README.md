@@ -1,241 +1,64 @@
-# Back to Nostalgia
+<h1 align="center">Back to Nostalgia</h1>
 
-Juego web diario de respuestas raras: 3 preguntas, 1 minuto por pregunta y tantas respuestas como se te ocurran. Cada respuesta tiene una rareza oculta (1, 2, 3, 5 o 10 puntos) y cada punto te lleva un año atrás en el tiempo.
+<p align="center"><strong>Cuanto más rara, más atrás viajas.</strong></p>
 
-La especificación está en [`openspec/specs/`](openspec/specs/). Los cambios ya terminados, con su propuesta, diseño y tareas, están en [`openspec/changes/archive/`](openspec/changes/archive/).
+<p align="center">
+  <img src="docs/img/portada-movil.webp" alt="Portada del juego en el móvil: el letrero de neón Back to Nostalgia, el lema y el botón Jugar sobre una autopista retro" width="300">
+</p>
 
-## Stack
+<p align="center"><a href="https://backtonostalgia.vercel.app"><strong>▶ Jugar en backtonostalgia.vercel.app</strong></a></p>
 
-- **Frontend:** Vite + React + TypeScript + Tailwind CSS v4
-- **Backend:** Supabase (Postgres, Auth y una Edge Function). La lógica del juego vive en funciones SQL. La Edge Function `account-code` crea los códigos de cuenta.
-- **Calidad:** ESLint, Prettier, Vitest + Testing Library, Playwright y SonarQube Community (Docker)
-- **Despliegue:** Vercel (previews → Supabase dev, `main` → Supabase prod)
+Back to Nostalgia es un juego web diario de respuestas raras. Cada día hay un reto nuevo, igual para todos: tres preguntas y un minuto en cada una para escribir todas las respuestas que se te ocurran. Las respuestas obvias valen poco; las raras, mucho. Y cada punto te lleva un año atrás en el tiempo.
 
-## Requisitos
+## Cómo se juega
 
-- Node.js 24 o superior
-- pnpm 12, a través de Corepack: `corepack pnpm <comando>`. Si tienes permisos de administrador, `corepack enable pnpm` te deja usar `pnpm` directamente.
-- La CLI de Supabase con sesión iniciada: `pnpm exec supabase login`
-- Un fichero `.env.local` con la URL y la clave pública de Supabase dev: copia `.env.example` y rellena la clave con la _publishable_ de `pnpm exec supabase projects api-keys --project-ref smoujflatfseziqygvex`
-- Para validar o cargar el contenido, el repositorio privado `TNostalgia-Dev/backtonostalgia-contenido` clonado junto a este (`../backtonostalgia-contenido`). Si lo clonas en otro sitio, indica su carpeta `days/` con la variable de entorno `BN_CONTENT_DIR` (por ejemplo, `BN_CONTENT_DIR=../contenido/days pnpm content:check`) o con `--dir`. Los hechos del año están en su carpeta `years/`, que se indica con `BN_FACTS_DIR` o con `--dir`. No se lee de `.env.local`.
-- Docker Desktop es **opcional**. Solo hace falta para SonarQube en local (`sonar:up`) y para Supabase en local (`db:start`), por ejemplo para depurar un e2e o un test pgTAP que falla en CI. Ver [Trabajar en local](#trabajar-en-local).
+1. **Lee la pregunta y escribe.** Tienes un minuto para dar tantas respuestas como puedas. Las repetidas y las que no valen no restan.
+2. **Descubre su rareza.** Al cerrar la pregunta ves cuánto valía cada respuesta: "Lo de siempre" (1 punto), "De ayer" (2), "Retro" (3), "Vintage" (5) y, solo una por pregunta, la "Reliquia" (10).
+3. **Viaja en el tiempo.** Al terminar, tus puntos se restan al año de hoy y viajas a ese año, con su estética y un hecho de la época.
 
-## Comandos
+El reto cambia cada día a las 09:00 (hora de Madrid) y se juega una vez al día.
 
-| Comando                        | Qué hace                                                                                                                                                       |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`                 | Instala las dependencias                                                                                                                                       |
-| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173                                                                                                                |
-| `pnpm build`                   | Comprueba los tipos y compila a `dist/`                                                                                                                        |
-| `pnpm typecheck`               | Comprueba los tipos de TypeScript                                                                                                                              |
-| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                                                                                                                                 |
-| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                                                                                                                              |
-| `pnpm test`                    | Tests unitarios y de componentes                                                                                                                               |
-| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/`                                                                                                          |
-| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)                                                                                                             |
-| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)                                                                                                             |
-| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones                                                                                                            |
-| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)                                                                                                             |
-| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev                                                                                                                 |
-| `pnpm content:check`           | Valida los días del repositorio de contenido; `--todos` muestra los avisos de todos los días                                                                   |
-| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día; también admite `--todos`                                           |
-| `pnpm content:facts:check`     | Valida los hechos del año (`--complete`: cada año de 1800 a 2026 con un hecho revisado)                                                                        |
-| `pnpm content:facts:images`    | Busca imagen en cascada para los hechos sin imagen (`--from AAAA --to AAAA`)                                                                                   |
-| `pnpm content:facts:review`    | Hoja de revisión local en http://127.0.0.1:4177 (`--from AAAA --to AAAA`)                                                                                      |
-| `pnpm content:facts:push`      | Publica los hechos revisados y sus imágenes (`--env local                                                                                                      | dev | prod`, `--from`, `--to`) |
-| `pnpm admin:block-name`        | Retira un nombre ofensivo del ranking y lo bloquea (`--env local\|dev\|prod`, `--confirm-prod`); ver [Retirar un nombre ofensivo](#retirar-un-nombre-ofensivo) |
-| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000                                                                                                              |
-| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate                                                                                                                |
+## Características
 
-### SonarQube en local
+- **Sin registro:** juegas al momento, sin nombre, email ni contraseña. Un código de cuenta opcional te deja seguir en otros dispositivos.
+- **Pensado para el móvil:** se instala como una app (PWA) y sugiere respuestas mientras escribes.
+- **Viaje por épocas:** cada década desde 1900, y el siglo XIX, tiene su propio aspecto en la pantalla final, con un hecho positivo de ese año y su foto.
+- **Comparte sin destripar:** el resultado se copia como texto para el chat, sin revelar las respuestas.
+- **Rachas y estadísticas,** y el porcentaje de jugadores que dio cada respuesta.
+- **Ranking global** de hoy, de la semana, del mes y de siempre, para quien se pone un nombre.
+- **Grupos de amigos** con su propio ranking y, una vez terminado el reto, las respuestas del día de los demás.
+- **Privado por diseño:** sin publicidad, sin analítica de terceros y con los datos en la Unión Europea. Ver la [política de privacidad](https://backtonostalgia.vercel.app/privacidad).
 
-1. `pnpm sonar:up`. La primera vez tarda en arrancar entre 1 y 2 minutos.
-2. `pnpm test:coverage`
-3. Desde Git Bash, ejecuta `SONAR_ADMIN_PASSWORD='tu-contraseña' pnpm sonar:scan`.
+## Hecho con
 
-La primera ejecución cambia la contraseña por defecto de `admin` (admin/admin) por la que indiques, y crea el quality gate **Back to Nostalgia**. SonarQube exige que la contraseña tenga al menos 12 caracteres, con mayúscula, minúscula, número y símbolo.
+- **Frontend:** Vite, React, TypeScript y Tailwind CSS.
+- **Backend:** Supabase (Postgres, Auth y una Edge Function). Toda la validación y la puntuación ocurren en la base de datos: las respuestas y su rareza nunca llegan al navegador.
+- **Calidad:** Vitest, Testing Library, Playwright, pgTAP, ESLint, Prettier y SonarQube.
+- **Despliegue:** Vercel y GitHub Actions.
+- **Especificación:** [OpenSpec](openspec/specs/), con cada cambio archivado en [`openspec/changes/archive/`](openspec/changes/archive/).
 
-El quality gate exige:
-
-- cobertura ≥ 80 %
-- duplicación ≤ 3 %
-- fiabilidad, seguridad y mantenibilidad con calificación A
-- 100 % de security hotspots revisados
-
-Los resultados se ven en http://localhost:9000.
-
-Si el quality gate falla, `sonar:scan` muestra la causa al final: las condiciones que no se cumplen, con su valor y su umbral, y el detalle que las explica:
-
-- bugs, vulnerabilidades o issues de mantenibilidad, con fichero y línea;
-- security hotspots sin revisar;
-- ficheros con menos cobertura o con más duplicación.
-
-El script sigue terminando con error. El informe está en `scripts/sonar/`.
-
-> En Windows, `bash` puede apuntar a WSL. Ejecuta el escaneo desde Git Bash, o desde WSL con la integración de Docker Desktop activada.
-
-## Trabajar en local
-
-Por defecto, en local se trabaja contra **Supabase dev** (`backtonostalgia-dev`), que solo usamos nosotros para probar. No hace falta Docker.
-
-1. `pnpm exec supabase login` y `pnpm exec supabase link --project-ref smoujflatfseziqygvex`. Enlaza siempre con **dev**, nunca con prod: `db push --remote` actúa sobre el proyecto enlazado.
-2. `.env.local` a partir de `.env.example` (ver [Requisitos](#requisitos)) y `pnpm dev`.
-3. Contenido: `pnpm content:push --env dev`, con el repositorio de contenido clonado (ver [Requisitos](#requisitos)).
-4. Migraciones:
-   - `pnpm exec supabase migration new <nombre>` y escribes el SQL a mano. `supabase db diff` necesita Docker.
-   - `pnpm exec supabase db push --remote` las aplica a dev (prueba antes con `--dry-run`) y luego `pnpm db:types` regenera los tipos. Primero el `db push`: los tipos salen de lo que hay en dev.
-   - Sin `--remote`, la CLI 3 aplica las migraciones al Supabase **local**, no a dev.
-   - Una migración rota en dev se corrige con otra migración. La CI comprueba las migraciones desde cero en cada PR.
-5. Código de cuenta: "Crear código de cuenta" llama a la Edge Function `account-code` del proyecto al que apunta `.env.local`. Si la cambias, despliégala en dev (ver [Código de cuenta](#código-de-cuenta)). Con Supabase local, `pnpm db:start` la sirve desde `supabase/functions/` y recarga los cambios.
-
-### Lo que necesita Docker
-
-- **Tests e2e** (`pnpm test:e2e`): solo contra Supabase local (`pnpm db:start`). Cargan su propio reto del día con `content_upsert_day`, así que se niegan a ejecutarse contra otro Supabase. Arrancan su propio Vite en el puerto 5174 con la URL y la clave de `supabase status`, sin leer `.env.local`, así que puedes tener `pnpm dev` abierto contra dev a la vez. La CI los ejecuta en cada PR.
-- **Tests pgTAP** (`pnpm db:test`): `supabase test db` ejecuta `pg_prove` en un contenedor, también contra una base de datos remota. La CI los ejecuta en cada PR.
-- **SonarQube** (`pnpm sonar:up`): solo para revisar en local un fallo del quality gate. La CI lo ejecuta en cada PR.
-
-## Entornos de Supabase
-
-Organización `backtonostalgia`, región `eu-central-1` (Frankfurt), plan gratuito. Inicio de sesión anónimo activado en los dos.
-
-| Entorno | Proyecto               | Ref                    |
-| ------- | ---------------------- | ---------------------- |
-| dev     | `backtonostalgia-dev`  | `smoujflatfseziqygvex` |
-| prod    | `backtonostalgia-prod` | `rpgbezszwcavivasyhui` |
-
-Las contraseñas de las bases de datos están en `supabase/.env.local`, que no se commitea. Pídeselas a quien creó los proyectos o cámbialas en el panel.
-
-### Código de cuenta
-
-El juego no envía emails. Para jugar con la misma cuenta en varios dispositivos, el jugador crea un código de cuenta: la Edge Function `account-code` le pone a su cuenta un email sintético (`@cuentas.backtonostalgia.invalid`, que nunca recibe nada) y una contraseña, y el código es la suma de los dos. Además de las migraciones, cada entorno necesita:
-
-1. **La función desplegada.** Se despliega a mano, como las migraciones, primero en dev y luego en prod:
-   - `pnpm exec supabase functions deploy account-code --remote=smoujflatfseziqygvex` (dev)
-   - `pnpm exec supabase functions deploy account-code --remote=rpgbezszwcavivasyhui` (prod)
-2. **El hook "Before User Created" activado** en Authentication → Hooks, con la función de Postgres `private.hook_only_anonymous_signups`. Rechaza cualquier alta que no sea anónima. En local lo activa `supabase/config.jsonc`.
-
-El proveedor Email de Auth debe seguir activado, porque el inicio de sesión con el código usa email y contraseña.
-
-### Retirar un nombre ofensivo
-
-El ranking global solo lo ven y lo forman los jugadores con nombre, así que un nombre ofensivo lo ve todo el que juega con nombre. Para retirarlo:
+## Arrancarlo en local
 
 ```sh
-pnpm admin:block-name --env prod --confirm-prod "Nombre"
+corepack enable pnpm
+pnpm install
+cp .env.example .env.local   # URL y clave pública de tu proyecto de Supabase
+pnpm dev                     # http://localhost:5173
 ```
 
-- Quita el nombre a quien lo tenga, también en sus variantes (mayúsculas, tildes, espacios, `_`, `.` y `-`), y lo bloquea para que nadie pueda volver a ponérselo. Si lo intenta, ve "Ese nombre no está disponible. Elige otro."
-- El jugador conserva su cuenta, su racha, sus puntos y sus grupos, y puede elegir otro nombre.
-- Funciona aunque nadie tenga el nombre (para bloquearlo antes de que alguien se lo ponga) y se puede repetir sin efectos.
-- Usa la clave secreta del proyecto (como `content:push`), así que solo lo lanza una persona del equipo desde su máquina. En producción exige `--confirm-prod`. Prueba antes con `--env local` o `--env dev`.
-- Los nombres bloqueados están en `private.blocked_usernames`, sin relación con ninguna cuenta. Para desbloquear uno, borra su fila a mano.
-- Los nombres de los grupos y de sus miembros no se moderan así: solo los ven los miembros, y el administrador del grupo puede expulsar.
+Necesitas Node.js 24 o superior y un proyecto de Supabase con las migraciones de `supabase/migrations/`. El contenido de los retos no está en este repositorio. Todo lo demás (comandos, tests, entornos, despliegue y contenido) está en [`docs/DESARROLLO.md`](docs/DESARROLLO.md).
 
-## Despliegue (Vercel)
+## Fallos y seguridad
 
-Proyecto `backtonostalgia` en el equipo `tnostalgia-dev` de Vercel (plan Hobby). No usa la integración de Git de Vercel (`git.deploymentEnabled: false` en `vercel.json`). Despliega el workflow `deploy.yml` con un token de ese equipo, guardado en los secrets del repositorio `VERCEL_TOKEN`, `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID`. Si el token caduca, crea otro en la cuenta del equipo y actualiza `VERCEL_TOKEN`.
+- **¿Algo no funciona o tienes una idea?** Escríbenos a [tnosltalgia.dev@gmail.com](mailto:tnosltalgia.dev@gmail.com).
+- **¿Has encontrado una vulnerabilidad?** No la publiques: avísanos en privado como explica [`SECURITY.md`](SECURITY.md).
 
-- Cada pull request contra `main` genera un _preview_ que usa Supabase **dev**.
-- `main` se publica en producción (https://backtonostalgia.vercel.app) y usa Supabase **prod**.
-- Variables: `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (clave pública) por entorno, y `ENABLE_EXPERIMENTAL_COREPACK=1` para usar la versión de pnpm de `packageManager`.
-- Los _previews_ están protegidos con el inicio de sesión de Vercel.
+Este repositorio no acepta issues ni pull requests externos.
 
-## CI (GitHub Actions)
+## Licencia y créditos
 
-Cada comprobación es un workflow independiente en `.github/workflows/`. Todos se ejecutan en cada push a `main`, en cada pull request contra `main` y a mano (`workflow_dispatch`), y comparten la preparación del entorno (`.github/actions/setup`):
+Copyright © 2026 Back to Nostalgia. **Todos los derechos reservados.** Puedes leer el código, pero no copiarlo, modificarlo ni distribuirlo sin permiso. Los detalles están en [`LICENSE`](LICENSE).
 
-| Workflow        | Comprueba                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------ |
-| `format.yml`    | `pnpm format:check`                                                                        |
-| `lint.yml`      | `pnpm lint` + `pnpm typecheck`                                                             |
-| `test.yml`      | `pnpm test:coverage` y sube la cobertura como artefacto                                    |
-| `build.yml`     | `pnpm build`                                                                               |
-| `sonarqube.yml` | Levanta un SonarQube Community efímero, genera su propia cobertura y exige el quality gate |
-
-El workflow de SonarQube no depende de `test.yml`: genera su propia cobertura para poder ejecutarse por separado. No necesita secretos, porque el servidor se crea y se destruye en cada ejecución. Como no guarda histórico, el quality gate se evalúa sobre todo el código, no solo sobre el código nuevo.
-
-El dashboard de ese servidor desaparece al acabar el job. Por eso, si el quality gate falla, la causa se muestra en tres sitios:
-
-- al final del log del paso "Analizar y comprobar quality gate";
-- en el resumen del job;
-- como anotaciones en la pestaña _Files changed_ del PR, hasta 10.
-
-Para que un PR no se pueda fusionar si algo falla, marca los cinco checks como obligatorios en la protección de la rama `main`.
-
-## Flujo de trabajo con IA (OpenSpec)
-
-- `/opsx:propose <idea>` crea una propuesta nueva con specs, diseño y tareas.
-- `/opsx:apply` implementa las tareas del cambio activo.
-- `/opsx:archive` archiva el cambio terminado y actualiza `openspec/specs/`.
-
-Además de OpenSpec se usan CodeGraph (navegación del código; ejecuta `codegraph init` cuando haya código), Context7 (documentación de librerías) y `playwright-cli` (pruebas en el navegador).
-
-## Repositorio
-
-Este repositorio es **público** y no debe contener el contenido del juego. Las preguntas, las respuestas y sus rarezas viven en el repositorio privado `TNostalgia-Dev/backtonostalgia-contenido`. `content/` está en `.gitignore` para que no se suba por error.
-
-### Formato del contenido
-
-Cada día es un fichero `days/AAAA-MM-DD.json` del repositorio de contenido. Desde el 2026-12-05, cada pregunta declara su tipo (`kind`) y cada respuesta puede tener alias:
-
-```json
-{
-  "questions": [
-    {
-      "kind": "categoria",
-      "prompt": "…",
-      "answers": [{ "label": "Nevera", "tier": "siempre", "aliases": ["Frigorífico", "Frigo"] }]
-    },
-    { "kind": "cerrada", "prompt": "…", "answers": ["…"] },
-    { "kind": "propiedad", "prompt": "…", "answers": ["…"] }
-  ]
-}
-```
-
-- **Tipos**, en este orden cada día: `categoria` (todos los miembros que existen, sin mínimo), `cerrada` (el 100 % de un conjunto acotado, sin mínimo) y `propiedad` (al menos 300 respuestas).
-- **Alias**: otras formas de escribir la misma respuesta (sinónimos, plurales, nombres en otras lenguas). Al enviar un alias, se acepta a la primera como su forma principal, que es la que se muestra, y puntúa una sola vez.
-- Cada forma (principal o alias), tras normalizar, es única en su pregunta, y el singular y el plural de una respuesta no pueden ser dos respuestas: uno es alias del otro.
-- Los días anteriores conservan sus reglas: al menos 25 respuestas antes del 2026-11-29 y 50 desde entonces, sin tipos ni alias.
-
-`pnpm content:check` valida todo esto y avisa, sin fallar, de las formas casi iguales de respuestas distintas (las que la sugerencia podría confundir: una letra de diferencia hasta 7 caracteres y dos desde 8, con la misma primera letra si la más corta tiene menos de 7) y de los plurales en -ces sin su singular como alias. Desde el 2026-12-08 también avisa de las preguntas de propiedad de lugar ("Cosas que hay en…") que no aceptan alguna palabra general: personas, trabajadores, tienda, comida, bebida, seguridad, baño y luz (o formas equivalentes como gente, empleados, aseos o luces). Si la palabra no encaja en el lugar, el aviso se puede ignorar.
-
-Las formas casi iguales de dos respuestas dan un solo aviso, que cita la pareja de formas más parecida y dice cuántas más hay ("y 2 parejas de formas más"). Por defecto, `content:check` y `content:push` muestran solo los avisos de los días posteriores al día de juego en curso (el que empieza a las 09:00, hora de Madrid), que son los que aún se pueden cambiar, con un resumen del número de avisos de cada día. Con `--todos` muestran los de todos los días. Los errores se comprueban siempre en todos los días.
-
-### Hechos del año
-
-La pantalla final muestra un hecho histórico positivo del año de destino, con su imagen. Los hechos viven en `years/AAAA.json` del repositorio de contenido, de 1800 a 2026, con un objetivo de unos 20 por año (máximo 25):
-
-```json
-{
-  "year": 1934,
-  "facts": [
-    {
-      "id": "1934-03",
-      "text": "…",
-      "category": "musica",
-      "scope": "espana",
-      "more_info": "https://es.wikipedia.org/wiki/…",
-      "wikidata": "Q…",
-      "related": ["Q…"],
-      "image": null,
-      "reviewed": null
-    }
-  ]
-}
-```
-
-- **Campos**:
-  - `category`: `ciencia`, `tecnologia`, `arte`, `musica`, `cine`, `deporte` o `vida`;
-  - `scope`: `espana`, `latinoamerica` o `internacional`;
-  - `more_info`: el artículo concreto del tema, que es el enlace "Más información";
-  - `wikidata` y `related`: opcionales, alimentan la búsqueda de imagen.
-- **Solo hechos positivos**: sin guerras, muertes, catástrofes, crímenes, epidemias ni política partidista. `content:facts:check` avisa de las palabras de riesgo y de los años en que menos de un tercio de los hechos son de España o Latinoamérica.
-- **Imágenes**: solo dominio público, CC0, CC BY y CC BY-SA, con autor si la licencia lo exige y texto alternativo. `image: null` muestra la ilustración de la categoría. Al publicarlas se reducen a 960 px como máximo, sin recortar, y se pasan a WebP.
-- **Revisión**: `reviewed` es la huella del texto, el enlace y la imagen. Si cambia cualquiera de los tres, el hecho vuelve a quedar pendiente. Solo se publican los hechos revisados.
-
-Flujo de una tanda de años:
-
-1. Investigar los hechos y escribirlos en `years/AAAA.json`. Comprobar con `pnpm content:facts:check`.
-2. `pnpm content:facts:images --from 1950 --to 1959`. Prueba Wikidata, después Commons y después Openverse, y deja la primera candidata válida. Wikimedia pide un contacto en el User-Agent: por defecto es la web pública del juego, y `BN_FACTS_USER_AGENT` lo cambia. Las respuestas se guardan en `.cache/` del repositorio de contenido.
-3. `pnpm content:facts:review --from 1950 --to 1959`. En la hoja se aprueba cada hecho, se rechaza su imagen (y se vuelve al paso 2 para buscar otra) o se rechaza el hecho.
-4. `pnpm content:facts:push --env dev` y, con el visto bueno, `--env prod --confirm-prod`. En dev y prod la carga exige al menos un hecho revisado en cada año de 1800 a 2026. Al final publica los créditos de cada década tocada en `credits/<década>.json` del bucket, que es lo que lee la página `/creditos` (sin sesión).
+- Las fuentes Kanit y VT323 tienen la licencia SIL Open Font License.
+- Las fotos de los hechos son de dominio público o con licencia libre; su autor, su licencia y el original están en la página de [créditos](https://backtonostalgia.vercel.app/creditos).
+- Las dependencias conservan cada una su licencia.

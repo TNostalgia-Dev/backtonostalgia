@@ -1,0 +1,30 @@
+Copyright © 2026 Back to Nostalgia. Todos los derechos reservados.
+
+El código, los textos, el diseño y el resto del material de este repositorio
+son propiedad de Back to Nostalgia, salvo los componentes de terceros que se
+indican más abajo.
+
+Se publican solo para que se puedan leer. Puedes ver este repositorio en
+GitHub y hacer un fork dentro de GitHub, en la medida en que lo permiten las
+condiciones de uso de GitHub para los repositorios públicos.
+
+No se concede ninguna otra licencia. Sin permiso previo por escrito de Back to
+Nostalgia no puedes copiar, modificar, distribuir, publicar, sublicenciar ni
+vender este material, en todo o en parte, ni usarlo para crear otro juego o
+servicio.
+
+Para pedir permiso, escribe a tnosltalgia.dev@gmail.com.
+
+Componentes de terceros
+-----------------------
+
+Los componentes de terceros conservan su propia licencia, que prevalece sobre
+este aviso para ellos:
+
+- Las fuentes Kanit y VT323, con la licencia SIL Open Font License 1.1.
+- Las fotos de los hechos del año, cada una con la licencia de su autor
+  (dominio público, CC0, CC BY o CC BY-SA). El autor, la licencia y el
+  original de cada foto están en https://backtonostalgia.vercel.app/creditos.
+- Las dependencias de npm, cada una con la licencia que indica su paquete.
+
+EL MATERIAL SE OFRECE "TAL CUAL", SIN GARANTÍAS DE NINGÚN TIPO.
