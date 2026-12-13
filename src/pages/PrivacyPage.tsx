@@ -1,6 +1,4 @@
-// Política de privacidad (spec privacy-compliance). Texto redactado para el
-// MVP: conviene que lo revise alguien con conocimientos legales antes del
-// lanzamiento.
+// Política de privacidad (spec privacy-compliance).
 import type { ReactNode } from 'react';
 import { CrtFrame } from '../components/CrtFrame';
 import { Page } from '../components/Page';
@@ -17,17 +15,30 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+function ContactLink() {
+  const { contactEmail } = PRIVACY_CONTROLLER;
+  return (
+    <a href={`mailto:${contactEmail}`} className="font-bold wrap-anywhere underline">
+      {contactEmail}
+    </a>
+  );
+}
+
 export function PrivacyPage() {
-  const { name, contactEmail } = PRIVACY_CONTROLLER;
   return (
     <Page title="Privacidad" documentTitle="Política de privacidad">
       <CrtFrame className="flex flex-col gap-6 text-xl">
         <p className="text-muted">Última actualización: {PRIVACY_UPDATED}.</p>
 
-        <Section title="Responsable">
+        <p>
+          Esta política explica qué datos tratamos cuando juegas a Back to Nostalgia, para qué los
+          usamos y qué puedes hacer con ellos. Para jugar no te pedimos ni tu nombre ni tu email.
+        </p>
+
+        <Section title="Quiénes somos">
           <p>
-            El responsable del tratamiento de tus datos es {name}. Puedes escribir a{' '}
-            <strong>{contactEmail}</strong> para cualquier cuestión sobre privacidad.
+            El responsable del tratamiento de tus datos es {PRIVACY_CONTROLLER.name}. Para cualquier
+            duda sobre tu privacidad, escríbenos a <ContactLink />.
           </p>
         </Section>
 
@@ -63,11 +74,6 @@ export function PrivacyPage() {
               nunca se muestra a otros jugadores. No te pedimos el email.
             </li>
             <li>
-              En tu navegador guardamos la <strong>sesión</strong> (para recordarte) y tus{' '}
-              <strong>ajustes de sonido</strong>. Son estrictamente necesarios para el juego, así
-              que no usamos banner de cookies.
-            </li>
-            <li>
               Como cualquier web, nuestros proveedores registran datos técnicos de las conexiones,
               como la <strong>dirección IP</strong>, para que el servicio funcione y sea seguro.
             </li>
@@ -89,7 +95,7 @@ export function PrivacyPage() {
           <p>
             Tratamos tus datos porque son necesarios para prestarte el servicio que pides al jugar
             (artículo 6.1.b del Reglamento General de Protección de Datos). Crear un código de
-            cuenta es opcional.
+            cuenta, ponerte un nombre o unirte a un grupo es opcional.
           </p>
         </Section>
 
@@ -108,29 +114,97 @@ export function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="Encargados del tratamiento">
+        <Section title="Con quién compartimos tus datos">
+          <p>
+            Usamos dos proveedores que tratan tus datos solo por encargo nuestro y siguiendo
+            nuestras instrucciones (encargados del tratamiento):
+          </p>
           <ul className="list-disc pl-6">
             <li>
               <strong>Supabase</strong>: base de datos, inicio de sesión, creación del código de
               cuenta y alojamiento de las fotos de los hechos del año (al verlas, tu navegador se
-              conecta a Supabase). Los datos se guardan en la Unión Europea (Fráncfort, Alemania).
+              conecta a Supabase).
             </li>
             <li>
-              <strong>Vercel</strong>: alojamiento de la web. Puede tratar datos técnicos de las
-              conexiones con las garantías previstas en el RGPD para las transferencias
-              internacionales.
+              <strong>Vercel</strong>: alojamiento de la web. Te sirve los ficheros del juego y,
+              para ello, trata datos técnicos de las conexiones, como tu dirección IP.
             </li>
           </ul>
-          <p>No cedemos tus datos a nadie más.</p>
+          <p>No vendemos tus datos ni los cedemos a nadie más.</p>
+        </Section>
+
+        <Section title="Transferencias fuera de la Unión Europea">
+          <p>
+            Tus datos de juego (tu identificador, tus partidas, tu nombre, tus grupos y tu código de
+            cuenta) se guardan en la Unión Europea, en Fráncfort (Alemania).
+          </p>
+          <p>
+            Supabase y Vercel son empresas de fuera de la Unión Europea y pueden acceder a algunos
+            datos desde otros países, sobre todo desde Estados Unidos: para darnos soporte técnico o
+            para servirte la web desde el servidor más cercano. Ese acceso está cubierto por las
+            cláusulas contractuales tipo aprobadas por la Comisión Europea, que los dos incluyen en
+            su contrato de tratamiento de datos con nosotros. Vercel, además, está adherida al Marco
+            de Privacidad de Datos UE-EE. UU.
+          </p>
+        </Section>
+
+        <Section title="Cookies y almacenamiento en tu navegador">
+          <p>No usamos cookies. En tu navegador guardamos solo lo necesario para jugar:</p>
+          <ul className="list-disc pl-6">
+            <li>
+              tu <strong>sesión</strong>, para recordarte cuando vuelves sin pedirte nada;
+            </li>
+            <li>
+              tus <strong>ajustes de sonido</strong>;
+            </li>
+            <li>
+              los <strong>ficheros del juego</strong>, para que cargue rápido y puedas instalarlo
+              como una app.
+            </li>
+          </ul>
+          <p>
+            No hay cookies de publicidad ni de analítica, ni nuestras ni de nadie. Como todo lo que
+            guardamos es estrictamente necesario para que el juego funcione, no hace falta pedirte
+            permiso, y por eso no verás un banner de cookies. «Borrar mis datos» quita también la
+            sesión y los ajustes de sonido de este navegador.
+          </p>
+        </Section>
+
+        <Section title="Cómo protegemos tus datos">
+          <ul className="list-disc pl-6">
+            <li>Todas las conexiones con el juego van cifradas.</li>
+            <li>
+              Nadie puede leer la base de datos directamente: solo se accede a través de las
+              funciones del juego, y cada una devuelve únicamente lo que te corresponde ver.
+            </li>
+            <li>
+              Tus partidas no las puede leer nadie más, salvo las respuestas del día que ven los
+              miembros de tus grupos que ya han terminado el reto. En los rankings solo se ven tus
+              puntos y tu posición. Los datos de cada grupo solo los ven sus miembros.
+            </li>
+            <li>
+              Tu código de cuenta no se guarda en claro: solo un resumen que no permite recuperarlo.
+            </li>
+            <li>
+              Los datos de quien deja de jugar sin código de cuenta se borran solos al cabo de un
+              año.
+            </li>
+          </ul>
         </Section>
 
         <Section title="Tus derechos">
           <p>
             Puedes acceder a tus datos, rectificarlos, suprimirlos, oponerte a su tratamiento,
-            limitarlo y pedir su portabilidad escribiendo a <strong>{contactEmail}</strong>. La
-            supresión la puedes hacer tú mismo con «Borrar mis datos». Si crees que no hemos
-            atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de
-            Datos (www.aepd.es).
+            limitarlo y pedir su portabilidad escribiendo a <ContactLink />. La supresión la puedes
+            hacer tú mismo con «Borrar mis datos». Si crees que no hemos atendido bien tu solicitud,
+            puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).
+          </p>
+        </Section>
+
+        <Section title="Cambios en esta política">
+          <p>
+            Si cambiamos esta política, publicaremos la versión nueva en esta misma página y
+            actualizaremos la fecha de «Última actualización» que ves arriba.
           </p>
         </Section>
       </CrtFrame>

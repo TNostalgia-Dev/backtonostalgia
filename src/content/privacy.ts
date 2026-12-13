@@ -1,16 +1,14 @@
 // Datos de la política de privacidad que dependen de quién publica el juego.
-// DE MOMENTO SON DATOS DE EJEMPLO (no reales): sustituirlos por el nombre del
-// responsable y un email de contacto reales antes de anunciar el juego.
 
 export const PRIVACY_CONTROLLER = {
-  name: 'Back to Nostalgia (responsable de ejemplo)',
-  contactEmail: 'privacidad@example.com',
+  name: 'Back to Nostalgia',
+  contactEmail: 'tnosltalgia.dev@gmail.com',
 } as const;
 
 /** Fecha de la última actualización de la política. */
-export const PRIVACY_UPDATED = '12 de diciembre de 2026';
+export const PRIVACY_UPDATED = '13 de diciembre de 2026';
 
-/** true mientras los datos del responsable sean marcadores o de ejemplo. */
+/** true si los datos del responsable son marcadores o de ejemplo: la política no debe publicarse así. */
 export function privacyHasPlaceholders(
   controller: { name: string; contactEmail: string } = PRIVACY_CONTROLLER,
 ): boolean {
