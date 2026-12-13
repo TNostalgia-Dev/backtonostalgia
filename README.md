@@ -22,29 +22,30 @@ La especificación está en [`openspec/specs/`](openspec/specs/). Los cambios ya
 
 ## Comandos
 
-| Comando                        | Qué hace                                                                                                             |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`                 | Instala las dependencias                                                                                             |
-| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173                                                                      |
-| `pnpm build`                   | Comprueba los tipos y compila a `dist/`                                                                              |
-| `pnpm typecheck`               | Comprueba los tipos de TypeScript                                                                                    |
-| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                                                                                       |
-| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                                                                                    |
-| `pnpm test`                    | Tests unitarios y de componentes                                                                                     |
-| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/`                                                                |
-| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)                                                                   |
-| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)                                                                   |
-| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones                                                                  |
-| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)                                                                   |
-| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev                                                                       |
-| `pnpm content:check`           | Valida los días del repositorio de contenido; `--todos` muestra los avisos de todos los días                         |
-| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día; también admite `--todos` |
-| `pnpm content:facts:check`     | Valida los hechos del año (`--complete`: cada año de 1800 a 2026 con un hecho revisado)                              |
-| `pnpm content:facts:images`    | Busca imagen en cascada para los hechos sin imagen (`--from AAAA --to AAAA`)                                         |
-| `pnpm content:facts:review`    | Hoja de revisión local en http://127.0.0.1:4177 (`--from AAAA --to AAAA`)                                            |
-| `pnpm content:facts:push`      | Publica los hechos revisados y sus imágenes (`--env local                                                            | dev | prod`, `--from`, `--to`) |
-| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000                                                                    |
-| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate                                                                      |
+| Comando                        | Qué hace                                                                                                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`                 | Instala las dependencias                                                                                                                                       |
+| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173                                                                                                                |
+| `pnpm build`                   | Comprueba los tipos y compila a `dist/`                                                                                                                        |
+| `pnpm typecheck`               | Comprueba los tipos de TypeScript                                                                                                                              |
+| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                                                                                                                                 |
+| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                                                                                                                              |
+| `pnpm test`                    | Tests unitarios y de componentes                                                                                                                               |
+| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/`                                                                                                          |
+| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)                                                                                                             |
+| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)                                                                                                             |
+| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones                                                                                                            |
+| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)                                                                                                             |
+| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev                                                                                                                 |
+| `pnpm content:check`           | Valida los días del repositorio de contenido; `--todos` muestra los avisos de todos los días                                                                   |
+| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día; también admite `--todos`                                           |
+| `pnpm content:facts:check`     | Valida los hechos del año (`--complete`: cada año de 1800 a 2026 con un hecho revisado)                                                                        |
+| `pnpm content:facts:images`    | Busca imagen en cascada para los hechos sin imagen (`--from AAAA --to AAAA`)                                                                                   |
+| `pnpm content:facts:review`    | Hoja de revisión local en http://127.0.0.1:4177 (`--from AAAA --to AAAA`)                                                                                      |
+| `pnpm content:facts:push`      | Publica los hechos revisados y sus imágenes (`--env local                                                                                                      | dev | prod`, `--from`, `--to`) |
+| `pnpm admin:block-name`        | Retira un nombre ofensivo del ranking y lo bloquea (`--env local\|dev\|prod`, `--confirm-prod`); ver [Retirar un nombre ofensivo](#retirar-un-nombre-ofensivo) |
+| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000                                                                                                              |
+| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate                                                                                                                |
 
 ### SonarQube en local
 
@@ -114,6 +115,21 @@ El juego no envía emails. Para jugar con la misma cuenta en varios dispositivos
 2. **El hook "Before User Created" activado** en Authentication → Hooks, con la función de Postgres `private.hook_only_anonymous_signups`. Rechaza cualquier alta que no sea anónima. En local lo activa `supabase/config.jsonc`.
 
 El proveedor Email de Auth debe seguir activado, porque el inicio de sesión con el código usa email y contraseña.
+
+### Retirar un nombre ofensivo
+
+El ranking global solo lo ven y lo forman los jugadores con nombre, así que un nombre ofensivo lo ve todo el que juega con nombre. Para retirarlo:
+
+```sh
+pnpm admin:block-name --env prod --confirm-prod "Nombre"
+```
+
+- Quita el nombre a quien lo tenga, también en sus variantes (mayúsculas, tildes, espacios, `_`, `.` y `-`), y lo bloquea para que nadie pueda volver a ponérselo. Si lo intenta, ve "Ese nombre no está disponible. Elige otro."
+- El jugador conserva su cuenta, su racha, sus puntos y sus grupos, y puede elegir otro nombre.
+- Funciona aunque nadie tenga el nombre (para bloquearlo antes de que alguien se lo ponga) y se puede repetir sin efectos.
+- Usa la clave secreta del proyecto (como `content:push`), así que solo lo lanza una persona del equipo desde su máquina. En producción exige `--confirm-prod`. Prueba antes con `--env local` o `--env dev`.
+- Los nombres bloqueados están en `private.blocked_usernames`, sin relación con ninguna cuenta. Para desbloquear uno, borra su fila a mano.
+- Los nombres de los grupos y de sus miembros no se moderan así: solo los ven los miembros, y el administrador del grupo puede expulsar.
 
 ## Despliegue (Vercel)
 

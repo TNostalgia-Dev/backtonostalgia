@@ -45,7 +45,7 @@ const nameField = (page: Page) => page.getByRole('textbox', { name: 'Nombre en e
 const myRow = (page: Page, list: string) =>
   page.getByRole('list', { name: list }).getByRole('listitem').filter({ hasText: '(tú)' });
 
-test('sin nombre se invita a elegirlo; con nombre se aparece con los puntos, y el nombre es único', async ({
+test('sin nombre solo se invita a elegirlo; con nombre se ve el ranking con los puntos, y el nombre es único', async ({
   page,
   browser,
 }) => {
@@ -58,8 +58,10 @@ test('sin nombre se invita a elegirlo; con nombre se aparece con los puntos, y e
   await playDay(page);
 
   await page.goto('/ranking');
-  await expect(page.getByText('Ponte un nombre para aparecer en el ranking.')).toBeVisible();
-  await expect(page.getByRole('list', { name: 'Ranking de hoy' }).getByText('(tú)')).toHaveCount(0);
+  // Sin nombre, el servidor no manda la clasificación y no hay pestañas.
+  await expect(page.getByText('Ponte un nombre para ver el ranking.')).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Periodo' })).toHaveCount(0);
+  await expect(page.getByRole('list', { name: 'Ranking de hoy' })).toHaveCount(0);
 
   await page.getByRole('link', { name: 'Elegir nombre' }).click();
   await expect(page).toHaveURL(/\/cuenta$/);
@@ -68,9 +70,10 @@ test('sin nombre se invita a elegirlo; con nombre se aparece con los puntos, y e
   await expect(page.getByText(`Tu nombre en el ranking es ${name}.`)).toBeVisible();
 
   await page.goto('/ranking');
+  await expect(page.getByRole('button', { name: 'Hoy' })).toHaveAttribute('aria-pressed', 'true');
   await expect(myRow(page, 'Ranking de hoy')).toContainText(name);
   await expect(myRow(page, 'Ranking de hoy')).toContainText('11 pts');
-  await expect(page.getByText('Ponte un nombre para aparecer en el ranking.')).toHaveCount(0);
+  await expect(page.getByText('Ponte un nombre para ver el ranking.')).toHaveCount(0);
   await page.getByRole('button', { name: 'Histórico' }).click();
   await expect(myRow(page, 'Ranking histórico')).toContainText(name);
   await expect(myRow(page, 'Ranking histórico')).toContainText('11 pts');

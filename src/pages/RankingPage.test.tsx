@@ -51,7 +51,10 @@ describe('RankingPage', () => {
   it('muestra el título y las cuatro pestañas con «Hoy» seleccionada', async () => {
     const game = renderRanking();
     expect(await screen.findByRole('heading', { level: 1, name: 'Ranking' })).toBeInTheDocument();
-    const tabs = within(screen.getByRole('group', { name: 'Periodo' })).getAllByRole('button');
+    // Las pestañas aparecen cuando la primera respuesta confirma que tiene nombre.
+    const tabs = within(await screen.findByRole('group', { name: 'Periodo' })).getAllByRole(
+      'button',
+    );
     expect(tabs.map((tab) => tab.textContent)).toEqual(['Hoy', 'Semana', 'Mes', 'Histórico']);
     expect(screen.getByRole('button', { name: 'Hoy' })).toHaveAttribute('aria-pressed', 'true');
     expect(await screen.findByRole('list', { name: 'Ranking de hoy' })).toBeInTheDocument();
@@ -114,13 +117,12 @@ describe('RankingPage', () => {
   it('con nombre pero sin reto terminado hoy, lo indica', async () => {
     renderRanking(ranking({ me: null, rows: ranking().rows.map((r) => ({ ...r, me: false })) }));
     expect(await screen.findByText('Aún no has terminado el reto de hoy.')).toBeInTheDocument();
-    expect(
-      screen.queryByText('Ponte un nombre para aparecer en el ranking.'),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText('Ponte un nombre para ver el ranking.')).not.toBeInTheDocument();
   });
 
-  it('sin nombre, muestra el ranking y la invitación a elegir nombre, que lleva a «Tu cuenta»', async () => {
+  it('sin nombre, solo invita a elegir nombre: ni pestañas, ni filas, ni total', async () => {
     const user = userEvent.setup();
+    // Aunque el servidor devolviera filas, la pantalla no las enseña.
     renderRanking(
       ranking({
         has_name: false,
@@ -132,10 +134,24 @@ describe('RankingPage', () => {
         ],
       }),
     );
-    expect(await screen.findByRole('list', { name: 'Ranking de hoy' })).toBeInTheDocument();
-    expect(screen.getByText('Ponte un nombre para aparecer en el ranking.')).toBeInTheDocument();
+    expect(await screen.findByText('Ponte un nombre para ver el ranking.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Ranking' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Periodo' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: /Ranking/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('David')).not.toBeInTheDocument();
+    expect(screen.queryByText(/jugadores en el ranking/)).not.toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: 'Elegir nombre' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Tu cuenta' })).toBeInTheDocument();
+  });
+
+  it('con nombre, las pestañas siguen a la vista mientras carga otro periodo', async () => {
+    const user = userEvent.setup();
+    const game = renderRanking();
+    await screen.findByRole('list', { name: 'Ranking de hoy' });
+    game.getRanking.mockReturnValue(new Promise(() => undefined));
+    await user.click(screen.getByRole('button', { name: 'Semana' }));
+    expect(screen.getByRole('group', { name: 'Periodo' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
   });
 
   it('mientras carga, muestra el skeleton y anuncia «Cargando…»', async () => {
@@ -144,6 +160,7 @@ describe('RankingPage', () => {
     renderApp('/ranking', fakeAuthApi(), game);
     expect(await screen.findByRole('status')).toHaveTextContent('Cargando…');
     expect(screen.queryByRole('list', { name: 'Ranking de hoy' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Periodo' })).not.toBeInTheDocument();
   });
 
   it('si falla, muestra el error y «Reintentar» repite la consulta', async () => {
@@ -158,8 +175,10 @@ describe('RankingPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'No se ha podido conectar con el juego.',
     );
+    expect(screen.queryByRole('group', { name: 'Periodo' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Reintentar' }));
     expect(await screen.findByRole('list', { name: 'Ranking de hoy' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Periodo' })).toBeInTheDocument();
     expect(game.getRanking).toHaveBeenCalledTimes(2);
   });
 });

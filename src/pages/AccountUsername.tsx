@@ -227,8 +227,7 @@ export function AccountUsername({ player }: { player: Player }) {
         <>
           {profile.username === null ? (
             <p>
-              Elige un nombre para aparecer en el ranking. Sin nombre juegas igual, pero no apareces
-              en él.
+              Elige un nombre para aparecer en el ranking y poder verlo. Sin nombre juegas igual.
             </p>
           ) : (
             <p role="status">Tu nombre en el ranking es {profile.username}.</p>

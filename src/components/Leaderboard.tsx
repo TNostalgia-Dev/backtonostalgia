@@ -163,7 +163,8 @@ function RankingView({
   );
 }
 
-function RankingSkeleton() {
+/** Filas grises mientras carga (también sin pestañas, en el ranking global). */
+export function RankingSkeleton() {
   return (
     <LoadingStatus className="flex flex-col gap-1">
       {Array.from({ length: 8 }, (_, i) => (
@@ -174,6 +175,20 @@ function RankingSkeleton() {
         </div>
       ))}
     </LoadingStatus>
+  );
+}
+
+/** Error de carga con "Reintentar" (también sin pestañas, en el ranking global). */
+export function RankingError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <>
+      <p role="alert" className="text-danger">
+        {message}
+      </p>
+      <Button className="self-start" onClick={onRetry}>
+        Reintentar
+      </Button>
+    </>
   );
 }
 
@@ -189,16 +204,7 @@ export function Leaderboard({ state, details }: { state: LeaderboardState; detai
     <>
       <PeriodTabs period={period} onChange={setPeriod} />
       {current === undefined && <RankingSkeleton />}
-      {current?.status === 'error' && (
-        <>
-          <p role="alert" className="text-danger">
-            {current.message}
-          </p>
-          <Button className="self-start" onClick={retry}>
-            Reintentar
-          </Button>
-        </>
-      )}
+      {current?.status === 'error' && <RankingError message={current.message} onRetry={retry} />}
       {current?.status === 'ready' && (
         <RankingView ranking={current.ranking} info={info} details={details} />
       )}

@@ -66,7 +66,9 @@ describe('AccountPage', () => {
     it('sin nombre, invita a elegir uno; al guardarlo lo confirma', async () => {
       const game = renderName();
       expect(
-        await screen.findByText(/Elige un nombre para aparecer en el ranking/),
+        await screen.findByText(
+          'Elige un nombre para aparecer en el ranking y poder verlo. Sin nombre juegas igual.',
+        ),
       ).toBeInTheDocument();
       expect(field()).toHaveValue('');
       expect(screen.queryByRole('button', { name: 'Quitar mi nombre' })).not.toBeInTheDocument();
@@ -165,7 +167,9 @@ describe('AccountPage', () => {
       await user.click(await screen.findByRole('button', { name: 'Quitar mi nombre' }));
       await user.click(screen.getByRole('button', { name: 'Sí, quitar mi nombre' }));
       expect(
-        await screen.findByText(/Elige un nombre para aparecer en el ranking/),
+        await screen.findByText(
+          'Elige un nombre para aparecer en el ranking y poder verlo. Sin nombre juegas igual.',
+        ),
       ).toBeInTheDocument();
       expect(game.clearUsername).toHaveBeenCalledOnce();
       expect(field()).toHaveValue('');
