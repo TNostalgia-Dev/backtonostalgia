@@ -123,7 +123,9 @@ export function createHttpFetcher(options: HttpFetcherOptions): Fetcher {
         throw new FetchFailure(`${url}: HTTP ${String(response.status)}`);
       }
       const data = (await response.json()) as unknown;
-      if (file !== null && cacheDir !== undefined) {
+      // MediaWiki responde 200 con { error } cuando está saturada: eso no se guarda.
+      const apiError = typeof data === 'object' && data !== null && 'error' in data;
+      if (file !== null && cacheDir !== undefined && !apiError) {
         await mkdir(cacheDir, { recursive: true });
         await writeFile(file, JSON.stringify(data), 'utf8');
       }

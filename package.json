@@ -38,6 +38,8 @@
     "content:facts:push": "node scripts/facts/push.ts",
     "content:facts:verify": "node scripts/facts/verify.ts",
     "content:facts:approve": "node scripts/facts/approve.ts",
+    "content:facts:candidates": "node scripts/facts/candidates.ts",
+    "content:facts:set-image": "node scripts/facts/setImage.ts",
     "icons:generate": "node scripts/icons/generate.ts"
   },
   "dependencies": {

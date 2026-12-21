@@ -24,33 +24,35 @@ La especificación está en [`openspec/specs/`](../openspec/specs/). Los cambios
 
 ## Comandos
 
-| Comando                        | Qué hace                                                                                                                                                       |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`                 | Instala las dependencias                                                                                                                                       |
-| `pnpm dev`                     | Servidor de desarrollo en http://localhost:5173                                                                                                                |
-| `pnpm build`                   | Comprueba los tipos y compila a `dist/`                                                                                                                        |
-| `pnpm typecheck`               | Comprueba los tipos de TypeScript                                                                                                                              |
-| `pnpm lint` / `lint:fix`       | ESLint (sin avisos permitidos)                                                                                                                                 |
-| `pnpm format` / `format:check` | Formatea o comprueba con Prettier                                                                                                                              |
-| `pnpm test`                    | Tests unitarios y de componentes                                                                                                                               |
-| `pnpm test:coverage`           | Tests con cobertura (mínimo del 80 %), en `coverage/`                                                                                                          |
-| `pnpm test:e2e`                | Tests de Playwright contra Supabase local (Docker)                                                                                                             |
-| `pnpm db:start` / `db:stop`    | Arranca o para Supabase en local (requiere Docker)                                                                                                             |
-| `pnpm db:reset`                | Recrea la base de datos local aplicando migraciones                                                                                                            |
-| `pnpm db:test`                 | Tests pgTAP de `supabase/tests/` (requiere Docker)                                                                                                             |
-| `pnpm db:types`                | Regenera `src/api/database.types.ts` desde dev                                                                                                                 |
-| `pnpm content:check`           | Valida los días del repositorio de contenido; `--todos` muestra los avisos de todos los días                                                                   |
-| `pnpm content:push --env dev`  | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día; también admite `--todos`                                           |
-| `pnpm content:retired`         | Regenera la lista de preguntas vetadas desde el historial de git; ver [Preguntas vetadas](#preguntas-vetadas)                                                  |
-| `pnpm content:facts:check`     | Valida los hechos del año (`--complete`: cada año de 1800 a 2026 con un hecho revisado)                                                                        |
-| `pnpm content:facts:images`    | Busca imagen en cascada para los hechos sin imagen (`--from AAAA --to AAAA`)                                                                                   |
-| `pnpm content:facts:review`    | Hoja de revisión local en http://127.0.0.1:4177 (`--from AAAA --to AAAA`)                                                                                      |
-| `pnpm content:facts:push`      | Publica los hechos revisados y sus imágenes (`--env local\|dev\|prod`, `--confirm-prod`, `--from`, `--to`)                                                     |
-| `pnpm content:facts:verify`    | Comprueba los enlaces "Más información" y genera la hoja de miniaturas de cada año en `.cache/verify/AAAA.png` (`--from AAAA --to AAAA`, `--links-only`)       |
-| `pnpm content:facts:approve`   | Aprobación del agente: marca como revisados los hechos indicados si el año es válido y sus enlaces existen (`--year AAAA --ids AAAA-NN,…`)                     |
-| `pnpm admin:block-name`        | Retira un nombre ofensivo del ranking y lo bloquea (`--env local\|dev\|prod`, `--confirm-prod`); ver [Retirar un nombre ofensivo](#retirar-un-nombre-ofensivo) |
-| `pnpm sonar:up` / `sonar:down` | Arranca o para SonarQube en http://localhost:9000                                                                                                              |
-| `pnpm sonar:scan`              | Analiza y falla si no se cumple el quality gate                                                                                                                |
+| Comando                         | Qué hace                                                                                                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`                  | Instala las dependencias                                                                                                                                                        |
+| `pnpm dev`                      | Servidor de desarrollo en http://localhost:5173                                                                                                                                 |
+| `pnpm build`                    | Comprueba los tipos y compila a `dist/`                                                                                                                                         |
+| `pnpm typecheck`                | Comprueba los tipos de TypeScript                                                                                                                                               |
+| `pnpm lint` / `lint:fix`        | ESLint (sin avisos permitidos)                                                                                                                                                  |
+| `pnpm format` / `format:check`  | Formatea o comprueba con Prettier                                                                                                                                               |
+| `pnpm test`                     | Tests unitarios y de componentes                                                                                                                                                |
+| `pnpm test:coverage`            | Tests con cobertura (mínimo del 80 %), en `coverage/`                                                                                                                           |
+| `pnpm test:e2e`                 | Tests de Playwright contra Supabase local (Docker)                                                                                                                              |
+| `pnpm db:start` / `db:stop`     | Arranca o para Supabase en local (requiere Docker)                                                                                                                              |
+| `pnpm db:reset`                 | Recrea la base de datos local aplicando migraciones                                                                                                                             |
+| `pnpm db:test`                  | Tests pgTAP de `supabase/tests/` (requiere Docker)                                                                                                                              |
+| `pnpm db:types`                 | Regenera `src/api/database.types.ts` desde dev                                                                                                                                  |
+| `pnpm content:check`            | Valida los días del repositorio de contenido; `--todos` muestra los avisos de todos los días                                                                                    |
+| `pnpm content:push --env dev`   | Carga el contenido (`local`, `dev` o `prod`); `--from AAAA-MM-DD` carga solo desde ese día; también admite `--todos`                                                            |
+| `pnpm content:retired`          | Regenera la lista de preguntas vetadas desde el historial de git; ver [Preguntas vetadas](#preguntas-vetadas)                                                                   |
+| `pnpm content:facts:check`      | Valida los hechos del año (`--complete`: cada año de 1800 a 2026 con un hecho revisado)                                                                                         |
+| `pnpm content:facts:images`     | Busca imagen en cascada para los hechos sin imagen (`--from AAAA --to AAAA`)                                                                                                    |
+| `pnpm content:facts:review`     | Hoja de revisión local en http://127.0.0.1:4177 (`--from AAAA --to AAAA`)                                                                                                       |
+| `pnpm content:facts:push`       | Publica los hechos revisados y sus imágenes (`--env local\|dev\|prod`, `--confirm-prod`, `--from`, `--to`)                                                                      |
+| `pnpm content:facts:verify`     | Comprueba los enlaces "Más información" y genera la hoja de miniaturas de cada año en `.cache/verify/AAAA.png` (`--from AAAA --to AAAA`, `--links-only`)                        |
+| `pnpm content:facts:approve`    | Aprobación del agente: marca como revisados los hechos indicados si el año es válido y sus enlaces existen (`--year AAAA --ids AAAA-NN,…`)                                      |
+| `pnpm content:facts:candidates` | Busca imágenes en Commons para un hecho y genera una hoja de candidatas numeradas en `.cache/candidates/` (`--query "…"`, `--limit 15`)                                         |
+| `pnpm content:facts:set-image`  | Pone en un hecho un fichero de Commons elegido a mano, con su licencia y autor leídos de Commons, o la ilustración (`--year --id --file "File:…" --alt "…"` o `--illustration`) |
+| `pnpm admin:block-name`         | Retira un nombre ofensivo del ranking y lo bloquea (`--env local\|dev\|prod`, `--confirm-prod`); ver [Retirar un nombre ofensivo](#retirar-un-nombre-ofensivo)                  |
+| `pnpm sonar:up` / `sonar:down`  | Arranca o para SonarQube en http://localhost:9000                                                                                                                               |
+| `pnpm sonar:scan`               | Analiza y falla si no se cumple el quality gate                                                                                                                                 |
 
 ### SonarQube en local
 
@@ -251,7 +253,7 @@ La pantalla final muestra un hecho histórico positivo del año de destino, con 
 - **Cantidad**: al menos 10 hechos por año y como mucho 25. `content:facts:check` avisa de los años con menos de 10.
 - **Solo hechos positivos**: sin guerras, muertes, catástrofes, crímenes, epidemias ni política partidista. `content:facts:check` avisa de las palabras de riesgo y de los años en que menos de un tercio de los hechos son de España o Latinoamérica.
 - **Imágenes**: solo dominio público, CC0, CC BY y CC BY-SA, con autor si la licencia lo exige y texto alternativo. `image: null` muestra la ilustración de la categoría. Al publicarlas se reducen a 960 px como máximo, sin recortar, y se pasan a WebP.
-- **Imagen que corresponde al hecho**: una foto del momento o del objeto del hecho; si no, la obra; la persona protagonista solo si el hecho trata de ella; y si no hay nada de eso, la ilustración. Nunca una imagen de otro objeto, lugar o época. Los criterios completos están en `years/CRITERIOS.md` del repositorio de contenido.
+- **Imagen que corresponde al hecho**: una foto del momento o del objeto del hecho; si no, la obra; la persona protagonista solo si el hecho trata de ella; y si no hay nada de eso, la ilustración. Nunca una imagen de otro objeto, lugar o época. Si la de la cascada no corresponde, `content:facts:candidates` y `content:facts:set-image` ayudan a elegir otra mirando. Los criterios completos están en `years/CRITERIOS.md` del repositorio de contenido.
 - **Revisión**: `reviewed` es la huella del texto, el enlace y la imagen. Si cambia cualquiera de los tres, el hecho vuelve a quedar pendiente. Solo se publican los hechos revisados. Revisa una persona en la hoja (`content:facts:review`) o el agente con `content:facts:approve`, después de comprobar cada hecho según `years/CRITERIOS.md`.
 
 Flujo de una tanda de años:

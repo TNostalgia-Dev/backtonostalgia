@@ -105,6 +105,20 @@ describe('createHttpFetcher', () => {
     }
   });
 
+  it('no guarda en caché una respuesta de error de la API', async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), 'bn-cache-'));
+    try {
+      const fetchImpl = vi.fn(() => okResponse({ error: { code: 'cirrussearch-too-busy-error' } }));
+      const fetcher = createHttpFetcher({ userAgent: 'Bot/1.0', cacheDir: dir, fetchImpl });
+      await fetcher.getJson('https://example.org/a');
+      await fetcher.getJson('https://example.org/a');
+      expect(fetchImpl).toHaveBeenCalledTimes(2);
+      expect(await readdir(dir)).toHaveLength(0);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it('ante un 429 espera lo que pide Retry-After y reintenta', async () => {
     const waits: number[] = [];
     const fetchImpl = vi
