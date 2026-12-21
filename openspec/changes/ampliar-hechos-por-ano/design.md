@@ -116,6 +116,7 @@ pasada final completa (verify de 1800-2026, hojas de todos los años) -> push pr
 - **Sin conflictos.** Cada subagente toca solo los ficheros de su década.
 - **El agente principal** coordina, lanza como máximo 4 o 5 subagentes a la vez para no saturar las APIs de Wikimedia, y hace las cargas.
 - **Revisión.** Lo que devuelven los subagentes no se da por bueno: la revisión cruzada y la pasada final son las que aprueban.
+- **Cargas desde una copia limpia.** Mientras unas décadas están a medias, sus hechos ya existentes quedan pendientes (se les ha cambiado la imagen o el `alt`), y la carga en dev y prod exige al menos un hecho revisado en cada año de 1800 a 2026: cargar desde la carpeta de trabajo fallaría. Por eso solo se hace commit de las décadas ya aprobadas, y las cargas se hacen con `--dir` sobre un `git worktree` del último commit del contenido, que es justo el estado publicable.
 - **Imágenes cambiadas.** Una imagen cambiada en un hecho ya aprobado lo deja pendiente. Por eso la aprobación se hace antes de cada carga, y ninguna carga en dev o prod retira un hecho por estar pendiente. La carga lo indica con "se retiran de …", y se trata como un error del proceso.
 
 ### 6. Orden de las tandas

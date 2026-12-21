@@ -14,11 +14,11 @@
 
 ## 3. Piloto: 1990–1999
 
-- [ ] 3.1 Repasar los hechos actuales de 1990–1999 con `CRITERIOS.md` (texto, fecha, enlace, imagen), corregir los que fallen y completar cada año hasta 10 hechos o más; verificar con `pnpm content:facts:check` (sin errores, sin avisos de palabras de riesgo, y 1990–1999 fuera del aviso de pocos hechos y del de prioridad hispana)
-- [ ] 3.2 Pasar `pnpm content:facts:verify --from 1990 --to 1999` sin errores, mirar las 10 hojas de miniaturas y cambiar cada imagen que no corresponda; verificar volviendo a generar las hojas y mirándolas
-- [ ] 3.3 Aprobar los hechos de la década con `content:facts:approve` y cargar en dev con `pnpm content:facts:push --env dev --from 1990 --to 1999`; verificar que la carga no deja pendientes ni dice "se retiran"
-- [ ] 3.4 Comprobación en el navegador (skill verificar-en-navegador): abrir /creditos, elegir la década de 1990 → se ven los créditos de los hechos nuevos (por ejemplo, el texto de un hecho añadido en 3.1) con su autor, licencia y enlace de origen
-- [ ] 3.5 Commit de la década en `backtonostalgia-contenido` y ajuste de `CRITERIOS.md` con lo aprendido en el piloto; verificar con `git log` del contenido
+- [x] 3.1 Repasar los hechos actuales de 1990–1999 con `CRITERIOS.md` (texto, fecha, enlace, imagen), corregir los que fallen y completar cada año hasta 10 hechos o más; verificar con `pnpm content:facts:check` (sin errores, sin avisos de palabras de riesgo, y 1990–1999 fuera del aviso de pocos hechos y del de prioridad hispana)
+- [x] 3.2 Pasar `pnpm content:facts:verify --from 1990 --to 1999` sin errores, mirar las 10 hojas de miniaturas y cambiar cada imagen que no corresponda; verificar volviendo a generar las hojas y mirándolas
+- [x] 3.3 Aprobar los hechos de la década con `content:facts:approve` y cargar en dev con `pnpm content:facts:push --env dev --from 1990 --to 1999`; verificar que la carga no deja pendientes ni dice "se retiran"
+- [x] 3.4 Comprobación en el navegador (skill verificar-en-navegador): abrir /creditos, elegir la década de 1990 → se ven los créditos de los hechos nuevos (por ejemplo, el texto de un hecho añadido en 3.1) con su autor, licencia y enlace de origen
+- [x] 3.5 Commit de la década en `backtonostalgia-contenido` y ajuste de `CRITERIOS.md` con lo aprendido en el piloto; verificar con `git log` del contenido
 
 ## 4. Tandas de 1950 a 2026
 
