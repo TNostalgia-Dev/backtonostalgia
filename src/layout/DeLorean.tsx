@@ -1,6 +1,7 @@
 // El coche del escenario (spec scene-car): un DeLorean visto desde detrás
 // (public/delorean.webp, sacado de docs/delorean-original.png), que circula
-// por la autopista y protagoniza el salto. Tras el destello deja dos surcos de
+// por la autopista y protagoniza el salto: arranca, despega a un lado, carga
+// vibrando con los escapes encendidos y se dispara por el túnel. Tras el destello deja dos surcos de
 // fuego en el suelo que se apagan poco a poco. Lee en cada fotograma el estado que anima runWarp (scene.ts) y calcula su pose
 // con car.ts; aquí solo se dibuja. Mismo esqueleto que NeonRoad: canvas a
 // pantalla completa, pausa con la pestaña oculta y un solo fotograma con
@@ -12,13 +13,12 @@ import {
   carPoint,
   carPose,
   fireTracks,
-  newWander,
   RIBBON_MS,
   stepFlames,
   stepHeat,
   stepRibbon,
   stepTrail,
-  stepWander,
+  STILL_WARP,
   trailWarp,
   wheelStreaks,
   type CarPose,
@@ -26,7 +26,7 @@ import {
   type RibbonPoint,
   type Streak,
 } from './car';
-import { carEntry, carLift, carVanish, HORIZON, warp } from './scene';
+import { carCharge, carEntry, carLift, carShot, carSide, carSway, HORIZON, warp } from './scene';
 
 /** Imagen del coche: recortada a su contorno, con la proporción de CAR_BOX. */
 const CAR_SRC = `${import.meta.env.BASE_URL}delorean.webp`;
@@ -146,7 +146,7 @@ function drawFire(
 }
 
 /**
- * Estela de luz de cada escape en vuelo: un halo rosa ancho y un núcleo
+ * Estela de luz de cada escape a toda velocidad: un halo rosa ancho y un núcleo
  * amarillo fino, que se estrechan y se apagan con la edad de cada tramo.
  */
 function drawRibbons(
@@ -181,7 +181,7 @@ function drawRibbons(
 }
 
 /**
- * Escapes encendidos en vuelo: cada bloque se ilumina entero, con un borde
+ * Escapes encendidos al cargar y a toda velocidad: cada bloque se ilumina entero, con un borde
  * naranja y el centro amarillo, parpadeando. Suma luz, así que la rejilla del
  * bloque se sigue viendo.
  */
@@ -259,9 +259,11 @@ export function DeLorean() {
           h,
           warp: 0,
           lift: 0,
+          charge: 0,
+          shot: 0,
+          sway: 0,
+          side: 1,
           entry: 1,
-          vanish: 0,
-          wander: newWander(),
           time: 0,
         });
         drawCar(ctx, pose, image, themeColors(style));
@@ -282,7 +284,6 @@ export function DeLorean() {
     const flames: Particle[] = [];
     const ribbons: RibbonPoint[][] = EMITTERS.map(() => []);
     let heat = 0;
-    const wander = newWander();
     let frame = 0;
     let last: number | null = null;
     const tick = (time: number) => {
@@ -291,25 +292,30 @@ export function DeLorean() {
       const warpValue = warp.get();
       const lift = carLift.get();
       const entry = carEntry.get();
-      stepWander(wander, dt, w, h, lift);
+      const charge = carCharge.get();
+      const shot = carShot.get();
       const pose = carPose({
         w,
         h,
         warp: warpValue,
         lift,
+        charge,
+        shot,
+        sway: carSway.get(),
+        side: carSide.get(),
         entry,
-        vanish: carVanish.get(),
-        wander,
         time,
       });
       const streaks = wheelStreaks(pose, w, h, warpValue, lift, entry);
       const emitters = pose.visible ? EMITTERS.map(([bx, by]) => carPoint(pose, bx, by)) : [];
       stepTrail(particles, dt, trailWarp(warpValue, lift), emitters);
-      // En vuelo, estela de luz y escapes encendidos (se apagan al desaparecer).
-      const vanish = carVanish.get();
-      const jet = Math.min(1, lift * 2) * (1 - vanish);
+      // Los escapes se encienden al cargar y van a tope a toda velocidad,
+      // con la estela de luz saliendo hacia la cámara como las estrellas.
+      const full = lift > 0 && (shot > 0 || warpValue >= STILL_WARP);
+      const jet = full ? 1 : charge;
+      const fade = { x: w / 2, y: h * HORIZON };
       ribbons.forEach((points, i) =>
-        stepRibbon(points, dt, jet > 0.1 ? (emitters[i] ?? null) : null),
+        stepRibbon(points, dt, full ? (emitters[i] ?? null) : null, fade),
       );
       heat = stepHeat(heat, dt, entry);
       const tracks = fireTracks(pose, w, h, heat);

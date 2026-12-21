@@ -7,12 +7,10 @@
 // pinta en su posición real de pantalla, con antialiasing, en cada fotograma.
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../game/travel';
-import { roadOpacity, roadPhase, warp } from './scene';
+import { ROAD_ROW as ROW, roadOpacity, roadPhase, warp } from './scene';
 
 /** Ancho de una celda en el borde inferior, en px. */
 const CELL = 56;
-/** Separación entre líneas horizontales en el borde inferior, en px. */
-const ROW = 28;
 /** Hasta dónde se dibuja: 1/HORIZON del alto (el fundido de CSS tapa el resto). */
 const HORIZON = 20;
 

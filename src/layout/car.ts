@@ -1,49 +1,65 @@
 // El coche del escenario (spec scene-car, design.md de delorean-viajero,
-// decisiones 4 y 5): dónde está y cómo se inclina en cada fotograma, y su
-// estela. Todo puro, con el azar inyectado, para probarlo sin canvas.
-import { HORIZON, smoothstep } from './scene';
+// decisiones 4 y 5, y de salto-cargado, decisiones 2, 3 y 5): dónde está y
+// cómo se inclina en cada fotograma, y su estela. Todo puro, con el azar inyectado, para probarlo sin canvas.
+import { CHARGE_WARP, groundSpeed, HORIZON, smoothstep } from './scene';
 
 /** Caja del coche: la proporción de public/delorean.webp (1265 × 861 recortada). */
 export const CAR_BOX = { w: 100, h: 68 } as const;
 
 /** Sitio de crucero: a esta fracción de la autopista bajo el horizonte. */
 const ROAD_SPOT = 0.45;
-/** Volando: centro del coche a esta fracción del alto, y más cerca de la cámara. */
-const FLY_Y = 0.45;
-const FLY_SCALE = 1.3;
 /**
- * Volando se aleja: desde que despega, su tamaño baja sin parar hacia
- * FLY_FAR (fracción del tamaño de vuelo), con constante de tiempo FLY_FAR_MS.
+ * Sitio de carga: centro del coche a CHARGE_Y del alto y CHARGE_SIDE del
+ * ancho a un lado del centro, más cerca de la cámara (CHARGE_SCALE) y un poco
+ * inclinado hacia el centro.
  */
-const FLY_FAR = 0.45;
-const FLY_FAR_MS = 1500;
+const CHARGE_Y = 0.5;
+export const CHARGE_SIDE = 0.15;
+export const CHARGE_SCALE = 1.6;
+const CHARGE_TILT = (6 * Math.PI) / 180;
+/** Vibración de la carga: amplitud máxima (px a escala 1) y frecuencia. */
+export const CHARGE_SHAKE_PX = 3;
+const CHARGE_HZ = 30;
 /**
- * Vuelo: el coche serpentea al azar alrededor del centro a velocidad
- * constante (stepWander), sin tramos rectos. Zona en fracción del ancho y del
- * alto (fuera de ella lo atrae el centro), velocidad en anchos por segundo,
- * giro máximo (rad/s), fuerza de la atracción por radián que le falte para
- * mirar al centro, y en cuánto tiempo (s) se asientan el giro y la
- * inclinación.
+ * Disparo al horizonte: el coche avanza en profundidad de 1 a 1 + SHOT_DEPTH
+ * y, con perspectiva, acaba casi como un punto en el punto de fuga.
  */
-export const WANDER_HALF_W = 0.18;
-export const WANDER_HALF_H = 0.15;
+const SHOT_DEPTH = 30;
 /**
- * El vuelo es un plano visto en perspectiva: lo que avanza en vertical se ve
- * comprimido por este factor, como si fuera hacia el fondo o hacia la cámara.
- * Así las curvas pueden ser amplias sin que el coche suba hasta el letrero.
+ * Velocidad a la que el coche, cargado, ya está quieto: la vibración se apaga
+ * entre CHARGE_WARP y esta, y a partir de aquí salen las estelas de luz.
  */
-export const WANDER_DEPTH = 0.45;
-export const WANDER_SPEED = 0.24;
-export const WANDER_TURN = 5;
-const WANDER_STEER = 6;
-export const WANDER_TURN_EASE = 0.18;
-/** Frecuencias (rad/s) entre las que se sortean las dos ondas del serpenteo. */
-const WANDER_WAVE_MIN = 2;
-const WANDER_WAVE_MAX = 4.5;
-/** Giro máximo del serpenteo (rad/s): suave; WANDER_TURN queda para volver al centro. */
-const WANDER_MEANDER = 3;
-const WANDER_BANK_EASE = 0.3;
-const MAX_TILT = (12 * Math.PI) / 180;
+export const STILL_WARP = CHARGE_WARP + 0.1;
+/**
+ * Despegue en J: sube casi en vertical y se va girando hacia su lado hasta su
+ * sitio de carga. Justo al empezar se aleja un poco (hasta 1 + LIFT_AWAY de
+ * profundidad, en la primera fracción LIFT_AWAY_END del recorrido, unos
+ * 330 ms con LIFT_EASE) y luego solo se acerca: no empieza a crecer hasta
+ * LIFT_GROW_FROM. Se ladea hacia su lado en la curva (LIFT_BANK) y se
+ * endereza al llegar.
+ */
+const LIFT_AWAY = 0.25;
+const LIFT_AWAY_END = 0.5;
+const LIFT_GROW_FROM = 0.2;
+const LIFT_BANK = (14 * Math.PI) / 180;
+/** La curva se acerca al sitio de carga desde esta fracción del desnivel por debajo. */
+const J_BEND = 0.25;
+/**
+ * En el punto lejano (sway): eslalon de SLALOM_AMP anchos de coche a cada
+ * lado cada SLALOM_MS, ladeándose hasta SLALOM_TILT, y acelerones de ±PULSE
+ * de tamaño cada PULSE_MS. En vertical, el eslalon sube y baja FIGURE_AMP
+ * anchos dos veces por vuelta (un ocho tumbado) y el coche flota FLOAT_AMP
+ * anchos cada FLOAT_MS, un periodo que no encaja con el eslalon para que el
+ * vuelo no se repita igual.
+ */
+const SLALOM_MS = 2500;
+const SLALOM_AMP = 1;
+const SLALOM_TILT = (10 * Math.PI) / 180;
+const PULSE = 0.08;
+const PULSE_MS = 1400;
+const FIGURE_AMP = 0.3;
+const FLOAT_AMP = 0.18;
+const FLOAT_MS = 3700;
 /**
  * Crucero: quieto, con un traqueteo de vez en cuando. El tiempo se parte en
  * tramos de JOLT_EVERY_MS; en JOLT_CHANCE de ellos, en un momento al azar, el
@@ -60,13 +76,14 @@ export interface PoseInput {
   w: number;
   h: number;
   warp: number;
-  /** carLift, carEntry y carVanish de scene.ts. */
+  /** carLift, carCharge, carShot, carSway, carSide y carEntry de scene.ts. */
   lift: number;
+  charge: number;
+  shot: number;
+  sway: number;
+  side: number;
   entry: number;
-  vanish: number;
-  /** Desplazamiento y rumbo del vuelo (stepWander). */
-  wander: Pick<Wander, 'x' | 'y' | 'bank' | 'flown'>;
-  /** Reloj en ms, para el traqueteo. */
+  /** Reloj en ms, para el traqueteo y la vibración. */
   time: number;
 }
 
@@ -111,103 +128,82 @@ export function cruiseJolt(time: number): number {
   return JOLT_PX * fade * Math.sin((t / 1000) * 2 * Math.PI * JOLT_HZ);
 }
 
-export function carPose({ w, h, warp, lift, entry, vanish, wander, time }: PoseInput): CarPose {
-  const fly = smoothstep(0, 1, lift);
-  const ground = 1 - fly;
-  const baseWidth = carWidth(w);
-  const far = FLY_FAR + (1 - FLY_FAR) * Math.exp(-wander.flown / FLY_FAR_MS);
-  const scale = (1 + (FLY_SCALE * far - 1) * fly) * (1 - 0.95 * vanish);
-  const width = baseWidth * scale;
-  const height = width * (CAR_BOX.h / CAR_BOX.w);
-
-  const roadY = h * (HORIZON + (1 - HORIZON) * ROAD_SPOT);
-  // Traqueteo de vez en cuando en crucero y, en un salto corto, un temblor
-  // fino con la velocidad.
-  const bob = ground * cruiseJolt(time);
-  const shudder = ground * warp * Math.sin((time / 1000) * 2 * Math.PI * 25);
-  const airY = roadY + (h * FLY_Y - roadY + wander.y * WANDER_DEPTH) * fly + bob + shudder;
-  // Fuera de la pantalla por abajo, con margen para la estela.
-  const belowY = h + height;
-  const y = belowY + (airY - belowY) * entry;
-
-  const x = w / 2 + wander.x * fly;
-  // Se inclina hacia el lado al que va; subiendo o bajando, recto.
-  const tilt = MAX_TILT * fly * wander.bank;
-  const glow = 1 + 0.5 * warp + 1.5 * vanish;
-  return { x, y, width, scale, tilt, glow, visible: y - height / 2 < h && scale > 0.06 };
+/**
+ * Punto de la curva en J (bézier cuadrática): de (x0, y0) sube recto y se va
+ * girando hasta llegar a (x1, y1). t = 0 en el primero, t = 1 en el segundo.
+ */
+function jCurve(x0: number, y0: number, x1: number, y1: number, t: number) {
+  const cx = x0;
+  const cy = y1 + J_BEND * (y0 - y1);
+  const u = 1 - t;
+  return {
+    x: u * u * x0 + 2 * u * t * cx + t * t * x1,
+    y: u * u * y0 + 2 * u * t * cy + t * t * y1,
+  };
 }
-
-/** Vuelo al azar: posición respecto al centro del vuelo (px), rumbo y serpenteo. */
-export interface Wander {
-  x: number;
-  y: number;
-  /** Rumbo en radianes: 0 hacia la derecha, π/2 hacia abajo. */
-  heading: number;
-  /** Velocidad de giro en rad/s. */
-  omega: number;
-  /** Inclinación entre -1 (izquierda) y 1 (derecha), que sigue al rumbo con retardo. */
-  bank: number;
-  /** ms desde que despegó (para alejarse). */
-  flown: number;
-  /** Las dos ondas del serpenteo: frecuencias (rad/s) y fases, sorteadas en cada vuelo. */
-  waves: [number, number, number, number];
-}
-
-export function newWander(): Wander {
-  return { x: 0, y: 0, heading: 0, omega: 0, bank: 0, flown: 0, waves: [0, 0, 0, 0] };
-}
-
-/** Ángulo equivalente entre -π y π. */
-const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
 /**
- * Avanza el vuelo: siempre a la misma velocidad y siempre girando un poco,
- * nunca en línea recta. El giro que pide sale de dos ondas lentas con
- * frecuencias y fases al azar (el serpenteo); al salirse de la zona, pesa más
- * volver hacia el centro. El giro real no cambia de golpe: se acerca al que
- * pide en unos WANDER_TURN_EASE s, con un máximo de WANDER_TURN rad/s. En la
- * carretera vuelve al centro con un rumbo nuevo al azar, casi horizontal, y
- * ondas nuevas, así que cada vuelo es distinto. Modifica y devuelve el mismo
- * estado.
+ * Dónde está el coche: en la carretera, subiendo en J a su sitio de carga
+ * (lift), vibrando mientras carga (charge), alejado hacia el punto de fuga
+ * (shot: en su punto lejano durante el viaje, meciéndose con sway, y
+ * disparado en el destello).
  */
-export function stepWander(
-  state: Wander,
-  dtMs: number,
-  w: number,
-  h: number,
-  lift: number,
-  random: () => number = Math.random,
-): Wander {
-  if (lift <= 0) {
-    state.x = 0;
-    state.y = 0;
-    // Sale hacia un lado al azar, casi en horizontal: hacia arriba o abajo se saldría de la zona.
-    state.heading = (random() < 0.5 ? 0 : Math.PI) + (random() * 2 - 1) * 0.5;
-    state.omega = 0;
-    state.bank = 0;
-    state.flown = 0;
-    const wave = () => WANDER_WAVE_MIN + random() * (WANDER_WAVE_MAX - WANDER_WAVE_MIN);
-    state.waves = [wave(), random() * 2 * Math.PI, wave(), random() * 2 * Math.PI];
-    return state;
-  }
-  const dt = dtMs / 1000;
-  state.flown += dtMs;
-  const speed = WANDER_SPEED * w; // px/s
-  const t = state.flown / 1000;
-  const [f1, p1, f2, p2] = state.waves;
-  const meander = WANDER_MEANDER * (0.6 * Math.sin(f1 * t + p1) + 0.4 * Math.sin(f2 * t + p2));
-  // Cuánto se ha salido de la zona (elipse): a partir de 0,5 empieza a pesar
-  // volver al centro, y desde 1,2 manda del todo.
-  const out = Math.hypot(state.x / (WANDER_HALF_W * w), state.y / (WANDER_HALF_H * h));
-  const pull = smoothstep(0.5, 1.2, out);
-  const home = WANDER_STEER * wrap(Math.atan2(-state.y, -state.x) - state.heading);
-  const desired = Math.max(-WANDER_TURN, Math.min(WANDER_TURN, meander * (1 - pull) + home * pull));
-  state.omega += (desired - state.omega) * (1 - Math.exp(-dt / WANDER_TURN_EASE));
-  state.heading = wrap(state.heading + state.omega * dt);
-  state.bank += (Math.cos(state.heading) - state.bank) * (1 - Math.exp(-dt / WANDER_BANK_EASE));
-  state.x += Math.cos(state.heading) * speed * dt;
-  state.y += Math.sin(state.heading) * speed * dt;
-  return state;
+export function carPose({
+  w,
+  h,
+  warp,
+  lift,
+  charge,
+  shot,
+  sway,
+  side,
+  entry,
+  time,
+}: PoseInput): CarPose {
+  const fly = Math.min(1, Math.max(0, lift));
+  const ground = 1 - fly;
+  const shotDepth = 1 + SHOT_DEPTH * shot;
+  const away = Math.sin(Math.PI * Math.min(1, fly / LIFT_AWAY_END)) ** 2;
+  const depth = (1 + LIFT_AWAY * away) * shotDepth;
+  // Acelerones en el punto lejano: se acerca y se aleja un poco.
+  const pulse = 1 + sway * PULSE * Math.sin((2 * Math.PI * time) / PULSE_MS);
+  const scale = ((1 + (CHARGE_SCALE - 1) * smoothstep(LIFT_GROW_FROM, 1, fly)) / depth) * pulse;
+  const width = carWidth(w) * scale;
+  const height = width * (CAR_BOX.h / CAR_BOX.w);
+
+  // En la carretera: traqueteo de vez en cuando en crucero y un temblor fino
+  // con la velocidad.
+  const roadY =
+    h * (HORIZON + (1 - HORIZON) * ROAD_SPOT) +
+    ground * cruiseJolt(time) +
+    ground * warp * Math.sin((time / 1000) * 2 * Math.PI * 25);
+  // En el aire: del sitio de carga hacia el punto de fuga, con perspectiva.
+  const fadeX = w / 2;
+  const fadeY = h * HORIZON;
+  const airX = fadeX + (side * CHARGE_SIDE * w) / shotDepth;
+  const airY = fadeY + (h * CHARGE_Y - fadeY) / shotDepth;
+  const path = jCurve(fadeX, roadY, airX, airY, fly);
+  // Eslalon en el punto lejano: a un lado y a otro, ladeándose hacia donde va.
+  const slalom = (2 * Math.PI * time) / SLALOM_MS;
+  // La carga hace vibrar el coche cada vez más; cargado, al pasar el
+  // escenario a toda velocidad, se queda quieto.
+  const calm = 1 - smoothstep(CHARGE_WARP, STILL_WARP, warp);
+  const amp = CHARGE_SHAKE_PX * charge * charge * scale * calm;
+  const phase = (time / 1000) * 2 * Math.PI * CHARGE_HZ;
+  const x = path.x + amp * Math.sin(phase) + sway * SLALOM_AMP * width * Math.sin(slalom);
+  const float =
+    FIGURE_AMP * Math.sin(2 * slalom) + FLOAT_AMP * Math.sin((2 * Math.PI * time) / FLOAT_MS);
+  const flyY = path.y + amp * Math.sin(1.3 * phase + 1) + sway * width * float;
+  // Fuera de la pantalla por abajo, con margen para la estela.
+  const belowY = h + height;
+  const y = belowY + (flyY - belowY) * entry;
+
+  const tilt =
+    (side * (LIFT_BANK * Math.sin(Math.PI * fly) - CHARGE_TILT * fly)) / depth +
+    sway * SLALOM_TILT * Math.cos(slalom);
+  const glow = 1 + 0.5 * warp + charge;
+  // Al final del disparo es casi un punto (escala ~0,05), pero sigue a la vista hasta el destello.
+  return { x, y, width, scale, tilt, glow, visible: y - height / 2 < h && scale > 0.02 };
 }
 
 /** Un punto de la caja del coche (CAR_BOX) en px de pantalla, con su pose. */
@@ -235,9 +231,12 @@ export interface Streak {
   strength: number;
 }
 
+/** A partir de este carLift ya no hay líneas en las ruedas: el coche está en el aire. */
+const LIFT_OFF = 0.25;
+
 /**
  * Estelas finas de las ruedas, solo mientras el coche corre por la autopista
- * sin despegar (salto corto): una por rueda, hacia el borde inferior siguiendo
+ * (design.md de salto-cargado, decisión 5): una por rueda, hacia el borde inferior siguiendo
  * la perspectiva de la autopista (desde su punto de fuga, en el horizonte), más
  * largas cuanto más rápido va. Se apagan en cuanto empieza a despegar y no
  * salen mientras el coche está entrando por abajo tras un destello.
@@ -250,7 +249,7 @@ export function wheelStreaks(
   lift: number,
   entry: number,
 ): Streak[] {
-  const ground = 1 - smoothstep(0, 1, lift);
+  const ground = 1 - smoothstep(0, LIFT_OFF, lift);
   const strength = warp * ground * ground;
   if (!pose.visible || entry < 1 || strength < 0.02) return [];
   return WHEELS.map(([bx, by]) => groundLine(pose, w, h, bx, by, strength, strength));
@@ -259,7 +258,7 @@ export function wheelStreaks(
 /**
  * Línea en el suelo desde una rueda hacia el borde inferior, por la recta que
  * sale del punto de fuga de la autopista (en el horizonte), que recorre la
- * fracción dada de la distancia hasta el borde.
+ * fracción dada de la distancia hasta el borde. Por encima del horizonte, nada.
  */
 function groundLine(
   pose: CarPose,
@@ -271,7 +270,7 @@ function groundLine(
   strength: number,
 ): Streak {
   const { x, y } = carPoint(pose, bx, by);
-  const reach = Math.max(0, h - y) * fraction;
+  const reach = y > h * HORIZON ? Math.max(0, h - y) * fraction : 0;
   const k = reach / Math.max(1, y - h * HORIZON);
   return { x1: x, y1: y, x2: x + (x - w / 2) * k, y2: y + reach, strength };
 }
@@ -312,10 +311,15 @@ export interface Particle {
 export const MAX_PARTICLES = 200;
 /** Partículas por ms y por piloto a toda velocidad. */
 const EMIT_PER_MS = 0.12;
+/**
+ * Velocidad media de caída de una partícula en crucero (px/ms): crece con
+ * groundSpeed, como la autopista (design.md de salto-cargado, decisión 2).
+ */
+export const PARTICLE_VY = 0.02;
 
 /**
- * Estela: nacen en los pilotos según la velocidad, bajan y se abren (el mundo
- * pasa hacia la cámara) y mueren al acabar su vida (400-700 ms). Modifica y
+ * Estela: nacen en los pilotos según la velocidad, bajan a la velocidad del
+ * suelo y se abren (el mundo pasa hacia la cámara) y mueren al acabar su vida (400-700 ms). Modifica y
  * devuelve la misma lista.
  */
 export function stepTrail(
@@ -335,7 +339,7 @@ export function stepTrail(
         x: at.x + (random() - 0.5) * 3,
         y: at.y,
         vx: (random() - 0.5) * 0.08,
-        vy: 0.12 + random() * 0.22 * (0.5 + warp),
+        vy: PARTICLE_VY * (0.7 + 0.6 * random()) * groundSpeed(warp),
         life: 0,
         max: 400 + random() * 300,
       });
@@ -400,13 +404,13 @@ export function trailWarp(warp: number, lift: number): number {
 }
 
 /**
- * Estela de luz en vuelo: el recorrido reciente de cada escape (los bloques
- * rectangulares de encima de los pilotos). Cada
- * punto vive RIBBON_MS y deriva hacia abajo (hacia la cámara: lo que deja
- * atrás se acerca mientras el coche se aleja).
+ * Estela de luz a toda velocidad: el recorrido reciente de cada escape (los
+ * bloques rectangulares de encima de los pilotos). Cada punto vive RIBBON_MS
+ * y se aleja del punto de fuga como las estrellas (hacia la cámara), cada vez
+ * más deprisa cuanto más lejos está: RIBBON_SPREAD de su distancia por ms.
  */
 export const RIBBON_MS = 380;
-const RIBBON_DRIFT = 0.12; // px/ms
+const RIBBON_SPREAD = 0.0015;
 
 export interface RibbonPoint {
   x: number;
@@ -414,15 +418,21 @@ export interface RibbonPoint {
   age: number;
 }
 
-/** Envejece la estela y, si se da, añade el punto actual del escape. Modifica y devuelve la misma lista. */
+/**
+ * Envejece la estela, la aleja del punto de fuga (from) y, si se da, añade el
+ * punto actual del escape. Modifica y devuelve la misma lista.
+ */
 export function stepRibbon(
   points: RibbonPoint[],
   dtMs: number,
   at: { x: number; y: number } | null,
+  from: { x: number; y: number },
 ): RibbonPoint[] {
+  const grow = Math.exp(RIBBON_SPREAD * dtMs);
   for (const point of points) {
     point.age += dtMs;
-    point.y += RIBBON_DRIFT * dtMs;
+    point.x = from.x + (point.x - from.x) * grow;
+    point.y = from.y + (point.y - from.y) * grow;
   }
   while (points.length > 0 && (points[0]?.age ?? 0) >= RIBBON_MS) points.shift();
   if (at) points.push({ x: at.x, y: at.y, age: 0 });

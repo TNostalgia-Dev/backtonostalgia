@@ -11,39 +11,36 @@ import {
   JOLT_MS,
   JOLT_PX,
   MAX_PARTICLES,
-  newWander,
+  CHARGE_SHAKE_PX,
+  PARTICLE_VY,
   stepTrail,
-  stepWander,
-  WANDER_HALF_H,
-  WANDER_DEPTH,
-  WANDER_HALF_W,
-  WANDER_SPEED,
-  WANDER_TURN,
-  WANDER_TURN_EASE,
   type Particle,
   type PoseInput,
-  type Wander,
   RIBBON_MS,
+  STILL_WARP,
   stepRibbon,
   trailWarp,
   type RibbonPoint,
   wheelStreaks,
 } from './car';
-import { HORIZON } from './scene';
+import { groundSpeed, HORIZON, SHOT_HOLD } from './scene';
 
 const W = 1280;
 const H = 800;
-const center = { x: 0, y: 0, bank: 0, flown: 0 };
 const cruise: PoseInput = {
   w: W,
   h: H,
   warp: 0,
   lift: 0,
+  charge: 0,
+  shot: 0,
+  sway: 0,
+  side: 1,
   entry: 1,
-  vanish: 0,
-  wander: center,
   time: 0,
 };
+/** Ya en su sitio de carga, a la velocidad de la carga. */
+const aloft: PoseInput = { ...cruise, warp: 0.5, lift: 1 };
 
 /** Azar con semilla (mulberry32), para recorridos repetibles. */
 function seeded(seed: number) {
@@ -56,17 +53,6 @@ function seeded(seed: number) {
   };
 }
 
-/** Vuela ms milisegundos en fotogramas de 16 ms y devuelve cada posición. */
-function fly(ms: number, random: () => number, state: Wander = newWander()) {
-  stepWander(state, 16, W, H, 0, random);
-  const path: { x: number; y: number; heading: number; bank: number }[] = [];
-  for (let t = 0; t < ms; t += 16) {
-    stepWander(state, 16, W, H, 1, random);
-    path.push({ x: state.x, y: state.y, heading: state.heading, bank: state.bank });
-  }
-  return path;
-}
-
 describe('carPose', () => {
   it('en crucero va centrado, en la autopista y sin inclinarse', () => {
     const pose = carPose(cruise);
@@ -77,39 +63,145 @@ describe('carPose', () => {
     expect(pose.visible).toBe(true);
   });
 
-  it('volando se pone hacia el centro de la pantalla y más grande', () => {
+  it('al despegar se pone a un lado, más cerca de la cámara e inclinado hacia el centro', () => {
     const ground = carPose(cruise);
-    const air = carPose({ ...cruise, lift: 1, warp: 1 });
-    expect(air.y).toBeCloseTo(H * 0.45, 0);
-    expect(air.scale).toBeGreaterThan(ground.scale);
+    const right = carPose(aloft);
+    const left = carPose({ ...aloft, side: -1 });
+    expect(right.x).toBeGreaterThan(W / 2 + 0.1 * W);
+    expect(left.x).toBeLessThan(W / 2 - 0.1 * W);
+    expect(right.y).toBeLessThan(ground.y);
+    expect(right.scale).toBeGreaterThan(1.4);
+    expect(right.tilt).toBeLessThan(0);
+    expect(left.tilt).toBeGreaterThan(0);
+    // Entero dentro de la pantalla, también en un móvil.
+    for (const [w, h] of [
+      [W, H],
+      [360, 640],
+    ] as const) {
+      for (const side of [-1, 1]) {
+        const pose = carPose({ ...aloft, w, h, side });
+        expect(pose.x - pose.width / 2).toBeGreaterThan(0);
+        expect(pose.x + pose.width / 2).toBeLessThan(w);
+      }
+    }
   });
 
-  it('en la carretera el vuelo no lo mueve', () => {
-    const pose = carPose({ ...cruise, warp: 1, wander: { ...center, x: 200, y: 40, bank: 1 } });
-    expect(Math.abs(pose.x - W / 2)).toBeLessThanOrEqual(2);
+  it('al cargar vibra cada vez más, sin pasar del máximo', () => {
+    const still = carPose(aloft);
+    const swing = (charge: number) =>
+      Math.max(
+        ...Array.from({ length: 200 }, (_, i) => {
+          const pose = carPose({ ...aloft, charge, time: i * 7 });
+          return Math.hypot(pose.x - still.x, pose.y - still.y);
+        }),
+      );
+    expect(swing(0)).toBeLessThan(0.01);
+    expect(swing(0.5)).toBeGreaterThan(0.1);
+    expect(swing(1)).toBeGreaterThan(swing(0.5));
+    expect(swing(1)).toBeLessThanOrEqual(CHARGE_SHAKE_PX * still.scale * Math.SQRT2 + 1e-9);
   });
 
-  it('volando sigue el vuelo y se inclina hacia el lado al que va', () => {
-    const flying = { ...cruise, lift: 1, warp: 1 };
-    const right = carPose({ ...flying, wander: { ...center, x: 150, y: -20, bank: 1 } });
-    expect(right.x).toBe(W / 2 + 150);
-    // En vertical, comprimido por la perspectiva del vuelo.
-    expect(right.y).toBeCloseTo(H * 0.45 - 20 * WANDER_DEPTH, 0);
-    expect(right.tilt).toBeGreaterThan(0);
-    expect(carPose({ ...flying, wander: { ...center, bank: -1 } }).tilt).toBeLessThan(0);
-    // Subiendo, recto.
-    expect(Math.abs(carPose({ ...flying, wander: { ...center, bank: 0 } }).tilt)).toBeLessThan(
-      0.001,
+  for (const side of [-1, 1]) {
+    it(`despega en J: sube casi recto y se va girando hacia su lado, sin pasarse (side ${side})`, () => {
+      const steps = Array.from({ length: 21 }, (_, i) => carPose({ ...aloft, side, lift: i / 20 }));
+      const start = steps[0]!;
+      const end = steps.at(-1)!;
+      // Al principio sube mucho más de lo que se desplaza a un lado.
+      const first = steps[2]!;
+      expect(start.y - first.y).toBeGreaterThan(3 * Math.abs(first.x - start.x));
+      // Siempre hacia arriba y hacia su lado: nunca vuelve atrás ni se pasa.
+      for (let i = 1; i < steps.length; i++) {
+        const [a, b] = [steps[i - 1]!, steps[i]!];
+        expect(b.y).toBeLessThanOrEqual(a.y + 1e-9);
+        expect(side * (b.x - a.x)).toBeGreaterThanOrEqual(-1e-9);
+        expect(side * (b.x - end.x)).toBeLessThanOrEqual(1e-9);
+      }
+      // Se ladea hacia su lado en la curva y llega inclinado hacia el centro.
+      expect(Math.sign(steps[10]!.tilt)).toBe(side);
+      expect(Math.sign(end.tilt)).toBe(-side);
+    });
+  }
+
+  it('al empezar el despegue se aleja un poco y desde ahí solo se acerca', () => {
+    const scales = Array.from({ length: 41 }, (_, i) => carPose({ ...aloft, lift: i / 40 }).scale);
+    const low = scales.indexOf(Math.min(...scales));
+    expect(low).toBeGreaterThan(0);
+    expect(low / 40).toBeLessThan(0.5);
+    expect(scales[low]).toBeGreaterThan(0.75);
+    expect(scales[low]).toBeLessThan(0.95);
+    for (let i = 1; i <= low; i++) expect(scales[i]).toBeLessThanOrEqual(scales[i - 1]!);
+    for (let i = low + 1; i < scales.length; i++) expect(scales[i]).toBeGreaterThan(scales[i - 1]!);
+  });
+
+  it('en el punto lejano se mece: eslalon ladeándose hacia donde va y acelerones', () => {
+    const far = { ...aloft, warp: 1, charge: 1, shot: SHOT_HOLD };
+    const still = carPose(far);
+    const poses = Array.from({ length: 100 }, (_, i) => carPose({ ...far, sway: 1, time: i * 50 }));
+    const xs = poses.map((pose) => pose.x - still.x);
+    expect(Math.max(...xs)).toBeGreaterThan(0.8 * still.width);
+    expect(Math.min(...xs)).toBeLessThan(-0.8 * still.width);
+    expect(Math.max(...xs.map(Math.abs))).toBeLessThan(1.2 * still.width);
+    for (let i = 1; i < poses.length; i++) {
+      const dx = xs[i]! - xs[i - 1]!;
+      if (Math.abs(dx) > 1) expect(Math.sign(poses[i]!.tilt - still.tilt)).toBe(Math.sign(dx));
+    }
+    const scales = poses.map((pose) => pose.scale / still.scale);
+    expect(Math.max(...scales)).toBeGreaterThan(1.05);
+    expect(Math.min(...scales)).toBeLessThan(0.95);
+    expect(Math.max(...scales.map((k) => Math.abs(k - 1)))).toBeLessThanOrEqual(0.08 + 1e-9);
+    // Sin sway, quieto.
+    expect(carPose({ ...far, time: 1234 }).x).toBeCloseTo(still.x, 6);
+    expect(carPose({ ...far, time: 1234 }).y).toBeCloseTo(still.y, 6);
+  });
+
+  it('en el punto lejano flota: sube y baja en un ocho, sin irse lejos', () => {
+    const far = { ...aloft, warp: 1, charge: 1, shot: SHOT_HOLD };
+    const still = carPose(far);
+    const ys = Array.from(
+      { length: 400 },
+      (_, i) => carPose({ ...far, sway: 1, time: i * 25 }).y - still.y,
     );
+    expect(Math.max(...ys)).toBeGreaterThan(0.3 * still.width);
+    expect(Math.min(...ys)).toBeLessThan(-0.3 * still.width);
+    expect(Math.max(...ys.map(Math.abs))).toBeLessThanOrEqual(0.48 * still.width + 1e-9);
   });
 
-  it('volando se aleja: se hace más pequeño poco a poco, sin desaparecer', () => {
-    const at = (flown: number) =>
-      carPose({ ...cruise, lift: 1, warp: 1, wander: { ...center, flown } }).scale;
-    expect(at(500)).toBeLessThan(at(0));
-    expect(at(2000)).toBeLessThan(at(500));
-    expect(at(60_000)).toBeGreaterThan(0.5);
-    expect(at(60_000)).toBeLessThan(carPose(cruise).scale);
+  it('en el viaje está en su punto lejano: más pequeño y hacia el punto de fuga, pero visible', () => {
+    const charging = carPose({ ...aloft, warp: 1, charge: 1 });
+    const far = carPose({ ...aloft, warp: 1, charge: 1, shot: SHOT_HOLD });
+    expect(far.scale).toBeLessThan(charging.scale * 0.6);
+    expect(Math.abs(far.x - W / 2)).toBeLessThan(Math.abs(charging.x - W / 2));
+    expect(Math.abs(far.y - H * HORIZON)).toBeLessThan(Math.abs(charging.y - H * HORIZON));
+    expect(far.visible).toBe(true);
+    expect(far.width).toBeGreaterThanOrEqual(20);
+  });
+
+  it('cargado y a toda velocidad se queda quieto en su sitio', () => {
+    // Quieto ya antes de que salgan las estelas de luz (STILL_WARP).
+    const at = (time: number) => carPose({ ...aloft, warp: STILL_WARP, charge: 1, time });
+    for (const time of [0, 7, 19, 33, 101]) {
+      expect(at(time).x).toBeCloseTo(at(0).x, 6);
+      expect(at(time).y).toBeCloseTo(at(0).y, 6);
+    }
+    expect(at(0).scale).toBeCloseTo(carPose(aloft).scale);
+  });
+
+  it('al dispararse se va al punto de fuga, cada vez más pequeño', () => {
+    const shot = (value: number) => carPose({ ...aloft, warp: 1, charge: 1, shot: value });
+    const steps = [0, 0.1, 0.2, 0.3, 0.4].map(shot);
+    for (let i = 1; i < steps.length; i++) {
+      const [a, b] = [steps[i - 1]!, steps[i]!];
+      expect(b.scale).toBeLessThan(a.scale);
+      expect(Math.abs(b.x - W / 2)).toBeLessThan(Math.abs(a.x - W / 2));
+      expect(Math.abs(b.y - H * HORIZON)).toBeLessThan(Math.abs(a.y - H * HORIZON));
+      if (i > 1) {
+        const before = steps[i - 2]!;
+        expect(a.scale - b.scale).toBeLessThan(before.scale - a.scale);
+      }
+    }
+    // Casi un punto al llegar el destello, pero sin desaparecer antes.
+    expect(shot(1).visible).toBe(true);
+    expect(shot(1).scale).toBeLessThan(0.06);
   });
 
   it('fuera de su sitio queda entero por debajo del borde inferior', () => {
@@ -119,10 +211,8 @@ describe('carPose', () => {
     expect(pose.visible).toBe(false);
   });
 
-  it('al desaparecer se encoge casi a nada y brilla más', () => {
-    const pose = carPose({ ...cruise, lift: 1, warp: 1, vanish: 1 });
-    expect(pose.scale).toBeLessThan(0.1);
-    expect(pose.glow).toBeGreaterThan(carPose(cruise).glow);
+  it('cargando brilla más que en crucero', () => {
+    expect(carPose({ ...aloft, charge: 1 }).glow).toBeGreaterThan(carPose(cruise).glow);
   });
 });
 
@@ -182,9 +272,16 @@ describe('wheelStreaks', () => {
   });
 
   it('despegando o entrando por abajo tras el destello no hay estela', () => {
-    expect(streaks(1, 1)).toEqual([]);
-    expect(streaks(1, 0.9)).toEqual([]);
+    for (const lift of [0.25, 0.5, 0.9, 1]) expect(streaks(1, lift)).toEqual([]);
     expect(streaks(1, 0, 0.5)).toEqual([]);
+  });
+
+  it('con una rueda por encima del horizonte, la línea no tiene largo', () => {
+    const pose = { ...carPose(cruise), y: H * HORIZON - 40 };
+    for (const line of wheelStreaks(pose, W, H, 1, 0, 1)) {
+      expect(line.y2).toBe(line.y1);
+      expect(line.x2).toBe(line.x1);
+    }
   });
 });
 
@@ -249,105 +346,20 @@ describe('estela en vuelo', () => {
     expect(trailWarp(1, 1)).toBe(0);
   });
 
-  it('la estela de luz sigue el recorrido del tubo y se apaga en RIBBON_MS', () => {
+  it('la estela de luz sale del escape, se aleja del punto de fuga como las estrellas y se apaga en RIBBON_MS', () => {
+    const fade = { x: 640, y: 512 };
     const points: RibbonPoint[] = [];
-    stepRibbon(points, 16, { x: 100, y: 300 });
-    stepRibbon(points, 16, { x: 110, y: 296 });
-    expect(points.map((p) => p.x)).toEqual([100, 110]);
-    // Lo que queda atrás deriva hacia abajo, hacia la cámara.
-    expect(points[0]?.y).toBeGreaterThan(300);
-    for (let t = 0; t < RIBBON_MS; t += 16) stepRibbon(points, 16, null);
+    stepRibbon(points, 16, { x: 820, y: 400 }, fade);
+    stepRibbon(points, 16, { x: 820, y: 400 }, fade);
+    const [old, fresh] = points;
+    expect(fresh).toMatchObject({ x: 820, y: 400 });
+    // Más lejos del punto de fuga, en la misma recta: hacia arriba a la
+    // derecha, sin caer.
+    expect(old!.x).toBeGreaterThan(820);
+    expect(old!.y).toBeLessThan(400);
+    expect((old!.y - fade.y) / (old!.x - fade.x)).toBeCloseTo((400 - fade.y) / (820 - fade.x));
+    for (let t = 0; t < RIBBON_MS; t += 16) stepRibbon(points, 16, null, fade);
     expect(points).toEqual([]);
-  });
-});
-
-describe('stepWander', () => {
-  it('va siempre a la misma velocidad', () => {
-    const path = fly(5000, seeded(1));
-    const step = (WANDER_SPEED * W * 16) / 1000;
-    let previous = { x: 0, y: 0 };
-    for (const at of path) {
-      expect(Math.hypot(at.x - previous.x, at.y - previous.y)).toBeCloseTo(step, 6);
-      previous = at;
-    }
-  });
-
-  it('gira con suavidad: la curva crece y se suaviza sin tirones', () => {
-    const path = fly(10_000, seeded(2));
-    const dt = 16 / 1000;
-    const turn = (i: number) => {
-      const a = path[i - 1]?.heading ?? 0;
-      const b = path[i]?.heading ?? 0;
-      return Math.atan2(Math.sin(b - a), Math.cos(b - a));
-    };
-    // Cuánto puede cambiar el giro de un fotograma al siguiente.
-    const maxJerk = 2 * WANDER_TURN * dt * (1 - Math.exp(-dt / WANDER_TURN_EASE)) + 1e-9;
-    for (let i = 1; i < path.length; i++) {
-      expect(Math.abs(turn(i))).toBeLessThanOrEqual(WANDER_TURN * dt + 1e-9);
-      if (i > 1) expect(Math.abs(turn(i) - turn(i - 1))).toBeLessThanOrEqual(maxJerk);
-    }
-  });
-
-  it('la inclinación sigue al rumbo sin saltos', () => {
-    const path = fly(10_000, seeded(10));
-    for (let i = 1; i < path.length; i++) {
-      expect(Math.abs((path[i]?.bank ?? 0) - (path[i - 1]?.bank ?? 0))).toBeLessThan(0.06);
-    }
-  });
-
-  it('se queda alrededor del centro', () => {
-    const radius = (WANDER_SPEED * W) / WANDER_TURN;
-    // Más lo que avanza mientras se asienta el giro.
-    const lag = WANDER_SPEED * W * WANDER_TURN_EASE;
-    for (const seed of [3, 4, 5]) {
-      for (const at of fly(60_000, seeded(seed))) {
-        expect(Math.abs(at.x)).toBeLessThanOrEqual(WANDER_HALF_W * W + 2 * radius + lag);
-        expect(Math.abs(at.y)).toBeLessThanOrEqual(WANDER_HALF_H * H + 2 * radius + lag);
-      }
-    }
-  });
-
-  it('es al azar: no repite un recorrido ni un ritmo fijo', () => {
-    // Dos vuelos con distinto azar se separan: de media, a más de 40 px.
-    const a = fly(3000, seeded(6));
-    const b = fly(3000, seeded(7));
-    const apart =
-      a.reduce((sum, p, i) => sum + Math.hypot(p.x - (b[i]?.x ?? 0), p.y - (b[i]?.y ?? 0)), 0) /
-      a.length;
-    expect(apart).toBeGreaterThan(40);
-    // Los tiempos entre cruces del centro no son todos iguales, como en un vaivén.
-    const path = fly(20_000, seeded(8));
-    const crossings: number[] = [];
-    for (let i = 1; i < path.length; i++) {
-      if ((path[i - 1]?.x ?? 0) * (path[i]?.x ?? 0) < 0) crossings.push(i * 16);
-    }
-    const gaps = crossings.slice(1).map((t, i) => t - (crossings[i] ?? 0));
-    expect(gaps.length).toBeGreaterThan(3);
-    expect(Math.max(...gaps) - Math.min(...gaps)).toBeGreaterThan(200);
-  });
-
-  it('nunca va en línea recta: siempre está girando algo', () => {
-    const path = fly(10_000, seeded(12));
-    const dt = 16 / 1000;
-    let straight = 0;
-    for (let i = 1; i < path.length; i++) {
-      const a = path[i - 1]?.heading ?? 0;
-      const b = path[i]?.heading ?? 0;
-      if (Math.abs(Math.atan2(Math.sin(b - a), Math.cos(b - a))) / dt < 0.05) straight++;
-    }
-    expect(straight / path.length).toBeLessThan(0.05);
-  });
-
-  it('en la carretera vuelve al centro con un rumbo nuevo, casi horizontal', () => {
-    const state = newWander();
-    fly(2000, seeded(9), state);
-    stepWander(state, 16, W, H, 0, () => 0.25);
-    expect(state.x).toBe(0);
-    expect(state.y).toBe(0);
-    // 0.25 < 0.5: hacia la derecha, desviado (0.25 · 2 − 1) · 0.5 rad.
-    expect(state.heading).toBeCloseTo(-0.25);
-    expect(state.omega).toBe(0);
-    expect(state.bank).toBe(0);
   });
 });
 
@@ -366,6 +378,12 @@ describe('stepTrail', () => {
     for (let i = 0; i < 120; i++) stepTrail(particles, 16, 1, emitters, () => 0.99);
     expect(particles.length).toBeGreaterThan(0);
     expect(particles.length).toBeLessThanOrEqual(MAX_PARTICLES);
+  });
+
+  it('las partículas caen a la velocidad del suelo', () => {
+    const fall = (warp: number) => stepTrail([], 100, warp, emitters, () => 0.5)[0]?.vy ?? 0;
+    expect(fall(1)).toBeCloseTo(PARTICLE_VY * groundSpeed(1));
+    expect(fall(1) / fall(0.2)).toBeCloseTo(groundSpeed(1) / groundSpeed(0.2));
   });
 
   it('una partícula desaparece al acabar su vida', () => {

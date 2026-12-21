@@ -154,7 +154,7 @@ describe('vibración en el salto (spec scene-car)', () => {
     await timeUp();
   }
 
-  it('vibra en el destello de un salto largo con el sonido activado', async () => {
+  it('vibra en el destello con el sonido activado', async () => {
     await startGame();
     await closeWithAllFruits();
     await user.click(await screen.findByRole('button', { name: 'Viajar' }));
@@ -163,14 +163,14 @@ describe('vibración en el salto (spec scene-car)', () => {
     expect(vibrate).toHaveBeenCalledWith([70, 40, 140]);
   });
 
-  it('vibra corto al acabar un salto corto', async () => {
+  it('un salto de pocos años también vibra en el destello', async () => {
     await startGame();
     await user.type(input(), 'kiwi{Enter}');
     await timeUp();
     await user.click(await screen.findByRole('button', { name: 'Viajar' }));
     await wait(8000);
     expect(vibrate).toHaveBeenCalledOnce();
-    expect(vibrate).toHaveBeenCalledWith([40]);
+    expect(vibrate).toHaveBeenCalledWith([70, 40, 140]);
   });
 
   it('con el sonido desactivado no vibra', async () => {

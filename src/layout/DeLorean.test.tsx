@@ -4,7 +4,7 @@
 import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DeLorean } from './DeLorean';
-import { carEntry, carLift, carVanish, warp } from './scene';
+import { carCharge, carEntry, carLift, carShot, warp } from './scene';
 
 let calls: string[] = [];
 let frames: FrameRequestCallback[] = [];
@@ -74,18 +74,30 @@ describe('DeLorean', () => {
     expect(log).not.toContain('createLinearGradient');
   });
 
-  it('en un salto corto deja estelas en las ruedas y partículas', () => {
+  it('al arrancar deja estelas en las ruedas y partículas', () => {
     render(<DeLorean />);
-    warp.jump(1);
+    warp.jump(0.5);
     const log = drawn(20);
     expect(log).toContain('createLinearGradient');
     expect(log).toContain('arc');
   });
 
-  it('en vuelo enciende los escapes y deja la estela de luz', () => {
+  it('al cargar enciende los escapes, sin estela de luz', () => {
+    render(<DeLorean />);
+    warp.jump(0.5);
+    carLift.jump(1);
+    expect(drawn(5)).not.toContain('fillRect');
+    carCharge.jump(0.6);
+    const log = drawn(30);
+    expect(log).toContain('fillRect');
+    expect(log).not.toContain('stroke');
+  });
+
+  it('a toda velocidad deja la estela de luz', () => {
     render(<DeLorean />);
     warp.jump(1);
     carLift.jump(1);
+    carCharge.jump(1);
     const log = drawn(30);
     expect(log).toContain('fillRect');
     expect(log).toContain('stroke');
@@ -94,11 +106,11 @@ describe('DeLorean', () => {
   it('tras el destello entra por abajo y deja fuego en el suelo', () => {
     render(<DeLorean />);
     carLift.jump(1);
-    carVanish.jump(1);
+    carShot.jump(1);
     run(5);
     // Como runWarp en el destello: fuera de la pantalla, por debajo.
     carLift.jump(0);
-    carVanish.jump(0);
+    carShot.jump(0);
     carEntry.jump(0);
     expect(drawn(1)).not.toContain('drawImage');
 
