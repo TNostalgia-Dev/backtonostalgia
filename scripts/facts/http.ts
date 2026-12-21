@@ -82,6 +82,16 @@ export function createDownloader(options: HttpFetcherOptions): (url: string) => 
   };
 }
 
+/** Estado HTTP de una página (content:facts:verify), con la misma pausa y los mismos reintentos. */
+export function createStatusChecker(options: HttpFetcherOptions): (url: string) => Promise<number> {
+  const request = politeFetch(options);
+  return async (url) => {
+    const response = await request(url, 'text/html');
+    await response.body?.cancel();
+    return response.status;
+  };
+}
+
 export function createHttpFetcher(options: HttpFetcherOptions): Fetcher {
   const { cacheDir } = options;
   const request = politeFetch(options);

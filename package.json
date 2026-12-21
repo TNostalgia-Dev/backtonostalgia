@@ -36,6 +36,8 @@
     "content:facts:images": "node scripts/facts/images.ts",
     "content:facts:review": "node scripts/facts/review.ts",
     "content:facts:push": "node scripts/facts/push.ts",
+    "content:facts:verify": "node scripts/facts/verify.ts",
+    "content:facts:approve": "node scripts/facts/approve.ts",
     "icons:generate": "node scripts/icons/generate.ts"
   },
   "dependencies": {

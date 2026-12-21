@@ -30,8 +30,8 @@ import { MIN_YEAR } from '../../src/domain/yearTravel.ts';
 export const FIRST_YEAR = MIN_YEAR;
 /** Último año con hechos. */
 export const LAST_YEAR = 2026;
-/** Objetivo editorial de hechos por año (solo avisa). */
-export const TARGET_FACTS = 20;
+/** Mínimo editorial de hechos por año: por debajo solo se avisa. */
+export const MIN_FACTS = 10;
 export const MAX_FACTS = 25;
 export const MAX_TEXT_LENGTH = 200;
 /** Años con al menos estos hechos reciben el aviso de prioridad hispana. */
@@ -326,12 +326,12 @@ export function validateFacts(
     years.push(result.data);
   }
 
-  const below = years.filter((year) => year.facts.length < TARGET_FACTS).map((year) => year.year);
+  const below = years.filter((year) => year.facts.length < MIN_FACTS).map((year) => year.year);
   if (below.length > 0) {
     warnings.push({
       file: 'years/',
       path: '',
-      message: `${String(below.length)} años tienen menos de ${String(TARGET_FACTS)} hechos (${compactYears(below)})`,
+      message: `${String(below.length)} años tienen menos de ${String(MIN_FACTS)} hechos (${compactYears(below)})`,
     });
   }
 
