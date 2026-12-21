@@ -6,7 +6,7 @@ import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
 import { renderApp } from '../test/renderApp';
 import { retireMs } from '../game/reveal';
-import { warpDuration, warpTotal } from '../layout/scene';
+import { FLASH_IN_MS, warpDuration, warpTotal } from '../layout/scene';
 import { READING_MS, waitForReading } from '../test/time';
 
 let user: ReturnType<typeof userEvent.setup>;
@@ -248,7 +248,7 @@ describe('PlayPage', () => {
     expect(root).not.toHaveAttribute('data-era');
 
     // 12 + 0 + 5 = 17 puntos: de 2030 a 2013. La época llega al empezar la frenada.
-    const brake = retireMs(1) + warpDuration(5);
+    const brake = retireMs(1) + warpDuration(5) + FLASH_IN_MS;
     await user.click(screen.getByRole('button', { name: 'Viajar' }));
     await wait(brake - 50);
     expect(root).not.toHaveAttribute('data-era');

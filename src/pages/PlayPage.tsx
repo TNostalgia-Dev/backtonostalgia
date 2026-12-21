@@ -18,7 +18,7 @@ import { prefersReducedMotion } from '../game/travel';
 import type { Reveal } from '../game/types';
 import { eraForYear } from '../domain/eras';
 import { useEraTheme } from '../layout/era';
-import { runWarp, warpDuration, type Impact } from '../layout/scene';
+import { runWarp, warpDuration } from '../layout/scene';
 
 /** Una línea de texto del alto de la real (y su ancho, en line), con su bloque dentro. */
 function SkeletonLine({ line, block }: { line: string; block: string }) {
@@ -100,14 +100,14 @@ function useCloseSound(position: number | null) {
   }, [position, playEffect]);
 }
 
-/** Vibración con el temblor del salto (spec scene-car): más larga en el destello. */
-const VIBRATION: Record<Impact, number[]> = { flash: [70, 40, 140], settle: [40] };
+/** Vibración con el temblor del destello (spec scene-car). */
+const VIBRATION = [70, 40, 140];
 
 /** Vibra solo si el dispositivo lo admite; si el navegador se niega, no pasa nada. */
-function vibrate(impact: Impact) {
+function vibrate() {
   if (typeof navigator.vibrate !== 'function') return;
   try {
-    navigator.vibrate(VIBRATION[impact]);
+    navigator.vibrate(VIBRATION);
   } catch {
     // Sin vibración, el salto sigue igual.
   }
