@@ -11,6 +11,7 @@ colors:
   magenta-shadow-ink: '#1c0012'
   arcade-yellow: '#ffd23f'
   volt-blue: '#4dc9ff'
+  neon-green: '#39ff88'
   warning-red: '#ff5a6a'
   sun-yellow: '#ffe14a'
   sun-orange: '#ff8a1f'
@@ -142,7 +143,7 @@ Una noche violeta casi negra, iluminada por magenta, amarillo arcade y un azul e
 ### Tertiary
 
 - **Volt Blue** (`volt-blue`): el azul eléctrico del portal (`--color-volt`). Solo para el anillo de foco del teclado, los interruptores de sonido activos y la estrella "Retro" del revelado. No es un color de texto corrido.
-- **Escala de estrellas** (`--color-tier-*`, `--star-*`): la rareza como luz, de menos a más: Faded Lavender a 5px ("Lo de siempre"), Neon Lilac Ink a 6px ("De ayer"), Volt Blue a 7px ("Retro"), Hot Magenta a 8px ("Vintage") y Arcade Yellow a 9px ("Reliquia"): 1px más por nivel; en móvil (menos de 640px), de 4 a 8px. El color y el halo marcan la diferencia. El texto de cada respuesta, a 15px (18px desde 640px). Sustituye a los emojis de nivel en la portada, en `/jugar`, en la lista de resultados y en las estadísticas; los emojis solo quedan en el texto para compartir.
+- **Escala de estrellas** (`--color-tier-*`, `--star-*`): la rareza como luz, de menos a más: Neon Lilac Ink a 5px ("Lo de siempre"), Neon Green (`neon-green`, `#39ff88`) a 6px ("De ayer"), Volt Blue a 7px ("Retro"), Hot Magenta a 8px ("Vintage") y Arcade Yellow a 9px ("Reliquia"): 1px más por nivel; en móvil (menos de 640px), de 4 a 8px. El color y el halo marcan la diferencia; los colores son los de los emojis al compartir (⬜🟩🟦🟪🟨). El texto de cada respuesta, a 15px (18px desde 640px). Sustituye a los emojis de nivel en la portada, en `/jugar`, en la lista de resultados y en las estadísticas; los emojis solo quedan en el texto para compartir.
 - **Sun Gradient** (`sun-yellow` → `sun-orange` → `hot-magenta`, 100°, expuesto como `--sun`): el degradado del rótulo. Título de página, relleno del botón principal, filo superior de cada panel y línea del pie.
 
 ### Neutral
