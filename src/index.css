@@ -28,12 +28,13 @@
   --color-danger: #ff5a6a;
 
   /*
-   * Estrellas del revelado (juego-vivo): una escala de luz con los colores del
-   * rótulo, de la estrella tenue de lo común a la dorada de la Reliquia. No
-   * cambian con la época: también marcan la rareza en la lista de resultados.
+   * Estrellas del revelado (juego-vivo): los mismos colores que los emojis de
+   * rareza al compartir (⬜🟩🟦🟪🟨), de la blanca de lo común a la dorada de
+   * la Reliquia. No cambian con la época: también marcan la rareza en la lista
+   * de resultados.
    */
-  --color-tier-siempre: #b9a3d9;
-  --color-tier-ayer: #f7ecff;
+  --color-tier-siempre: #f7ecff;
+  --color-tier-ayer: #39ff88;
   --color-tier-retro: #4dc9ff;
   --color-tier-vintage: #ff2fb9;
   --color-tier-reliquia: #ffd23f;
