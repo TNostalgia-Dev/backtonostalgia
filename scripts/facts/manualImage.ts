@@ -43,6 +43,46 @@ export async function searchCommons(
   return (data.query?.search ?? []).map((result) => result.title);
 }
 
+interface ArticleImagesResponse {
+  error?: { code?: string; info?: string };
+  query?: { pages?: { missing?: boolean; images?: { title: string }[] }[] };
+}
+
+/**
+ * Ficheros que usa un artículo de Wikipedia (sin los SVG, que casi siempre son
+ * banderas, iconos o logotipos). No depende de la búsqueda de Commons.
+ */
+export async function articleImages(
+  fetcher: Fetcher,
+  lang: string,
+  title: string,
+  limit: number,
+): Promise<string[]> {
+  const query = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    redirects: '1',
+    prop: 'images',
+    imlimit: '100',
+    titles: title.replaceAll('_', ' '),
+  });
+  const data = (await fetcher.getJson(
+    `https://${lang}.wikipedia.org/w/api.php?${query.toString()}`,
+  )) as ArticleImagesResponse;
+  if (data.error !== undefined) {
+    throw new ManualImageFailure(`Wikipedia no ha respondido: ${data.error.info ?? 'error'}`);
+  }
+  const page = data.query?.pages?.[0];
+  if (page === undefined || page.missing === true) {
+    throw new ManualImageFailure(`No existe el artículo «${title}» en ${lang}.wikipedia`);
+  }
+  return (page.images ?? [])
+    .map((image) => image.title.replace(/^[^:]+:/, 'File:'))
+    .filter((file) => !/\.svg$/i.test(file))
+    .slice(0, limit);
+}
+
 export interface Candidate {
   file: string;
   image: FactImage;

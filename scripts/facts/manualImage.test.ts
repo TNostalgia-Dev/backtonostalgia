@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  articleImages,
   candidates,
   ManualImageFailure,
   SearchBusy,
@@ -47,6 +48,43 @@ describe('searchCommons con error', () => {
     await expect(searchCommons(busy, 'x', 5)).rejects.toBeInstanceOf(SearchBusy);
     const other = fakeFetcher([[param('list', 'search'), { error: { code: 'badvalue' } }]]);
     await expect(searchCommons(other, 'x', 5)).rejects.toThrow(/badvalue/);
+  });
+});
+
+describe('articleImages', () => {
+  it('devuelve las imágenes del artículo sin los SVG y con el prefijo File:', async () => {
+    const fetcher = fakeFetcher([
+      [
+        param('prop', 'images'),
+        {
+          query: {
+            pages: [
+              {
+                images: [
+                  { title: 'Archivo:Super Famicom.jpg' },
+                  { title: 'Archivo:Flag of Japan.svg' },
+                  { title: 'Archivo:Mando.png' },
+                ],
+              },
+            ],
+          },
+        },
+      ],
+    ]);
+    expect(await articleImages(fetcher, 'es', 'Super Nintendo', 10)).toEqual([
+      'File:Super Famicom.jpg',
+      'File:Mando.png',
+    ]);
+    expect(fetcher.calls[0]).toContain('https://es.wikipedia.org/w/api.php?');
+  });
+
+  it('falla si el artículo no existe', async () => {
+    const fetcher = fakeFetcher([
+      [param('prop', 'images'), { query: { pages: [{ missing: true }] } }],
+    ]);
+    await expect(articleImages(fetcher, 'es', 'No existe', 10)).rejects.toThrow(
+      /No existe el artículo/,
+    );
   });
 });
 

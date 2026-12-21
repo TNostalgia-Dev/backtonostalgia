@@ -10,7 +10,7 @@
 
 ## 2. Criterios de revisión
 
-- [ ] 2.1 Escribir `years/CRITERIOS.md` en `backtonostalgia-contenido` con los criterios de design.md (decisión 2) y la regla de "Imagen correspondiente al hecho", con ejemplos buenos y malos sacados de los hechos actuales (1992-02, 1823-01, 1969-01, 1992-01), y enlazarlo desde el README del contenido; verificar que el fichero existe y que el README lo enlaza
+- [x] 2.1 Escribir `years/CRITERIOS.md` en `backtonostalgia-contenido` con los criterios de design.md (decisión 2) y la regla de "Imagen correspondiente al hecho", con ejemplos buenos y malos sacados de los hechos actuales (1992-02, 1823-01, 1969-01, 1992-01), y enlazarlo desde el README del contenido; verificar que el fichero existe y que el README lo enlaza
 
 ## 3. Piloto: 1990–1999
 

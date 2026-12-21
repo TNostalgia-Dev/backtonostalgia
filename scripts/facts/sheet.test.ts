@@ -25,6 +25,17 @@ describe('thumbnailUrl', () => {
     );
   });
 
+  it('reconoce un fichero de Commons por su URL de descarga (Openverse)', () => {
+    expect(
+      thumbnailUrl(
+        image(
+          'https://commons.wikimedia.org/w/index.php?curid=1',
+          'https://upload.wikimedia.org/wikipedia/commons/5/54/Bachata_Rosa_440.jpg',
+        ),
+      ),
+    ).toBe('https://commons.wikimedia.org/wiki/Special:FilePath/Bachata_Rosa_440.jpg?width=320');
+  });
+
   it('usa la URL de descarga si la imagen no está en Commons', () => {
     expect(thumbnailUrl(image('https://www.flickr.com/x', 'https://cdn.ejemplo.org/f.jpg'))).toBe(
       'https://cdn.ejemplo.org/f.jpg',

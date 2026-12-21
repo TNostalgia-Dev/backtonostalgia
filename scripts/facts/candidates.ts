@@ -1,6 +1,8 @@
-// pnpm content:facts:candidates --query "<búsqueda>" [--limit 15] [--dir <carpeta>]
+// pnpm content:facts:candidates (--query "<búsqueda>" | --article "<Título>" [--lang es]) [--limit 15] [--dir <carpeta>]
 //
-// Busca en Wikimedia Commons, se queda con las imágenes de licencia válida y
+// Con --query busca en Wikimedia Commons; con --article toma las imágenes del
+// artículo de Wikipedia del tema (no depende de la búsqueda de Commons, que a
+// veces está saturada). En los dos casos se queda con las imágenes de licencia válida y
 // genera una hoja de miniaturas numeradas en .cache/candidates/<búsqueda>.png
 // del repositorio del contenido, para elegir mirando (cambio
 // ampliar-hechos-por-ano, design.md, decisión 5). La elegida se pone con
@@ -11,7 +13,13 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { createDownloader, createHttpFetcher, DEFAULT_USER_AGENT, USER_AGENT_ENV } from './http.ts';
 import { resolveFactsDir } from './load.ts';
-import { candidates, ManualImageFailure, SearchBusy, searchCommons } from './manualImage.ts';
+import {
+  articleImages,
+  candidates,
+  ManualImageFailure,
+  SearchBusy,
+  searchCommons,
+} from './manualImage.ts';
 import { buildSheet } from './sheet.ts';
 
 function fail(message: string): never {
@@ -23,12 +31,20 @@ const { values } = parseArgs({
   options: {
     dir: { type: 'string' },
     query: { type: 'string' },
+    article: { type: 'string' },
+    lang: { type: 'string', default: 'es' },
     limit: { type: 'string', default: '15' },
   },
 });
 
 const query = values.query?.trim() ?? '';
-if (query === '') fail('Uso: pnpm content:facts:candidates --query "<búsqueda>" [--limit 15]');
+const article = values.article?.trim() ?? '';
+if ((query === '') === (article === '')) {
+  fail(
+    'Uso: pnpm content:facts:candidates (--query "<búsqueda>" | --article "<Título>" [--lang es]) [--limit 15]',
+  );
+}
+if (!/^[a-z-]{2,12}$/.test(values.lang)) fail('--lang debe ser un código de idioma (es, en…)');
 const limit = Number(values.limit);
 if (!Number.isInteger(limit) || limit < 1 || limit > 50) fail('--limit debe ir de 1 a 50');
 
@@ -68,13 +84,15 @@ async function cachedImage(url: string): Promise<Buffer> {
 
 let files: string[];
 try {
-  files = await search();
+  files =
+    article === '' ? await search() : await articleImages(searcher, values.lang, article, limit);
 } catch (error) {
   if (error instanceof ManualImageFailure) fail(error.message);
   throw error;
 }
 const found = await candidates(fetcher, files);
-if (found.length === 0) fail(`Ninguna imagen de licencia válida para «${query}»`);
+const label = article === '' ? query : `${values.lang}-${article}`;
+if (found.length === 0) fail(`Ninguna imagen de licencia válida para «${label}»`);
 
 const { png } = await buildSheet(
   found.map((candidate, i) => ({
@@ -84,7 +102,7 @@ const { png } = await buildSheet(
   })),
   cachedImage,
 );
-const slug = query
+const slug = label
   .normalize('NFD')
   .replace(/[̀-ͯ]/g, '')
   .replace(/[^a-zA-Z0-9]+/g, '-')

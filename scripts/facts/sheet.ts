@@ -18,10 +18,14 @@ const BACKGROUND = { r: 245, g: 242, b: 235, alpha: 1 };
 
 /** URL de la miniatura: la de Commons si la imagen está allí y, si no, la de descarga. */
 export function thumbnailUrl(image: NonNullable<Fact['image']>, width = THUMB_WIDTH): string {
-  const match = /^https:\/\/commons\.wikimedia\.org\/wiki\/File:(.+)$/.exec(image.page_url);
-  return match?.[1] === undefined
+  const name =
+    /^https:\/\/commons\.wikimedia\.org\/wiki\/File:(.+)$/.exec(image.page_url)?.[1] ??
+    /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?]+)/.exec(
+      image.download_url,
+    )?.[1];
+  return name === undefined
     ? image.download_url
-    : `https://commons.wikimedia.org/wiki/Special:FilePath/${match[1]}?width=${String(width)}`;
+    : `https://commons.wikimedia.org/wiki/Special:FilePath/${name}?width=${String(width)}`;
 }
 
 function escapeXml(text: string): string {
