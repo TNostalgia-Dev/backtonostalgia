@@ -54,10 +54,11 @@ export const IMAGE_SOURCES = ['wikidata', 'commons', 'openverse', 'europeana', '
 
 /**
  * Licencias admitidas, ya normalizadas (licenses.ts): dominio público, CC0 y
- * CC BY o CC BY-SA con su versión y, si la tiene, la jurisdicción ("CC BY-SA 3.0 ES").
+ * CC BY o CC BY-SA con su versión y, si la tiene, la jurisdicción ("CC BY-SA 3.0 ES") o
+ * la variante para organizaciones intergubernamentales ("CC BY-SA 3.0 IGO").
  */
 export const LICENSE_PATTERN =
-  /^(Dominio público|CC0 1\.0|CC BY(-SA)? (1\.0|2\.0|2\.5|3\.0|4\.0)( [A-Z]{2})?)$/;
+  /^(Dominio público|CC0 1\.0|CC BY(-SA)? (1\.0|2\.0|2\.5|3\.0|4\.0)( [A-Z]{2}| IGO)?)$/;
 
 /** Licencias que obligan a citar al autor. */
 export function requiresAuthor(license: string): boolean {

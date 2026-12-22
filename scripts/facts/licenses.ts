@@ -49,7 +49,7 @@ export function commonsLicense(meta: {
   if (code === 'cc0' || code === 'cc-zero') {
     return CC0;
   }
-  const match = /^cc-(by|by-sa)-([0-9]\.[0-9])(?:-([a-z]{2}))?$/.exec(code);
+  const match = /^cc-(by|by-sa)-([0-9]\.[0-9])(?:-([a-z]{2}|igo))?$/.exec(code);
   if (match?.[1] !== undefined && match[2] !== undefined) {
     return cc(match[1] as 'by' | 'by-sa', match[2], match[3]);
   }
@@ -63,7 +63,7 @@ export function commonsLicense(meta: {
   if (/^cc0( 1\.0)?$/i.test(short)) {
     return CC0;
   }
-  const shortMatch = /^CC (BY|BY-SA) ([0-9]\.[0-9])(?: ([A-Za-z]{2}))?$/i.exec(short);
+  const shortMatch = /^CC (BY|BY-SA) ([0-9]\.[0-9])(?: ([A-Za-z]{2}|IGO))?$/i.exec(short);
   if (shortMatch?.[1] !== undefined && shortMatch[2] !== undefined) {
     return cc(shortMatch[1].toLowerCase() as 'by' | 'by-sa', shortMatch[2], shortMatch[3]);
   }

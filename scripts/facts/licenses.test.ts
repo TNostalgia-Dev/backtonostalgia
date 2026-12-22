@@ -23,6 +23,16 @@ describe('commonsLicense', () => {
       'CC BY-SA 3.0 ES',
       'https://creativecommons.org/licenses/by-sa/3.0/es/',
     ],
+    [
+      { License: 'cc-by-sa-3.0-igo' },
+      'CC BY-SA 3.0 IGO',
+      'https://creativecommons.org/licenses/by-sa/3.0/igo/',
+    ],
+    [
+      { LicenseShortName: 'CC BY 3.0 IGO' },
+      'CC BY 3.0 IGO',
+      'https://creativecommons.org/licenses/by/3.0/igo/',
+    ],
     [{ License: 'pd' }, 'Dominio público', 'https://creativecommons.org/publicdomain/mark/1.0/'],
     [{ License: 'cc0' }, 'CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
     [
