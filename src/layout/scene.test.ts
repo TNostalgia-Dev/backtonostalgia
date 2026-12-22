@@ -15,7 +15,6 @@ import {
   CHARGE_WARP,
   DASH_MS,
   FLASH_IN_MS,
-  HOP_BRAKE_AT,
   HOP_DOWN_MS,
   HOP_ROLL_MS,
   HOP_UP_MS,
@@ -313,12 +312,14 @@ describe('vuelo al pulsar el coche', () => {
     vi.unstubAllGlobals();
   });
 
+  /** Punto de frenada de prueba, en carHop. */
+  const BRAKE = 0.2;
   const atRest = () => carHop.get() === 0 && carRoll.get() === 0 && carLand.get() === 0;
 
   it('sube dando una vuelta entera al final de la subida, baja sin pararse y traquetea al aterrizar', async () => {
     vi.useFakeTimers();
     let done = false;
-    void runHop(() => 0.9).then(() => {
+    void runHop(BRAKE, () => 0.9).then(() => {
       done = true;
     });
     // El giro empieza con la subida en marcha.
@@ -344,9 +345,24 @@ describe('vuelo al pulsar el coche', () => {
     expect(atRest()).toBe(true);
   });
 
+  it('sube rápido al principio y cada vez más despacio', async () => {
+    vi.useFakeTimers();
+    void runHop(BRAKE, () => 0.9);
+    await vi.advanceTimersByTimeAsync(150);
+    const first = carHop.get();
+    // Tras un empujón: en el primer 10 % del tiempo ya lleva más de un cuarto.
+    expect(first).toBeGreaterThan(0.25);
+    await vi.advanceTimersByTimeAsync(150);
+    const second = carHop.get() - first;
+    await vi.advanceTimersByTimeAsync(150);
+    const third = carHop.get() - first - second;
+    expect(second).toBeLessThan(first);
+    expect(third).toBeLessThan(second);
+  });
+
   it('llega arriba frenando y cae cada vez más deprisa, frenando casi en el suelo', async () => {
     vi.useFakeTimers();
-    void runHop(() => 0.9);
+    void runHop(BRAKE, () => 0.9);
     await vi.advanceTimersByTimeAsync(HOP_UP_MS - 50);
     expect(carHop.get()).toBeGreaterThan(0.97);
     await vi.advanceTimersByTimeAsync(50);
@@ -357,25 +373,25 @@ describe('vuelo al pulsar el coche', () => {
     await vi.advanceTimersByTimeAsync(150);
     const second = mid - carHop.get();
     expect(first).toBeLessThan(second);
-    await vi.advanceTimersByTimeAsync((1 - HOP_BRAKE_AT) * HOP_DOWN_MS - 300);
-    expect(carHop.get()).toBeCloseTo(HOP_BRAKE_AT, 1);
-    await vi.advanceTimersByTimeAsync(HOP_BRAKE_AT * HOP_DOWN_MS - 1);
+    await vi.advanceTimersByTimeAsync((1 - BRAKE) * HOP_DOWN_MS - 300);
+    expect(carHop.get()).toBeCloseTo(BRAKE, 1);
+    await vi.advanceTimersByTimeAsync(BRAKE * HOP_DOWN_MS - 1);
     expect(carHop.get()).toBeCloseTo(0, 2);
   });
 
   it('el sentido del giro lo da el azar', async () => {
     vi.useFakeTimers();
-    void runHop(() => 0.1);
+    void runHop(BRAKE, () => 0.1);
     await vi.advanceTimersByTimeAsync(HOP_UP_MS - 1);
     expect(carRoll.get()).toBeCloseTo(-2 * Math.PI, 1);
   });
 
   it('un segundo toque en pleno vuelo no cambia nada', async () => {
     vi.useFakeTimers();
-    void runHop(() => 0.9);
+    void runHop(BRAKE, () => 0.9);
     await vi.advanceTimersByTimeAsync(HOP_UP_MS - HOP_ROLL_MS / 2);
     const roll = carRoll.get();
-    await runHop(() => 0.1);
+    await runHop(BRAKE, () => 0.1);
     await vi.advanceTimersByTimeAsync(HOP_ROLL_MS / 2 - 1);
     expect(carHop.get()).toBeCloseTo(1, 2);
     expect(carRoll.get()).toBeGreaterThan(roll);
@@ -387,7 +403,7 @@ describe('vuelo al pulsar el coche', () => {
       matches: query === '(prefers-reduced-motion: reduce)',
       media: query,
     }));
-    await runHop();
+    await runHop(BRAKE);
     expect(atRest()).toBe(true);
   });
 
@@ -395,14 +411,14 @@ describe('vuelo al pulsar el coche', () => {
     vi.useFakeTimers();
     void runWarp(5);
     await vi.advanceTimersByTimeAsync(100);
-    void runHop();
+    void runHop(BRAKE);
     await vi.advanceTimersByTimeAsync(HOP_UP_MS);
     expect(carHop.get()).toBe(0);
   });
 
   it('un salto en pleno vuelo lo devuelve a la carretera en el acto y dura lo mismo', async () => {
     vi.useFakeTimers();
-    void runHop(() => 0.9);
+    void runHop(BRAKE, () => 0.9);
     await vi.advanceTimersByTimeAsync(HOP_UP_MS - HOP_ROLL_MS / 2);
     expect(carRoll.get()).toBeGreaterThan(0);
     let done = false;
@@ -425,7 +441,7 @@ describe('vuelo al pulsar el coche', () => {
   it('no está listo para volar en pleno vuelo, en un salto ni con movimiento reducido', async () => {
     vi.useFakeTimers();
     expect(hopReady()).toBe(true);
-    void runHop();
+    void runHop(BRAKE);
     expect(hopReady()).toBe(false);
     await vi.advanceTimersByTimeAsync(10_000);
     expect(hopReady()).toBe(true);
@@ -443,7 +459,7 @@ describe('vuelo al pulsar el coche', () => {
   it('tras el salto vuelve a volar', async () => {
     vi.useFakeTimers();
     await Promise.all([runWarp(5), vi.advanceTimersByTimeAsync(warpTotal(5))]);
-    void runHop();
+    void runHop(BRAKE);
     await vi.advanceTimersByTimeAsync(HOP_UP_MS);
     expect(carHop.get()).toBeCloseTo(1, 2);
   });

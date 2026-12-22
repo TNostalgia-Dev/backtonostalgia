@@ -16,6 +16,7 @@ import {
   cruiseBox,
   fireTracks,
   hitsCar,
+  hopBrakeAt,
   hopJetList,
   hopJets,
   RIBBON_MS,
@@ -312,6 +313,18 @@ function unpublishCarBox() {
 /** Hidrógeno: llama azul pálida, casi invisible, y vapor blanco. No sigue a la época. */
 const H2 = { flame: '#bfe3ff', vapor: 'rgb(255 255 255 / 0.5)' } as const;
 
+/**
+ * Recorta lo que se pinte a partir de aquí por encima de y (el suelo): ni el
+ * vapor ni las llamas se ven por debajo (design.md de coche-volador-alto,
+ * decisión 6). Cerrar con ctx.restore().
+ */
+function clipAbove(ctx: CanvasRenderingContext2D, w: number, y: number) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, y);
+  ctx.clip();
+}
+
 /** Vapor de los chorros: blanco translúcido, que crece y se apaga. */
 function drawVapor(ctx: CanvasRenderingContext2D, vapor: readonly Particle[], k: number) {
   if (vapor.length === 0) return;
@@ -456,14 +469,11 @@ export function DeLorean() {
       });
       lastPose = pose;
       const k = pose.width / CAR_BOX.w;
-      const { down, spin } = hopJets(
-        hop,
-        carHop.getVelocity(),
-        carRoll.get(),
-        carRoll.getVelocity(),
-      );
+      const { down, spin } = hopJets(hop, carHop.getVelocity(), carRoll.get(), hopBrakeAt(w, h));
       const jets = hopJetList(pose, down, spin);
-      stepVapor(vapor, dt, jets);
+      // El suelo: la línea de las ruedas en reposo (solo se vuela desde crucero).
+      const groundY = cruiseBox(w, h).bottom;
+      stepVapor(vapor, dt, jets, groundY);
       const streaks = wheelStreaks(pose, w, h, warpValue, lift, entry);
       const emitters = pose.visible ? EMITTERS.map(([bx, by]) => carPoint(pose, bx, by)) : [];
       stepTrail(particles, dt, trailWarp(warpValue, lift), emitters);
@@ -483,9 +493,13 @@ export function DeLorean() {
       drawFire(ctx, tracks, flames, heat, h);
       drawStreaks(ctx, streaks, colors.streak);
       drawTrail(ctx, particles, colors.trail);
+      clipAbove(ctx, w, groundY);
       drawVapor(ctx, vapor, k);
+      ctx.restore();
       drawCar(ctx, pose, image, colors);
+      clipAbove(ctx, w, groundY);
       drawJets(ctx, jets, k);
+      ctx.restore();
       drawVents(ctx, pose, jet);
       // En vuelo, la estela de luz va por encima del coche.
       drawRibbons(ctx, ribbons, pose.scale);
@@ -520,7 +534,7 @@ export function DeLorean() {
       setCursor(flies(event));
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (event.isPrimary && event.button === 0 && flies(event)) void runHop();
+      if (event.isPrimary && event.button === 0 && flies(event)) void runHop(hopBrakeAt(w, h));
       setCursor(flies(event));
     };
     start();

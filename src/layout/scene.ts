@@ -30,7 +30,7 @@ export const carSide = motionValue(1);
 export const carEntry = motionValue(1);
 /**
  * Vuelo al pulsar el coche (design.md de coche-volador): altura, de 0 en la
- * carretera a 1 a HOP_HEIGHT anchos de crucero por encima; giro en radianes,
+ * carretera a 1 a HOP_HEIGHT del alto de la ventana por encima; giro en radianes,
  * que se suma a la inclinación; y traqueteo del aterrizaje, de 1 a 0.
  */
 export const carHop = motionValue(0);
@@ -242,27 +242,35 @@ async function jump(years: number, options: WarpOptions, random: () => number) {
 }
 
 /**
- * Vuelo al pulsar el coche (design.md de coche-volador, decisión 1): sube
- * HOP_HEIGHT anchos de crucero en HOP_UP_MS y, en sus últimos HOP_ROLL_MS, da
- * una vuelta entera que acaba arriba; cae en HOP_DOWN_MS, frenando al final,
- * y traquetea LAND_MS al tocar el suelo.
+ * Vuelo al pulsar el coche (design.md de coche-volador, decisión 1, y de
+ * coche-volador-alto, decisiones 1 y 2): sube HOP_HEIGHT del alto de la
+ * ventana en HOP_UP_MS y, en sus últimos HOP_ROLL_MS, da una vuelta entera que
+ * acaba arriba; cae en HOP_DOWN_MS, frenando al final, y traquetea LAND_MS al
+ * tocar el suelo. En la portada no llega al texto de encima del coche.
  */
-export const HOP_HEIGHT = 1;
-export const HOP_UP_MS = 1100;
+export const HOP_HEIGHT = 0.17;
+export const HOP_UP_MS = 1500;
 export const HOP_ROLL_MS = 800;
-export const HOP_DOWN_MS = 800;
+export const HOP_DOWN_MS = 1100;
 /** Lo que tarda en volver a la carretera si empieza un salto en pleno vuelo. */
 export const HOP_CUT_MS = 200;
 /** Traqueteo del aterrizaje: como el de crucero (JOLT_MS en car.ts). */
 export const LAND_MS = 220;
 const TURN = 2 * Math.PI;
 /**
- * La bajada: desde lo más alto, donde se para, cae cada vez más deprisa hasta
- * HOP_BRAKE_AT y de ahí frena con los chorros hasta el suelo. Los dos tramos
- * tienen la misma proporción altura/tiempo y curvas simétricas (easeIn y
- * easeOut), así que la velocidad no da saltos entre uno y otro.
+ * La bajada: desde lo más alto, donde se para, cae cada vez más deprisa y, a
+ * HOP_BRAKE_CARS anchos de crucero del suelo, frena con los chorros hasta él
+ * (design.md de coche-volador-alto, decisión 3). En carHop, ese punto es el
+ * brakeAt de runHop: lo da hopBrakeAt en car.ts, que conoce la ventana.
  */
-export const HOP_BRAKE_AT = 0.25;
+export const HOP_BRAKE_CARS = 0.8;
+/**
+ * Curvas del vuelo (design.md de coche-volador-alto, decisión 2): sube como
+ * tras un empujón, rápido al principio y frenando hasta pararse arriba; cae
+ * al revés, cada vez más deprisa, hasta que frenan los chorros.
+ */
+const cubicOut = (t: number) => 1 - (1 - t) ** 3;
+const cubicIn = (t: number) => t ** 3;
 
 /** Hay un salto en marcha: no se vuela. */
 let warping = false;
@@ -277,8 +285,12 @@ export function hopReady(): boolean {
   return !warping && !flying && !prefersReducedMotion();
 }
 
-/** El vuelo entero, si hopReady(). */
-export async function runHop(random: () => number = Math.random): Promise<void> {
+/**
+ * El vuelo entero, si hopReady(). La bajada frena desde brakeAt (en carHop):
+ * los dos tramos tienen la misma proporción altura/tiempo y curvas simétricas
+ * (cubicIn y cubicOut), así que la velocidad no da saltos entre uno y otro.
+ */
+export async function runHop(brakeAt: number, random: () => number = Math.random): Promise<void> {
   if (!hopReady()) return;
   flying = true;
   const run = ++hopRun;
@@ -288,15 +300,15 @@ export async function runHop(random: () => number = Math.random): Promise<void> 
     return run === hopRun;
   };
   const dir = random() < 0.5 ? -1 : 1;
-  const up = animate(carHop, 1, { duration: HOP_UP_MS / 1000, ease: 'easeOut' });
+  const up = animate(carHop, 1, { duration: HOP_UP_MS / 1000, ease: cubicOut });
   if (!(await step(HOP_UP_MS - HOP_ROLL_MS, up))) return;
   const roll = animate(carRoll, dir * TURN, { duration: HOP_ROLL_MS / 1000, ease: 'easeInOut' });
   if (!(await step(HOP_ROLL_MS, up, roll))) return;
   carRoll.jump(0);
-  const down = animate(carHop, [1, HOP_BRAKE_AT, 0], {
+  const down = animate(carHop, [1, brakeAt, 0], {
     duration: HOP_DOWN_MS / 1000,
-    times: [0, 1 - HOP_BRAKE_AT, 1],
-    ease: ['easeIn', 'easeOut'],
+    times: [0, 1 - brakeAt, 1],
+    ease: [cubicIn, cubicOut],
   });
   if (!(await step(HOP_DOWN_MS, down))) return;
   carHop.jump(0);
