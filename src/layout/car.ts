@@ -1,7 +1,7 @@
 // El coche del escenario (spec scene-car, design.md de delorean-viajero,
 // decisiones 4 y 5, y de salto-cargado, decisiones 2, 3 y 5): dónde está y
 // cómo se inclina en cada fotograma, y su estela. Todo puro, con el azar inyectado, para probarlo sin canvas.
-import { CHARGE_WARP, groundSpeed, HORIZON, smoothstep } from './scene';
+import { CHARGE_WARP, groundSpeed, HOP_BRAKE_AT, HOP_HEIGHT, HORIZON, smoothstep } from './scene';
 
 /** Caja del coche: la proporción de public/delorean.webp (1265 × 861 recortada). */
 export const CAR_BOX = { w: 100, h: 68 } as const;
@@ -83,6 +83,10 @@ export interface PoseInput {
   sway: number;
   side: number;
   entry: number;
+  /** Vuelo al pulsarlo: carHop, carRoll y carLand de scene.ts (0 si no vuela). */
+  hop?: number;
+  roll?: number;
+  land?: number;
   /** Reloj en ms, para el traqueteo y la vibración. */
   time: number;
 }
@@ -125,7 +129,12 @@ export function cruiseJolt(time: number): number {
   const t = time - slot * JOLT_EVERY_MS - start;
   if (t < 0 || t >= JOLT_MS) return 0;
   const fade = (1 - t / JOLT_MS) ** 2;
-  return JOLT_PX * fade * Math.sin((t / 1000) * 2 * Math.PI * JOLT_HZ);
+  return JOLT_PX * fade * joltWave(t);
+}
+
+/** La onda del traqueteo, de -1 a 1. */
+function joltWave(time: number): number {
+  return Math.sin((time / 1000) * 2 * Math.PI * JOLT_HZ);
 }
 
 /**
@@ -158,6 +167,9 @@ export function carPose({
   sway,
   side,
   entry,
+  hop = 0,
+  roll = 0,
+  land = 0,
   time,
 }: PoseInput): CarPose {
   const fly = Math.min(1, Math.max(0, lift));
@@ -171,11 +183,12 @@ export function carPose({
   const width = carWidth(w) * scale;
   const height = width * (CAR_BOX.h / CAR_BOX.w);
 
-  // En la carretera: traqueteo de vez en cuando en crucero y un temblor fino
-  // con la velocidad.
+  // En la carretera: traqueteo de vez en cuando en crucero (no en el aire,
+  // volando al pulsarlo, sino al aterrizar) y un temblor fino con la velocidad.
+  const jolt = hop > 0 ? 0 : cruiseJolt(time) + JOLT_PX * land * land * joltWave(time);
   const roadY =
     h * (HORIZON + (1 - HORIZON) * ROAD_SPOT) +
-    ground * cruiseJolt(time) +
+    ground * jolt +
     ground * warp * Math.sin((time / 1000) * 2 * Math.PI * 25);
   // En el aire: del sitio de carga hacia el punto de fuga, con perspectiva.
   const fadeX = w / 2;
@@ -196,11 +209,13 @@ export function carPose({
   const flyY = path.y + amp * Math.sin(1.3 * phase + 1) + sway * width * float;
   // Fuera de la pantalla por abajo, con margen para la estela.
   const belowY = h + height;
-  const y = belowY + (flyY - belowY) * entry;
+  // Vuelo al pulsarlo: sube en vertical, sin cambiar de tamaño.
+  const y = belowY + (flyY - belowY) * entry - hop * HOP_HEIGHT * carWidth(w);
 
   const tilt =
     (side * (LIFT_BANK * Math.sin(Math.PI * fly) - CHARGE_TILT * fly)) / depth +
-    sway * SLALOM_TILT * Math.cos(slalom);
+    sway * SLALOM_TILT * Math.cos(slalom) +
+    roll;
   const glow = 1 + 0.5 * warp + charge;
   // Al final del disparo es casi un punto (escala ~0,05), pero sigue a la vista hasta el destello.
   return { x, y, width, scale, tilt, glow, visible: y - height / 2 < h && scale > 0.02 };
@@ -214,6 +229,22 @@ export function carPoint(pose: CarPose, bx: number, by: number): { x: number; y:
   const cos = Math.cos(pose.tilt);
   const sin = Math.sin(pose.tilt);
   return { x: pose.x + dx * cos - dy * sin, y: pose.y + dx * sin + dy * cos };
+}
+
+/**
+ * Margen alrededor del coche para acertarle al pulsarlo (px): en móvil mide
+ * unos 44 × 30 px (design.md de coche-volador, decisión 3).
+ */
+export const HIT_MARGIN = 8;
+
+/**
+ * ¿Cae el punto (px de pantalla) sobre el coche? Su caja, más HIT_MARGIN por
+ * cada lado, sin contar la inclinación: solo se pulsa en crucero, recto.
+ */
+export function hitsCar(pose: CarPose, x: number, y: number): boolean {
+  const halfW = pose.width / 2 + HIT_MARGIN;
+  const halfH = (pose.width * CAR_BOX.h) / CAR_BOX.w / 2 + HIT_MARGIN;
+  return pose.visible && Math.abs(x - pose.x) <= halfW && Math.abs(y - pose.y) <= halfH;
 }
 
 /** Dónde apoya cada rueda, en unidades de CAR_BOX (medido en public/delorean.webp). */
@@ -437,4 +468,129 @@ export function stepRibbon(
   while (points.length > 0 && (points[0]?.age ?? 0) >= RIBBON_MS) points.shift();
   if (at) points.push({ x: at.x, y: at.y, age: 0 });
   return points;
+}
+
+/**
+ * Chorros de hidrógeno del vuelo al pulsarlo (design.md de coche-volador,
+ * decisión 5), según la fase:
+ * - girando (roll ≠ 0, toda la vuelta): solo los del giro, spin, con el signo
+ *   de roll y al menos ROLL_JET_MIN para que se vean desde el principio; down 0;
+ * - subiendo: down a tope al despegar y a DOWN_ALOFT arriba;
+ * - cayendo: ninguno hasta HOP_BRAKE_AT, y a tope por debajo, frenando.
+ * Velocidades en unidades por segundo (getVelocity de motion).
+ */
+const DOWN_ALOFT = 0.6;
+export const ROLL_JET_MIN = 0.4;
+/** Velocidad de giro (rad/s) con la que los del giro van a tope: la del centro de la vuelta. */
+const ROLL_JET_SPEED = 10;
+
+export function hopJets(
+  hop: number,
+  hopVelocity: number,
+  roll: number,
+  rollVelocity: number,
+): { down: number; spin: number } {
+  if (roll !== 0) {
+    const speed = Math.min(1, Math.abs(rollVelocity) / ROLL_JET_SPEED);
+    return { down: 0, spin: Math.sign(roll) * (ROLL_JET_MIN + (1 - ROLL_JET_MIN) * speed) };
+  }
+  if (hop <= 0) return { down: 0, spin: 0 };
+  if (hopVelocity < 0) {
+    return { down: 1 - smoothstep(HOP_BRAKE_AT - 0.05, HOP_BRAKE_AT, hop), spin: 0 };
+  }
+  return { down: 1 - (1 - DOWN_ALOFT) * smoothstep(0, 1, hop), spin: 0 };
+}
+
+/** Un chorro: de dónde sale, hacia dónde (vector unitario) y con qué fuerza (0 a 1). */
+export interface Jet {
+  x: number;
+  y: number;
+  dx: number;
+  dy: number;
+  strength: number;
+}
+
+/**
+ * Los escapes: los dos bloques rectangulares de encima de los pilotos, en
+ * unidades de CAR_BOX (medidos en public/delorean.webp). Las estelas salen de
+ * su centro y, en vuelo, se encienden enteros.
+ */
+export const VENTS = [
+  { x: 21.5, y: 8.5, w: 15, h: 18 },
+  { x: 64, y: 8.5, w: 15, h: 18 },
+] as const;
+
+/**
+ * Los chorros del vuelo, girados con el coche: hacia abajo bajo cada rueda y,
+ * mientras gira, solo dos (el par que lo hace girar en el sentido de spin):
+ * hacia abajo bajo la rueda del lado contrario al giro, que lo sube, y hacia
+ * arriba desde lo alto del escape del lado del giro, que lo baja. spin > 0
+ * gira hacia la derecha (sentido horario).
+ */
+export function hopJetList(pose: CarPose, down: number, spin: number): Jet[] {
+  if (!pose.visible) return [];
+  const cos = Math.cos(pose.tilt);
+  const sin = Math.sin(pose.tilt);
+  /** Chorro en (bx, by) de CAR_BOX hacia (0, ly), en los ejes del coche. */
+  const jet = (bx: number, by: number, ly: number, strength: number): Jet => ({
+    ...carPoint(pose, bx, by),
+    dx: -ly * sin,
+    dy: ly * cos,
+    strength,
+  });
+  // Índice 0 a la izquierda, 1 a la derecha.
+  const turning = spin > 0 ? 1 : 0;
+  const jets: Jet[] = [];
+  WHEELS.forEach(([bx, by], i) => {
+    const strength = spin !== 0 && i !== turning ? Math.max(down, Math.abs(spin)) : down;
+    if (strength > 0) jets.push(jet(bx, by, 1, strength));
+  });
+  if (spin !== 0) {
+    const vent = VENTS[turning];
+    jets.push(jet(vent.x + vent.w / 2, vent.y, -1, Math.abs(spin)));
+  }
+  return jets;
+}
+
+export const MAX_VAPOR = 240;
+/** Partículas por ms de un chorro a tope. */
+const VAPOR_PER_MS = 0.25;
+/** Velocidad de salida del vapor (px/ms) y en cuánto tiempo se frena a un tercio. */
+const VAPOR_SPEED = 0.25;
+const VAPOR_DRAG_MS = 200;
+
+/**
+ * Vapor de los chorros: sale rápido en la dirección del chorro, un poco
+ * abierto, y se frena al envejecer; muere en 300-600 ms. Modifica y devuelve
+ * la misma lista.
+ */
+export function stepVapor(
+  particles: Particle[],
+  dtMs: number,
+  jets: readonly Jet[],
+  random: () => number = Math.random,
+): Particle[] {
+  age(particles, dtMs);
+  const drag = Math.exp(-dtMs / VAPOR_DRAG_MS);
+  for (const p of particles) {
+    p.vx *= drag;
+    p.vy *= drag;
+  }
+  for (const jet of jets) {
+    const n = VAPOR_PER_MS * jet.strength * dtMs;
+    let k = Math.floor(n) + (random() < n % 1 ? 1 : 0);
+    while (k-- > 0 && particles.length < MAX_VAPOR) {
+      const speed = VAPOR_SPEED * (0.7 + 0.6 * random());
+      const spread = (random() - 0.5) * 0.5;
+      particles.push({
+        x: jet.x,
+        y: jet.y,
+        vx: (jet.dx - jet.dy * spread) * speed,
+        vy: (jet.dy + jet.dx * spread) * speed,
+        life: 0,
+        max: 300 + random() * 300,
+      });
+    }
+  }
+  return particles;
 }

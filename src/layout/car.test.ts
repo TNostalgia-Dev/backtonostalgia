@@ -2,7 +2,18 @@ import { describe, expect, it } from 'vitest';
 import {
   CAR_BOX,
   carPose,
+  carWidth,
   cruiseJolt,
+  HIT_MARGIN,
+  hitsCar,
+  carPoint,
+  hopJetList,
+  hopJets,
+  VENTS,
+  WHEELS,
+  MAX_VAPOR,
+  ROLL_JET_MIN,
+  stepVapor,
   FIRE_FADE_MS,
   fireTracks,
   MAX_FLAMES,
@@ -23,7 +34,7 @@ import {
   type RibbonPoint,
   wheelStreaks,
 } from './car';
-import { groundSpeed, HORIZON, SHOT_HOLD } from './scene';
+import { groundSpeed, HOP_BRAKE_AT, HOP_HEIGHT, HORIZON, SHOT_HOLD } from './scene';
 
 const W = 1280;
 const H = 800;
@@ -393,5 +404,140 @@ describe('stepTrail', () => {
     expect(particles[0]?.y).toBeCloseTo(99.8);
     stepTrail(particles, 1, 0, emitters);
     expect(particles).toHaveLength(0);
+  });
+});
+
+describe('vuelo al pulsar el coche', () => {
+  /** Un instante sin traqueteo de crucero. */
+  const calm = Array.from({ length: 1000 }, (_, i) => i * 10).find((t) => cruiseJolt(t) === 0) ?? 0;
+  const still: PoseInput = { ...cruise, time: calm };
+
+  it('sube en vertical HOP_HEIGHT anchos, sin moverse de lado ni cambiar de tamaño', () => {
+    const ground = carPose(still);
+    const up = carPose({ ...still, hop: 1 });
+    expect(up.y).toBeCloseTo(ground.y - HOP_HEIGHT * carWidth(W));
+    expect(up.x).toBe(ground.x);
+    expect(up.width).toBe(ground.width);
+    expect(up.scale).toBe(ground.scale);
+  });
+
+  it('el giro se suma a la inclinación', () => {
+    expect(carPose({ ...still, roll: Math.PI }).tilt).toBeCloseTo(carPose(still).tilt + Math.PI);
+  });
+
+  it('en el aire no traquetea', () => {
+    const t = Array.from({ length: 1000 }, (_, i) => i * 10).find((x) => cruiseJolt(x) !== 0) ?? 0;
+    const air = (hop: number) =>
+      carPose({ ...cruise, time: t, hop }).y + hop * HOP_HEIGHT * carWidth(W);
+    expect(air(0.5)).toBeCloseTo(carPose(still).y);
+  });
+
+  it('al aterrizar traquetea como mucho JOLT_PX y con land 0 nada', () => {
+    const base = carPose(still).y;
+    for (let t = calm; t < calm + 50; t += 3) {
+      if (cruiseJolt(t) !== 0) continue;
+      expect(Math.abs(carPose({ ...cruise, time: t, land: 1 }).y - base)).toBeLessThanOrEqual(
+        JOLT_PX + 1e-9,
+      );
+      expect(carPose({ ...cruise, time: t, land: 0 }).y).toBeCloseTo(base);
+    }
+    const shaking = [1, 4, 7, 10].map((dt) => carPose({ ...cruise, time: calm + dt, land: 1 }).y);
+    expect(shaking.some((y) => Math.abs(y - base) > 0.1)).toBe(true);
+  });
+
+  it('se le acierta en su caja y un poco alrededor, no más lejos', () => {
+    const pose = carPose(still);
+    const halfH = (pose.width * CAR_BOX.h) / CAR_BOX.w / 2;
+    expect(hitsCar(pose, pose.x, pose.y)).toBe(true);
+    expect(hitsCar(pose, pose.x + pose.width / 2 + 5, pose.y)).toBe(true);
+    expect(hitsCar(pose, pose.x, pose.y - halfH - 5)).toBe(true);
+    expect(hitsCar(pose, pose.x + pose.width / 2 + 20, pose.y)).toBe(false);
+    expect(hitsCar(pose, pose.x, pose.y + halfH + HIT_MARGIN + 12)).toBe(false);
+  });
+
+  it('chorros: apagados en el suelo; subiendo, a tope al despegar y menos arriba', () => {
+    expect(hopJets(0, 0, 0, 0)).toEqual({ down: 0, spin: 0 });
+    expect(hopJets(0.01, 1, 0, 0).down).toBeGreaterThan(0.99);
+    expect(hopJets(1, 1, 0, 0).down).toBeLessThan(hopJets(0.3, 1, 0, 0).down);
+    expect(hopJets(1, 1, 0, 0).down).toBeGreaterThan(0);
+  });
+
+  it('mientras gira, solo los del giro, desde el principio de la vuelta y con su sentido', () => {
+    for (const vel of [0, 0.1, 6, 100]) {
+      expect(hopJets(0.6, 1, 0.01, vel).down).toBe(0);
+      expect(hopJets(0.6, 1, 0.01, vel).spin).toBeGreaterThanOrEqual(ROLL_JET_MIN);
+      expect(hopJets(0.6, 1, -0.01, -vel).spin).toBeLessThanOrEqual(-ROLL_JET_MIN);
+    }
+    expect(hopJets(0.6, 1, 2, 6).spin).toBeGreaterThan(hopJets(0.6, 1, 2, 2).spin);
+    expect(hopJets(0.6, 1, 2, 100).spin).toBe(1);
+  });
+
+  it('cayendo, sin chorros hasta casi el suelo y a tope al final', () => {
+    expect(hopJets(0.9, -1, 0, 0).down).toBe(0);
+    expect(hopJets(HOP_BRAKE_AT + 0.05, -1, 0, 0).down).toBe(0);
+    expect(hopJets(HOP_BRAKE_AT - 0.06, -1, 0, 0).down).toBe(1);
+    expect(hopJets(0.05, -1, 0, 0).down).toBe(1);
+  });
+
+  it('girando hay exactamente dos chorros', () => {
+    const pose = carPose({ ...still, hop: 0.8, roll: 1 });
+    const { down, spin } = hopJets(0.8, 1, 1, 0.1);
+    expect(hopJetList(pose, down, spin)).toHaveLength(2);
+  });
+
+  it('el vapor sale en la dirección de su chorro, tiene tope y se acaba', () => {
+    const random = seeded(3);
+    const vapor: Particle[] = [];
+    const jet = { x: 100, y: 100, dx: 0, dy: 1, strength: 1 };
+    stepVapor(vapor, 16, [jet], random);
+    expect(vapor.length).toBeGreaterThan(0);
+    stepVapor(vapor, 16, [], random);
+    for (const p of vapor) expect(p.y).toBeGreaterThan(100);
+    for (let i = 0; i < 200; i++) stepVapor(vapor, 16, [jet, jet, jet], random);
+    expect(vapor.length).toBeLessThanOrEqual(MAX_VAPOR);
+    for (let i = 0; i < 50; i++) stepVapor(vapor, 16, [], random);
+    expect(vapor).toHaveLength(0);
+  });
+
+  describe('chorros del giro', () => {
+    const pose = carPose({ ...still, hop: 0.5 });
+    const at = (j: { x: number; y: number }, p: { x: number; y: number }) => {
+      expect(j.x).toBeCloseTo(p.x);
+      expect(j.y).toBeCloseTo(p.y);
+    };
+    const ventTop = (i: 0 | 1) => carPoint(pose, VENTS[i].x + VENTS[i].w / 2, VENTS[i].y);
+
+    it('girando a la derecha, abajo la rueda izquierda y arriba el escape derecho', () => {
+      const jets = hopJetList(pose, 0, 1);
+      expect(jets).toHaveLength(2);
+      at(jets[0]!, carPoint(pose, ...WHEELS[0]));
+      expect(jets[0]!.dy).toBeCloseTo(1);
+      at(jets[1]!, ventTop(1));
+      expect(jets[1]!.dy).toBeCloseTo(-1);
+    });
+
+    it('girando a la izquierda, al revés', () => {
+      const jets = hopJetList(pose, 0, -1);
+      expect(jets).toHaveLength(2);
+      at(jets[0]!, carPoint(pose, ...WHEELS[1]));
+      expect(jets[0]!.dy).toBeCloseTo(1);
+      at(jets[1]!, ventTop(0));
+      expect(jets[1]!.dy).toBeCloseTo(-1);
+    });
+
+    it('sin giro, en el aire, solo las dos ruedas hacia abajo; en el suelo, nada', () => {
+      const jets = hopJetList(pose, 0.8, 0);
+      expect(jets).toHaveLength(2);
+      for (const j of jets) expect(j.dy).toBeCloseTo(1);
+      expect(hopJetList(carPose(still), 0, 0)).toHaveLength(0);
+    });
+
+    it('giran con el coche', () => {
+      const turned = carPose({ ...still, hop: 0.5, roll: Math.PI / 2 });
+      const [wheel, vent] = hopJetList(turned, 0, 1);
+      // Recto, la rueda sopla hacia abajo; girado 90° a la derecha, hacia la izquierda.
+      expect(wheel!.dx).toBeCloseTo(-1);
+      expect(vent!.dx).toBeCloseTo(1);
+    });
   });
 });
