@@ -28,6 +28,7 @@ function renderSign() {
     settings: DEFAULT_AUDIO_SETTINGS,
     setSettings: () => undefined,
     playEffect,
+    playCar: () => undefined,
     engine: null,
   };
   const view = render(

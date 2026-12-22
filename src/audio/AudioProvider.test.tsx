@@ -24,6 +24,19 @@ describe('AudioProvider y controles', () => {
     expect(engine.unlock).toHaveBeenCalledOnce();
   });
 
+  it('desbloquea antes de que el primer toque llegue a nadie', () => {
+    const engine = fakeEngine();
+    renderApp('/', fakeAuthApi(), fakeGameApi(), engine);
+    let unlocked = false;
+    const listener = () => {
+      unlocked = engine.unlock.mock.calls.length > 0;
+    };
+    document.addEventListener('pointerdown', listener);
+    fireEvent.pointerDown(document.body);
+    document.removeEventListener('pointerdown', listener);
+    expect(unlocked).toBe(true);
+  });
+
   it('hay un único interruptor, Sonido, que activa y silencia los efectos', async () => {
     const engine = fakeEngine();
     renderApp('/', fakeAuthApi(), fakeGameApi(), engine);

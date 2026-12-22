@@ -6,6 +6,7 @@ export function fakeAudioEngine() {
   return {
     unlock: vi.fn<AudioEngine['unlock']>(),
     playEffect: vi.fn<AudioEngine['playEffect']>(),
+    playCar: vi.fn<AudioEngine['playCar']>(),
     setSettings: vi.fn<AudioEngine['setSettings']>(),
   } satisfies AudioEngine;
 }

@@ -82,6 +82,8 @@ interface StarRevealProps {
   resumed: boolean;
   /** Se enciende la mejor estrella (para su sonido). */
   onBest?: (tier: Tier) => void;
+  /** Se enciende a su tiempo la estrella normal número index (para su destello). */
+  onStar?: (index: number) => void;
   /** Salto en curso: las estrellas se van y la acción desaparece. */
   leaving?: boolean;
   /** La acción del titular ("Viajar"). */
@@ -97,6 +99,7 @@ export function StarReveal({
   reveal,
   resumed,
   onBest,
+  onStar,
   leaving = false,
   children,
 }: StarRevealProps) {
@@ -127,6 +130,17 @@ export function StarReveal({
       });
     };
   }, [stars, headlineAt]);
+
+  // Un destello por estrella normal encendida a su tiempo: no al completarlo
+  // de golpe (Enter, Espacio, un toque), al recargar ni con movimiento reducido.
+  // Antes que el de la mejor: si se encienden juntas, suenan en orden.
+  const twinkled = useRef(0);
+  useEffect(() => {
+    if (!animated.current || elapsed === Infinity) return;
+    const lit = stars.filter((star) => !star.best && star.at <= elapsed).length;
+    for (let i = twinkled.current; i < lit; i++) onStar?.(i);
+    twinkled.current = Math.max(twinkled.current, lit);
+  }, [elapsed, stars, onStar]);
 
   // El sonido de la mejor rareza, una vez, al encenderse (no al recargar).
   const sounded = useRef(false);

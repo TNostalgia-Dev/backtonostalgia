@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import { useAudio } from '../audio/audioContext';
-import { revealEffect } from '../audio/effects';
+import { travelScore } from '../audio/carSounds';
+import { revealEffect, starStep } from '../audio/effects';
 import { useAuth } from '../auth/authContext';
 import { Button, ButtonLink } from '../components/Button';
 import { Page } from '../components/Page';
@@ -151,7 +152,7 @@ export function PlayPage() {
   const navigate = useNavigate();
   const challengeYear = Number((challengeDate ?? new Date().toISOString()).slice(0, 4));
   const stage = { challengeYear, closed };
-  const { playEffect, settings } = useAudio();
+  const { playEffect, playCar, settings } = useAudio();
   useCloseSound(view.phase === 'reveal' && !view.resumed ? view.revealed.position : null);
 
   // Salto al pulsar "Viajar" (design.md, decisión 6): no es una fase del
@@ -190,7 +191,7 @@ export function PlayPage() {
     const warpNow = () => {
       if (!mounted.current) return;
       setWarping({ from: position, ms: warpDuration(reveal.points) });
-      playEffect('travel');
+      playCar(travelScore(reveal.points, prefersReducedMotion()));
       const onBrake = isLast
         ? () => {
             if (mounted.current) setBraking(true);
@@ -305,6 +306,9 @@ export function PlayPage() {
             leaving={jumpFrom === view.revealed.position}
             onBest={(tier) => {
               playEffect(revealEffect(tier));
+            }}
+            onStar={(index) => {
+              playEffect('star', starStep(index));
             }}
           >
             <Button

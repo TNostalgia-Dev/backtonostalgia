@@ -6,8 +6,10 @@
 // con car.ts; aquí solo se dibuja. Mismo esqueleto que NeonRoad: canvas a
 // pantalla completa, pausa con la pestaña oculta y un solo fotograma con
 // movimiento reducido. Al pulsarlo en crucero, vuela con chorros de hidrógeno
-// (runHop, design.md de coche-volador).
+// (runHop, design.md de coche-volador), con su sonido (spec game-audio).
 import { useEffect, useRef } from 'react';
+import { useAudio } from '../audio/audioContext';
+import { hopScore } from '../audio/carSounds';
 import { prefersReducedMotion } from '../game/travel';
 import {
   CAR_BOX,
@@ -381,6 +383,12 @@ function drawCar(
 
 export function DeLorean() {
   const ref = useRef<HTMLCanvasElement>(null);
+  // En una ref, para no rehacer el canvas si cambia el audio.
+  const { playCar } = useAudio();
+  const playCarRef = useRef(playCar);
+  useEffect(() => {
+    playCarRef.current = playCar;
+  }, [playCar]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -534,7 +542,11 @@ export function DeLorean() {
       setCursor(flies(event));
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (event.isPrimary && event.button === 0 && flies(event)) void runHop(hopBrakeAt(w, h));
+      if (event.isPrimary && event.button === 0 && flies(event)) {
+        const brakeAt = hopBrakeAt(w, h);
+        playCarRef.current(hopScore(brakeAt));
+        void runHop(brakeAt);
+      }
       setCursor(flies(event));
     };
     start();

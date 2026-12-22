@@ -1,10 +1,11 @@
 // Efectos de sonido durante la partida (spec game-audio, tarea 10.2).
-import { act, screen } from '@testing-library/react';
+import { act, cleanup, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeAudioEngine } from '../test/fakeAudioEngine';
 import { fakeAuthApi } from '../test/fakeAuthApi';
 import { fakeGameApi } from '../test/fakeGameApi';
+import { travelScore } from '../audio/carSounds';
 import { AUDIO_SETTINGS_KEY } from '../audio/settings';
 import { renderApp } from '../test/renderApp';
 import { READING_MS, waitForReading } from '../test/time';
@@ -44,12 +45,14 @@ async function timeUp() {
 }
 const input = () => screen.getByRole('textbox', { name: 'Tu respuesta' });
 
-async function startGame() {
+async function startGame(game = fakeGameApi()) {
   const audio = fakeAudioEngine();
-  renderApp('/', fakeAuthApi(), fakeGameApi(), audio);
+  renderApp('/', fakeAuthApi(), game, audio);
   await user.click(await screen.findByRole('link', { name: 'Jugar' }));
   await screen.findByRole('heading', { level: 2, name: 'Frutas' });
   await waitForReading();
+  // La cuenta de lectura tiene sus propios tests.
+  audio.playEffect.mockClear();
   return audio;
 }
 
@@ -57,6 +60,45 @@ const played = (audio: ReturnType<typeof fakeAudioEngine>) =>
   audio.playEffect.mock.calls.map(([name]) => name);
 
 describe('efectos de sonido en la partida', () => {
+  it('la cuenta de lectura pita en el 3, el 2 y el 1 y suena "¡YA!" al acabar', async () => {
+    const audio = fakeAudioEngine();
+    renderApp('/', fakeAuthApi(), fakeGameApi(), audio);
+    await user.click(await screen.findByRole('link', { name: 'Jugar' }));
+    await screen.findByRole('textbox', { name: 'Tu respuesta' });
+    // Segundo a segundo, como en pantalla.
+    for (let second = 0; second < 4; second += 1) await wait(1000);
+    expect(played(audio)).toEqual(['count', 'count', 'count', 'go']);
+  });
+
+  it('al volver a una pregunta empezada no suena la cuenta', async () => {
+    const game = fakeGameApi();
+    await startGame(game);
+    cleanup();
+    await wait(10_000);
+    const audio = fakeAudioEngine();
+    renderApp('/jugar', fakeAuthApi(), game, audio);
+    await screen.findByRole('heading', { level: 2, name: 'Frutas' });
+    await wait(2000);
+    expect(played(audio)).not.toContain('count');
+    expect(played(audio)).not.toContain('go');
+  });
+
+  it('cada acierto de la pregunta suena un semitono más agudo', async () => {
+    const audio = await startGame();
+    const accepted = () => played(audio).filter((name) => name === 'accepted').length;
+    for (const [i, answer] of ['kiwi', 'higo', 'azufaifa'].entries()) {
+      await user.type(input(), `${answer}{Enter}`);
+      await vi.waitFor(() => {
+        expect(accepted()).toBe(i + 1);
+      });
+    }
+    expect(audio.playEffect.mock.calls.filter(([name]) => name === 'accepted')).toEqual([
+      ['accepted', 0],
+      ['accepted', 1],
+      ['accepted', 2],
+    ]);
+  });
+
   it('suena "aceptada" con una respuesta válida', async () => {
     const audio = await startGame();
     await user.type(input(), 'kiwi{Enter}');
@@ -85,7 +127,7 @@ describe('efectos de sonido en la partida', () => {
     expect(played(audio).filter((name) => name === 'tick').length).toBeGreaterThanOrEqual(5);
   });
 
-  it('al cerrar suena el cierre y después el de la mejor rareza (la Reliquia, distinto)', async () => {
+  it('al cerrar suena el cierre, un destello por estrella y el de la mejor rareza (la Reliquia, distinto)', async () => {
     const audio = await startGame();
     await user.type(input(), 'kiwi{Enter}');
     await user.type(input(), 'azufaifa{Enter}');
@@ -94,8 +136,10 @@ describe('efectos de sonido en la partida', () => {
     await screen.findByText('¡Encontraste la Reliquia!');
 
     await vi.waitFor(() => {
+      // Kiwi se enciende antes, con su destello; la Azufaifa es la mejor.
       expect(audio.playEffect.mock.calls).toEqual([
         ['close', undefined],
+        ['star', 0],
         ['reveal-reliquia', undefined],
       ]);
     });
@@ -115,21 +159,21 @@ describe('efectos de sonido en la partida', () => {
     const audio = await startGame();
     await user.type(input(), 'kiwi{Enter}');
     await timeUp();
-    audio.playEffect.mockClear();
-    // Cada salto suena, también entre preguntas.
+    // Cada salto suena, también entre preguntas, con la partitura de sus puntos.
     await user.click(await screen.findByRole('button', { name: 'Viajar' }));
     await vi.waitFor(() => {
-      expect(played(audio)).toContain('travel');
+      expect(audio.playCar).toHaveBeenCalledOnce();
     });
+    // "Kiwi" es "ayer": 2 puntos.
+    expect(audio.playCar).toHaveBeenCalledWith(travelScore(2, false));
   });
 
   it('sin respuestas no hay viaje ni su sonido', async () => {
     const audio = await startGame();
     await timeUp();
-    audio.playEffect.mockClear();
     await user.click(await screen.findByRole('button', { name: 'Siguiente tema' }));
     await wait(500);
-    expect(played(audio)).not.toContain('travel');
+    expect(audio.playCar).not.toHaveBeenCalled();
   });
 });
 
