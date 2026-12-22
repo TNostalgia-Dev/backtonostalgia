@@ -24,7 +24,7 @@
 
 Cada tarea: autor (subagente) con `CRITERIOS.md` → `content:facts:verify` y hojas mirados → revisión cruzada de otro subagente → correcciones → `content:facts:approve` → `content:facts:check` sin errores ni avisos de pocos hechos en la década → `content:facts:push --env dev` sin pendientes ni retiradas → commit en el contenido.
 
-- [ ] 4.1 1950–1959
+- [x] 4.1 1950–1959
 - [x] 4.2 1960–1969
 - [x] 4.3 1970–1979
 - [x] 4.4 1980–1989
