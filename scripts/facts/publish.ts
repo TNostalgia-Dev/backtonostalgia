@@ -179,7 +179,13 @@ export function cachedPrepare(
       await access(dataFile);
       return { ...meta, data: () => readFile(dataFile) };
     } catch {
-      const prepared = await prepareImage(await download(fact.image.download_url), fact.id);
+      let prepared: PreparedImage;
+      try {
+        prepared = await prepareImage(await download(fact.image.download_url), fact.id);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        throw new Error(`${fact.id}: ${reason} (${fact.image.download_url})`, { cause: error });
+      }
       await mkdir(cacheDir, { recursive: true });
       await writeFile(dataFile, prepared.data);
       const meta = { path: prepared.path, width: prepared.width, height: prepared.height };
