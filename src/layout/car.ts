@@ -1,7 +1,7 @@
 // El coche del escenario (spec scene-car, design.md de delorean-viajero,
 // decisiones 4 y 5, y de salto-cargado, decisiones 2, 3 y 5): dónde está y
 // cómo se inclina en cada fotograma, y su estela. Todo puro, con el azar inyectado, para probarlo sin canvas.
-import { CHARGE_WARP, groundSpeed, HOP_BRAKE_AT, HOP_HEIGHT, HORIZON, smoothstep } from './scene';
+import { CHARGE_WARP, groundSpeed, HOP_BRAKE_CARS, HOP_HEIGHT, HORIZON, smoothstep } from './scene';
 
 /** Caja del coche: la proporción de public/delorean.webp (1265 × 861 recortada). */
 export const CAR_BOX = { w: 100, h: 68 } as const;
@@ -222,7 +222,7 @@ export function carPose({
   // Fuera de la pantalla por abajo, con margen para la estela.
   const belowY = h + height;
   // Vuelo al pulsarlo: sube en vertical, sin cambiar de tamaño.
-  const y = belowY + (flyY - belowY) * entry - hop * HOP_HEIGHT * carWidth(w);
+  const y = belowY + (flyY - belowY) * entry - hop * HOP_HEIGHT * h;
 
   const tilt =
     (side * (LIFT_BANK * Math.sin(Math.PI * fly) - CHARGE_TILT * fly)) / depth +
@@ -485,32 +485,46 @@ export function stepRibbon(
 /**
  * Chorros de hidrógeno del vuelo al pulsarlo (design.md de coche-volador,
  * decisión 5), según la fase:
- * - girando (roll ≠ 0, toda la vuelta): solo los del giro, spin, con el signo
- *   de roll y al menos ROLL_JET_MIN para que se vean desde el principio; down 0;
- * - subiendo: down a tope al despegar y a DOWN_ALOFT arriba;
- * - cayendo: ninguno hasta HOP_BRAKE_AT, y a tope por debajo, frenando.
- * Velocidades en unidades por segundo (getVelocity de motion).
+ * - girando (roll ≠ 0): solo los del giro, spin. Al empezar, con el signo de
+ *   roll, a tope y apagándose hasta ROLL_PUSH: el empujón; luego gira por
+ *   inercia; en el último ROLL_PUSH, los contrarios (signo opuesto), cada vez
+ *   más fuertes hasta acabar la vuelta: frenan el giro; down 0;
+ * - subiendo: down a tope al despegar, apagándose hasta TAKEOFF_HOP: solo es
+ *   el empujón, luego sube por inercia;
+ * - cayendo: ninguno hasta brakeAt (hopBrakeAt), y a tope por debajo, frenando.
+ * (design.md de coche-volador-alto, decisión 2.) hopVelocity en unidades por
+ * segundo (getVelocity de motion).
  */
-const DOWN_ALOFT = 0.6;
-export const ROLL_JET_MIN = 0.4;
-/** Velocidad de giro (rad/s) con la que los del giro van a tope: la del centro de la vuelta. */
-const ROLL_JET_SPEED = 10;
+const TAKEOFF_HOP = 0.35;
+/** Los chorros del giro se apagan al llegar a un cuarto de vuelta. */
+export const ROLL_PUSH = Math.PI / 2;
+
+/**
+ * Dónde empieza la frenada de la bajada, en carHop: a HOP_BRAKE_CARS anchos de
+ * crucero del suelo, sea cual sea la altura del vuelo, y como mucho a media
+ * altura en una ventana muy baja (design.md de coche-volador-alto, decisión 3).
+ */
+export function hopBrakeAt(w: number, h: number): number {
+  return Math.min(0.5, (HOP_BRAKE_CARS * carWidth(w)) / (HOP_HEIGHT * h));
+}
 
 export function hopJets(
   hop: number,
   hopVelocity: number,
   roll: number,
-  rollVelocity: number,
+  brakeAt: number,
 ): { down: number; spin: number } {
   if (roll !== 0) {
-    const speed = Math.min(1, Math.abs(rollVelocity) / ROLL_JET_SPEED);
-    return { down: 0, spin: Math.sign(roll) * (ROLL_JET_MIN + (1 - ROLL_JET_MIN) * speed) };
+    const turn = Math.abs(roll);
+    const push = 1 - smoothstep(0, ROLL_PUSH, turn);
+    const brake = smoothstep(2 * Math.PI - ROLL_PUSH, 2 * Math.PI, turn);
+    return { down: 0, spin: Math.sign(roll) * (push - brake) };
   }
   if (hop <= 0) return { down: 0, spin: 0 };
   if (hopVelocity < 0) {
-    return { down: 1 - smoothstep(HOP_BRAKE_AT - 0.05, HOP_BRAKE_AT, hop), spin: 0 };
+    return { down: 1 - smoothstep(0.8 * brakeAt, brakeAt, hop), spin: 0 };
   }
-  return { down: 1 - (1 - DOWN_ALOFT) * smoothstep(0, 1, hop), spin: 0 };
+  return { down: 1 - smoothstep(0, TAKEOFF_HOP, hop), spin: 0 };
 }
 
 /** Un chorro: de dónde sale, hacia dónde (vector unitario) y con qué fuerza (0 a 1). */
@@ -570,21 +584,34 @@ const VAPOR_PER_MS = 0.25;
 /** Velocidad de salida del vapor (px/ms) y en cuánto tiempo se frena a un tercio. */
 const VAPOR_SPEED = 0.25;
 const VAPOR_DRAG_MS = 200;
+/** Parte de la velocidad hacia abajo que pasa a ir de lado al chocar con el suelo (a ojo). */
+const GROUND_SPREAD = 0.8;
 
 /**
  * Vapor de los chorros: sale rápido en la dirección del chorro, un poco
- * abierto, y se frena al envejecer; muere en 300-600 ms. Modifica y devuelve
- * la misma lista.
+ * abierto, y se frena al envejecer; muere en 300-600 ms. El que llega al
+ * suelo (groundY, la línea de las ruedas en reposo) se queda en él y se abre
+ * de lado, hacia donde ya iba o al azar (design.md de coche-volador-alto,
+ * decisión 5). Modifica y devuelve la misma lista.
  */
 export function stepVapor(
   particles: Particle[],
   dtMs: number,
   jets: readonly Jet[],
+  groundY: number,
   random: () => number = Math.random,
 ): Particle[] {
   age(particles, dtMs);
   const drag = Math.exp(-dtMs / VAPOR_DRAG_MS);
   for (const p of particles) {
+    if (p.y > groundY) {
+      p.y = groundY;
+      if (p.vy > 0) {
+        const side = p.vx !== 0 ? Math.sign(p.vx) : random() < 0.5 ? -1 : 1;
+        p.vx += side * p.vy * GROUND_SPREAD;
+        p.vy = 0;
+      }
+    }
     p.vx *= drag;
     p.vy *= drag;
   }

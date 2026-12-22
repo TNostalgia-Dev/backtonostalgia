@@ -192,6 +192,8 @@ describe('DeLorean', () => {
     expect(log.filter((c) => c === 'drawImage')).toHaveLength(10);
     expect(log).toContain('createLinearGradient');
     expect(log).toContain('arc');
+    // El vapor y las llamas se recortan en el suelo.
+    expect(log.filter((c) => c === 'clip')).toHaveLength(20);
   });
 
   describe('pulsar el coche', () => {

@@ -9,11 +9,12 @@ import {
   hitsCar,
   carPoint,
   hopJetList,
+  hopBrakeAt,
   hopJets,
   VENTS,
   WHEELS,
   MAX_VAPOR,
-  ROLL_JET_MIN,
+  ROLL_PUSH,
   stepVapor,
   FIRE_FADE_MS,
   fireTracks,
@@ -35,7 +36,7 @@ import {
   type RibbonPoint,
   wheelStreaks,
 } from './car';
-import { groundSpeed, HOP_BRAKE_AT, HOP_HEIGHT, HORIZON, SHOT_HOLD } from './scene';
+import { groundSpeed, HOP_HEIGHT, HORIZON, SHOT_HOLD } from './scene';
 
 const W = 1280;
 const H = 800;
@@ -426,11 +427,14 @@ describe('vuelo al pulsar el coche', () => {
   /** Un instante sin traqueteo de crucero. */
   const calm = Array.from({ length: 1000 }, (_, i) => i * 10).find((t) => cruiseJolt(t) === 0) ?? 0;
   const still: PoseInput = { ...cruise, time: calm };
+  /** Punto de frenada de prueba, en carHop. */
+  const BRAKE = 0.25;
 
-  it('sube en vertical HOP_HEIGHT anchos, sin moverse de lado ni cambiar de tamaño', () => {
-    const ground = carPose(still);
-    const up = carPose({ ...still, hop: 1 });
-    expect(up.y).toBeCloseTo(ground.y - HOP_HEIGHT * carWidth(W));
+  it('sube en vertical HOP_HEIGHT del alto de la ventana, sin moverse de lado ni cambiar de tamaño', () => {
+    const ground = carPose({ ...still, h: 900 });
+    const up = carPose({ ...still, h: 900, hop: 1 });
+    expect(up.y).toBeCloseTo(ground.y - 153);
+    expect(carPose({ ...still, hop: 1 }).y).toBeCloseTo(carPose(still).y - HOP_HEIGHT * H);
     expect(up.x).toBe(ground.x);
     expect(up.width).toBe(ground.width);
     expect(up.scale).toBe(ground.scale);
@@ -442,8 +446,7 @@ describe('vuelo al pulsar el coche', () => {
 
   it('en el aire no traquetea', () => {
     const t = Array.from({ length: 1000 }, (_, i) => i * 10).find((x) => cruiseJolt(x) !== 0) ?? 0;
-    const air = (hop: number) =>
-      carPose({ ...cruise, time: t, hop }).y + hop * HOP_HEIGHT * carWidth(W);
+    const air = (hop: number) => carPose({ ...cruise, time: t, hop }).y + hop * HOP_HEIGHT * H;
     expect(air(0.5)).toBeCloseTo(carPose(still).y);
   });
 
@@ -470,33 +473,58 @@ describe('vuelo al pulsar el coche', () => {
     expect(hitsCar(pose, pose.x, pose.y + halfH + HIT_MARGIN + 12)).toBe(false);
   });
 
-  it('chorros: apagados en el suelo; subiendo, a tope al despegar y menos arriba', () => {
-    expect(hopJets(0, 0, 0, 0)).toEqual({ down: 0, spin: 0 });
-    expect(hopJets(0.01, 1, 0, 0).down).toBeGreaterThan(0.99);
-    expect(hopJets(1, 1, 0, 0).down).toBeLessThan(hopJets(0.3, 1, 0, 0).down);
-    expect(hopJets(1, 1, 0, 0).down).toBeGreaterThan(0);
+  it('chorros: apagados en el suelo; subiendo, solo al principio', () => {
+    expect(hopJets(0, 0, 0, BRAKE)).toEqual({ down: 0, spin: 0 });
+    expect(hopJets(0.01, 1, 0, BRAKE).down).toBeGreaterThan(0.99);
+    expect(hopJets(0.2, 1, 0, BRAKE).down).toBeLessThan(hopJets(0.1, 1, 0, BRAKE).down);
+    expect(hopJets(0.4, 1, 0, BRAKE).down).toBe(0);
+    expect(hopJets(1, 1, 0, BRAKE).down).toBe(0);
   });
 
-  it('mientras gira, solo los del giro, desde el principio de la vuelta y con su sentido', () => {
-    for (const vel of [0, 0.1, 6, 100]) {
-      expect(hopJets(0.6, 1, 0.01, vel).down).toBe(0);
-      expect(hopJets(0.6, 1, 0.01, vel).spin).toBeGreaterThanOrEqual(ROLL_JET_MIN);
-      expect(hopJets(0.6, 1, -0.01, -vel).spin).toBeLessThanOrEqual(-ROLL_JET_MIN);
+  it('mientras gira, solo los del giro, a tope al empezar, con su sentido, y apagados desde ROLL_PUSH', () => {
+    expect(hopJets(0.6, 1, 0.01, BRAKE).down).toBe(0);
+    expect(hopJets(0.6, 1, 0.01, BRAKE).spin).toBeGreaterThan(0.99);
+    expect(hopJets(0.6, 1, -0.01, BRAKE).spin).toBeLessThan(-0.99);
+    expect(hopJets(0.6, 1, 1, BRAKE).spin).toBeLessThan(hopJets(0.6, 1, 0.5, BRAKE).spin);
+    expect(Math.abs(hopJets(0.6, 1, ROLL_PUSH, BRAKE).spin)).toBe(0);
+    expect(Math.abs(hopJets(0.6, 1, -Math.PI, BRAKE).spin)).toBe(0);
+    expect(Math.abs(hopJets(0.6, 1, 2 * Math.PI - ROLL_PUSH, BRAKE).spin)).toBe(0);
+  });
+
+  it('al final del giro, los contrarios, cada vez más fuertes, para frenarlo', () => {
+    const end = 2 * Math.PI;
+    expect(hopJets(0.6, 1, end - 0.01, BRAKE).spin).toBeLessThan(-0.99);
+    expect(hopJets(0.6, 1, -(end - 0.01), BRAKE).spin).toBeGreaterThan(0.99);
+    expect(hopJets(0.6, 1, end - 0.5, BRAKE).spin).toBeGreaterThan(
+      hopJets(0.6, 1, end - 0.2, BRAKE).spin,
+    );
+    expect(hopJets(0.6, 1, end - 0.01, BRAKE).down).toBe(0);
+    // Girando a la derecha, frenan la rueda derecha (abajo) y el escape izquierdo (arriba).
+    const pose = carPose({ ...still, hop: 1 });
+    const { down, spin } = hopJets(1, 1, end - 0.01, BRAKE);
+    const where = (jets: { x: number; y: number; dy: number }[]) =>
+      jets.map(({ x, y, dy }) => [x, y, dy]);
+    expect(where(hopJetList(pose, down, spin))).toEqual(where(hopJetList(pose, 0, -1)));
+  });
+
+  it('cayendo, sin chorros hasta el punto de frenada y a tope por debajo', () => {
+    for (const brakeAt of [0.1, 0.3]) {
+      expect(hopJets(0.9, -1, 0, brakeAt).down).toBe(0);
+      expect(hopJets(brakeAt + 0.01, -1, 0, brakeAt).down).toBe(0);
+      expect(hopJets(0.75 * brakeAt, -1, 0, brakeAt).down).toBe(1);
+      expect(hopJets(0.01, -1, 0, brakeAt).down).toBe(1);
     }
-    expect(hopJets(0.6, 1, 2, 6).spin).toBeGreaterThan(hopJets(0.6, 1, 2, 2).spin);
-    expect(hopJets(0.6, 1, 2, 100).spin).toBe(1);
   });
 
-  it('cayendo, sin chorros hasta casi el suelo y a tope al final', () => {
-    expect(hopJets(0.9, -1, 0, 0).down).toBe(0);
-    expect(hopJets(HOP_BRAKE_AT + 0.05, -1, 0, 0).down).toBe(0);
-    expect(hopJets(HOP_BRAKE_AT - 0.06, -1, 0, 0).down).toBe(1);
-    expect(hopJets(0.05, -1, 0, 0).down).toBe(1);
+  it('la frenada empieza a HOP_BRAKE_CARS anchos del suelo, como mucho a media altura', () => {
+    expect(hopBrakeAt(1440, 900)).toBeCloseTo((0.8 * carWidth(1440)) / 153);
+    expect(hopBrakeAt(390, 844)).toBeLessThan(hopBrakeAt(1440, 900));
+    expect(hopBrakeAt(1440, 100)).toBe(0.5);
   });
 
   it('girando hay exactamente dos chorros', () => {
     const pose = carPose({ ...still, hop: 0.8, roll: 1 });
-    const { down, spin } = hopJets(0.8, 1, 1, 0.1);
+    const { down, spin } = hopJets(0.8, 1, 1, BRAKE);
     expect(hopJetList(pose, down, spin)).toHaveLength(2);
   });
 
@@ -504,14 +532,48 @@ describe('vuelo al pulsar el coche', () => {
     const random = seeded(3);
     const vapor: Particle[] = [];
     const jet = { x: 100, y: 100, dx: 0, dy: 1, strength: 1 };
-    stepVapor(vapor, 16, [jet], random);
+    const far = 10_000;
+    stepVapor(vapor, 16, [jet], far, random);
     expect(vapor.length).toBeGreaterThan(0);
-    stepVapor(vapor, 16, [], random);
+    stepVapor(vapor, 16, [], far, random);
     for (const p of vapor) expect(p.y).toBeGreaterThan(100);
-    for (let i = 0; i < 200; i++) stepVapor(vapor, 16, [jet, jet, jet], random);
+    for (let i = 0; i < 200; i++) stepVapor(vapor, 16, [jet, jet, jet], far, random);
     expect(vapor.length).toBeLessThanOrEqual(MAX_VAPOR);
-    for (let i = 0; i < 50; i++) stepVapor(vapor, 16, [], random);
+    for (let i = 0; i < 50; i++) stepVapor(vapor, 16, [], far, random);
     expect(vapor).toHaveLength(0);
+  });
+
+  it('el vapor que llega al suelo no lo pasa y se abre a los dos lados', () => {
+    const random = seeded(5);
+    const vapor: Particle[] = [];
+    const ground = 100;
+    const jet = { x: 50, y: ground, dx: 0, dy: 1, strength: 1 };
+    stepVapor(vapor, 16, [jet], ground, random);
+    const before = new Map(vapor.map((p) => [p, Math.abs(p.vx)]));
+    stepVapor(vapor, 16, [], ground, random);
+    for (const [p, vx] of before) {
+      expect(p.y).toBe(ground);
+      expect(p.vy).toBe(0);
+      expect(Math.abs(p.vx)).toBeGreaterThan(vx);
+    }
+    for (let i = 0; i < 30; i++) {
+      stepVapor(vapor, 16, [jet], ground, random);
+      for (const p of vapor) expect(p.y).toBeLessThanOrEqual(ground);
+    }
+    expect(vapor.some((p) => p.x < 45)).toBe(true);
+    expect(vapor.some((p) => p.x > 55)).toBe(true);
+  });
+
+  it('el vapor hacia arriba no nota el suelo', () => {
+    const random = seeded(7);
+    const vapor: Particle[] = [];
+    stepVapor(vapor, 16, [{ x: 50, y: 90, dx: 0, dy: -1, strength: 1 }], 100, random);
+    const vy = vapor.map((p) => p.vy);
+    stepVapor(vapor, 16, [], 100, random);
+    vapor.forEach((p, i) => {
+      expect(p.vy).toBeLessThan(0);
+      expect(p.vy).toBeCloseTo((vy[i] ?? 0) * Math.exp(-16 / 200));
+    });
   });
 
   describe('chorros del giro', () => {
