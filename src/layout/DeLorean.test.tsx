@@ -3,7 +3,7 @@
 // car.test.ts; aquí, que cada fase del salto llega a dibujarse sin fallos.
 import { act, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { carPose } from './car';
+import { carPose, cruiseBox } from './car';
 import { DeLorean } from './DeLorean';
 import { carCharge, carEntry, carHop, carLift, carRoll, carShot, resetHop, warp } from './scene';
 
@@ -156,6 +156,32 @@ describe('DeLorean', () => {
     calls = [];
     window.dispatchEvent(new Event('resize'));
     expect(calls).toHaveLength(0);
+  });
+
+  describe('caja del coche en --car-top y --car-bottom', () => {
+    const css = (name: string) => document.documentElement.style.getPropertyValue(name);
+    const expectBox = (w: number, h: number) => {
+      const box = cruiseBox(w, h);
+      expect(css('--car-top')).toBe(`${String(box.top)}px`);
+      expect(css('--car-bottom')).toBe(`${String(box.bottom)}px`);
+    };
+
+    it.each([
+      ['con movimiento', false],
+      ['con movimiento reducido', true],
+    ])('%s, la publica, la actualiza al redimensionar y la quita al desmontar', (_, reduce) => {
+      if (reduce) {
+        vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+      }
+      const { unmount } = render(<DeLorean />);
+      expectBox(400, 800);
+      vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(600);
+      window.dispatchEvent(new Event('resize'));
+      expectBox(400, 600);
+      unmount();
+      expect(css('--car-top')).toBe('');
+      expect(css('--car-bottom')).toBe('');
+    });
   });
 
   it('en pleno vuelo dibuja el coche, las llamas y el vapor de los chorros', () => {

@@ -111,6 +111,20 @@ export function carWidth(w: number): number {
   return Math.min(84, Math.max(44, w * 0.07));
 }
 
+/** Centro vertical del coche en su sitio de crucero, en px. */
+function cruiseY(h: number): number {
+  return h * (HORIZON + (1 - HORIZON) * ROAD_SPOT);
+}
+
+/**
+ * Caja vertical del coche en reposo en crucero (sin traqueteo), en px de la
+ * ventana. La portada coloca su botón justo debajo (spec daily-challenge).
+ */
+export function cruiseBox(w: number, h: number): { top: number; bottom: number } {
+  const half = (carWidth(w) * (CAR_BOX.h / CAR_BOX.w)) / 2;
+  return { top: cruiseY(h) - half, bottom: cruiseY(h) + half };
+}
+
 /** Azar fijo de un número entero, entre 0 y 1. */
 function hash(n: number): number {
   const x = Math.sin(n * 12.9898) * 43758.5453;
@@ -187,9 +201,7 @@ export function carPose({
   // volando al pulsarlo, sino al aterrizar) y un temblor fino con la velocidad.
   const jolt = hop > 0 ? 0 : cruiseJolt(time) + JOLT_PX * land * land * joltWave(time);
   const roadY =
-    h * (HORIZON + (1 - HORIZON) * ROAD_SPOT) +
-    ground * jolt +
-    ground * warp * Math.sin((time / 1000) * 2 * Math.PI * 25);
+    cruiseY(h) + ground * jolt + ground * warp * Math.sin((time / 1000) * 2 * Math.PI * 25);
   // En el aire: del sitio de carga hacia el punto de fuga, con perspectiva.
   const fadeX = w / 2;
   const fadeY = h * HORIZON;

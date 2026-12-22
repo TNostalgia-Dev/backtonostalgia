@@ -18,6 +18,13 @@ const DONE = {
   },
 };
 
+const TAGLINE = '3 temas · 1 minuto por tema';
+
+/** ¿Va a antes que b en el documento? El cielo (encima del coche) va antes que el suelo. */
+function isBefore(a: Element, b: Element): boolean {
+  return Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+}
+
 function homeWith(overrides: Parameters<typeof today>[0]) {
   const game = fakeGameApi();
   game.getToday.mockResolvedValue(today(overrides));
@@ -107,6 +114,7 @@ describe('HomePage', () => {
       '/jugar',
     );
     expect(screen.queryByRole('link', { name: 'Jugar' })).not.toBeInTheDocument();
+    expect(screen.getByText(TAGLINE)).toBeInTheDocument();
   });
 
   it('con una pregunta revelada y otras por jugar, ofrece "Seguir jugando"', async () => {
@@ -130,6 +138,16 @@ describe('HomePage', () => {
     expect(screen.queryByRole('link', { name: 'Jugar' })).not.toBeInTheDocument();
   });
 
+  it('con el reto completado, la cuenta atrás sustituye al lema y va encima del botón', async () => {
+    homeWith(DONE);
+    const results = await screen.findByRole('link', { name: 'Ver tus resultados' });
+    expect(screen.queryByText(TAGLINE)).not.toBeInTheDocument();
+    expect(screen.queryByText(/cuanto más rara la respuesta/)).not.toBeInTheDocument();
+    expect(isBefore(screen.getByRole('timer'), results)).toBe(true);
+    // Las reglas siguen al hacer scroll.
+    expect(screen.getByRole('heading', { level: 2, name: 'Cómo se juega' })).toBeInTheDocument();
+  });
+
   it('sin reto hoy, dice cuándo empieza el siguiente y no ofrece jugar', async () => {
     renderApp('/', fakeAuthApi(), fakeGameApi({ available: false }));
     expect(
@@ -143,6 +161,7 @@ describe('HomePage', () => {
     game.getToday.mockReturnValue(new Promise(() => undefined));
     renderApp('/', fakeAuthApi(), game);
     expect(await screen.findByRole('status')).toHaveTextContent('Cargando…');
+    expect(screen.getByText(TAGLINE)).toBeInTheDocument();
     expect(screen.getByText(/3 segundos para\s+leer cada uno/)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Jugar' })).not.toBeInTheDocument();
   });
@@ -151,10 +170,12 @@ describe('HomePage', () => {
     const game = fakeGameApi();
     game.getToday.mockRejectedValueOnce(new Error('red'));
     renderApp('/', fakeAuthApi(), game);
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'No se ha podido conectar con el juego',
-    );
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('No se ha podido conectar con el juego');
     expect(screen.queryByRole('link', { name: 'Jugar' })).not.toBeInTheDocument();
+    // El mensaje va encima del coche y "Reintentar", debajo.
+    expect(isBefore(alert, screen.getByRole('button', { name: 'Reintentar' }))).toBe(true);
+    expect(screen.queryByText(TAGLINE)).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
     expect(await screen.findByRole('link', { name: 'Jugar' })).toBeInTheDocument();
