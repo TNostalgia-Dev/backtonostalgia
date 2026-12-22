@@ -26,7 +26,7 @@ Cada tarea: autor (subagente) con `CRITERIOS.md` → `content:facts:verify` y ho
 
 - [ ] 4.1 1950–1959
 - [ ] 4.2 1960–1969
-- [ ] 4.3 1970–1979
+- [x] 4.3 1970–1979
 - [x] 4.4 1980–1989
 - [x] 4.5 2000–2009
 - [ ] 4.6 2010–2019
