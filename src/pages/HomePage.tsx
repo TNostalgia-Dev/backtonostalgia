@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useAuth } from '../auth/authContext';
 import { Button, ButtonLink } from '../components/Button';
 import { CrtFrame } from '../components/CrtFrame';
@@ -26,7 +26,17 @@ function PlayLink() {
   );
 }
 
-/** Acción principal según el estado del día (spec daily-challenge). */
+/** Lema de la portada: va encima del coche salvo con el reto completado. */
+function Tagline() {
+  return (
+    <p className="text-ink flex flex-col gap-1 text-2xl sm:text-3xl">
+      <span>3 temas · 1 minuto por tema</span>
+      <span className="text-accent-2">cuanto más rara la respuesta, más atrás viajas</span>
+    </p>
+  );
+}
+
+/** Acción principal según el estado del día (spec daily-challenge). Sin reto hoy, ninguna. */
 function DayAction({ view }: { view: GameView }) {
   switch (view.phase) {
     case 'done':
@@ -43,29 +53,27 @@ function DayAction({ view }: { view: GameView }) {
         </ButtonLink>
       );
     case 'unavailable':
-      return (
-        <p className="text-xl">
-          Hoy no hay reto. El siguiente empieza el{' '}
-          {new Date(view.nextChallengeAt).toLocaleString('es-ES', {
-            dateStyle: 'long',
-            timeStyle: 'short',
-          })}
-          .
-        </p>
-      );
+      return null;
     default:
       return <PlayLink />;
   }
 }
 
-function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+/** Aviso de día sin reto, en el sitio del lema. */
+function NoChallenge({ at }: { at: number }) {
   return (
-    <>
-      <p role="alert" className="text-danger">
-        {message}
-      </p>
-      <Button onClick={onRetry}>Reintentar</Button>
-    </>
+    <p className="text-2xl sm:text-3xl">
+      Hoy no hay reto. El siguiente empieza el{' '}
+      {new Date(at).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' })}.
+    </p>
+  );
+}
+
+function LoadError({ message }: { message: string }) {
+  return (
+    <p role="alert" className="text-danger text-2xl sm:text-3xl">
+      {message}
+    </p>
   );
 }
 
@@ -113,17 +121,32 @@ export function HomePage() {
     setAttempt((n) => n + 1);
   }, []);
 
-  let action;
+  // Encima del coche, el texto del estado del día; debajo, la acción (spec daily-challenge).
+  let sky: ReactNode = <Tagline />;
+  let ground: ReactNode;
   if (auth.status === 'error') {
-    action = <LoadError message={auth.error ?? ''} onRetry={auth.retry} />;
+    sky = <LoadError message={auth.error ?? ''} />;
+    ground = <Button onClick={auth.retry}>Reintentar</Button>;
   } else if (newVisitor) {
-    action = <PlayLink />;
+    ground = <PlayLink />;
   } else if (loaded.status === 'error') {
-    action = <LoadError message={loaded.message} onRetry={reload} />;
+    sky = <LoadError message={loaded.message} />;
+    ground = <Button onClick={reload}>Reintentar</Button>;
   } else if (loaded.status === 'ready') {
-    action = <DayAction view={loaded.view} />;
+    const { view } = loaded;
+    if (view.phase === 'done') {
+      // Al llegar a 0, se vuelve a pedir el día para ofrecer el reto nuevo.
+      sky = (
+        <div className="text-2xl sm:text-3xl [&_[role=timer]]:block [&_[role=timer]]:text-4xl">
+          <NextChallenge at={loaded.nextChallengeAt} offset={loaded.offset} onReached={reload} />
+        </div>
+      );
+    } else if (view.phase === 'unavailable') {
+      sky = <NoChallenge at={view.nextChallengeAt} />;
+    }
+    ground = <DayAction view={view} />;
   } else {
-    action = (
+    ground = (
       <LoadingStatus>
         <SkeletonBlock className="h-12 w-32" />
       </LoadingStatus>
@@ -132,25 +155,29 @@ export function HomePage() {
 
   return (
     <Page title="El reto de hoy" documentTitle="Inicio" hideTitle>
-      {/* Primera pantalla: solo el lema y la acción, bajo el letrero (spec daily-challenge). */}
+      {/*
+        Primera pantalla en dos huecos alrededor del coche, cuya caja publica
+        DeLorean en --car-top y --car-bottom. El cielo, de alto fijo, pone el
+        texto a un tercio de su hueco libre. El suelo empieza bajo el coche y
+        centra el botón entre el coche y "Cómo se juega", a 20px como mínimo de
+        cada uno: no depende del estado, así que el botón no se mueve (design.md
+        de portada-accion-bajo-coche, decisión 2).
+      */}
       <div className="flex min-h-[calc(100svh-var(--header-h,0px)-1.25rem)] flex-col items-center text-center">
-        <div className="flex flex-1 flex-col items-center justify-center gap-8">
-          <p className="text-ink flex flex-col gap-1 text-2xl sm:text-3xl">
-            <span>3 temas · 1 minuto por tema</span>
-            <span className="text-accent-2">cuanto más rara la respuesta, más atrás viajas</span>
-          </p>
-          <div className="flex flex-col items-center gap-4">{action}</div>
-          {loaded.status === 'ready' && loaded.view.phase === 'done' && (
-            // Al llegar a 0, se vuelve a pedir el día para ofrecer el reto nuevo.
-            <NextChallenge at={loaded.nextChallengeAt} offset={loaded.offset} onReached={reload} />
-          )}
+        <div className="flex min-h-[calc(var(--car-top,77svh)-var(--header-h,0px)-1.25rem)] flex-col items-center">
+          <div className="flex-1" />
+          {sky}
+          <div className="flex-[2]" />
         </div>
-        <a
-          href="#como-se-juega"
-          className="text-muted hover:text-ink mb-2 text-lg transition-colors"
-        >
-          Cómo se juega <span aria-hidden="true">↓</span>
-        </a>
+        <div className="mt-[calc(var(--car-bottom,83svh)-var(--car-top,77svh))] flex flex-1 flex-col items-center">
+          <div className="flex flex-1 flex-col items-center justify-center py-5">{ground}</div>
+          <a
+            href="#como-se-juega"
+            className="text-muted hover:text-ink mb-2 text-lg transition-colors"
+          >
+            Cómo se juega <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
 
       <CrtFrame className="flex flex-col gap-4">

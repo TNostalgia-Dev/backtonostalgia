@@ -3,6 +3,7 @@ import {
   CAR_BOX,
   carPose,
   carWidth,
+  cruiseBox,
   cruiseJolt,
   HIT_MARGIN,
   hitsCar,
@@ -224,6 +225,20 @@ describe('carPose', () => {
 
   it('cargando brilla más que en crucero', () => {
     expect(carPose({ ...aloft, charge: 1 }).glow).toBeGreaterThan(carPose(cruise).glow);
+  });
+});
+
+describe('cruiseBox', () => {
+  it('rodea el 80,2 % del alto con el alto del coche', () => {
+    const box = cruiseBox(390, 844);
+    const middle = 844 * (HORIZON + (1 - HORIZON) * 0.45);
+    expect((box.top + box.bottom) / 2).toBeCloseTo(middle);
+    expect(box.bottom - box.top).toBeCloseTo(carWidth(390) * (CAR_BOX.h / CAR_BOX.w));
+  });
+
+  it('su centro es la y del coche en crucero sin traqueteo', () => {
+    const box = cruiseBox(W, H);
+    expect((box.top + box.bottom) / 2).toBeCloseTo(carPose(cruise).y);
   });
 });
 

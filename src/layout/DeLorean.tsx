@@ -13,6 +13,7 @@ import {
   CAR_BOX,
   carPoint,
   carPose,
+  cruiseBox,
   fireTracks,
   hitsCar,
   hopJetList,
@@ -290,6 +291,24 @@ function overContent(target: Element, x: number, y: number): boolean {
   return false;
 }
 
+/**
+ * Caja del coche en crucero en --car-top y --car-bottom (px de la ventana):
+ * la portada pone su botón justo debajo (spec daily-challenge).
+ */
+function publishCarBox(w: number, h: number) {
+  if (h <= 0) return;
+  const { top, bottom } = cruiseBox(w, h);
+  const root = document.documentElement.style;
+  root.setProperty('--car-top', `${String(top)}px`);
+  root.setProperty('--car-bottom', `${String(bottom)}px`);
+}
+
+function unpublishCarBox() {
+  const root = document.documentElement.style;
+  root.removeProperty('--car-top');
+  root.removeProperty('--car-bottom');
+}
+
 /** Hidrógeno: llama azul pálida, casi invisible, y vapor blanco. No sigue a la época. */
 const H2 = { flame: '#bfe3ff', vapor: 'rgb(255 255 255 / 0.5)' } as const;
 
@@ -366,6 +385,7 @@ export function DeLorean() {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      publishCarBox(w, h);
     };
     resize();
     const style = getComputedStyle(document.documentElement);
@@ -398,6 +418,7 @@ export function DeLorean() {
         era.disconnect();
         image.removeEventListener('load', redraw);
         window.removeEventListener('resize', redraw);
+        unpublishCarBox();
       };
     }
 
@@ -514,6 +535,7 @@ export function DeLorean() {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('pointermove', onPointerMove);
       setCursor(false);
+      unpublishCarBox();
     };
   }, []);
 
