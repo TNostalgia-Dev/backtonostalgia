@@ -16,7 +16,7 @@ const THREE: Reveal = reveal({
   found_reliquia: true,
 });
 
-function show(data: Reveal, { resumed = false, onBest = vi.fn() } = {}) {
+function show(data: Reveal, { resumed = false, onBest = vi.fn(), onStar = vi.fn() } = {}) {
   render(
     <StarReveal
       position={1}
@@ -24,6 +24,7 @@ function show(data: Reveal, { resumed = false, onBest = vi.fn() } = {}) {
       reveal={data}
       resumed={resumed}
       onBest={onBest}
+      onStar={onStar}
     >
       <button type="button">Viajar</button>
     </StarReveal>,
@@ -59,6 +60,35 @@ describe('StarReveal', () => {
     expect(lit()).toHaveLength(3);
     expect(onBest).toHaveBeenCalledExactlyOnceWith('reliquia');
     expect(viajar()).toBeInTheDocument();
+  });
+
+  it('un destello por cada estrella normal, en orden, antes de la mejor', async () => {
+    const onStar = vi.fn();
+    const onBest = show(THREE, { onStar });
+    await act(() => vi.advanceTimersByTimeAsync(INTRO_MS + 300));
+    expect(onStar.mock.calls).toEqual([[0], [1]]);
+    expect(onBest).not.toHaveBeenCalled();
+    await act(() => vi.advanceTimersByTimeAsync(6000));
+    expect(onStar).toHaveBeenCalledTimes(2);
+    expect(onBest).toHaveBeenCalledOnce();
+  });
+
+  it('completar el revelado de golpe no hace sonar los destellos que faltaban', async () => {
+    const onStar = vi.fn();
+    show(THREE, { onStar });
+    await act(() => vi.advanceTimersByTimeAsync(INTRO_MS + 10));
+    const before = onStar.mock.calls.length;
+    fireEvent.keyDown(window, { key: 'Enter' });
+    await act(() => vi.advanceTimersByTimeAsync(6000));
+    expect(onStar).toHaveBeenCalledTimes(before);
+    expect(before).toBeLessThan(2);
+  });
+
+  it('al recargar no suena ningún destello', async () => {
+    const onStar = vi.fn();
+    show(THREE, { resumed: true, onStar });
+    await act(() => vi.advanceTimersByTimeAsync(6000));
+    expect(onStar).not.toHaveBeenCalled();
   });
 
   it('con la Reliquia: titular "Reliquia" y "¡Encontraste la Reliquia!"', () => {

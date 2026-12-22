@@ -4,8 +4,9 @@
 // últimos 10 s el anillo, el campo y la barra pasan a rojo y los bordes de la
 // pantalla se tiñen.
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAudio } from '../audio/audioContext';
+import { streakStep } from '../audio/effects';
 import { AnswerInput } from './AnswerInput';
 import { secondsLeft, useServerNow } from './clock';
 import type { ActiveQuestion } from './machine';
@@ -122,6 +123,21 @@ export function QuestionStage({ question, offset, actions }: QuestionStageProps)
     if (timeUp) void finish();
   }, [timeUp, finish]);
 
+  // Cuenta de lectura: un pitido por número y "¡YA!" al acabar, solo si se
+  // vio la cuenta (al volver a una pregunta empezada no suena). Suena al
+  // cambiar el número, no al repetirse el efecto (modo estricto).
+  const counted = useRef<number | null>(null);
+  useEffect(() => {
+    if (reading) {
+      if (counted.current === readingLeft) return;
+      counted.current = readingLeft;
+      playEffect('count');
+    } else if (counted.current !== null) {
+      counted.current = null;
+      playEffect('go');
+    }
+  }, [reading, readingLeft, playEffect]);
+
   // Un tic por segundo en los últimos 10 s.
   useEffect(() => {
     if (!reading && seconds > 0 && seconds <= WARN_AT) playEffect('tick');
@@ -181,7 +197,9 @@ export function QuestionStage({ question, offset, actions }: QuestionStageProps)
           onSubmit={actions.submit}
           onSuggest={actions.suggest}
           onFeedback={(kind) => {
-            playEffect(kind === 'accepted' ? 'accepted' : 'rejected');
+            // Racha: cada acierto de la pregunta, un semitono más agudo.
+            if (kind === 'accepted') playEffect('accepted', streakStep(count));
+            else playEffect('rejected');
           }}
           leading={<TimeRing seconds={seconds} fraction={fraction} warning={warning} />}
           warning={warning}

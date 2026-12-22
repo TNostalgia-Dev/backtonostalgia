@@ -18,15 +18,16 @@ export function AudioProvider({ engine, children }: AudioProviderProps) {
     engine.setSettings(settings);
   }, [engine, settings]);
 
-  // Sin audio hasta que el jugador toque algo (spec game-audio).
+  // Sin audio hasta que el jugador toque algo (spec game-audio). En captura,
+  // antes que nadie: el primer toque puede ser el del coche, que ya suena.
   useEffect(() => {
     const unlock = () => {
       engine.unlock();
-      for (const event of UNLOCK_EVENTS) window.removeEventListener(event, unlock);
+      for (const event of UNLOCK_EVENTS) window.removeEventListener(event, unlock, true);
     };
-    for (const event of UNLOCK_EVENTS) window.addEventListener(event, unlock);
+    for (const event of UNLOCK_EVENTS) window.addEventListener(event, unlock, true);
     return () => {
-      for (const event of UNLOCK_EVENTS) window.removeEventListener(event, unlock);
+      for (const event of UNLOCK_EVENTS) window.removeEventListener(event, unlock, true);
     };
   }, [engine]);
 
@@ -37,15 +38,22 @@ export function AudioProvider({ engine, children }: AudioProviderProps) {
 
   // Estable aunque cambien los ajustes (el motor ya los conoce).
   const playEffect = useCallback<AudioState['playEffect']>(
-    (name, delay) => {
-      engine.playEffect(name, delay);
+    (name, step) => {
+      engine.playEffect(name, step);
+    },
+    [engine],
+  );
+
+  const playCar = useCallback<AudioState['playCar']>(
+    (score) => {
+      engine.playCar(score);
     },
     [engine],
   );
 
   const value = useMemo<AudioState>(
-    () => ({ settings, setSettings, playEffect, engine }),
-    [settings, setSettings, playEffect, engine],
+    () => ({ settings, setSettings, playEffect, playCar, engine }),
+    [settings, setSettings, playEffect, playCar, engine],
   );
 
   return <AudioStateContext value={value}>{children}</AudioStateContext>;

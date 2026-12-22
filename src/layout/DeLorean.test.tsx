@@ -3,7 +3,10 @@
 // car.test.ts; aquí, que cada fase del salto llega a dibujarse sin fallos.
 import { act, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { carPose, cruiseBox } from './car';
+import { AudioProvider } from '../audio/AudioProvider';
+import { hopScore } from '../audio/carSounds';
+import { fakeAudioEngine } from '../test/fakeAudioEngine';
+import { carPose, cruiseBox, hopBrakeAt } from './car';
 import { DeLorean } from './DeLorean';
 import { carCharge, carEntry, carHop, carLift, carRoll, carShot, resetHop, warp } from './scene';
 
@@ -219,6 +222,21 @@ describe('DeLorean', () => {
       run(1);
       fireEvent.pointerDown(document.body, center());
       expect(carHop.isAnimating()).toBe(true);
+    });
+
+    it('suena el vuelo, con la frenada de esta ventana', () => {
+      const audio = fakeAudioEngine();
+      render(
+        <AudioProvider engine={audio}>
+          <DeLorean />
+        </AudioProvider>,
+      );
+      run(1);
+      fireEvent.pointerDown(document.body, { ...center(), clientX: 5, clientY: 5 });
+      expect(audio.playCar).not.toHaveBeenCalled();
+      fireEvent.pointerDown(document.body, center());
+      expect(audio.playCar).toHaveBeenCalledOnce();
+      expect(audio.playCar).toHaveBeenCalledWith(hopScore(hopBrakeAt(400, 800)));
     });
 
     it('encima de un botón, el toque es del botón', () => {
