@@ -5,7 +5,8 @@
 // fuego en el suelo que se apagan poco a poco. Lee en cada fotograma el estado que anima runWarp (scene.ts) y calcula su pose
 // con car.ts; aquí solo se dibuja. Mismo esqueleto que NeonRoad: canvas a
 // pantalla completa, pausa con la pestaña oculta y un solo fotograma con
-// movimiento reducido.
+// movimiento reducido. Al pulsarlo en crucero, vuela con chorros de hidrógeno
+// (runHop, design.md de coche-volador).
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../game/travel';
 import {
@@ -13,32 +14,43 @@ import {
   carPoint,
   carPose,
   fireTracks,
+  hitsCar,
+  hopJetList,
+  hopJets,
   RIBBON_MS,
   stepFlames,
   stepHeat,
   stepRibbon,
   stepTrail,
+  stepVapor,
   STILL_WARP,
   trailWarp,
   wheelStreaks,
+  VENTS,
   type CarPose,
+  type Jet,
   type Particle,
   type RibbonPoint,
   type Streak,
 } from './car';
-import { carCharge, carEntry, carLift, carShot, carSide, carSway, HORIZON, warp } from './scene';
+import {
+  carCharge,
+  carEntry,
+  carHop,
+  carLand,
+  carLift,
+  carRoll,
+  carShot,
+  carSide,
+  carSway,
+  hopReady,
+  HORIZON,
+  runHop,
+  warp,
+} from './scene';
 
 /** Imagen del coche: recortada a su contorno, con la proporción de CAR_BOX. */
 const CAR_SRC = `${import.meta.env.BASE_URL}delorean.webp`;
-/**
- * Los escapes: los dos bloques rectangulares de encima de los pilotos, en
- * unidades de CAR_BOX (medidos en public/delorean.webp). Las estelas salen de
- * su centro y, en vuelo, se encienden enteros.
- */
-const VENTS = [
-  { x: 21.5, y: 8.5, w: 15, h: 18 },
-  { x: 64, y: 8.5, w: 15, h: 18 },
-] as const;
 const EMITTERS = VENTS.map((v) => [v.x + v.w / 2, v.y + v.h / 2] as const);
 
 interface CarColors {
@@ -208,6 +220,115 @@ function drawVents(ctx: CanvasRenderingContext2D, pose: CarPose, strength: numbe
   ctx.restore();
 }
 
+/**
+ * Vuelo al pulsar el coche (design.md de coche-volador, decisiones 3 y 5).
+ * Un toque sobre cualquiera de estos no lo hace volar: el clic es suyo.
+ */
+const INTERACTIVE =
+  'a, button, input, textarea, select, label, summary, dialog, [role="button"], [role="link"], [contenteditable]';
+/**
+ * ¿Cae el punto sobre las letras de un texto del elemento? El elemento es el
+ * más profundo bajo el punto (event.target), así que bastan sus hijos de texto.
+ */
+function overText(el: Element, x: number, y: number): boolean {
+  const range = document.createRange();
+  for (const node of el.childNodes) {
+    if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
+    range.selectNodeContents(node);
+    for (const r of range.getClientRects()) {
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return true;
+    }
+  }
+  return false;
+}
+
+/** Color sin nada que pintar (también el valor vacío de jsdom). */
+function clear(color: string): boolean {
+  return color === '' || color === 'transparent' || /[,/]\s*0\)$/.test(color);
+}
+
+/** ¿Pinta algo el elemento: fondo, borde, sombra o filtro de fondo? */
+function paints(el: Element): boolean {
+  if (
+    el instanceof HTMLImageElement ||
+    el instanceof HTMLVideoElement ||
+    el instanceof HTMLCanvasElement ||
+    el instanceof SVGElement
+  ) {
+    return true;
+  }
+  const s = getComputedStyle(el);
+  // Sin nada: '' o 'none' (jsdom da 'currentcolor none' para box-shadow).
+  const set = (value: string) => value !== '' && !/\bnone$/.test(value);
+  const border = ['top', 'right', 'bottom', 'left'].some(
+    (side) =>
+      parseFloat(s.getPropertyValue(`border-${side}-width`)) > 0 &&
+      s.getPropertyValue(`border-${side}-style`) !== 'none' &&
+      !clear(s.getPropertyValue(`border-${side}-color`)),
+  );
+  return (
+    border ||
+    !clear(s.backgroundColor) ||
+    set(s.backgroundImage) ||
+    set(s.borderImageSource) ||
+    set(s.boxShadow) ||
+    set(s.backdropFilter)
+  );
+}
+
+/**
+ * ¿Hay contenido en el punto? Las letras de un texto del elemento pulsado, o
+ * algo que pinte (tarjeta, dock, imagen...) entre él y body. body y html
+ * pintan el fondo de la página, que está detrás del coche: no cuentan.
+ */
+function overContent(target: Element, x: number, y: number): boolean {
+  if (overText(target, x, y)) return true;
+  for (let el: Element | null = target; el && el !== document.body; el = el.parentElement) {
+    if (el === document.documentElement) break;
+    if (paints(el)) return true;
+  }
+  return false;
+}
+
+/** Hidrógeno: llama azul pálida, casi invisible, y vapor blanco. No sigue a la época. */
+const H2 = { flame: '#bfe3ff', vapor: 'rgb(255 255 255 / 0.5)' } as const;
+
+/** Vapor de los chorros: blanco translúcido, que crece y se apaga. */
+function drawVapor(ctx: CanvasRenderingContext2D, vapor: readonly Particle[], k: number) {
+  if (vapor.length === 0) return;
+  ctx.fillStyle = H2.vapor;
+  for (const p of vapor) {
+    const u = p.life / p.max;
+    ctx.globalAlpha = 0.8 * (1 - u);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, (2 + 8 * u) * k, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/** Llama de cada chorro: corta, azul pálida, parpadeando. Suma luz. */
+function drawJets(ctx: CanvasRenderingContext2D, jets: readonly Jet[], k: number) {
+  if (jets.length === 0) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 5 * k;
+  for (const j of jets) {
+    const length = 16 * k * j.strength * (0.8 + 0.4 * Math.random());
+    const gradient = ctx.createLinearGradient(j.x, j.y, j.x + j.dx * length, j.y + j.dy * length);
+    gradient.addColorStop(0, H2.flame);
+    gradient.addColorStop(1, 'transparent');
+    ctx.globalAlpha = 0.8 * j.strength;
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(j.x, j.y);
+    ctx.lineTo(j.x + j.dx * length, j.y + j.dy * length);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 function drawCar(
   ctx: CanvasRenderingContext2D,
   pose: CarPose,
@@ -282,6 +403,8 @@ export function DeLorean() {
 
     const particles: Particle[] = [];
     const flames: Particle[] = [];
+    const vapor: Particle[] = [];
+    let lastPose: CarPose | null = null;
     const ribbons: RibbonPoint[][] = EMITTERS.map(() => []);
     let heat = 0;
     let frame = 0;
@@ -294,6 +417,7 @@ export function DeLorean() {
       const entry = carEntry.get();
       const charge = carCharge.get();
       const shot = carShot.get();
+      const hop = carHop.get();
       const pose = carPose({
         w,
         h,
@@ -304,8 +428,21 @@ export function DeLorean() {
         sway: carSway.get(),
         side: carSide.get(),
         entry,
+        hop,
+        roll: carRoll.get(),
+        land: carLand.get(),
         time,
       });
+      lastPose = pose;
+      const k = pose.width / CAR_BOX.w;
+      const { down, spin } = hopJets(
+        hop,
+        carHop.getVelocity(),
+        carRoll.get(),
+        carRoll.getVelocity(),
+      );
+      const jets = hopJetList(pose, down, spin);
+      stepVapor(vapor, dt, jets);
       const streaks = wheelStreaks(pose, w, h, warpValue, lift, entry);
       const emitters = pose.visible ? EMITTERS.map(([bx, by]) => carPoint(pose, bx, by)) : [];
       stepTrail(particles, dt, trailWarp(warpValue, lift), emitters);
@@ -325,7 +462,9 @@ export function DeLorean() {
       drawFire(ctx, tracks, flames, heat, h);
       drawStreaks(ctx, streaks, colors.streak);
       drawTrail(ctx, particles, colors.trail);
+      drawVapor(ctx, vapor, k);
       drawCar(ctx, pose, image, colors);
+      drawJets(ctx, jets, k);
       drawVents(ctx, pose, jet);
       // En vuelo, la estela de luz va por encima del coche.
       drawRibbons(ctx, ribbons, pose.scale);
@@ -340,13 +479,41 @@ export function DeLorean() {
       window.cancelAnimationFrame(frame);
       if (!document.hidden) start();
     };
+    // Un toque sobre el coche, fuera de lo interactivo y de cualquier contenido, lo hace
+    // volar; con el ratón encima, el puntero es una mano. Lo del texto va lo
+    // último: solo se mira si el punto ya cae en el coche.
+    const flies = ({ target, clientX: x, clientY: y }: PointerEvent) =>
+      lastPose !== null &&
+      hopReady() &&
+      target instanceof Element &&
+      !target.closest(INTERACTIVE) &&
+      hitsCar(lastPose, x, y) &&
+      !overContent(target, x, y);
+    let hand = false;
+    const setCursor = (on: boolean) => {
+      if (on === hand) return;
+      hand = on;
+      document.body.style.cursor = on ? 'pointer' : '';
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      setCursor(flies(event));
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.isPrimary && event.button === 0 && flies(event)) void runHop();
+      setCursor(flies(event));
+    };
     start();
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('pointermove', onPointerMove);
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('pointermove', onPointerMove);
+      setCursor(false);
     };
   }, []);
 

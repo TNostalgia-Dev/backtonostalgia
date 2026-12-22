@@ -28,6 +28,14 @@ export const carSway = motionValue(0);
 export const carSide = motionValue(1);
 /** Coche: 1 en su sitio, 0 fuera de la pantalla por abajo (de ahí vuelve a entrar). */
 export const carEntry = motionValue(1);
+/**
+ * Vuelo al pulsar el coche (design.md de coche-volador): altura, de 0 en la
+ * carretera a 1 a HOP_HEIGHT anchos de crucero por encima; giro en radianes,
+ * que se suma a la inclinación; y traqueteo del aterrizaje, de 1 a 0.
+ */
+export const carHop = motionValue(0);
+export const carRoll = motionValue(0);
+export const carLand = motionValue(0);
 /** Fuerza del temblor del fondo, en px; decae hasta 0. */
 export const shake = motionValue(0);
 /** Desplazamiento de la capa de fondo (.scene): al azar, nunca mayor que shake. */
@@ -185,6 +193,18 @@ export async function runWarp(
   random: () => number = Math.random,
 ): Promise<void> {
   if (prefersReducedMotion()) return;
+  // Si el coche está volando, vuelve a la carretera mientras arranca: el
+  // salto no espera (design.md de coche-volador, decisión 4).
+  warping = true;
+  landCar();
+  try {
+    await jump(years, options, random);
+  } finally {
+    warping = false;
+  }
+}
+
+async function jump(years: number, options: WarpOptions, random: () => number) {
   const { onBrake, onImpact } = options;
   // Viaje a toda velocidad más el disparo.
   const shotMs = warpDuration(years) - LIFT_START_MS - LIFT_MS - CHARGE_MS;
@@ -219,4 +239,97 @@ export async function runWarp(
   animate(carEntry, 1, { duration: BRAKE_MS / 1000, ease: BRAKE_EASE });
   await sleep(BRAKE_MS);
   carEntry.jump(1);
+}
+
+/**
+ * Vuelo al pulsar el coche (design.md de coche-volador, decisión 1): sube
+ * HOP_HEIGHT anchos de crucero en HOP_UP_MS y, en sus últimos HOP_ROLL_MS, da
+ * una vuelta entera que acaba arriba; cae en HOP_DOWN_MS, frenando al final,
+ * y traquetea LAND_MS al tocar el suelo.
+ */
+export const HOP_HEIGHT = 1;
+export const HOP_UP_MS = 1100;
+export const HOP_ROLL_MS = 800;
+export const HOP_DOWN_MS = 800;
+/** Lo que tarda en volver a la carretera si empieza un salto en pleno vuelo. */
+export const HOP_CUT_MS = 200;
+/** Traqueteo del aterrizaje: como el de crucero (JOLT_MS en car.ts). */
+export const LAND_MS = 220;
+const TURN = 2 * Math.PI;
+/**
+ * La bajada: desde lo más alto, donde se para, cae cada vez más deprisa hasta
+ * HOP_BRAKE_AT y de ahí frena con los chorros hasta el suelo. Los dos tramos
+ * tienen la misma proporción altura/tiempo y curvas simétricas (easeIn y
+ * easeOut), así que la velocidad no da saltos entre uno y otro.
+ */
+export const HOP_BRAKE_AT = 0.25;
+
+/** Hay un salto en marcha: no se vuela. */
+let warping = false;
+/** Hay un vuelo en marcha: los toques no hacen nada. */
+let flying = false;
+/** Sube con cada vuelo y cada corte: los pasos pendientes de un vuelo cortado no hacen nada. */
+let hopRun = 0;
+let hopControls: ReturnType<typeof animate>[] = [];
+
+/** ¿Volaría el coche al pulsarlo? No en un salto, en pleno vuelo ni con movimiento reducido. */
+export function hopReady(): boolean {
+  return !warping && !flying && !prefersReducedMotion();
+}
+
+/** El vuelo entero, si hopReady(). */
+export async function runHop(random: () => number = Math.random): Promise<void> {
+  if (!hopReady()) return;
+  flying = true;
+  const run = ++hopRun;
+  const step = async (ms: number, ...controls: ReturnType<typeof animate>[]) => {
+    hopControls = controls;
+    await sleep(ms);
+    return run === hopRun;
+  };
+  const dir = random() < 0.5 ? -1 : 1;
+  const up = animate(carHop, 1, { duration: HOP_UP_MS / 1000, ease: 'easeOut' });
+  if (!(await step(HOP_UP_MS - HOP_ROLL_MS, up))) return;
+  const roll = animate(carRoll, dir * TURN, { duration: HOP_ROLL_MS / 1000, ease: 'easeInOut' });
+  if (!(await step(HOP_ROLL_MS, up, roll))) return;
+  carRoll.jump(0);
+  const down = animate(carHop, [1, HOP_BRAKE_AT, 0], {
+    duration: HOP_DOWN_MS / 1000,
+    times: [0, 1 - HOP_BRAKE_AT, 1],
+    ease: ['easeIn', 'easeOut'],
+  });
+  if (!(await step(HOP_DOWN_MS, down))) return;
+  carHop.jump(0);
+  carLand.jump(1);
+  if (!(await step(LAND_MS, animate(carLand, 0, { duration: LAND_MS / 1000, ease: 'linear' }))))
+    return;
+  carLand.jump(0);
+  flying = false;
+}
+
+/** Corta el vuelo: el coche vuelve a la carretera en HOP_CUT_MS, a la vuelta entera más cercana. */
+function landCar() {
+  hopRun++;
+  flying = false;
+  hopControls.forEach((c) => {
+    c.stop();
+  });
+  hopControls = [];
+  carLand.jump(0);
+  if (carHop.get() === 0 && carRoll.get() === 0) return;
+  const cut = { duration: HOP_CUT_MS / 1000, ease: 'easeOut' } as const;
+  animate(carHop, 0, cut);
+  animate(carRoll, Math.round(carRoll.get() / TURN) * TURN, cut);
+  window.setTimeout(() => {
+    carHop.jump(0);
+    carRoll.jump(0);
+  }, HOP_CUT_MS);
+}
+
+/** Vuelo y salto en reposo, sin nada pendiente (para los tests). */
+export function resetHop() {
+  landCar();
+  warping = false;
+  carHop.jump(0);
+  carRoll.jump(0);
 }

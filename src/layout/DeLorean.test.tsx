@@ -1,10 +1,11 @@
 // jsdom no tiene canvas: se le da un contexto 2D falso que apunta lo que se
 // dibuja, y los fotogramas se pasan a mano. La pose y las estelas se prueban en
 // car.test.ts; aquí, que cada fase del salto llega a dibujarse sin fallos.
-import { act, render } from '@testing-library/react';
+import { act, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { carPose } from './car';
 import { DeLorean } from './DeLorean';
-import { carCharge, carEntry, carLift, carShot, warp } from './scene';
+import { carCharge, carEntry, carHop, carLift, carRoll, carShot, resetHop, warp } from './scene';
 
 let calls: string[] = [];
 let frames: FrameRequestCallback[] = [];
@@ -155,5 +156,200 @@ describe('DeLorean', () => {
     calls = [];
     window.dispatchEvent(new Event('resize'));
     expect(calls).toHaveLength(0);
+  });
+
+  it('en pleno vuelo dibuja el coche, las llamas y el vapor de los chorros', () => {
+    render(<DeLorean />);
+    carHop.jump(0.5);
+    carRoll.jump(1);
+    const log = drawn(10);
+    expect(log.filter((c) => c === 'drawImage')).toHaveLength(10);
+    expect(log).toContain('createLinearGradient');
+    expect(log).toContain('arc');
+  });
+
+  describe('pulsar el coche', () => {
+    /** Centro del coche en crucero, en el canvas de 400 × 800 de estos tests. */
+    const center = () => {
+      const pose = carPose({
+        w: 400,
+        h: 800,
+        warp: 0,
+        lift: 0,
+        charge: 0,
+        shot: 0,
+        sway: 0,
+        side: 1,
+        entry: 1,
+        time: now,
+      });
+      return { clientX: pose.x, clientY: pose.y, isPrimary: true, button: 0 };
+    };
+
+    it('lo hace volar', () => {
+      render(<DeLorean />);
+      run(1);
+      fireEvent.pointerDown(document.body, center());
+      expect(carHop.isAnimating()).toBe(true);
+    });
+
+    it('encima de un botón, el toque es del botón', () => {
+      render(<DeLorean />);
+      run(1);
+      const button = document.createElement('button');
+      document.body.append(button);
+      fireEvent.pointerDown(button, center());
+      expect(carHop.isAnimating()).toBe(false);
+      button.remove();
+    });
+
+    it('lejos del coche no hace nada', () => {
+      render(<DeLorean />);
+      run(1);
+      fireEvent.pointerDown(document.body, { ...center(), clientX: 5, clientY: 5 });
+      expect(carHop.isAnimating()).toBe(false);
+    });
+
+    it('tras desmontarse no hace nada', () => {
+      const { unmount } = render(<DeLorean />);
+      run(1);
+      unmount();
+      fireEvent.pointerDown(document.body, center());
+      expect(carHop.isAnimating()).toBe(false);
+    });
+
+    it('con movimiento reducido no hace nada', () => {
+      vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+      render(<DeLorean />);
+      fireEvent.pointerDown(document.body, center());
+      expect(carHop.isAnimating()).toBe(false);
+    });
+
+    describe('con contenido encima', () => {
+      afterEach(() => {
+        document.querySelectorAll('[data-encima]').forEach((el) => {
+          el.remove();
+        });
+      });
+      /** Un elemento encima del coche, con estos estilos. */
+      const over = (tag: string, style: Partial<CSSStyleDeclaration> = {}) => {
+        const el = document.createElement(tag);
+        el.dataset.encima = '';
+        Object.assign(el.style, style);
+        document.body.append(el);
+        return el;
+      };
+
+      for (const [name, style] of [
+        ['fondo', { backgroundColor: 'rgb(20, 10, 40)' }],
+        ['borde', { border: '1px solid rgb(255, 47, 185)' }],
+        ['sombra', { boxShadow: '0 0 8px rgb(0, 0, 0)' }],
+      ] as const) {
+        it(`una tarjeta con ${name} lo tapa: ni vuela ni pone la mano`, () => {
+          render(<DeLorean />);
+          run(1);
+          const card = over('div', style);
+          fireEvent.pointerMove(card, center());
+          expect(document.body.style.cursor).toBe('');
+          fireEvent.pointerDown(card, center());
+          expect(carHop.isAnimating()).toBe(false);
+        });
+      }
+
+      it('dentro de una tarjeta, aunque el elemento pulsado sea transparente, tampoco', () => {
+        render(<DeLorean />);
+        run(1);
+        const inner = document.createElement('div');
+        over('div', { backgroundColor: 'rgb(20, 10, 40)' }).append(inner);
+        fireEvent.pointerDown(inner, center());
+        expect(carHop.isAnimating()).toBe(false);
+      });
+
+      it('una imagen lo tapa', () => {
+        render(<DeLorean />);
+        run(1);
+        fireEvent.pointerDown(over('img'), center());
+        expect(carHop.isAnimating()).toBe(false);
+      });
+
+      it('un contenedor transparente no lo tapa', () => {
+        render(<DeLorean />);
+        run(1);
+        fireEvent.pointerDown(over('div'), center());
+        expect(carHop.isAnimating()).toBe(true);
+      });
+    });
+
+    describe('con texto encima', () => {
+      /** Rectángulos de las letras de cualquier texto (jsdom no los calcula). */
+      let rects: DOMRect[] = [];
+      beforeEach(() => {
+        Object.defineProperty(Range.prototype, 'getClientRects', {
+          configurable: true,
+          value: () => rects,
+        });
+      });
+      afterEach(() => {
+        Reflect.deleteProperty(Range.prototype, 'getClientRects');
+        document.querySelectorAll('p').forEach((p) => {
+          p.remove();
+        });
+      });
+      const text = () => {
+        const p = document.createElement('p');
+        p.textContent = 'cuanto más rara la respuesta';
+        document.body.append(p);
+        return p;
+      };
+      const around = ({ clientX, clientY }: { clientX: number; clientY: number }, d: number) =>
+        new DOMRect(clientX - d, clientY - d, 2 * d, 2 * d);
+
+      it('sobre las letras no vuela', () => {
+        render(<DeLorean />);
+        run(1);
+        rects = [around(center(), 4)];
+        fireEvent.pointerDown(text(), center());
+        expect(carHop.isAnimating()).toBe(false);
+      });
+
+      it('al lado de las letras, sí', () => {
+        render(<DeLorean />);
+        run(1);
+        rects = [new DOMRect(0, 0, 10, 10)];
+        fireEvent.pointerDown(text(), center());
+        expect(carHop.isAnimating()).toBe(true);
+      });
+
+      it('el puntero es una mano solo donde un toque lo haría volar', () => {
+        const { unmount } = render(<DeLorean />);
+        run(1);
+        const cursor = () => document.body.style.cursor;
+        fireEvent.pointerMove(document.body, center());
+        expect(cursor()).toBe('pointer');
+        fireEvent.pointerMove(document.body, { ...center(), clientX: 5, clientY: 5 });
+        expect(cursor()).toBe('');
+        const button = document.createElement('button');
+        document.body.append(button);
+        fireEvent.pointerMove(button, center());
+        expect(cursor()).toBe('');
+        button.remove();
+        rects = [around(center(), 4)];
+        fireEvent.pointerMove(text(), center());
+        expect(cursor()).toBe('');
+        fireEvent.pointerMove(document.body, center());
+        expect(cursor()).toBe('pointer');
+        // Al pulsarlo despega: ya no es una mano.
+        fireEvent.pointerDown(document.body, center());
+        expect(carHop.isAnimating()).toBe(true);
+        expect(cursor()).toBe('');
+        fireEvent.pointerMove(document.body, center());
+        expect(cursor()).toBe('');
+        resetHop();
+        fireEvent.pointerMove(document.body, center());
+        expect(cursor()).toBe('pointer');
+        unmount();
+        expect(cursor()).toBe('');
+      });
+    });
   });
 });

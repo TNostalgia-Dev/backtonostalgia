@@ -8,6 +8,7 @@ import {
   carShot,
   carSide,
   carSway,
+  resetHop,
   shake,
   warp,
 } from '../layout/scene';
@@ -26,4 +27,5 @@ afterEach(() => {
   carSway.jump(0);
   carSide.jump(1);
   shake.jump(0);
+  resetHop();
 });
