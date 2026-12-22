@@ -29,18 +29,18 @@ Cada tarea: autor (subagente) con `CRITERIOS.md` → `content:facts:verify` y ho
 - [x] 4.3 1970–1979
 - [x] 4.4 1980–1989
 - [x] 4.5 2000–2009
-- [ ] 4.6 2010–2019
-- [ ] 4.7 2020–2026
+- [x] 4.6 2010–2019
+- [x] 4.7 2020–2026
 
 ## 5. Tandas de 1900 a 1949
 
 Igual que en el grupo 4.
 
 - [ ] 5.1 1900–1909
-- [ ] 5.2 1910–1919
-- [ ] 5.3 1920–1929
-- [ ] 5.4 1930–1939
-- [ ] 5.5 1940–1949
+- [x] 5.2 1910–1919
+- [x] 5.3 1920–1929
+- [x] 5.4 1930–1939
+- [x] 5.5 1940–1949
 
 ## 6. Tandas de 1800 a 1899
 
@@ -59,7 +59,7 @@ Igual que en el grupo 4. Los años que no lleguen a 4 hechos hispanos con fuente
 
 ## 7. Pasada final y producción
 
-- [ ] 7.1 Pasada final de 1800 a 2026: `pnpm content:facts:check --complete` sin errores y sin el aviso de pocos hechos; `pnpm content:facts:verify` sin errores; mirar de nuevo las hojas de miniaturas de todos los años y corregir lo que falle (aprobando de nuevo lo corregido)
+- [ ] 7.1 Pasada final de 1800 a 2026: `pnpm content:facts:check --complete` sin errores y sin el aviso de pocos hechos; `pnpm content:facts:verify` sin errores; mirar de nuevo las hojas de miniaturas de todos los años y corregir lo que falle (aprobando de nuevo lo corregido). Incluye lo visto en la revisión cruzada de las décadas: la misma imagen en varios hechos (49 grupos, sobre todo retratos repetidos como Cela, Carlos Fuentes o García Márquez; preferir un retrato de la época de cada hecho), protagonistas repetidos demasiadas veces en años cercanos (Bad Bunny en cinco hechos de 2018 a 2026, Karol G con la misma foto en 2019 y 2023) y actos institucionales o religiosos como 2013-03 (elección del papa), igual que se quitaron las bodas reales
 - [ ] 7.2 Carga completa en dev (`pnpm content:facts:push --env dev`) sin pendientes ni retiradas, y comprobación en el navegador: abrir /creditos, recorrer las décadas de 1800, 1900 y 2020 → cada una muestra créditos
 - [ ] 7.3 Carga en producción (`pnpm content:facts:push --env prod --confirm-prod`) sin pendientes ni retiradas; verificar con el resumen de la carga (2.270 hechos o más, 227 años) y abriendo /creditos en la web de producción → la década de 1990 muestra los créditos nuevos
 - [ ] 7.4 Resumen final para el usuario: hechos por año, reparto por ámbito y categoría, imágenes cambiadas de los hechos que ya existían, hechos descartados y años con aviso hispano aceptado
