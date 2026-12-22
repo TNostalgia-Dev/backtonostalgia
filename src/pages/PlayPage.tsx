@@ -77,10 +77,14 @@ interface StageProps {
   children: ReactNode;
 }
 
-/** Escenario de /jugar: ocupa la pantalla visible (también con el teclado abierto). */
+/**
+ * Escenario de /jugar: fijo a la parte visible (también con el teclado abierto).
+ * Safari en iOS desplaza la vista al abrir el teclado; el escenario la sigue
+ * con --app-top para que el dock quede justo encima del teclado.
+ */
 function Stage({ hud, challengeYear, closed, children }: StageProps) {
   return (
-    <section className="flex h-[var(--app-h,100dvh)] flex-col px-4 pt-3 pb-4 sm:px-6 sm:pb-6">
+    <section className="fixed inset-x-0 top-[var(--app-top,0px)] flex h-[var(--app-h,100dvh)] flex-col px-4 pt-3 pb-4 sm:px-6 sm:pb-6">
       <title>Jugar · Back to Nostalgia</title>
       <h1 className="sr-only">Jugar</h1>
       {hud !== null && <Hud challengeYear={challengeYear} closed={closed} {...hud} />}
