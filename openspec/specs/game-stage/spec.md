@@ -44,7 +44,7 @@ Durante la fase de lectura, la pantalla SHALL mostrar la tarjeta del enunciado c
 - **THEN** el jugador ve el enunciado como encabezado, "Empieza en" debajo de la tarjeta y un 3 grande en el centro, que se apaga y deja paso al 2, al 1 y a "¡YA!" al empezar el reloj, con el campo "Tu respuesta" deshabilitado
 
 ### Requirement: Dock de respuesta
-Durante el periodo de respuesta, la pantalla SHALL mostrar abajo un dock de una sola fila con un anillo con los segundos que quedan, el campo "Tu respuesta" y el botón de enviar, y debajo una barra que se vacía con el tiempo. El enunciado MUST seguir visible encima del dock.
+Durante el periodo de respuesta, la pantalla SHALL mostrar abajo un dock de una sola fila con un anillo con los segundos que quedan, el campo "Tu respuesta" y el botón de enviar, y debajo una barra que se vacía con el tiempo. El enunciado MUST seguir visible encima del dock. Con el teclado en pantalla abierto, la pantalla de juego SHALL ocupar justo la parte visible, con el dock pegado encima del teclado desde el primer foco y sin que el jugador tenga que desplazar la pantalla.
 
 #### Scenario: Responder en escritorio
 - **WHEN** acaba la lectura en una ventana de 1280 px de ancho
@@ -53,6 +53,10 @@ Durante el periodo de respuesta, la pantalla SHALL mostrar abajo un dock de una 
 #### Scenario: Teclado abierto en el móvil
 - **WHEN** el jugador responde en una pantalla de 360 × 640 px con el teclado en pantalla abierto
 - **THEN** el enunciado y el dock siguen visibles a la vez, sin solaparse
+
+#### Scenario: Primer foco con el navegador desplazando la vista
+- **WHEN** el jugador toca por primera vez el campo "Tu respuesta" y el navegador, al abrir el teclado, desplaza la parte visible de la página
+- **THEN** la pantalla de juego sigue a la parte visible: el HUD queda arriba y el dock justo encima del teclado, sin hueco vacío debajo
 
 ### Requirement: Últimos segundos
 En los últimos 10 segundos del periodo de respuesta, el anillo, el borde del campo y la barra de tiempo SHALL cambiar a rojo y los bordes de la pantalla SHALL teñirse de rojo.
