@@ -54,7 +54,7 @@ Igual que en el grupo 4. Los años que no lleguen a 4 hechos hispanos con fuente
 - [ ] 6.6 1850–1859
 - [ ] 6.7 1860–1869
 - [ ] 6.8 1870–1879
-- [ ] 6.9 1880–1889
+- [x] 6.9 1880–1889
 - [ ] 6.10 1890–1899
 
 ## 7. Pasada final y producción
