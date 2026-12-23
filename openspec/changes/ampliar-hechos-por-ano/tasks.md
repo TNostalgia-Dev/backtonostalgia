@@ -36,7 +36,7 @@ Cada tarea: autor (subagente) con `CRITERIOS.md` → `content:facts:verify` y ho
 
 Igual que en el grupo 4.
 
-- [ ] 5.1 1900–1909
+- [x] 5.1 1900–1909
 - [x] 5.2 1910–1919
 - [x] 5.3 1920–1929
 - [x] 5.4 1930–1939
