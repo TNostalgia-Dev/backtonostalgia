@@ -48,7 +48,7 @@ Igual que en el grupo 4. Los años que no lleguen a 4 hechos hispanos con fuente
 
 - [ ] 6.1 1800–1809
 - [ ] 6.2 1810–1819
-- [ ] 6.3 1820–1829
+- [x] 6.3 1820–1829
 - [x] 6.4 1830–1839
 - [x] 6.5 1840–1849
 - [x] 6.6 1850–1859
