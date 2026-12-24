@@ -4,6 +4,11 @@ context: |
   Language: es
   All artifacts must be written in es.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  This repository is public and the game content lives in a private repository.
+  Examples of questions and answers in any artifact (and in tests) must be
+  invented, never taken from the content repository. When describing a content
+  problem, name the files and requirements, not the real questions or answers.
+  `pnpm content:check` fails if an unplayed day is cited (docs/DESARROLLO.md).
 
 rules:
   tasks:
