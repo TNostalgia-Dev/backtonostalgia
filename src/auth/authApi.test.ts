@@ -357,6 +357,6 @@ describe('authErrorMessage', () => {
     [{ code: 'invalid_credentials', message: '' }, 'Ese código no es válido.'],
     [{ message: 'otra cosa' }, 'No se ha podido completar'],
   ] as const)('%o → %s', (error, expected) => {
-    expect(authErrorMessage(error as Parameters<typeof authErrorMessage>[0])).toContain(expected);
+    expect(authErrorMessage(error)).toContain(expected);
   });
 });
