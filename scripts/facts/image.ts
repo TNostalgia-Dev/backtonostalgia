@@ -18,7 +18,9 @@ export interface PreparedImage {
 }
 
 export async function prepareImage(input: Buffer, factId: string): Promise<PreparedImage> {
-  const { data, info } = await sharp(input)
+  // failOn 'error': algunos JPEG de Commons llevan avisos de libjpeg («Invalid SOS
+  // parameters for sequential JPEG») y se decodifican bien; solo los errores paran.
+  const { data, info } = await sharp(input, { failOn: 'error' })
     .rotate()
     .resize(MAX_SIZE, MAX_SIZE, { fit: 'inside', withoutEnlargement: true })
     .webp({ quality: WEBP_QUALITY })
