@@ -1,3 +1,3 @@
 overrides:
-  "workbox-build>glob": "^15.0.10"
-  "minimatch@>=11.0.0 <11.0.10": "^11.0.22"
+  'workbox-build>glob': '^15.0.10'
+  'minimatch@>=11.0.0 <11.0.10': '^11.0.22'
