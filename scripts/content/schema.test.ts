@@ -586,14 +586,17 @@ describe('validateContent desde REWORKED_FROM (tipos y alias)', () => {
       const withoutPeople = ALL_GENERAL.filter(
         (a) => a.label !== 'Personas' && a.label !== 'Trabajadores',
       );
-      const result = checkOn('2026-12-08', place('Cosas que hay en un tren', withoutPeople));
+      const result = checkOn(
+        '2026-12-08',
+        place('Cosas que hay en un observatorio', withoutPeople),
+      );
       expect(result.issues).toEqual([]);
       expect(result.days).toHaveLength(1);
       expect(result.warnings).toContainEqual({
         file: '2026-12-08.json',
         path: 'questions.2',
         message:
-          '"Cosas que hay en un tren" no acepta ninguna forma de la palabra general "personas": añádela si encaja en el lugar',
+          '"Cosas que hay en un observatorio" no acepta ninguna forma de la palabra general "personas": añádela si encaja en el lugar',
       });
       expect(generalMessages(result)).toHaveLength(2);
       expect(generalMessages(result)[1]).toContain('"trabajadores"');
@@ -601,19 +604,19 @@ describe('validateContent desde REWORKED_FROM (tipos y alias)', () => {
 
     it('una palabra general como alias cuenta como presente', () => {
       const answers = ALL_GENERAL.map((a) =>
-        a.label === 'Personas' ? { label: 'Clientes', tier: 'siempre', aliases: ['Gente'] } : a,
+        a.label === 'Personas' ? { label: 'Huéspedes', tier: 'siempre', aliases: ['Gente'] } : a,
       );
-      const result = checkOn('2026-12-08', place('Cosas que hay en un centro comercial', answers));
+      const result = checkOn('2026-12-08', place('Cosas que hay en un hotel', answers));
       expect(generalMessages(result)).toEqual([]);
     });
 
     it('no avisa en una pregunta que no es de lugar', () => {
-      const result = checkOn('2026-12-08', place('Cosas que tienen motor', []));
+      const result = checkOn('2026-12-08', place('Cosas que tienen enchufe', []));
       expect(generalMessages(result)).toEqual([]);
     });
 
     it('no avisa en los días anteriores a OBVIOUS_FROM', () => {
-      const result = checkOn('2026-12-07', place('Cosas que hay en un tren', []));
+      const result = checkOn('2026-12-07', place('Cosas que hay en un observatorio', []));
       expect(generalMessages(result)).toEqual([]);
     });
   });

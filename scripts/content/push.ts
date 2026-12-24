@@ -5,7 +5,8 @@
 // mismos datos. Con --from solo se cargan los días desde esa fecha (los
 // anteriores se validan igual, para numerar). Los avisos se muestran solo de los
 // días posteriores al día de juego en curso, salvo con --todos. Solo se ejecuta desde la máquina de un desarrollador, nunca en
-// CI (design.md, decisión 8).
+// CI (design.md, decisión 8). No carga nada si un día no jugado está citado en
+// el repositorio público (publicCitations.ts).
 //
 // La clave secreta no se guarda en ningún fichero: se pide al Supabase CLI
 // (supabase status en local; supabase projects api-keys en dev y prod, que
@@ -24,6 +25,7 @@ import {
   printWarnings,
   resolveContentDir,
 } from './load.ts';
+import { findPublicCitations, PublicFilesUnavailable } from './publicCitations.ts';
 
 function fail(message: string): never {
   console.error(`✗ ${message}`);
@@ -53,16 +55,20 @@ if (from !== undefined && dateFromFileName(`${from}.json`) === null) {
   fail('--from debe ser una fecha AAAA-MM-DD');
 }
 
+const today = gameDayAt(new Date());
 let loaded;
+let citations;
 try {
   loaded = await loadContent(resolveContentDir(values.dir));
+  citations = await findPublicCitations(loaded.days, today);
 } catch (error) {
-  if (error instanceof ContentDirMissing) {
+  if (error instanceof ContentDirMissing || error instanceof PublicFilesUnavailable) {
     fail(error.message);
   }
   throw error;
 }
-const { issues, warnings, days } = loaded;
+const { warnings, days } = loaded;
+const issues = [...loaded.issues, ...citations];
 if (issues.length > 0) {
   for (const issue of issues) {
     console.error(`  ✗ ${formatIssue(issue)}`);
@@ -70,7 +76,7 @@ if (issues.length > 0) {
   fail(`Contenido no válido (${String(issues.length)} problemas). No se ha cargado nada.`);
 }
 
-printWarnings(warnings, { since: values.todos ? null : gameDayAt(new Date()) });
+printWarnings(warnings, { since: values.todos ? null : today });
 
 const { url, key } = credentials(env);
 const supabase = createClient<Database>(url, key, {

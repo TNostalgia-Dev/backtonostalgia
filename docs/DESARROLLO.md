@@ -222,6 +222,19 @@ Entre el 2026-11-28 y el 2026-12-27, los días del juego estuvieron en `content/
 
   Recorre todas las versiones de `content/days/*.json` en todas las ramas del historial.
 
+### Contenido citado en el repositorio
+
+Los specs, los tests y los documentos de OpenSpec usan **ejemplos inventados**, nunca preguntas ni respuestas del repositorio de contenido. Al describir un fallo del contenido, se nombran los ficheros y los requisitos, no las preguntas ni las respuestas.
+
+- `pnpm content:check` y `pnpm content:push` fallan si un día, desde el día de juego en curso (incluido), está citado en un fichero de este repositorio. Cuenta como cita:
+  - el enunciado de una pregunta, si tiene dos o más palabras;
+  - una respuesta "Retro", "Vintage" o la Reliquia en un fichero que también contiene el enunciado de su pregunta.
+
+  La comparación ignora mayúsculas y tildes y solo cuenta palabras completas. El error indica el día, el texto y el fichero, y `content:push` no carga nada.
+
+- Se revisan los ficheros de texto que git no ignora, commiteados o no: un cambio de OpenSpec recién escrito también cuenta. Quedan fuera `openspec/changes/archive/` (historial ya publicado) y los binarios.
+- Para corregirlo, cambia el ejemplo por uno inventado y comprueba antes que no está en el repositorio de contenido. Si la cita está en `openspec/specs/`, hazlo con un cambio de OpenSpec que modifique ese requisito.
+
 ### Hechos del año
 
 La pantalla final muestra un hecho histórico positivo del año de destino, con su imagen. Los hechos viven en `years/AAAA.json` del repositorio de contenido, de 1800 a 2026, con un objetivo de unos 20 por año (máximo 25):
