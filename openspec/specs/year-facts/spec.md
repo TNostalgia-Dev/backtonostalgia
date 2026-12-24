@@ -7,7 +7,7 @@ Define los hechos históricos de cada año que se muestran al final del viaje en
 ## Requirements
 
 ### Requirement: Rango de años de los hechos
-Los hechos SHALL pertenecer a un año entre 1800 y 2026, ambos incluidos. Cada año de ese rango SHALL tener al menos un hecho publicado. El objetivo editorial es de unos 20 hechos publicados por año. Ningún año SHALL tener más de 25 hechos.
+Los hechos SHALL pertenecer a un año entre 1800 y 2026, ambos incluidos. Cada año de ese rango SHALL tener al menos un hecho publicado. El mínimo editorial es de 10 hechos publicados por año: la validación SHALL mostrar un aviso, sin fallar, con los años que tengan menos. Ningún año SHALL tener más de 25 hechos.
 
 #### Scenario: Año fuera del rango
 - **WHEN** el contenido incluye un hecho de 1799
@@ -20,6 +20,14 @@ Los hechos SHALL pertenecer a un año entre 1800 y 2026, ambos incluidos. Cada a
 #### Scenario: Demasiados hechos en un año
 - **WHEN** el fichero de 1987 contiene 26 hechos
 - **THEN** la validación falla e indica 1987
+
+#### Scenario: Año por debajo del mínimo editorial
+- **WHEN** 1841 tiene 7 hechos
+- **THEN** la validación muestra un aviso que incluye 1841 y no falla
+
+#### Scenario: Año con el mínimo editorial
+- **WHEN** todos los años tienen 10 hechos o más
+- **THEN** la validación no muestra el aviso de pocos hechos
 
 ### Requirement: Solo hechos positivos
 Un hecho MUST NOT tratar de guerras, batallas, muertes, catástrofes, crímenes, atentados, epidemias ni política partidista. SHALL tratar de ciencia, tecnología, arte, música, cine, deporte o vida cotidiana. Los nacimientos de personas conocidas SHALL admitirse.
@@ -95,7 +103,13 @@ Al preparar una imagen para publicarla, el sistema SHALL reducir su tamaño y ca
 - **THEN** la imagen publicada mantiene la proporción 2:1
 
 ### Requirement: Revisión antes de publicar
-Un hecho SHALL publicarse solo si una persona ha revisado su texto y su imagen en la hoja de revisión. Cambiar el texto, el enlace o la imagen de un hecho revisado SHALL devolverlo a pendiente de revisión.
+Un hecho SHALL publicarse solo si ha sido revisado, por una persona en la hoja de revisión o por el agente que prepara el contenido. El agente SHALL aprobar un hecho solo si ha comprobado, para ese hecho:
+- el dato y el año en la fuente;
+- que el enlace "Más información" existe y trata del tema;
+- que ha mirado la imagen y corresponde al hecho;
+- que la licencia es válida.
+
+Cambiar el texto, el enlace o la imagen de un hecho revisado SHALL devolverlo a pendiente de revisión.
 
 #### Scenario: Hecho sin revisar
 - **WHEN** se carga el contenido y un hecho de 1955 está pendiente de revisión
@@ -104,6 +118,14 @@ Un hecho SHALL publicarse solo si una persona ha revisado su texto y su imagen e
 #### Scenario: Cambiar la imagen de un hecho revisado
 - **WHEN** se cambia la imagen de un hecho ya revisado
 - **THEN** vuelve a estar pendiente de revisión
+
+#### Scenario: Aprobación del agente
+- **WHEN** el agente aprueba los hechos de 1953 que han pasado sus comprobaciones
+- **THEN** el fichero de 1953 marca esos hechos como revisados y los demás siguen pendientes
+
+#### Scenario: Enlace roto
+- **WHEN** el enlace "Más información" de un hecho no existe
+- **THEN** el agente no lo aprueba hasta corregir el enlace
 
 ### Requirement: Hoja de revisión por tanda
 Las herramientas de contenido SHALL ofrecer una hoja de revisión local para un rango de años. La hoja SHALL mostrar cada hecho con su texto, su enlace, su imagen candidata o la marca "Ilustración", su licencia y los avisos de validación. La persona que revisa SHALL poder aprobar o rechazar cada hecho, y la decisión SHALL quedar guardada en el fichero del año.
@@ -151,3 +173,43 @@ Las imágenes en dominio público o CC0 SHALL indicarlo en lugar del autor si no
 #### Scenario: Hecho con ilustración
 - **WHEN** un hecho publicado no tiene imagen y se muestra con la ilustración propia
 - **THEN** ese hecho no aparece en los créditos
+
+### Requirement: Imagen correspondiente al hecho
+La imagen de un hecho SHALL mostrar lo que el hecho cuenta. Se elige la primera opción disponible de esta lista:
+1. una foto del momento o del objeto del hecho;
+2. la obra de la que trata;
+3. la persona protagonista, solo si el hecho trata de esa persona;
+4. si no hay ninguna, la ilustración de la categoría.
+
+La imagen MUST NOT mostrar otro objeto, otro lugar ni otra época.
+
+#### Scenario: Inauguración de una línea de tren
+- **WHEN** el hecho es la primera línea de alta velocidad de 1992 y la candidata es un tren de un modelo posterior
+- **THEN** se rechaza y se busca una foto del tren o de la línea de esa época
+
+#### Scenario: Estreno de una obra
+- **WHEN** el hecho es el estreno de una ópera y hay foto de su cartel o de su partitura original
+- **THEN** se prefiere esa imagen a un retrato del compositor
+
+#### Scenario: Nacimiento de una persona
+- **WHEN** el hecho es el nacimiento de una pintora conocida
+- **THEN** un retrato de esa pintora corresponde al hecho
+
+#### Scenario: Sin imagen que corresponda
+- **WHEN** ninguna imagen de licencia válida muestra lo que cuenta el hecho
+- **THEN** el hecho se publica con la ilustración de la categoría
+
+### Requirement: Comprobación de enlaces e imágenes
+Las herramientas de contenido SHALL comprobar, para un rango de años, que cada enlace "Más información" responde y no es una página de desambiguación. Para cada año SHALL generar una hoja local con la miniatura de la imagen de cada hecho, su id y su texto, para mirar las imágenes antes de aprobarlas.
+
+#### Scenario: Enlace a una página de desambiguación
+- **WHEN** un hecho de 1901 enlaza a una página de desambiguación de Wikipedia
+- **THEN** la comprobación lo indica con el año y el hecho
+
+#### Scenario: Enlace que no existe
+- **WHEN** el enlace "Más información" de un hecho responde 404
+- **THEN** la comprobación falla e indica el hecho
+
+#### Scenario: Hoja de miniaturas
+- **WHEN** se comprueba 1985
+- **THEN** se genera una hoja con una miniatura por cada hecho con imagen, rotulada con su id, y una marca "Ilustración" para los que no tienen

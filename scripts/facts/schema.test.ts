@@ -229,10 +229,23 @@ describe('validateFacts', () => {
       expect(warnings([file(1965, facts)]).join()).not.toContain('España');
     });
 
-    it('resume los años por debajo del objetivo de 20 hechos', () => {
+    function facts(year: number, count: number): Fact[] {
+      return Array.from({ length: count }, (_, i) =>
+        fact({ id: `${String(year)}-${String(i + 1).padStart(2, '0')}` }),
+      );
+    }
+
+    it('resume los años por debajo del mínimo editorial de 10 hechos', () => {
+      expect(warnings([file(1841, facts(1841, 7)), file(1842, facts(1842, 9))])).toContain(
+        '2 años tienen menos de 10 hechos (1841-1842)',
+      );
+      expect(validateFacts([file(1841, facts(1841, 7))]).issues).toEqual([]);
+    });
+
+    it('no avisa de pocos hechos si todos los años tienen 10 o más', () => {
       expect(
-        warnings([file(1950, [fact({ id: '1950-01' })]), file(1951, [fact({ id: '1951-01' })])]),
-      ).toContain('2 años tienen menos de 20 hechos (1950-1951)');
+        warnings([file(1950, facts(1950, 10)), file(1951, facts(1951, 12))]).join(),
+      ).not.toContain('menos de');
     });
   });
 });

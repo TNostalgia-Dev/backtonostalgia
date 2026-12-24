@@ -82,6 +82,16 @@ export function createDownloader(options: HttpFetcherOptions): (url: string) => 
   };
 }
 
+/** Estado HTTP de una página (content:facts:verify), con la misma pausa y los mismos reintentos. */
+export function createStatusChecker(options: HttpFetcherOptions): (url: string) => Promise<number> {
+  const request = politeFetch(options);
+  return async (url) => {
+    const response = await request(url, 'text/html');
+    await response.body?.cancel();
+    return response.status;
+  };
+}
+
 export function createHttpFetcher(options: HttpFetcherOptions): Fetcher {
   const { cacheDir } = options;
   const request = politeFetch(options);
@@ -113,7 +123,9 @@ export function createHttpFetcher(options: HttpFetcherOptions): Fetcher {
         throw new FetchFailure(`${url}: HTTP ${String(response.status)}`);
       }
       const data = (await response.json()) as unknown;
-      if (file !== null && cacheDir !== undefined) {
+      // MediaWiki responde 200 con { error } cuando está saturada: eso no se guarda.
+      const apiError = typeof data === 'object' && data !== null && 'error' in data;
+      if (file !== null && cacheDir !== undefined && !apiError) {
         await mkdir(cacheDir, { recursive: true });
         await writeFile(file, JSON.stringify(data), 'utf8');
       }

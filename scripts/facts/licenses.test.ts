@@ -23,6 +23,16 @@ describe('commonsLicense', () => {
       'CC BY-SA 3.0 ES',
       'https://creativecommons.org/licenses/by-sa/3.0/es/',
     ],
+    [
+      { License: 'cc-by-sa-3.0-igo' },
+      'CC BY-SA 3.0 IGO',
+      'https://creativecommons.org/licenses/by-sa/3.0/igo/',
+    ],
+    [
+      { LicenseShortName: 'CC BY 3.0 IGO' },
+      'CC BY 3.0 IGO',
+      'https://creativecommons.org/licenses/by/3.0/igo/',
+    ],
     [{ License: 'pd' }, 'Dominio público', 'https://creativecommons.org/publicdomain/mark/1.0/'],
     [{ License: 'cc0' }, 'CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
     [
@@ -100,6 +110,20 @@ describe('createHttpFetcher', () => {
       expect(await fetcher.getJson('https://example.org/a')).toEqual({ ok: 1 });
       expect(fetchImpl).toHaveBeenCalledOnce();
       expect(await readdir(dir)).toHaveLength(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('no guarda en caché una respuesta de error de la API', async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), 'bn-cache-'));
+    try {
+      const fetchImpl = vi.fn(() => okResponse({ error: { code: 'cirrussearch-too-busy-error' } }));
+      const fetcher = createHttpFetcher({ userAgent: 'Bot/1.0', cacheDir: dir, fetchImpl });
+      await fetcher.getJson('https://example.org/a');
+      await fetcher.getJson('https://example.org/a');
+      expect(fetchImpl).toHaveBeenCalledTimes(2);
+      expect(await readdir(dir)).toHaveLength(0);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
