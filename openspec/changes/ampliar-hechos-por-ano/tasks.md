@@ -46,7 +46,7 @@ Igual que en el grupo 4.
 
 Igual que en el grupo 4. Los años que no lleguen a 4 hechos hispanos con fuente fiable se apuntan para el resumen final (design.md, decisión 6).
 
-- [ ] 6.1 1800–1809
+- [x] 6.1 1800–1809
 - [x] 6.2 1810–1819
 - [x] 6.3 1820–1829
 - [x] 6.4 1830–1839
