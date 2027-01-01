@@ -217,8 +217,8 @@ importers:
   .:
     dependencies:
       '@fontsource/kanit':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/vt323':
         specifier: ^5.3.1
         version: 5.3.1
@@ -896,8 +896,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/kanit@5.3.1':
-    resolution: {integrity: sha512-EI7GQXHgQGWoTPctXLpnEyD9qSaueDLCzEyOUzmaHfVmsR1OAy6JVsf8zeXYPJviuAs1O3AKZBNOsKm13xWNUQ==}
+  '@fontsource/kanit@6.0.1':
+    resolution: {integrity: sha512-Du+7+qEez285ck4hKJ0VCu4EcPn05/O095tSf6AFkBXRc/HoRwWOKHuHCGq8SkFYD2RADNnAgzsD0xuq8sO0nw==}
 
   '@fontsource/vt323@5.3.1':
     resolution: {integrity: sha512-UM/neITYKqD6cuuc12as+f0EMMWmBSGkMJJKkqvdknrV/GMccu7fgb/2oxKJbK5N/HV9Euln7FM1X65dPeAH0Q==}
@@ -4142,7 +4142,7 @@ snapshots:
     optionalDependencies:
       '@noble/hashes': 1.8.0
 
-  '@fontsource/kanit@5.3.1': {}
+  '@fontsource/kanit@6.0.1': {}
 
   '@fontsource/vt323@5.3.1': {}
 

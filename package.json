@@ -43,7 +43,7 @@
     "icons:generate": "node scripts/icons/generate.ts"
   },
   "dependencies": {
-    "@fontsource/kanit": "^5.3.1",
+    "@fontsource/kanit": "^6.0.1",
     "@fontsource/vt323": "^5.3.1",
     "@supabase/supabase-js": "^2.121.0",
     "motion": "^15.0.3",
