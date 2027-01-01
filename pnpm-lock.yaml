@@ -220,8 +220,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/vt323':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@supabase/supabase-js':
         specifier: ^2.121.0
         version: 2.121.0
@@ -899,8 +899,8 @@ packages:
   '@fontsource/kanit@5.3.1':
     resolution: {integrity: sha512-EI7GQXHgQGWoTPctXLpnEyD9qSaueDLCzEyOUzmaHfVmsR1OAy6JVsf8zeXYPJviuAs1O3AKZBNOsKm13xWNUQ==}
 
-  '@fontsource/vt323@5.3.1':
-    resolution: {integrity: sha512-UM/neITYKqD6cuuc12as+f0EMMWmBSGkMJJKkqvdknrV/GMccu7fgb/2oxKJbK5N/HV9Euln7FM1X65dPeAH0Q==}
+  '@fontsource/vt323@6.0.1':
+    resolution: {integrity: sha512-wVEohTVUIodupBol6shOeU1nDyWMEI95WCbix+KSvRVIX2kuylCPgp9/zmvWWvyL08HxNRSeCM8Eol1MOyhmYQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4144,7 +4144,7 @@ snapshots:
 
   '@fontsource/kanit@5.3.1': {}
 
-  '@fontsource/vt323@5.3.1': {}
+  '@fontsource/vt323@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
